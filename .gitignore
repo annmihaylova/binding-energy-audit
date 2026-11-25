@@ -1,0 +1,27 @@
+# data: commit the download script and checksums instead
+data/raw/
+
+# secrets
+.env
+.env.*
+
+# private notes and PDFs (keeps the project plan and papers out of Git)
+docs/private/
+*.pdf
+
+# Claude Code personal settings
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# editor and OS
+.vscode/
+.DS_Store
+Thumbs.db
