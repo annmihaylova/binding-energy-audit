@@ -1,5 +1,7 @@
 # data: commit the download script and checksums instead
 data/raw/
+# structures unpacked from the archive by reproduce_training_set.py
+data/structures/
 
 # secrets
 .env

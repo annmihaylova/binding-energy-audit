@@ -1,0 +1,121 @@
+"""Fetch the raw data into data/raw/ and verify it against known checksums.
+
+data/raw/ is not committed. This script plus the checksums below are what make
+the contents reproducible.
+
+Two of the three files download automatically from the PRODIGY site. The eLife
+supplement has to be fetched by hand: eLife serves an anti-bot challenge to
+scripted requests, and this script will not pretend otherwise.
+
+Usage:
+    .venv/Scripts/python scripts/download_data.py
+"""
+
+from __future__ import annotations
+
+import hashlib
+import sys
+import urllib.request
+from pathlib import Path
+
+RAW = Path(__file__).resolve().parent.parent / "data" / "raw"
+
+# SHA-256 recorded 2026-11-27 from the copies the project was built on.
+AUTOMATIC = {
+    "PRODIGY_dataset.csv": (
+        "https://wenmr.science.uu.nl/prodigy/static/PRODIGY_dataset.csv",
+        "e4dbf11687f48d6b4ca8bbaa1f01eed58ab1f5acdd9dd605dad24e045855bb14",
+        6487,
+        "The cleaned dataset of 81 complexes: contacts by class, NIS, measured "
+        "and predicted dG, experimental method, functional class, chains.",
+    ),
+    "PRODIGYdataset.tgz": (
+        "https://wenmr.science.uu.nl/prodigy/static/PRODIGYdataset.tgz",
+        "040e2a7ce82cca59ec4490adbf7c3276975b6c7d386e3f5f62aa949fa12bcecb",
+        19814400,
+        "The 81 bound structures. All chains are renamed to A and B, so PRODIGY "
+        "is always called with --selection A B.",
+    ),
+}
+
+MANUAL = {
+    "elife-07454-supp4-v4.csv": (
+        "https://elifesciences.org/articles/07454",
+        "510a3eff10464ccf8aed87f42570acd2da6db5d9958f050c53e412ec289a2512",
+        10212,
+        "Supplementary file 4: the 79-complex subset with i_rmsd and the "
+        "predictions of 15 other scoring functions. Open the article page, go "
+        "to the supplementary files and download Supplementary file 4.",
+    ),
+}
+
+
+def sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def check(path: Path, expected_hash: str, expected_size: int) -> bool:
+    """True if the file is present and byte-identical to what we recorded."""
+    if not path.exists():
+        return False
+    actual_size = path.stat().st_size
+    if actual_size != expected_size:
+        print(f"    size mismatch: {actual_size} bytes, expected {expected_size}")
+        return False
+    actual_hash = sha256(path)
+    if actual_hash != expected_hash:
+        print(f"    checksum mismatch:\n      got      {actual_hash}"
+              f"\n      expected {expected_hash}")
+        return False
+    return True
+
+
+def main() -> int:
+    RAW.mkdir(parents=True, exist_ok=True)
+    problems = []
+
+    for name, (url, want_hash, want_size, note) in AUTOMATIC.items():
+        path = RAW / name
+        print(f"{name}")
+        if check(path, want_hash, want_size):
+            print("    already present and verified")
+            continue
+        print(f"    downloading from {url}")
+        try:
+            urllib.request.urlretrieve(url, path)
+        except Exception as exc:                      # noqa: BLE001
+            print(f"    download failed: {exc}")
+            problems.append(name)
+            continue
+        if check(path, want_hash, want_size):
+            print("    downloaded and verified")
+        else:
+            print("    downloaded but does NOT match the recorded checksum.")
+            print("    The file upstream may have changed. Do not use it until "
+                  "this is understood.")
+            problems.append(name)
+
+    for name, (where, want_hash, want_size, note) in MANUAL.items():
+        path = RAW / name
+        print(f"{name}")
+        if check(path, want_hash, want_size):
+            print("    already present and verified")
+            continue
+        print(f"    MISSING. Download it by hand from {where}")
+        print(f"    {note}")
+        print(f"    then save it as {path}")
+        problems.append(name)
+
+    if problems:
+        print(f"\nunresolved: {', '.join(problems)}")
+        return 1
+    print("\nall raw data present and matching the recorded checksums")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
