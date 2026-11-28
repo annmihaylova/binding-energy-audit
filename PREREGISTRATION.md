@@ -212,13 +212,29 @@ difference named.
 >
 > **Reason:** _______________
 
-**Open data gap recorded here.** Section 3.1 excludes all 144 complexes of the Kastritis
-2011 benchmark from the hold-out, but only the 81-complex list is currently in hand. All
-81 were found to be present in the candidate pool, and only 56 of them are reachable
-through rows labelled "Affinity Benchmark v5.5" — the other 25 arrive via PDBbind and
-SKEMPI. Exclusion must therefore be done by PDB code, never by source label, and the full
-144-code list has to be obtained from the Kastritis 2011 supplementary material before the
-hold-out is assembled.
+**Exclusion is done by PDB code, never by source label.** All 81 training complexes are
+present in the candidate pool, but only 56 of them are reachable through rows labelled
+"Affinity Benchmark v5.5"; the other 25 arrive via PDBbind and SKEMPI. Filtering on the
+source label would leave a quarter of the training set inside the hold-out.
+
+**The exclusion list is now in hand** (closed 2026-11-27, was recorded here as an open
+gap). The Kastritis 2011 benchmark table was transcribed from the Supporting Information
+of that paper into `data/raw/kastritis2011_benchmark.tsv`, and
+`scripts/build_exclusion_set.py` derives `data/kastritis2011_exclusion_set.txt` from it:
+**144 entries over 143 unique PDB codes**, 1NVU appearing twice with two different chain
+pairings.
+
+Three independent checks on the transcription, all of which hold:
+
+- All 81 complexes PRODIGY was fit on appear in the benchmark it was drawn from. A
+  dropped row would almost certainly have broken this.
+- The rows carrying a bounded rather than a point Kd are exactly 1IQD, 1NSN and 1UUG,
+  which are the three the eLife paper names as removed for a non-unique dG.
+- Methods across the 144 split 94 on PRODIGY's reliable list against 50 others. The
+  published chain 144 to 122 to 81 then requires 13 reliable and 9 other entries to drop
+  at the interface-gap step, leaving 81 and 41 — and 41 is the count the paper states.
+  Per-method naming differs slightly between the benchmark table and the paper's prose,
+  so only the totals are treated as verified.
 
 ### 3.3 Reproduction check (Part A step 2)
 
@@ -611,3 +627,4 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | Date | What changed | Why |
 |---|---|---|
 | 2026-11-26 | Document drafted | — |
+| 2026-11-27 | Closed the open data gap under DECISION 1 | The 144-entry exclusion list was obtained and verified. No decision changed; a gap that was recorded as open is now filled. |
