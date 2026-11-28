@@ -36,6 +36,15 @@ AUTOMATIC = {
         "The 81 bound structures. All chains are renamed to A and B, so PRODIGY "
         "is always called with --selection A B.",
     ),
+    "PPB-Affinity.xlsx": (
+        "https://zenodo.org/api/records/14271435/files/PPB-Affinity.xlsx/content",
+        "d015d8170959f546ae3bf7adf33c711a308ad8691cef0b151f95bdf3982f148e",
+        1205040,
+        "Candidate pool for the hold-out: 12062 rows over 3032 PDB codes, pooled "
+        "from SKEMPI v2.0, PDBbind v2020, SAbDab, Affinity Benchmark v5.5 and "
+        "ATLAS. Zenodo record 14271435, CC-BY-4.0. Only the spreadsheet is "
+        "fetched; the 3.1 GB PDB archive in the same record is not needed.",
+    ),
 }
 
 MANUAL = {
