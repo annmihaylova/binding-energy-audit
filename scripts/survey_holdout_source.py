@@ -155,6 +155,45 @@ def main() -> int:
           f"{(at_threshold & ~bab).sum()} non-antibody")
     print("  So excluding BLI costs the primary set the non-antibody figure above.")
 
+    # DECISION 12a: a PDB code can appear with several ligand/receptor pairings.
+    # Whether those are separate complexes or copies of one decides the unit of
+    # analysis, and with it the width of every bootstrap interval in the project.
+    final = candidates & reliable & (resolution <= 3.0)
+    fin = df[final].assign(code=codes[final])
+
+    def chain_set(value: str) -> frozenset:
+        return frozenset(c.strip() for c in str(value).split(",") if c.strip())
+
+    fin["pairing"] = [
+        (chain_set(lig), chain_set(rec))
+        for lig, rec in zip(fin["Ligand Chains"], fin["Receptor Chains"])
+    ]
+    per_code = fin.groupby("code")["pairing"].nunique()
+    repeated = per_code[per_code > 1]
+    rows_involved = fin[fin["code"].isin(repeated.index)]
+
+    print("\n--- codes carrying more than one chain pairing ---")
+    print(f"  {len(repeated)} of {per_code.size} codes, over {len(rows_involved)} rows")
+
+    def kd_ratio(series: pd.Series) -> float:
+        values = pd.to_numeric(series, errors="coerce").dropna()
+        return 1.0 if len(values) < 2 else values.max() / values.min()
+
+    ratios = rows_involved.groupby("code")["KD(M)"].apply(kd_ratio)
+    buckets = [
+        ("identical KD", (ratios == 1).sum()),
+        ("within 2x", ((ratios > 1) & (ratios <= 2)).sum()),
+        ("2x to 10x", ((ratios > 2) & (ratios <= 10)).sum()),
+        ("more than 10x", (ratios > 10).sum()),
+    ]
+    print("  spread of KD across a code's own rows:")
+    for label, count in buckets:
+        print(f"    {label:<16} {count:>4}")
+    print("  Rows of one code are copies of one complex, not separate complexes:")
+    print("  asymmetric-unit copies, differing database annotations, repeated")
+    print("  measurements. DECISION 12a therefore takes one entry per PDB code,")
+    print("  with a code excluded outright if its rows span more than 10x in KD.")
+
     print("\n--- contamination check ---")
     present = len(set(codes.dropna()) & train)
     from_bench = df[SRC].astype("string").str.contains("Benchmark", case=False, na=False)
