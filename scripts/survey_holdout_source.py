@@ -22,6 +22,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 POOL = ROOT / "data" / "raw" / "PPB-Affinity.xlsx"
 TRAIN = ROOT / "data" / "raw" / "PRODIGY_dataset.csv"
+EXCLUSION = ROOT / "data" / "kastritis2011_exclusion_set.txt"
 RESULTS = ROOT / "results"
 
 PDB, MUT, METHOD, SRC = "PDB", "Mutations", "Affinity Method", "Source Data Set"
@@ -46,8 +47,16 @@ def main() -> int:
     if not POOL.exists():
         sys.exit(f"{POOL} is missing. Run scripts/download_data.py first.")
 
+    if not EXCLUSION.exists():
+        sys.exit(f"{EXCLUSION} is missing. Run scripts/build_exclusion_set.py first.")
+
     df = pd.read_excel(POOL, sheet_name="Sheet1")
     train = load_training_codes()
+    # The hold-out excludes the whole 144-entry benchmark, not only the 81 the
+    # model was fit on; see PREREGISTRATION.md section 3.1.
+    exclusion = {line.strip().upper()
+                 for line in EXCLUSION.read_text(encoding="utf-8").splitlines()
+                 if line.strip()}
     codes = (df[PDB].astype("string")
              .str.extract(CODE_PATTERN, expand=False).str.upper())
 
@@ -60,6 +69,7 @@ def main() -> int:
     method_known = (df[METHOD].notna()
                     & (df[METHOD].astype("string").str.upper() != "UNKNOWN"))
     in_train = codes.isin(train).fillna(False)
+    in_exclusion = codes.isin(exclusion).fillna(False)
     reliable = df[METHOD].astype("string").str.upper().isin(RELIABLE).fillna(False)
 
     print("--- unique complexes surviving each filter, cumulatively ---")
@@ -69,7 +79,7 @@ def main() -> int:
     for label, condition in [
         ("wild type only", wild),
         ("affinity method recorded", method_known),
-        ("not among the PRODIGY 81", ~in_train),
+        ("not in the Kastritis benchmark", ~in_exclusion),
         ("method on PRODIGY's reliable list", reliable),
     ]:
         mask &= condition
@@ -82,7 +92,7 @@ def main() -> int:
 
     # Confounding between method and source. This is what forced the secondary
     # comparison in DECISION 1 to be cut within SKEMPI rather than across the pool.
-    candidates = wild & method_known & ~in_train
+    candidates = wild & method_known & ~in_exclusion
     sub = df[candidates].copy()
     sub["code"] = codes[candidates]
     table = sub.pivot_table(index=METHOD, columns=SRC, values="code",
@@ -96,6 +106,54 @@ def main() -> int:
     for label, column in [("temperature", TEMP), ("resolution", RES)]:
         present = df.loc[candidates, column].notna().sum()
         print(f"  {label:<12} {present}/{candidates.sum()} rows")
+
+    # Resolution: what DECISION 3's two thresholds cost, and why the hold-out
+    # threshold is not stricter than the training set the model was fit on.
+    resolution = pd.to_numeric(df[RES], errors="coerce")
+
+    train_res = (df[in_train].assign(code=codes[in_train])
+                 .groupby("code")[RES].first().astype(float))
+    print("\n--- resolution of the training set the model was fit on ---")
+    print(f"  known for {train_res.notna().sum()}/{len(train)}   "
+          f"median {train_res.median():.2f} A   worst {train_res.max():.2f} A")
+    for threshold in (2.0, 2.5, 2.8, 3.0):
+        keep = train_res <= threshold
+        print(f"  <= {threshold} A: {keep.sum():>3} of {len(train_res)} "
+              f"({keep.mean():.0%})")
+    print("  A hold-out filtered more strictly than this would be cleaner than the")
+    print("  set the model was fit on, which is a mismatch in its own right.")
+
+    reliable_candidates = candidates & reliable
+    rel_sub = df[reliable_candidates].assign(code=codes[reliable_candidates],
+                                             res=resolution[reliable_candidates])
+    best = rel_sub.groupby("code")["res"].min()
+    is_antibody = rel_sub.groupby("code")[SRC].apply(
+        lambda s: s.astype("string").str.contains("SAbDab", na=False).any())
+
+    print("\n--- what each resolution threshold leaves, reliable methods only ---")
+    print(f"  {'threshold':<14} {'total':>6} {'antibody':>9} {'non-antibody':>13}")
+    for threshold in (2.0, 2.5, 2.8, 3.0, None):
+        keep = best.notna() if threshold is None else best <= threshold
+        label = "no threshold" if threshold is None else f"<= {threshold} A"
+        print(f"  {label:<14} {keep.sum():>6} {(keep & is_antibody).sum():>9} "
+              f"{(keep & ~is_antibody).sum():>13}")
+    print("  DECISION 3 takes 3.0 A for the hold-out and 2.5 A for the Part C subset.")
+    print("  The antibody share stays near 60% at every threshold, so resolution")
+    print("  does not address the composition problem; DECISION 11 does.")
+
+    # DECISION 1a: how much admitting BLI would actually add.
+    bli = candidates & (df[METHOD].astype("string").str.upper() == "BLI")
+    bsub = df[bli].assign(code=codes[bli], res=resolution[bli])
+    bbest = bsub.groupby("code")["res"].min()
+    bab = bsub.groupby("code")[SRC].apply(
+        lambda s: s.astype("string").str.contains("SAbDab", na=False).any())
+    at_threshold = bbest <= 3.0
+    print(f"\n--- BLI, which DECISION 1a excludes from the primary set ---")
+    print(f"  complexes with a known resolution: {bbest.notna().sum()}")
+    print(f"  at <= 3.0 A: {at_threshold.sum()} total, "
+          f"{(at_threshold & bab).sum()} antibody, "
+          f"{(at_threshold & ~bab).sum()} non-antibody")
+    print("  So excluding BLI costs the primary set the non-antibody figure above.")
 
     print("\n--- contamination check ---")
     present = len(set(codes.dropna()) & train)
