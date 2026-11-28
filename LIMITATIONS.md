@@ -1,0 +1,175 @@
+# Limitations
+
+What this project cannot conclude, and why. Written as the work proceeds rather than at
+the end, so that the reasons are recorded while they are still fresh.
+
+Each item carries its status:
+
+- **measured** — established with a number in this repository, reproducible by a script.
+- **anticipated** — a known property of the design, not yet quantified here.
+- **unverified** — taken from a secondary source and not yet checked against the original.
+
+Nothing marked *unverified* belongs in the README, an application, or a letter.
+
+---
+
+## What the design cannot cleanly separate
+
+### Composition against model quality
+
+**measured.** Pearson R responds to the spread of the target, not only to the accuracy of
+the predictions. In PRODIGY's training set, antibody complexes span a much narrower range
+of measured affinity than the rest: SD 1.07 against 2.87, a ratio of 2.68 with a bootstrap
+95% CI of [1.99, 4.46]. The candidate pool for the hold-out is about 63% antibody against
+15% in the training set.
+
+A single pooled correlation on a hold-out of that composition would therefore mix a model
+effect with a composition effect. `DECISION 11` splits the hold-out by complex type to
+avoid pooling them, which contains the problem but does not remove it: the two subsets
+still differ from the training set in ways other than complex type, and only the headline
+comparison is protected.
+
+Reproduce with `scripts/training_set_composition.py`.
+
+### Measurement method against complex type
+
+**measured.** In the candidate pool, every measurement method the PRODIGY authors excluded
+occurs only in SKEMPI, while antibody complexes are measured almost entirely by SPR and
+ITC. A comparison of reliable against unreliable methods across the whole pool would
+therefore be a comparison of complex types wearing a measurement label.
+
+`DECISION 1` restricts that comparison to SKEMPI, where the entanglement is weaker. It is
+not absent: SKEMPI itself over-represents the complexes people choose to mutate, mostly
+enzyme-inhibitor and antibody-antigen pairs.
+
+Reproduce with `scripts/survey_holdout_source.py`.
+
+### Interface mobility against crystal quality
+
+**anticipated.** Mean B-factor depends on resolution, refinement protocol, overall scaling
+and solvent content about as strongly as it depends on genuine mobility. Normalizing
+within each structure removes the global scale, and the resolution threshold removes the
+worst cases, but neither removes the residual: at low resolution B-factors become more
+uniform, so the interface-to-chain ratio compresses toward one regardless of how mobile
+the interface actually is.
+
+A test of the entropy hypothesis built on B-factors therefore retains some component of a
+test of crystal quality. The pre-specified robustness check using loop fraction instead of
+B-factor exists for this reason; agreement between the two is evidence, disagreement
+localizes the artefact.
+
+---
+
+## What the available data cannot support
+
+### The hold-out is selected by metadata completeness
+
+**measured.** Measurement method is recorded for only 804 of the 3032 unique complexes in
+PPB-Affinity. Requiring a recorded method is therefore not a neutral filter: complexes
+whose method was curated may differ systematically from those whose was not, in age,
+source database, or how carefully the original paper was read.
+
+The resulting hold-out is a sample of what has been well annotated, not a sample of
+protein-protein complexes. Nothing in this project corrects for that, and no conclusion
+should be phrased as being about protein-protein complexes in general.
+
+Experimental temperature is present on roughly half the candidate rows, which is why
+temperature is not used as a stratum.
+
+### Curation errors in an upstream source
+
+**unverified.** A 2025 study in *Database* reports that around 19% of the protein-protein
+records in PDBbind v2020 carry KD values not supported by their primary publications. The
+paper has been located but not read, and the figure has not been checked.
+
+PPB-Affinity draws on PDBbind v2020, so if the figure holds it propagates. In this
+project's candidate pool no PDBbind-sourced row survives the requirement of a recorded
+measurement method, which happens to exclude them, but that is a coincidence of filtering
+rather than a correction.
+
+---
+
+## Findings that are weaker than they first appear
+
+### Non-cognate complexes
+
+**measured, in-sample only.** All 8 non-cognate complexes in the training set are
+predicted to bind more strongly than measured, with a mean signed error +1.97 kcal/mol
+above the rest, bootstrap 95% CI [+0.93, +3.17]. The exact two-sided sign test gives
+p = 0.0078.
+
+This was found by inspecting nine functional classes, not predicted in advance. With nine
+classes on the table a conservative Bonferroni bound is about 0.07. It is treated as a
+hypothesis to be tested on the hold-out, never as an established finding, and it is
+in-sample: it says nothing yet about behaviour outside the training distribution.
+
+### The antibody subgroup in the training set
+
+**measured.** That subgroup is 12 complexes, below the 15-complex floor this project
+applies to strata. Its correlation is 0.360 with a bootstrap CI of [-0.33, 0.77], which
+supports no claim at all and is used nowhere. Only the statement about spread is used,
+because spread is estimated far more stably at that sample size than association is.
+
+### Power of the secondary method comparison
+
+**measured.** Within SKEMPI the method groups above the floor are SPR 129, ITC 53, IASP 40,
+SP 24 and FL 19. At n = 19 the confidence interval on a correlation is roughly 0.4 wide in
+each direction. That comparison can detect a large difference between methods and nothing
+finer. It is diagnostic.
+
+---
+
+## About the published baseline this project audits
+
+### The headline 0.73 is an in-sample fit
+
+**measured.** R = 0.737 on the 81 training complexes is a fit, with feature selection
+performed on the same data by AIC stepwise regression. Honest resampling on those same 81
+gives 0.654 by leave-one-out and 0.636 by repeated 4-fold.
+
+So roughly 0.08 to 0.10 of any drop measured on a hold-out is optimism rather than failure
+to generalize, and the comparison in the README is made against the resampled figure, not
+against 0.737.
+
+Reproduce with `scripts/resample_training_fit.py`, which also prints the spread across
+repeats. Note that the published fit additionally selected its features on these same 81
+complexes, which that script does not redo, so the optimism it reports is a lower bound.
+
+### The reliability filter is partly selection on the outcome
+
+**measured.** The 81 were obtained by discarding measurement methods whose correlation with
+the prediction was near zero. For inhibition assays there is an independent argument: IC50
+is not Kd, and converting one to the other requires assumptions about substrate
+concentration, Km and inhibition mechanism. For fluorescence spectrophotometry the paper
+offers no such mechanistic argument, and the exclusion rests on the correlation.
+
+Selecting data by agreement with the model inflates the reported accuracy by construction.
+The published figure is therefore a fit on a subsample chosen partly for how well it fits.
+This project does not inherit that silently: `DECISION 1` turns it into a question to test.
+
+---
+
+## Process
+
+### The reproduction tolerances were generous, not well calibrated
+
+**measured.** Of the seven criteria fixed before the reproduction run, criteria 1 and 3
+passed with a wide margin: 100% exact contact agreement against a 90% threshold, and a
+worst NIS disagreement of 0.24 percentage points against a 1.0 allowance. Only criterion 5
+landed near its threshold.
+
+The criteria did their job, which was to be fixed in advance rather than fitted
+afterwards, but no claim is made that the tolerance levels were well predicted.
+
+### The exclusion list was transcribed, not independently re-derived
+
+**measured.** The 144-entry Kastritis 2011 benchmark was extracted from a Word supplementary
+file by text extraction, because the publisher refuses scripted requests for it. Three
+checks passed: all 81 training complexes are present; the bounded-Kd rows are exactly the
+three the eLife paper names; and the method totals reconcile with the published
+144 → 122 → 81 chain. It has not been transcribed a second time by independent means, and
+per-method naming differs slightly between the benchmark table and the paper's prose, so
+only the totals are treated as verified.
+
+One PDB code, 1NVU, appears twice with two different chain pairings. It is treated as a
+single code for exclusion purposes, which is the conservative reading.
