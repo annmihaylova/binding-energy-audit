@@ -3,10 +3,10 @@
 **Project:** binding-energy-audit — auditing PRODIGY outside its training set.
 **Author:** Anna Mikhailova.
 **Drafted:** 2026-11-26.
-**Status:** DRAFT. Twelve decisions in total. Five are settled — `DECISION 1`,
-`DECISION 1a`, `DECISION 2`, `DECISION 3`, `DECISION 11` — and seven remain open:
-`DECISION 4` through `DECISION 10`. Everything the hold-out itself depends on is now
-fixed; what is still open governs Parts B and C.
+**Status:** DRAFT. Six decisions are settled — `DECISION 1`, `DECISION 1a`, `DECISION 2`,
+`DECISION 3`, `DECISION 11`, `DECISION 12` — and eight remain open: `DECISION 4` through
+`DECISION 10`, plus `DECISION 12a` on the unit of analysis, which the hold-out build needs
+before it can run. Everything else still open governs Parts B and C.
 
 ## How this document works
 
@@ -136,13 +136,64 @@ it. Excluding only the 81 would leave complexes that informed design choices.
 Applied in order. Each filter logs how many entries it removed; the counts go in the
 README as a table.
 
-1. Dimeric complexes, at least 30 amino acids in each chain.
+1. Binary complexes, at least 30 amino acids on each side.
 2. Remove every complex overlapping the 144-complex exclusion set.
-3. Remove crystallographic (packing-artefact) interfaces using PRODIGY-CRYSTAL.
+3. Run PRODIGY-CRYSTAL and record its class and P(BIO) — **not** as a filter; see
+   `DECISION 12` below.
 4. Remove complexes containing non-standard residues, since PRODIGY handles only the 20
    standard amino acids. Count and report how many were dropped.
 5. Resolution threshold — see `DECISION 3` below.
 6. Measurement-method filter — see `DECISION 1` below.
+
+> **DECISION 12 — how PRODIGY-CRYSTAL is used.** **Settled 2026-11-28, revising filter 3
+> above, which until this date removed the interfaces it called crystallographic.**
+
+**Chosen: it is recorded, not applied as a filter.** The primary hold-out is assembled
+without reference to its verdict. A **pre-specified sensitivity analysis** repeats the
+primary analysis on the subset it calls biological, and is reported whatever it shows.
+
+**Why the original filter had to change.** A pilot over 60 sampled complexes
+(`scripts/pilot_holdout.py`) found that PRODIGY-CRYSTAL calls **37 of 54** surviving
+interfaces crystallographic, with a median P(BIO) of 0.25 and a minimum of 0.06. Applied
+as written, filter 3 would have deleted roughly two thirds of the hold-out.
+
+Every one of those complexes carries a dissociation constant measured in solution. They
+demonstrably form, independently of any structure. The filter's premise — that some
+"complexes" in the PDB are lattice-packing artefacts — is sound when interfaces are drawn
+from the PDB blind, but this pool was selected for having a measured affinity, so that
+premise is already excluded by construction. The tool is answering a question this
+hold-out does not pose.
+
+**A check deliberately not run.** It is tempting to test whether the XTAL calls track weak
+binding. If they did, filtering on them would systematically remove weak complexes,
+narrow the affinity range, and deflate the correlation through exactly the range
+restriction documented in section 3.5. That check uses the measured affinity — the target
+— to decide the fate of a filter, which is the same move this project criticizes in the
+original paper's treatment of fluorescence. The mechanism is therefore left as an
+unexamined hypothesis and the decision rests on the argument above. Whether the
+relationship exists may be examined only after the primary analysis is complete, and
+reported as exploratory.
+
+**Scope of the revision.** Filter 3 is the only thing that changes. The pilot's numbers
+come from 60 sampled complexes, not the full pool, and the proportion will shift when the
+hold-out is built; the decision does not depend on the exact figure, since it rests on the
+filter's premise rather than on its hit rate.
+
+> **DECISION 12a — the unit of analysis.** Not yet made.
+>
+> 156 of the 485 candidate codes carry more than one distinct ligand/receptor chain
+> pairing, each with its own affinity measurement. Whether the hold-out counts one entry
+> per PDB code or one per pairing is unsettled, and it affects a third of the set.
+>
+> Two pairings of the same structure are not independent observations, which matters for
+> every bootstrap interval in the project. Counting one per code discards real
+> measurements; counting one per pairing inflates the effective sample size.
+>
+> Must be decided before the hold-out is assembled.
+>
+> **Chosen:** _______________
+>
+> **Reason:** _______________
 
 > **DECISION 1 — measurement-method filter for the hold-out.** **Settled 2026-11-27.**
 
@@ -702,3 +753,6 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-11-26 | Document drafted | — |
 | 2026-11-27 | Closed the open data gap under DECISION 1 | The 144-entry exclusion list was obtained and verified. No decision changed; a gap that was recorded as open is now filled. |
 | 2026-11-28 | Corrected the pool counts under DECISION 1 and section 3.5 | The survey script had been excluding only the 81 training complexes, not the full 144-entry benchmark. Excluding the benchmark removes 60 complexes rather than 41, so 19 benchmark members had been counted as available. No decision changed. The corrected counts put fluorescence at exactly 15, on the floor rather than above it, which is now recorded as a risk to the secondary comparison. |
+| 2026-11-28 | **Changed filter 3.** PRODIGY-CRYSTAL no longer removes complexes; it is recorded and used for a pre-specified sensitivity analysis (`DECISION 12`) | A pilot found it calls 37 of 54 interfaces crystallographic although every one has a measured Kd, so as a filter it would have deleted two thirds of the hold-out. Its premise — that an interface may be a packing artefact — is already excluded by selecting on measured affinity. This was found before any hold-out result existed. |
+| 2026-11-28 | Filter 1 reworded from "dimeric complexes" to "binary complexes, 30 residues per side" | The original wording was ambiguous about multi-chain sides. Reading it as exactly two chains would have excluded complexes of a kind present in the training set, which has sides such as C:AB. No substantive filter changed; the pilot applied the binary reading. |
+| 2026-11-28 | Opened `DECISION 12a` on the unit of analysis | The pilot found 156 of 485 codes carry more than one chain pairing. The preregistration never said whether an entry is a code or a pairing, and it affects a third of the set and every bootstrap interval. |
