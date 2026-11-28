@@ -3,10 +3,10 @@
 **Project:** binding-energy-audit — auditing PRODIGY outside its training set.
 **Author:** Anna Mikhailova.
 **Drafted:** 2026-11-26.
-**Status:** DRAFT. Six decisions are settled — `DECISION 1`, `DECISION 1a`, `DECISION 2`,
-`DECISION 3`, `DECISION 11`, `DECISION 12` — and eight remain open: `DECISION 4` through
-`DECISION 10`, plus `DECISION 12a` on the unit of analysis, which the hold-out build needs
-before it can run. Everything else still open governs Parts B and C.
+**Status:** DRAFT. Seven decisions are settled — `DECISION 1`, `DECISION 1a`,
+`DECISION 2`, `DECISION 3`, `DECISION 11`, `DECISION 12`, `DECISION 12a` — and seven
+remain open, `DECISION 4` through `DECISION 10`. Nothing further is needed to assemble the
+hold-out; everything still open governs Parts B and C.
 
 ## How this document works
 
@@ -179,21 +179,51 @@ come from 60 sampled complexes, not the full pool, and the proportion will shift
 hold-out is built; the decision does not depend on the exact figure, since it rests on the
 filter's premise rather than on its hit rate.
 
-> **DECISION 12a — the unit of analysis.** Not yet made.
->
-> 156 of the 485 candidate codes carry more than one distinct ligand/receptor chain
-> pairing, each with its own affinity measurement. Whether the hold-out counts one entry
-> per PDB code or one per pairing is unsettled, and it affects a third of the set.
->
-> Two pairings of the same structure are not independent observations, which matters for
-> every bootstrap interval in the project. Counting one per code discards real
-> measurements; counting one per pairing inflates the effective sample size.
->
-> Must be decided before the hold-out is assembled.
->
-> **Chosen:** _______________
->
-> **Reason:** _______________
+> **DECISION 12a — the unit of analysis.** **Settled 2026-11-28.**
+
+**Chosen: one entry per PDB code.**
+
+156 of the 485 candidate codes carry more than one ligand/receptor chain pairing, 398 rows
+between them. Those rows are not independent measurements of different complexes. They are
+the same complex recorded more than once, by three mechanisms seen in the data:
+
+- **Copies in the asymmetric unit.** 1KXT appears as B:A, D:C and F:E with a KD of
+  2.35e-07 in all three. One complex, one measurement, three rows.
+- **Different databases annotating one structure differently.** 1CZ8 appears as H,L:V,W
+  from SKEMPI and as X,Y:V and H,L:W from SAbDab, at 1.4e-10 and 1.1e-10.
+- **Repeated measurements of one complex.** 1AO7 carries one SKEMPI row and seven ATLAS
+  rows over the same chains.
+
+Across all 156 codes, the ratio of largest to smallest KD among a code's rows is exactly 1
+for **141** of them, within 2x for 9 more, and between 2x and 10x for the remaining 6.
+None exceeds 10x.
+
+**Why not one entry per pairing.** It would be pseudo-replication: roughly 240 of the 398
+rows are copies, so every bootstrap interval in the project would come out narrower than
+the evidence supports and the effective sample size would be overstated.
+
+**Why not one per pairing with grouping by code in cross-validation and bootstrap.** That
+was considered and rejected once the rows were examined. Grouping is the right tool when
+rows within a group carry different information; here 141 of 156 codes have an identical
+KD across their rows, so there is nothing to group — they are duplicates, not clustered
+observations.
+
+**How the affinity of a multi-row code is resolved.** By the **mean of dG**, which is the
+geometric mean of KD. dG = RT ln(KD), so dG is the additive scale and the one on which an
+average is meaningful; averaging KD directly would let a single weak row dominate. The
+spread is recorded as a column alongside it.
+
+**Exclusion rule, fixed in advance.** A code whose rows span more than **10x in KD** is
+excluded rather than averaged. At 25 C that is 1.36 kcal/mol, about three quarters of the
+published model's RMSE, and at that point the complex does not have one measured affinity.
+No code in the current pool meets this, and the rule is written now so that it is not
+invented when one does.
+
+**A caveat, not verified.** For TCR-pMHC entries such as 1AO7, the several ATLAS rows may
+correspond to different peptides without that showing in the chain annotation. If so it
+strengthens the decision rather than weakening it: one structure means one set of
+interface features, so those rows could not be distinguished by any model here in any
+case. This has not been checked against ATLAS itself.
 
 > **DECISION 1 — measurement-method filter for the hold-out.** **Settled 2026-11-27.**
 
@@ -756,3 +786,4 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-11-28 | **Changed filter 3.** PRODIGY-CRYSTAL no longer removes complexes; it is recorded and used for a pre-specified sensitivity analysis (`DECISION 12`) | A pilot found it calls 37 of 54 interfaces crystallographic although every one has a measured Kd, so as a filter it would have deleted two thirds of the hold-out. Its premise — that an interface may be a packing artefact — is already excluded by selecting on measured affinity. This was found before any hold-out result existed. |
 | 2026-11-28 | Filter 1 reworded from "dimeric complexes" to "binary complexes, 30 residues per side" | The original wording was ambiguous about multi-chain sides. Reading it as exactly two chains would have excluded complexes of a kind present in the training set, which has sides such as C:AB. No substantive filter changed; the pilot applied the binary reading. |
 | 2026-11-28 | Opened `DECISION 12a` on the unit of analysis | The pilot found 156 of 485 codes carry more than one chain pairing. The preregistration never said whether an entry is a code or a pairing, and it affects a third of the set and every bootstrap interval. |
+| 2026-11-28 | Settled `DECISION 12a`: one entry per PDB code | Examining the duplicated rows showed they are the same complex recorded more than once — asymmetric-unit copies, differing database annotations, repeated measurements — with an identical KD in 141 of the 156 cases. Counting one per pairing would be pseudo-replication. |
