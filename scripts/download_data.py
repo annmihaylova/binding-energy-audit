@@ -56,6 +56,19 @@ MANUAL = {
         "predictions of 15 other scoring functions. Open the article page, go "
         "to the supplementary files and download Supplementary file 4.",
     ),
+    "kastritis2011_benchmark.tsv": (
+        "https://onlinelibrary.wiley.com/doi/10.1002/pro.580",
+        "44f13b5c3b7060e44a8197a8510e393bf83e50e8ffbed6d2f2f55a8c711066a3",
+        8457,
+        "The 144-entry affinity benchmark, which is the exclusion set for the "
+        "hold-out. Transcribed from the Supporting Information file "
+        "PRO_580_sm_suppinfo.doc on the article page; Wiley refuses scripted "
+        "requests for it, so it has to be opened in a browser. Columns kept: "
+        "complex with chains, PDB code, class, Kd, dG, i_rmsd, dASA, method, "
+        "temperature, pH. Verified by containing all 81 complexes PRODIGY was "
+        "fit on, and by its three bounded-Kd rows being exactly the three the "
+        "eLife paper names as removed for a non-unique dG.",
+    ),
 }
 
 
