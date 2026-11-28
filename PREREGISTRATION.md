@@ -3,9 +3,10 @@
 **Project:** binding-energy-audit — auditing PRODIGY outside its training set.
 **Author:** Anna Mikhailova.
 **Drafted:** 2026-11-26.
-**Status:** DRAFT. 3 decisions settled (`DECISION 1`, `DECISION 2`, `DECISION 11`), and
-two opened along the way (`DECISION 1a` on BLI, and the composition question that became
-`DECISION 11`). Eight remain open and are marked as such.
+**Status:** DRAFT. Twelve decisions in total. Five are settled — `DECISION 1`,
+`DECISION 1a`, `DECISION 2`, `DECISION 3`, `DECISION 11` — and seven remain open:
+`DECISION 4` through `DECISION 10`. Everything the hold-out itself depends on is now
+fixed; what is still open governs Parts B and C.
 
 ## How this document works
 
@@ -183,34 +184,66 @@ that are wild type, carry a recorded method, and are not among the PRODIGY 81:
 
 | Method | ATLAS (TCR-pMHC) | SAbDab (antibody) | SKEMPI v2.0 |
 |---|---|---|---|
-| SPR | 43 | 330 | 129 |
-| ITC | 0 | 40 | 53 |
-| IASP (inhibition assay) | 0 | 0 | 40 |
+| SPR | 43 | 329 | 127 |
+| ITC | 0 | 40 | 51 |
+| Other | 2 | 40 | 22 |
+| IASP (inhibition assay) | 0 | 0 | 36 |
 | BLI | 0 | 27 | 8 |
 | SP (spectroscopy) | 0 | 0 | 24 |
-| FL (fluorescence) | 0 | 0 | 19 |
+| FL (fluorescence) | 0 | 0 | 15 |
+| ELISA | 0 | 8 | 2 |
 | RA | 0 | 0 | 8 |
 
 Every method the authors excluded occurs only in SKEMPI, while the antibody complexes are
 measured almost exclusively by SPR and ITC. A reliable-versus-unreliable comparison across
 the whole pool would therefore be a comparison of complex types wearing a measurement
-label. Restricting it to SKEMPI leaves five groups above the 15-complex floor — SPR 129,
-ITC 53, IASP 40, SP 24, FL 19 — with complex type far less entangled.
+label. Restricting it to SKEMPI leaves groups in which complex type is far less entangled.
 
-**Power, stated in advance.** At n = 19 the confidence interval on a correlation is
-roughly +/- 0.4 wide. This comparison can detect a large difference between methods and
+**Which groups can actually be analysed, and the risk that the interesting one cannot.**
+Against the 15-complex floor, the SKEMPI groups stand at SPR 127, ITC 51, IASP 36, SP 24
+and FL 15. Fluorescence sits exactly on the floor, not above it — and these counts are
+taken before the structural filters of section 3.2, which will reduce every group further.
+
+Fluorescence is the group this comparison most wants to reach, since it is the one the
+authors excluded without an independent argument. It is therefore recorded in advance that
+it may well fall below the floor once the hold-out is actually built. If it does, the
+comparison is not run on it and the README says so with the count, rather than the floor
+being relaxed to let it through.
+
+**Power, stated in advance.** At n = 15 the confidence interval on a correlation is
+roughly +/- 0.45 wide. This comparison can detect a large difference between methods and
 nothing finer. It is diagnostic, and the README reports it as such, with the detectable
 difference named.
 
-> **DECISION 1a — how BLI is treated.** Not yet made.
->
-> Biolayer interferometry does not appear in the 2011 benchmark at all, so it is neither
-> kept nor excluded by the authors' filter; it simply was not considered. It is
-> methodologically close to SPR. 35 complexes carry it.
->
-> **Chosen:** _______________
->
-> **Reason:** _______________
+> **DECISION 1a — how BLI is treated.** **Settled 2026-11-28.**
+
+Biolayer interferometry does not appear in the 2011 benchmark at all, so it is neither
+kept nor excluded by the authors' filter; it simply was not considered. Methodologically
+it belongs to the same family as SPR: a label-free optical biosensor read in real time,
+yielding a genuine Kd, to which the IC50 objection against inhibition assays does not
+apply.
+
+**Chosen: BLI is not admitted to the primary hold-out.**
+
+**Reason.** The primary set exists to match the training set's measurement composition
+exactly, so that a drop in accuracy cannot be attributed to a change in how affinity was
+measured. BLI is not in the training set. Admitting it would mean the primary set is no
+longer "the same filter the authors applied", and that sentence is worth more than the
+complexes it costs.
+
+It costs very little. Of 34 BLI complexes with a known resolution, 27 are antibody-antigen
+and therefore fall to the secondary set under `DECISION 11` regardless. At the hold-out
+resolution threshold fixed in `DECISION 3`, BLI would contribute **3 complexes** to the
+primary set.
+
+BLI also cannot be analysed as a group of its own: within SKEMPI, where the secondary
+method comparison is cut, it has 8 complexes, below the 15-complex floor. So these
+complexes are dropped rather than reassigned, and the README says so.
+
+Recorded for honesty: this choice was made on the principle, and the count of 3 was
+checked afterwards to confirm the principle was cheap. Had the count been large, the
+decision would have deserved to be reconsidered on its merits rather than taken for
+convenience.
 
 **Exclusion is done by PDB code, never by source label.** All 81 training complexes are
 present in the candidate pool, but only 56 of them are reachable through rows labelled
@@ -309,8 +342,9 @@ R = X [CI], against Y under honest resampling on its own training set."
 
 ### 3.5 Hold-out composition
 
-The candidate pool is dominated by antibody-antigen complexes: 370 of the 589 that pass
-the method filter come from SAbDab. The training set is 15% antibody (classes A and AB,
+The candidate pool is dominated by antibody-antigen complexes: 369 of the 584 that pass
+the method filter come from SAbDab. (One of the 584 carries no recorded resolution and is
+left out of that split.) The training set is 15% antibody (classes A and AB,
 12 of 81). Pooling a hold-out of that composition into one number would not be comparable
 to the published figure, for a reason that is about the metric rather than the model.
 
@@ -481,16 +515,55 @@ uniform and the interface-to-chain ratio compresses toward one; normalization re
 global scale but not that effect. The residual bias is a line in `LIMITATIONS.md`, not
 something to be fixed to zero.
 
-> **DECISION 3 — normalization scheme and resolution threshold.** Not yet made.
->
-> - Normalization: Z-score within the protein, or ratio of mean interface B to mean chain B.
-> - Resolution threshold: somewhere in 2.5–3.0 A, exact value fixed in advance.
->
-> **Normalization chosen:** _______________
->
-> **Threshold chosen:** _______________
->
-> **Reason:** _______________
+> **DECISION 3 — normalization scheme and resolution threshold.** **Settled 2026-11-28.**
+
+**Normalization chosen: the ratio of mean interface B-factor to mean chain B-factor.**
+
+Both candidates degrade at poor resolution, and they degrade in opposite directions. As
+resolution worsens, B-factors become more uniform, so the within-protein standard
+deviation shrinks: a Z-score is divided by a smaller number and inflates, while the ratio
+compresses toward 1. A Z-score can therefore manufacture apparent mobility on a poor
+structure, whereas the ratio can only hide real mobility.
+
+The ratio is chosen because its bias works against the hypothesis rather than for it. A
+project whose value rests on not overclaiming should prefer the measure that fails
+conservatively. The ratio also has a natural null value of 1.0, meaning the interface is
+exactly as mobile as the rest of the chain, which can be explained in one sentence.
+
+**Thresholds chosen: two, both fixed here.**
+
+| Applies to | Threshold | Complexes available |
+|---|---|---|
+| Hold-out assembly, used by Parts A and B | **3.0 A** | 485 total, 180 non-antibody |
+| Part C subset, where B-factors are used | **2.5 A** | 305 total, 122 non-antibody |
+
+**Reason for two rather than one.** The threshold serves two purposes with different
+stringency requirements. Contact counting at a 5.5 A cut-off needs usable atomic
+positions. B-factors need considerably more than that to carry information about mobility.
+A single compromise value is worse for both: it discards complexes Parts A and B could
+have used, while still admitting structures whose B-factors mean little.
+
+**Reason the hold-out threshold is 3.0 A and not stricter.** The training set is itself not
+clean: its 81 structures have a median resolution of 2.40 A and run to 3.30 A, and only 62%
+are at or below 2.5 A. Filtering the hold-out at 2.5 A would make the test set *cleaner*
+than the set the model was fit on, which reintroduces a train-test mismatch in the opposite
+direction from the usual one. 3.0 A keeps the hold-out inside the training set's own range.
+
+Sample size is not what drove either number. Even at 2.0 A the primary set would hold 57
+complexes, well above any floor used here. Both thresholds were chosen on data quality.
+
+**What comparing the two thresholds may and may not be used for.** Part C's primary result
+is computed at 2.5 A. The same analysis at 3.0 A is a **pre-specified sensitivity check**:
+it is reported whatever it shows, alongside the primary, and it never replaces it. If the
+two disagree, that disagreement is the finding and the README states it — the conclusion
+depends on structure quality, by this much. Choosing between the thresholds after seeing
+which produces a better number is excluded, and this paragraph exists so that doing so
+later would be visible in the history.
+
+**Still open, and belonging to `DECISION 6` and `DECISION 7` rather than here:** whether
+Part C is fitted on the primary subset only, on each subset separately, or on both pooled
+with complex type as a feature. `DECISION 11` forbids pooling the two into one headline
+*correlation*, which is not the same object as an error model, so it does not settle this.
 
 ### 5.5 Features
 
@@ -628,3 +701,4 @@ Every post-push change to a decision above gets one line here, plus its own comm
 |---|---|---|
 | 2026-11-26 | Document drafted | — |
 | 2026-11-27 | Closed the open data gap under DECISION 1 | The 144-entry exclusion list was obtained and verified. No decision changed; a gap that was recorded as open is now filled. |
+| 2026-11-28 | Corrected the pool counts under DECISION 1 and section 3.5 | The survey script had been excluding only the 81 training complexes, not the full 144-entry benchmark. Excluding the benchmark removes 60 complexes rather than 41, so 19 benchmark members had been counted as available. No decision changed. The corrected counts put fluorescence at exactly 15, on the floor rather than above it, which is now recorded as a risk to the secondary comparison. |
