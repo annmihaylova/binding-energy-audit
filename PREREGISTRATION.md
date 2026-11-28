@@ -3,8 +3,9 @@
 **Project:** binding-energy-audit — auditing PRODIGY outside its training set.
 **Author:** Anna Mikhailova.
 **Drafted:** 2026-11-26.
-**Status:** DRAFT. 2 of 10 decisions settled (`DECISION 1`, `DECISION 2`), plus one new
-sub-decision opened (`DECISION 1a`). The rest are still open and are marked as such.
+**Status:** DRAFT. 3 decisions settled (`DECISION 1`, `DECISION 2`, `DECISION 11`), and
+two opened along the way (`DECISION 1a` on BLI, and the composition question that became
+`DECISION 11`). Eight remain open and are marked as such.
 
 ## How this document works
 
@@ -290,6 +291,54 @@ Pearson R, Spearman rho, MAE and RMSE, each with a bootstrap 95% confidence inte
 Headline sentence form: "on an independent set of N complexes the contact model gives
 R = X [CI], against Y under honest resampling on its own training set."
 
+### 3.5 Hold-out composition
+
+The candidate pool is dominated by antibody-antigen complexes: 370 of the 589 that pass
+the method filter come from SAbDab. The training set is 15% antibody (classes A and AB,
+12 of 81). Pooling a hold-out of that composition into one number would not be comparable
+to the published figure, for a reason that is about the metric rather than the model.
+
+**The measured affinities of antibody complexes span a much narrower range.** Within the
+training set:
+
+| Group | n | mean \|dG\| | SD | range |
+|---|---|---|---|---|
+| antibody (A, AB) | 12 | 12.04 | 1.07 | 10.3 – 13.6 |
+| everything else | 69 | 9.77 | 2.87 | 4.3 – 18.6 |
+
+The ratio of spreads is 2.68, bootstrap 95% CI [1.99, 4.46]; no resample out of 10000 put
+it below 1. Pearson R measures how well a prediction tracks variation in the target, so it
+falls when the target barely varies, however accurate the predictions are in absolute
+terms. Consistently, mean absolute error on those 12 is *lower* than on the rest, 1.09
+against 1.46.
+
+**What is and is not claimed here.** The antibody subgroup is n = 12, below the
+15-complex floor this project applies to strata. Its correlation is therefore not used:
+R on those 12 is 0.360 with a bootstrap CI of [-0.33, 0.77], which supports nothing. The
+statement used is about spread, not about association, and spread is estimated far more
+stably at this sample size. The floor rules out a class of claims about a small group, not
+every look at it.
+
+> **DECISION 11 — hold-out composition.** **Settled 2026-11-27.**
+
+The hold-out is split by complex type **before any metric is computed**, and the split is
+determined from source and annotation, not from results.
+
+- **Primary:** non-antibody complexes, whose composition is comparable to the training set.
+- **Secondary:** antibody-antigen complexes, reported separately with their own interval.
+- The two are never pooled into a single headline correlation.
+
+This keeps all the data, unlike subsampling to match the training composition, and yields
+two interpretable numbers instead of one that mixes a model effect with a composition
+effect.
+
+**A hypothesis this raises, recorded as unverified.** Range restriction of this kind is a
+candidate explanation for part of the 0.74 to 0.31 drop reported by PPI-Affinity, which
+draws on the same antibody-heavy sources. If their hold-out is antibody-dominated, some of
+that drop measures composition rather than generalization. Neither their numbers nor their
+composition have been checked against the original paper. This is a question to settle,
+not a finding to cite.
+
 ---
 
 ## 4. Part B — head-to-head
@@ -331,6 +380,13 @@ anything else turns out.
 > **DECISION 4 — primary metric for the head-to-head.** Not yet made.
 >
 > One metric is named as primary in advance; the others are reported alongside it.
+>
+> Context added 2026-11-27, from section 3.5: Pearson R depends on the spread of the
+> target as well as on the quality of the predictions, and the hold-out's composition
+> differs from the training set's in exactly that respect. RMSE and MAE do not have this
+> property. That is an argument for not making R primary, but the choice is still open,
+> and R remains what the published work reports, which is worth something for
+> comparability.
 >
 > **Chosen:** _______________
 >
