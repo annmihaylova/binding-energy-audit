@@ -3,8 +3,8 @@
 **Project:** binding-energy-audit — auditing PRODIGY outside its training set.
 **Author:** Anna Mikhailova.
 **Drafted:** 2026-11-26.
-**Status:** DRAFT. 1 of 10 decisions settled (`DECISION 2`). The rest are still open and
-are marked as such.
+**Status:** DRAFT. 2 of 10 decisions settled (`DECISION 1`, `DECISION 2`), plus one new
+sub-decision opened (`DECISION 1a`). The rest are still open and are marked as such.
 
 ## How this document works
 
@@ -142,20 +142,82 @@ README as a table.
 5. Resolution threshold — see `DECISION 3` below.
 6. Measurement-method filter — see `DECISION 1` below.
 
-> **DECISION 1 — measurement-method filter for the hold-out.** Not yet made.
+> **DECISION 1 — measurement-method filter for the hold-out.** **Settled 2026-11-27.**
+
+The 81 were selected for measurement reliability: only stopped-flow, SPR, spectroscopy
+and ITC were kept. If the hold-out is assembled without the same filter, "the model
+degrades off its training set" conflates two effects — new complexes, and noisier
+measurements.
+
+Three options were considered: (a) apply the same filter, (b) admit all methods and carry
+method as a stratum, (c) both, with the roles fixed in advance.
+
+**Chosen: (c).**
+
+- **Primary.** The hold-out is restricted to the same measurement methods the training
+  set was restricted to. Every headline number in Part A and Part B is computed on this
+  set. This keeps measurement quality matched between train and test, so a drop in
+  performance is attributable to the complexes rather than to the measurements.
+- **Secondary, pre-specified.** Complexes measured by the methods the authors excluded are
+  assembled as a separate set and analysed separately, to test whether the exclusion was
+  justified. This is reported whatever it shows, and it never replaces the primary number.
+
+**Why (c) rather than (a) or (b).** The authors' exclusion is only half principled.
+Inhibition assays have a measurement-theoretic objection that holds regardless of any
+correlation: they yield IC50, which is not Kd, and converting one to the other needs
+assumptions about substrate concentration, Km and inhibition mechanism. Fluorescence
+spectrophotometry gets no such separate argument in the paper and is excluded on its
+correlation with the prediction — that is selection on the outcome, and it inflates the
+reported accuracy by construction. Option (a) would inherit that selection silently;
+option (b) would spend the headline number on a mixture of measurement qualities.
+Option (c) keeps the clean comparison and turns the authors' filter into something this
+project tests rather than assumes.
+
+**How the secondary comparison is cut.** Methods are compared **within SKEMPI v2.0 only**,
+not across the whole hold-out.
+
+Reason: in the candidate pool, measurement method is almost completely confounded with
+source dataset, and source dataset stands in for complex type. Counting unique complexes
+that are wild type, carry a recorded method, and are not among the PRODIGY 81:
+
+| Method | ATLAS (TCR-pMHC) | SAbDab (antibody) | SKEMPI v2.0 |
+|---|---|---|---|
+| SPR | 43 | 330 | 129 |
+| ITC | 0 | 40 | 53 |
+| IASP (inhibition assay) | 0 | 0 | 40 |
+| BLI | 0 | 27 | 8 |
+| SP (spectroscopy) | 0 | 0 | 24 |
+| FL (fluorescence) | 0 | 0 | 19 |
+| RA | 0 | 0 | 8 |
+
+Every method the authors excluded occurs only in SKEMPI, while the antibody complexes are
+measured almost exclusively by SPR and ITC. A reliable-versus-unreliable comparison across
+the whole pool would therefore be a comparison of complex types wearing a measurement
+label. Restricting it to SKEMPI leaves five groups above the 15-complex floor — SPR 129,
+ITC 53, IASP 40, SP 24, FL 19 — with complex type far less entangled.
+
+**Power, stated in advance.** At n = 19 the confidence interval on a correlation is
+roughly +/- 0.4 wide. This comparison can detect a large difference between methods and
+nothing finer. It is diagnostic, and the README reports it as such, with the detectable
+difference named.
+
+> **DECISION 1a — how BLI is treated.** Not yet made.
 >
-> The 81 were selected for measurement reliability (stopped-flow, SPR, spectroscopy, ITC
-> only). If the hold-out is assembled without the same filter, "the model degrades off its
-> training set" conflates two effects: new complexes, and noisier measurements.
->
-> - (a) Apply the same method filter to the hold-out.
-> - (b) Admit all methods and carry method as a stratum.
->
-> Must be decided **before** the hold-out is assembled.
+> Biolayer interferometry does not appear in the 2011 benchmark at all, so it is neither
+> kept nor excluded by the authors' filter; it simply was not considered. It is
+> methodologically close to SPR. 35 complexes carry it.
 >
 > **Chosen:** _______________
 >
 > **Reason:** _______________
+
+**Open data gap recorded here.** Section 3.1 excludes all 144 complexes of the Kastritis
+2011 benchmark from the hold-out, but only the 81-complex list is currently in hand. All
+81 were found to be present in the candidate pool, and only 56 of them are reachable
+through rows labelled "Affinity Benchmark v5.5" — the other 25 arrive via PDBbind and
+SKEMPI. Exclusion must therefore be done by PDB code, never by source label, and the full
+144-code list has to be obtained from the Kastritis 2011 supplementary material before the
+hold-out is assembled.
 
 ### 3.3 Reproduction check (Part A step 2)
 
