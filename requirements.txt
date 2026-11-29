@@ -3,6 +3,8 @@
 # freesasa has no 3.14 wheel and is built from source at install time, so a C
 # compiler is required.
 prodigy-prot==2.5.1
+prodigy-cryst==2.0.0
+openpyxl==3.1.5
 biopython==1.88
 freesasa==2.2.1
 numpy==2.5.5
