@@ -18,7 +18,7 @@ properties of its interface.
 ## Status
 
 In progress. As of 28 November 2026 the hold-out has been assembled and split by complex
-type (87 primary, 290 antibody-antigen, 54 TCR-pMHC), and no metric has been computed on
+type (87 primary, 297 antibody-antigen, 54 TCR-pMHC), and no metric has been computed on
 it, so there is no out-of-distribution result yet. Every number below is computed inside the training set and
 is labelled as such.
 

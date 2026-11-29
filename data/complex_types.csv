@@ -430,3 +430,10 @@ code,complex_type,evidence,flags,settled_by_author,ligand,receptor,pool_sources,
 6MHR,antibody,"SAbDab2 antibody chain(s) A,B",,,"A,B",C,PDBbind v2020;SAbDab,Antibody-Antigen,"antibody | tumor necrosis factor receptor superfamily member 9 || urelumab Fab | Tumor necrosis factor receptor superfamily member 9, human 4-1BB"
 6MI2,antibody,"SAbDab2 antibody chain(s) A,B",,,"A,B",C,PDBbind v2020;SAbDab,Antibody-Antigen,"antibody | tumor necrosis factor receptor superfamily member 9 || utomilumab Fab | Tumor necrosis factor receptor superfamily member 9, human 4-1BB"
 6MLK,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L",A,PDBbind v2020;SAbDab,Antibody-Antigen,"Antibody 3A6 | terminal thioesterase (TE) domain of the 6-deoxyerythronolide B synthase || antibody | 6-deoxyerythronolide-b synthase erya3, modules 5 and 6"
+3UX9,antibody,SAbDab2 antibody chain(s) B,,,B,A,PDBbind v2020;SAbDab,Antibody-Antigen,"antibody | interferon alpha-1/13 || human anti-IFN antibody ScFv | human Interferon alpha-1, IFN-alpha1b"
+5AAM,antibody,SAbDab2 antibody chain(s) A,,,A,C,PDBbind v2020;SAbDab,Antibody-Antigen,"ENVELOPE PROTEIN, dengue virus | redesigned cross-reactive antibody SCFV513	 || antibody | envelope protein"
+5DFW,antibody,SAbDab2 antibody chain(s) H,,,H,A,PDBbind v2020;SAbDab,Antibody-Antigen,antibody | cd81 antigen || murine SINGLE CHAIN FV FRAGMENT K13 | CD81 antigen
+5JYL,antibody,SAbDab2 antibody chain(s) B,,,B,A,PDBbind v2020;SAbDab,Antibody-Antigen,antibody | cadherin-3 || scFv TSP7 antibody | Human P-cadherin MEC1
+5KVE,antibody,SAbDab2 antibody chain(s) L,,,L,E,PDBbind v2020;SAbDab,Antibody-Antigen,"Zika specific antibody, ZV-48 | ZIKA envelope DIII || antibody | zika envelope diii"
+6EJG,antibody,SAbDab2 antibody chain(s) C,,,C,A,PDBbind v2020;SAbDab,Antibody-Antigen,SINGLE CHAIN FV FRAGMENT 4 | Human CD81 antigen LARGE EXTRACELLULAR LOOP || antibody | cd81 antigen
+6EJM,antibody,SAbDab2 antibody chain(s) H,,,H,B,PDBbind v2020;SAbDab,Antibody-Antigen,SINGLE CHAIN FV FRAGMENT 5 | Human CD81 antigen LARGE EXTRACELLULAR LOOP || antibody | cd81 antigen

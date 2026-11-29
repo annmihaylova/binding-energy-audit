@@ -6,7 +6,7 @@
 **Status:** DRAFT. Nine decisions are settled — `DECISION 1`, `DECISION 1a`,
 `DECISION 2`, `DECISION 3`, `DECISION 11`, `DECISION 11a`, `DECISION 12`, `DECISION 12a`,
 `DECISION 13` — and seven remain open, `DECISION 4` through `DECISION 10`. The hold-out is
-assembled and split by complex type (`DECISION 11a`): 290 antibody-antigen, 54 TCR-pMHC,
+assembled and split by complex type (`DECISION 11a`): 297 antibody-antigen, 54 TCR-pMHC,
 87 primary. Everything still open governs Parts B and C.
 
 ## How this document works
@@ -239,7 +239,7 @@ An earlier version of this paragraph gave 0.05 on average and 0.10 at most. That
 proxy, deleting one standard surface residue from six complexes, run once and not kept as a
 script. The direct measurement replaces it.
 
-**What it costs.** Of the 436 complexes that pass filter 1, 23 carry a genuinely modified
+**What it costs.** Of the 443 complexes that pass filter 1, 23 carry a genuinely modified
 amino acid and **5** have one at the interface. The narrower rule therefore keeps 18
 complexes that the original wording would have discarded, for a bias of a few hundredths of
 a kcal/mol each. Three more complexes, 2FX9, 3EYS and 3UIG, also have a modified residue at
@@ -249,7 +249,8 @@ filter 1 first.
 **A detection error found and corrected.** An earlier count reported 57 complexes. That
 test accepted any hetero group having an atom named CA, which matched calcium ions, whose
 single atom carries that name. The test now requires a backbone, N and CA and C together.
-Recounted on the 436 complexes above: the old test flags 58 complexes and 83 hetero groups,
+Recounted on the 436 complexes that passed filter 1 before the seven scFv complexes were
+recovered (change log, 2026-11-29): the old test flags 58 complexes and 83 hetero groups,
 53 of them calcium; the backbone test flags 23 complexes and 29 residues. (The first count,
 57 and 52 of 82, was made before the TCR-pMHC chains were corrected, which changed which
 copy of some complexes is read.)
@@ -641,10 +642,12 @@ them by chain plus digit (N1, N2), and those are mapped back to the chain.
 this hold-out. Both databases assign chain types from sequence and structure, for every
 entry in the PDB, independently of any affinity value.
 
-**What it gives**, on the 431 complexes: 290 antibody-antigen, 54 TCR-pMHC, 87 primary,
+**What it gives**, on the 438 complexes: 297 antibody-antigen, 54 TCR-pMHC, 87 primary,
 counting the supplementary rule below. Against the source-of-first-row rule it replaces,
 30 complexes move from primary to antibody and 30 from primary to TCR-pMHC. Without the
-supplementary rule, 3 would have moved from antibody to primary.
+supplementary rule, 3 would have moved from antibody to primary. (The counts include seven scFv complexes,
+3UX9, 5AAM, 5DFW, 5JYL, 5KVE, 6EJG and 6EJM, recovered after this decision was first
+written; see the change log. All seven are antibody-antigen by SAbDab2.)
 
 **An independent check came out of it.** STCRDab records which TCR, MHC and peptide chains
 belong together in each structure. For all 48 TCR-pMHC complexes whose chains
@@ -710,7 +713,7 @@ assigned to primary by the rule as first written:
   Neither measured affinity nor prediction was looked at. **Left for `DECISION 8`**, like
   1SBB: whether an engineered binder counts as non-cognate.
 
-With this the six flagged cases are settled, and the split stands at **290 antibody-antigen,
+With this the six flagged cases are settled, and the split stands at **297 antibody-antigen,
 54 TCR-pMHC, 87 primary**.
 
 ---
@@ -1057,4 +1060,5 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-11-28 | `DECISION 11a`: 1SBB settled as primary; `DECISION 8` gains a labelling question | 1SBB is a TCR beta chain with a superantigen and no MHC. The training set contains the same kind of complex (2AQ3), so the reason for a separate TCR-pMHC group does not apply. Its non-cognate status is deferred to `DECISION 8`, which now also has to say how hold-out complexes are labelled non-cognate. |
 | 2026-11-28 | `DECISION 11a`: 4N8V settled as primary | KIR2DS2 with HLA-A*11:01, no TCR. The training set contains MHC class I with a non-TCR immune receptor (1AKJ, HLA-A2 with CD8), found by checking all 81 training entries against their RCSB titles. The difference in binding site is recorded as a caveat. |
 | 2026-11-28 | `DECISION 11a`: 3MZW settled as primary; flagged cases closed | An affibody, flagged only by the word "immunoglobulin" in its chain name. Not an antibody. The training set contains its fold (1FC2) and non-natural pairs. Its non-cognate status, and that of the other engineered binders (4HRN, 5UFE, 5UFQ), goes to `DECISION 8`. Final split 290 / 54 / 87. |
+| 2026-11-29 | Seven scFv complexes recovered; hold-out 431 to 438 | 3UX9, 5AAM, 5DFW, 5JYL, 5KVE, 6EJG and 6EJM had been dropped as "annotated chains absent". All seven are scFvs, with both antibody domains on one physical chain; the original SAbDab annotated the second domain as a chain of its own (B,b, or H,L where only L exists), which no structure file contains. SAbDab2 records the physical chain, and the build now reads the antibody side as that chain when SAbDab2 lists it as an scFv. No filter changed; this was a reading error. All seven are antibody-antigen, giving 297 / 54 / 87. No metric had been computed. |
 | 2026-11-28 | Corrections to counts and wording, no decision changed | DECISION 1 said "not among the PRODIGY 81" where the counts exclude the 144-entry benchmark, and that every excluded method occurs only in SKEMPI (8 SAbDab ELISA complexes do not). DECISION 1a called 27 of 34 BLI complexes antibody; 27 are from SAbDab and a 28th is a Fab. The n = 15 correlation interval is +/- 0.51 around zero, not +/- 0.45. "Non-antibody" counts under DECISION 3 are counts not from SAbDab. Stopped-flow cannot be identified in PPB-Affinity. The DECISION 12a caveat about ATLAS peptides was checked and resolved. The i_rmsd figure now states which predictions it uses and has a script. |

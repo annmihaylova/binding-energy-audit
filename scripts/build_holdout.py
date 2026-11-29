@@ -36,6 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 POOL = ROOT / "data" / "raw" / "PPB-Affinity.xlsx"
 EXCLUSION = ROOT / "data" / "kastritis2011_exclusion_set.txt"
 TCR_MAPPING = ROOT / "data" / "tcr_chain_mapping.csv"
+SABDAB = ROOT / "data" / "raw" / "sabdab2" / "sabdab_summary_all.csv"
 STRUCTURES = ROOT / "data" / "structures" / "holdout"
 RESULTS = ROOT / "results"
 TABLE = RESULTS / "holdout.csv"
@@ -89,7 +90,7 @@ FIELDS = [
     "dg_exp", "dg_pred", *PRODIGY_FEATURES,
     "chains_in_file", "ligand_residues", "receptor_residues",
     "modified_residues", "modified_at_interface", "modified_names",
-    "interface_class", "p_bio", "outcome", "detail",
+    "interface_class", "p_bio", "chain_note", "outcome", "detail",
 ]
 
 
@@ -238,6 +239,44 @@ def is_modified_residue(residue) -> bool:
             and all(atom in residue for atom in ("N", "CA", "C")))
 
 
+def load_scfv_chains() -> dict[str, set[str]]:
+    """PDB code -> physical chains that SAbDab2 says carry both VH and VL.
+
+    SAbDab2 names the two domains of one chain by the chain identifier plus a
+    digit (B1, B2). A chain whose heavy and light domains map to the same
+    physical identifier is an scFv chain.
+    """
+    if not SABDAB.exists():
+        sys.exit(f"{SABDAB} is missing. Run scripts/download_data.py first.")
+    table = pd.read_csv(SABDAB, dtype=str, keep_default_na=False)
+    out: dict[str, set[str]] = {}
+    for code, h, l in zip(table["PDB"], table["Hchain"], table["Lchain"]):
+        if len(h) == 2 and len(l) == 2 and h[1].isdigit() and l[1].isdigit() \
+                and h[0] == l[0]:
+            out.setdefault(code[-4:].upper(), set()).add(h[0])
+    return out
+
+
+def read_scfv_sides(code: str, ligand: list[str], receptor: list[str],
+                    present: set[str], scfv: dict[str, set[str]]
+                    ) -> tuple[list[str], list[str]] | None:
+    """Drop annotated chains that are really the second domain of an scFv.
+
+    Applies only to a side whose absent chains sit beside a present chain that
+    SAbDab2 lists as an scFv chain; anything else is left absent, and the
+    complex is dropped as before.
+    """
+    chains = scfv.get(code, set())
+    sides = []
+    for side in (ligand, receptor):
+        missing = [c for c in side if c not in present]
+        kept = [c for c in side if c in present]
+        if missing and not (set(kept) & chains):
+            return None
+        sides.append(kept)
+    return sides[0], sides[1]
+
+
 def inspect(path: Path, ligand: list[str], receptor: list[str]) -> dict:
     model = next(iter(PDBParser(QUIET=True).get_structure(path.stem, path)))
     present = {chain.id for chain in model}
@@ -276,6 +315,7 @@ def inspect(path: Path, ligand: list[str], receptor: list[str]) -> dict:
                         at_interface += 1
 
     return {
+        "present": present,
         "chains_in_file": len(present),
         "missing": [c for c in wanted if c not in present],
         "ligand_residues": sum(counts.get(c, 0) for c in ligand),
@@ -308,6 +348,7 @@ def main() -> int:
     args = parser.parse_args()
 
     prodigy, crystal = tool("prodigy"), tool("prodigy_cryst")
+    scfv = load_scfv_chains()
     RESULTS.mkdir(exist_ok=True)
 
     log: list = []
@@ -360,7 +401,8 @@ def main() -> int:
                    "kd_spread", "n_rows", "temperature_k", "temperature_status",
                    "dg_exp")}
         record.update({"outcome": "", "detail": "", "interface_class": "",
-                       "p_bio": "", "dg_pred": "", "modified_residues": ""})
+                       "p_bio": "", "dg_pred": "", "modified_residues": "",
+                       "chain_note": ""})
 
         path = download(code)
         if path is None:
@@ -371,6 +413,22 @@ def main() -> int:
         except Exception as exc:                      # noqa: BLE001
             record.update(outcome="dropped", detail=f"structure unreadable: {exc}")
             writer.writerow(record); handle.flush(); continue
+
+        # An scFv carries both antibody domains on one physical chain. The
+        # original SAbDab wrote its second domain as a chain of its own (B,b;
+        # or H,L where only L exists), which no structure file contains.
+        # SAbDab2 records which physical chain holds both domains; where it
+        # does, the antibody side is that chain.
+        if facts["missing"]:
+            repaired = read_scfv_sides(code, ligand, receptor, facts["present"], scfv)
+            if repaired:
+                ligand, receptor = repaired
+                facts = inspect(path, ligand, receptor)
+                record.update(ligand=",".join(ligand), receptor=",".join(receptor),
+                              chain_note=f"scFv: annotated {entry['ligand']}:"
+                                         f"{entry['receptor']} read as "
+                                         f"{','.join(ligand)}:{','.join(receptor)} "
+                                         "per SAbDab2")
 
         record.update({k: facts[k] for k in
                        ("chains_in_file", "ligand_residues", "receptor_residues",
