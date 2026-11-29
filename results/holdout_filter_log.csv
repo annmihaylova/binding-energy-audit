@@ -1,0 +1,13 @@
+step,rows_removed,codes_removed
+start (rows in PPB-Affinity),0,0
+wild type only,6832,5
+affinity method recorded,4019,2223
+"method on the reliable list (DECISION 1, 1a)",241,189
+not in the Kastritis benchmark,39,31
+resolution <= 3.0 A (DECISION 3),200,99
+no usable KD (DECISION 12a),0,0
+KD spread over 10.0x within a code (DECISION 12a),2,1
+collapsed to one entry per code (DECISION 12a),245,0
+structural: side under 30 residues,41,41
+structural: annotated chains absent,7,7
+structural: modified residue at the interface,5,5
