@@ -5,9 +5,10 @@
 **Drafted:** 2026-11-26.
 **Status:** DRAFT. Nine decisions are settled — `DECISION 1`, `DECISION 1a`,
 `DECISION 2`, `DECISION 3`, `DECISION 11`, `DECISION 11a`, `DECISION 12`, `DECISION 12a`,
-`DECISION 13` — and seven remain open, `DECISION 4` through `DECISION 10`. The hold-out is
-assembled and split by complex type (`DECISION 11a`): 298 antibody-antigen, 54 TCR-pMHC,
-87 primary. Everything still open governs Parts B and C.
+`DECISION 13` — and eight remain open, `DECISION 4` through `DECISION 10` and
+`DECISION 14`, which asks whether the hold-out still overlaps the training set. The
+hold-out is assembled and split by complex type (`DECISION 11a`): 298 antibody-antigen,
+54 TCR-pMHC, 87 primary. Everything still open governs Parts B and C.
 
 ## How this document works
 
@@ -138,6 +139,71 @@ hold-out, not only the 81 used to fit Model 6.
 Reason: all 144 passed through the model development process — the distance cut-off scan,
 the reliability filtering and the AIC feature selection were all performed on subsets of
 it. Excluding only the 81 would leave complexes that informed design choices.
+
+> **DECISION 14 — overlap beyond the PDB code.** Not yet made. Opened 2026-11-29.
+
+**The problem.** The exclusion above works by PDB code, and a code is a structure, not a
+complex. The pool holds other structures of the same pairs of proteins, mostly point
+mutants and other crystal forms, and PPB-Affinity calls a row wild type relative to its own
+structure, so they pass every filter. `scripts/check_sequence_overlap.py` matches each
+hold-out complex against every entry of the benchmark, and counts a match only when both
+sides match: a chain of the hold-out ligand found in one benchmark partner and a chain of
+the receptor in the other, each at or above the identity shown. The 81 training
+structures come from the authors' archive; the other 63 entries were downloaded from RCSB
+and their sides taken from the benchmark's own chain labels.
+
+| Identity, both sides | antibody | primary | TCR-pMHC | all |
+|---|---|---|---|---|
+| >= 90%, against the 81 training complexes | 20 | 24 | 0 | 44 |
+| >= 90%, against all 144 entries | 20 | 27 | 0 | 47 |
+| >= 70%, against all 144 entries | 24 | 30 | 0 | 54 |
+| >= 50%, against all 144 entries | 28 | 30 | 0 | 58 |
+| hold-out | 298 | 87 | 54 | 439 |
+
+At 90% the training complexes matched are 3SGB (proteinase B with turkey ovomucoid third
+domain) 16 times, 1DQJ (HyHEL-63 with lysozyme) 11, 1BJ1 (anti-VEGF Fab with VEGF) 6, 1VFB
+(D1.3 with lysozyme) 3, 2PCC (cytochrome c peroxidase with cytochrome c) 3, 1JTG (TEM-1
+with BLIP) 2, 2GOX (Efb-C with C3d) 2 and 1AK4 (cyclophilin A with HIV-1 capsid) 1. The
+rest of the benchmark adds 1BRS (barnase with barstar) twice, as 1X1W and 1X1X, and 2I9B
+(urokinase with its receptor) once, as 3BT1. In the primary group that is 27 of 87, close
+to a third.
+
+**Why it matters.** Part A asks how the model does on complexes it has not seen, and
+`CLAUDE.md` requires all train/hold-out overlap to be removed. A point mutant of a
+training complex is nearly the same interface, so its prediction is close to an in-sample
+one. Such entries also cluster within the hold-out, 16 ovomucoid variants with one
+protease, so they are not independent of each other either, the problem `DECISION 12a`
+dealt with for copies of one structure.
+
+**What the check cannot see.** For antibodies a sequence match overstates the overlap:
+different antibodies built on the same framework can share more than 90% of their
+sequence, and some of the anti-VEGF Fabs matched to 1BJ1 carry other names in the pool
+(G6, bH1, 5A12). One benchmark chain, the 8-residue mini-chain P of cathepsin H in 1NB5,
+is too short to align and is left out of its side, which is compared on its other chain.
+The check also says nothing about homologues below 50% identity.
+
+**Options.**
+
+- (a) Keep the exclusion by code. Report the matched complexes, and the primary analysis
+  without them, as a pre-specified sensitivity analysis.
+- (b) Extend the exclusion: remove every hold-out complex that matches a benchmark complex
+  on both sides at or above a fixed identity. Needs the threshold, and whether it applies
+  to all 144 entries, as section 3.1 does, or to the 81 only.
+- (c) Keep them as a group of their own, "near-training", reported separately, as
+  antibody-antigen and TCR-pMHC complexes are.
+
+Whichever is chosen, a second question goes with it: whether entries that are variants of
+one complex are resampled together, as one cluster, in the bootstrap and in
+cross-validation.
+
+Recorded for honesty: the counts above come from sequence alone, before this decision,
+and no affinity or prediction was looked at.
+
+> **Chosen:** _______________
+>
+> **Threshold, if any:** _______________
+>
+> **Reason:** _______________
 
 ### 3.2 Inclusion filters
 
@@ -1159,6 +1225,8 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-11-29 | `DECISION 1b` gains rule 6, for a Kd built from two techniques | The procedure, written before any paper was read, did not cover a Kd formed from an association rate measured one way and a dissociation rate or Ki measured another. The author chose to classify by the measurement that fixes the equilibrium constant, following the benchmark's own treatment of 1DFJ, the same system as 1Z7X, which it records as "Inhibition" and which its filter removed. 1A4Y, 1Z7X and 1JTD go to the secondary set. Decided without reference to any affinity value or prediction. |
 | 2026-11-29 | `DECISION 1b` gains rule 7, for several techniques in one paper | Also uncovered by the first papers read. Where a paper reports the wild-type Kd by several techniques and says the values agree, the author chose to classify by the one on the training set's list, which keeps the rule clear of the recorded value. 2B2X joins the primary set as SPR; 2NYY, measured only by KinExA, still joins neither. |
 | 2026-11-28 | Corrections to counts and wording, no decision changed | DECISION 1 said "not among the PRODIGY 81" where the counts exclude the 144-entry benchmark, and that every excluded method occurs only in SKEMPI (8 SAbDab ELISA complexes do not). DECISION 1a called 27 of 34 BLI complexes antibody; 27 are from SAbDab and a 28th is a Fab. The n = 15 correlation interval is +/- 0.51 around zero, not +/- 0.45. "Non-antibody" counts under DECISION 3 are counts not from SAbDab. Stopped-flow cannot be identified in PPB-Affinity. The DECISION 12a caveat about ATLAS peptides was checked and resolved. The i_rmsd figure now states which predictions it uses and has a script. |
+| 2026-11-29 | Opened `DECISION 14`, overlap beyond the PDB code | An independent review of the code found that excluding by PDB code leaves other structures of the same complexes in the hold-out, mostly point mutants. `scripts/check_sequence_overlap.py` finds 44 of 439 hold-out complexes matching a training complex on both sides at 90% sequence identity or more, 24 of them among the 87 primary. Measured from sequence alone; no affinity or prediction was looked at. The choice is left to the author. |
 | 2026-11-29 | Corrections from a second re-verification, no decision changed | Criterion 5's rationale in `DECISION 2` gave 2 x 0.227 + 1.0 x 0.187 + 1.0 x 0.138 as 0.45; it is 0.78, so the criterion is tighter than criteria 2 and 3 together rather than their sum. The 0.5 threshold is unchanged. `ICs_apolar-apolar` is the largest contact class, not the second largest. The 13 reliable and 9 other benchmark entries drop between 144 and 122, not at the interface-gap step alone. Complex type is assigned by `DECISION 11a`, not "from the structures". At the 3.0 A threshold, fluorescence in SKEMPI is already at 11, below the floor, recorded under `DECISION 1`. The reproduction check now also compares NIS_polar, divides criterion 1 by all 81 and no longer takes the absolute value of R; all seven criteria still pass with the same figures. |
 | 2026-11-29 | Hold-out structures cut to the two partners before PRODIGY (section 3.2) | Found by an independent review of the code and confirmed in the `prodigy-prot` 2.5.1 source: `--selection` restricts the contacts but not %NIS, which is computed over every residue in the file. The training archive holds only the two partners, so 225 of 438 hold-out files, which also carried other copies or molecules, were scored on a different surface. After the fix no contact count and no PRODIGY-CRYSTAL class changed; %NIS changed in 204 complexes and the predicted dG in 119, by 0.04 kcal/mol on average over all 438 and 0.4 at most (2VYR, 4KRP). `DECISION 13`'s residual was re-measured on the cut-down files: 0.014 to 0.020 on average, 0.039 at most. This was a bug; no decision changed and no metric had been computed. |
 | 2026-11-29 | The build reads `DECISION 1b`'s lookup table; hold-out 438 to 439 | `DECISION 1b` says the build takes its assignments from `data/other_method_lookup.csv`, but no script read that file, so 2B2X, assigned to the primary set under rule 7, was still filtered out as "Other". It now passes the method filter and every structural filter, and is antibody-antigen by SAbDab2: 298 / 54 / 87. The build also no longer resumes from an earlier table, which could keep rows computed by older code; a failed download now stops the build instead of being logged as a dropped complex; the modified-residue test counts only amino-acid atoms of the other side, which changes none of the 5 removals; and `kd_m` is now the geometric mean, matching `dg_exp`. No metric had been computed. |
+| 2026-11-29 | `DECISION 14`: overlap checked against the whole benchmark | The other 63 benchmark entries (62 codes) were downloaded from RCSB, with the author's agreement, and their sides taken from the benchmark's chain labels; all 63 could be read. Against all 144 entries, 47 of 439 hold-out complexes match on both sides at 90% identity or more, 27 of them among the 87 primary (against the 81 alone: 44 and 24). The added matches are barnase-barstar (1X1W, 1X1X, matching 1BRS) and urokinase with its receptor (3BT1, matching 2I9B). Sequence only; no affinity or prediction looked at. The decision is still open. |

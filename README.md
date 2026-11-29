@@ -23,9 +23,10 @@ it, so there is no out-of-distribution result yet. Every number below is compute
 is labelled as such.
 
 What is done: the pipeline reproduces the published model, the analysis is preregistered,
-and the hold-out has been assembled and split by complex type. Seven decisions that govern
+and the hold-out has been assembled and split by complex type. Eight decisions that govern
 the analysis are still open, and no number on the hold-out will be computed until they
-are settled.
+are settled. One of them, `DECISION 14`, is whether the hold-out is free of the training
+set at all: excluding by PDB code leaves other structures of the same complexes in it.
 
 ## The three parts
 
@@ -105,6 +106,7 @@ python -m venv .venv
 .venv/Scripts/python scripts/build_holdout.py            # assemble the hold-out, no metric
 .venv/Scripts/python scripts/classify_complex_type.py    # DECISION 11a: antibody, TCR-pMHC, primary
 .venv/Scripts/python scripts/measure_modified_residue_bias.py  # DECISION 13 residual
+.venv/Scripts/python scripts/check_sequence_overlap.py   # DECISION 14: same complexes, other codes
 ```
 
 Two raw files cannot be fetched automatically, and `download_data.py` says so rather than

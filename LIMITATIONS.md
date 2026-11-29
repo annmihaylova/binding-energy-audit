@@ -132,6 +132,18 @@ STCRDab and SAbDab2 are also moving targets. SAbDab2 serves only its current wee
 summary, so the snapshot used here cannot be downloaded again; `download_data.py` sets a
 mismatching download aside rather than using it.
 
+### Excluding by PDB code leaves the same complexes in the hold-out
+
+**measured, not yet resolved.** The benchmark is excluded by PDB code, but the pool holds
+other structures of the same protein pairs, mostly point mutants. Matching sequences on
+both sides, 44 of the 439 hold-out complexes match one of the 81 training complexes at 90%
+identity or more, and 47 match some entry of the full 144-entry benchmark; among the 87
+primary complexes the figures are 24 and 27. 3SGB alone, a protease with turkey
+ovomucoid, has 16 variants in the hold-out. For antibodies a match can be a different
+antibody on the same framework, so that count is an overstatement. What to do about it is
+`DECISION 14`, still open. Until it is settled, the primary group is not a test on unseen
+complexes. Reproduce with `scripts/check_sequence_overlap.py`.
+
 ### Curation errors in an upstream source
 
 **unverified.** A 2025 study in *Database* reports that around 19% of the protein-protein
