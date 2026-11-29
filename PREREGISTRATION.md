@@ -137,9 +137,19 @@ analysis.
 Every complex in the **full 144-complex Kastritis 2011 benchmark** is excluded from the
 hold-out, not only the 81 used to fit Model 6.
 
-Reason: all 144 passed through the model development process — the distance cut-off scan,
-the reliability filtering and the AIC feature selection were all performed on subsets of
-it. Excluding only the 81 would leave complexes that informed design choices.
+Reason: the benchmark is the set the model was developed from, and not only its last 81
+informed it. In the eLife paper, 22 entries were removed first, those with an ambiguous Kd
+(1NSN, 1UUG, 1IQD) and those with gaps at the interface, before any contact was counted.
+On the remaining 122 the authors scanned the contact cut-off from 3 to 20 A and compared
+correlations by measurement method (their Figure 1 and Table 1); inhibition-assay and
+fluorescence entries, whose correlations were near zero, were dropped with methods that had
+only a few entries, leaving 81. The AIC selection and the coefficients of Model 6 use
+the 81 only. So 41 entries outside the training set informed design choices, and
+excluding only the 81 would leave them in. The 22 removed first informed nothing; they are
+excluded too, so that the hold-out shares no entry with the benchmark at all. (Corrected
+2026-11-29: this paragraph first said the cut-off scan, the reliability filtering and the
+AIC selection had all been run on subsets of the 144, which overstated it for the 22 and
+for AIC; the exclusion itself is unchanged.)
 
 > **DECISION 14 — overlap beyond the PDB code.** Made 2026-11-29, the day it was opened.
 
@@ -1277,3 +1287,4 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-11-29 | The build reads `DECISION 1b`'s lookup table; hold-out 438 to 439 | `DECISION 1b` says the build takes its assignments from `data/other_method_lookup.csv`, but no script read that file, so 2B2X, assigned to the primary set under rule 7, was still filtered out as "Other". It now passes the method filter and every structural filter, and is antibody-antigen by SAbDab2: 298 / 54 / 87. The build also no longer resumes from an earlier table, which could keep rows computed by older code; a failed download now stops the build instead of being logged as a dropped complex; the modified-residue test counts only amino-acid atoms of the other side, which changes none of the 5 removals; and `kd_m` is now the geometric mean, matching `dg_exp`. No metric had been computed. |
 | 2026-11-29 | `DECISION 14`: overlap checked against the whole benchmark | The other 63 benchmark entries (62 codes) were downloaded from RCSB, with the author's agreement, and their sides taken from the benchmark's chain labels; all 63 could be read. Against all 144 entries, 47 of 439 hold-out complexes match on both sides at 90% identity or more, 27 of them among the 87 primary (against the 81 alone: 44 and 24). The added matches are barnase-barstar (1X1W, 1X1X, matching 1BRS) and urokinase with its receptor (3BT1, matching 2I9B). Sequence only; no affinity or prediction looked at. The decision is still open. |
 | 2026-11-29 | Settled `DECISION 14`: overlap removed by sequence, clusters resampled together | The author chose (b): every hold-out complex matching one of the 144 benchmark entries on both sides at 90% identity or more is removed as part of filter 2 and listed, with no metric computed on it; 47 go, leaving 278 antibody-antigen, 54 TCR-pMHC and 60 primary. 90% falls in an empty stretch of the primary distribution (74% to 93%); it was chosen after that distribution was known, from sequence alone. The 144 rather than the 81 keeps the rule consistent with the exclusion by code, at a cost of three complexes. Near-copies left inside the hold-out are grouped by the same rule and resampled as whole clusters in every bootstrap and cross-validation split. No affinity or prediction had been looked at. |
+| 2026-11-29 | Section 3.1's reason for excluding all 144 corrected; exclusion unchanged | Re-reading the eLife paper for `DECISION 14` showed the reason overstated what the 144 went through: the 22 entries removed first were never used in any calculation, and the AIC selection used the 81 only. The cut-off scan and the per-method comparison behind the method filter used the 122. The paragraph now says this; the exclusion of all 144 stands. |
