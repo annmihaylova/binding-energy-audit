@@ -23,10 +23,14 @@ it, so there is no out-of-distribution result yet. Every number below is compute
 is labelled as such.
 
 What is done: the pipeline reproduces the published model, the analysis is preregistered,
-and the hold-out has been assembled and split by complex type. Eight decisions that govern
+and the hold-out has been assembled and split by complex type. Seven decisions that govern
 the analysis are still open, and no number on the hold-out will be computed until they
-are settled. One of them, `DECISION 14`, is whether the hold-out is free of the training
-set at all: excluding by PDB code leaves other structures of the same complexes in it.
+are settled.
+
+Excluding the benchmark by PDB code turned out not to be enough: 47 hold-out complexes are
+other structures of benchmark complexes, mostly point mutants, 27 of them among the 87
+primary. `DECISION 14` removes them by sequence, which leaves 278 antibody-antigen, 54
+TCR-pMHC and 60 primary; the build script does not apply that filter yet.
 
 ## The three parts
 

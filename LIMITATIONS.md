@@ -134,15 +134,28 @@ mismatching download aside rather than using it.
 
 ### Excluding by PDB code leaves the same complexes in the hold-out
 
-**measured, not yet resolved.** The benchmark is excluded by PDB code, but the pool holds
-other structures of the same protein pairs, mostly point mutants. Matching sequences on
-both sides, 44 of the 439 hold-out complexes match one of the 81 training complexes at 90%
-identity or more, and 47 match some entry of the full 144-entry benchmark; among the 87
+**measured; decided, not yet applied.** The benchmark is excluded by PDB code, but the pool
+holds other structures of the same protein pairs, mostly point mutants. Matching sequences
+on both sides, 44 of the 439 hold-out complexes match one of the 81 training complexes at
+90% identity or more, and 47 match some entry of the full 144-entry benchmark; among the 87
 primary complexes the figures are 24 and 27. 3SGB alone, a protease with turkey
-ovomucoid, has 16 variants in the hold-out. For antibodies a match can be a different
-antibody on the same framework, so that count is an overstatement. What to do about it is
-`DECISION 14`, still open. Until it is settled, the primary group is not a test on unseen
-complexes. Reproduce with `scripts/check_sequence_overlap.py`.
+ovomucoid, has 16 variants in the hold-out. `DECISION 14` removes all 47, which leaves 278
+antibody-antigen, 54 TCR-pMHC and 60 primary; the build script does not apply it yet.
+Reproduce with `scripts/check_sequence_overlap.py`.
+
+What remains after that filter:
+
+- For antibodies the rule probably removes too much: identity is taken over the whole Fab
+  chain, constant domain and framework included, so the five anti-VEGF antibodies matched
+  to 1BJ1 at 92-93% may be different antibodies rather than variants of it.
+- Homologues below 90% stay in, by design. The closest are three primary complexes with the
+  same BPTI as 2TGP and another trypsin (72-74%), and antibodies against an antigen of the
+  benchmark (1YQV, 2I26, 3P9W, 5W06). The check says nothing below 50% identity.
+- Near-copies inside the hold-out are not removed but resampled together as clusters. The
+  clusters come from the same sequence rule, which cannot see a pMHC peptide (under 10
+  residues) and treats shared TCR constant domains as identity, so the 23-member TCR-pMHC
+  cluster around 1AO7 probably merges different TCRs or peptides. That makes intervals
+  wider than necessary, not narrower.
 
 ### Curation errors in an upstream source
 

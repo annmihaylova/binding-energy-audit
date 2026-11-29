@@ -3,12 +3,13 @@
 **Project:** binding-energy-audit — auditing PRODIGY outside its training set.
 **Author:** Anna Mikhailova.
 **Drafted:** 2026-11-26.
-**Status:** DRAFT. Nine decisions are settled — `DECISION 1`, `DECISION 1a`,
+**Status:** DRAFT. Ten decisions are settled — `DECISION 1`, `DECISION 1a`,
 `DECISION 2`, `DECISION 3`, `DECISION 11`, `DECISION 11a`, `DECISION 12`, `DECISION 12a`,
-`DECISION 13` — and eight remain open, `DECISION 4` through `DECISION 10` and
-`DECISION 14`, which asks whether the hold-out still overlaps the training set. The
-hold-out is assembled and split by complex type (`DECISION 11a`): 298 antibody-antigen,
-54 TCR-pMHC, 87 primary. Everything still open governs Parts B and C.
+`DECISION 13`, `DECISION 14` — and seven remain open, `DECISION 4` through `DECISION 10`.
+The hold-out is assembled and split by complex type (`DECISION 11a`): 298 antibody-antigen,
+54 TCR-pMHC, 87 primary. `DECISION 14` removes near-copies of benchmark complexes, which
+leaves 278, 54 and 60; that filter is decided but not yet applied by the build script.
+Everything still open governs Parts B and C.
 
 ## How this document works
 
@@ -140,7 +141,7 @@ Reason: all 144 passed through the model development process — the distance cu
 the reliability filtering and the AIC feature selection were all performed on subsets of
 it. Excluding only the 81 would leave complexes that informed design choices.
 
-> **DECISION 14 — overlap beyond the PDB code.** Not yet made. Opened 2026-11-29.
+> **DECISION 14 — overlap beyond the PDB code.** Made 2026-11-29, the day it was opened.
 
 **The problem.** The exclusion above works by PDB code, and a code is a structure, not a
 complex. The pool holds other structures of the same pairs of proteins, mostly point
@@ -178,9 +179,13 @@ dealt with for copies of one structure.
 **What the check cannot see.** For antibodies a sequence match overstates the overlap:
 different antibodies built on the same framework can share more than 90% of their
 sequence, and some of the anti-VEGF Fabs matched to 1BJ1 carry other names in the pool
-(G6, bH1, 5A12). One benchmark chain, the 8-residue mini-chain P of cathepsin H in 1NB5,
-is too short to align and is left out of its side, which is compared on its other chain.
-The check also says nothing about homologues below 50% identity.
+(G6, bH1, 5A12). Identity is taken over the whole chain, and a Fab chain usually carries a
+constant domain and a framework shared by many antibodies, so even 92% can mean different
+CDRs: the five antibodies matched to 1BJ1 at 92-93% (1TZH, 1TZI, 3BDY, 2FJG, 4ZFF) may be
+other anti-VEGF antibodies rather than variants of it. One benchmark chain, the 8-residue
+mini-chain P of cathepsin H in 1NB5, is too short to align and is left out of its side,
+which is compared on its other chain. The check also says nothing about homologues below
+50% identity.
 
 **Options.**
 
@@ -199,11 +204,50 @@ cross-validation.
 Recorded for honesty: the counts above come from sequence alone, before this decision,
 and no affinity or prediction was looked at.
 
-> **Chosen:** _______________
+> **Chosen:** (b), extend the exclusion. Matched complexes are removed from the hold-out as a
+> filter of their own, logged in the filter log with the number it removes. They are listed
+> in a table of their own, each with the benchmark entry it matches and its identity, and
+> the README gives their number. No metric is computed on them.
 >
-> **Threshold, if any:** _______________
+> **Threshold, if any:** 90% identity on both sides, the same for every complex type. In the
+> primary group it falls in an empty stretch, from 74% to 93%, so its exact value does not
+> change which complexes go. Below it lie other proteins, not the same complex: the same
+> BPTI with another trypsin (72-74%), and other antibodies against the same antigen. For
+> antibodies it probably also removes a few different antibodies built on one framework
+> (see above); that errs on the side of removing too much, at a cost of about 5 of 298, and
+> a separate antibody threshold would complicate the rule for those few. The threshold was
+> chosen after the distribution of identities was known; only sequences had been looked
+> at, no affinity or prediction.
 >
-> **Reason:** _______________
+> **Scope (all 144 entries or the 81):** all 144 entries, the same scope as the exclusion by
+> code. Against the 81 alone the rule would remove 44; the 144 add three primary complexes,
+> 1X1W and 1X1X (matching 1BRS) and 3BT1 (matching 2I9B). PRODIGY was never fitted on
+> either of those two, so the reason is not leakage into the fit but consistency: 1BRS and
+> 2I9B are already excluded by code, and keeping near-copies of an excluded complex would
+> make the two rules disagree. The cost is three complexes, 60 primary instead of 63.
+>
+> **Clustering of variants within the hold-out:** resampled together. Hold-out complexes are
+> grouped by the same rule applied hold-out against hold-out, both sides at 90% or more,
+> with single linkage (a complex joins a cluster if it matches any member). Every bootstrap
+> draws whole clusters, and cross-validation in Parts B and C never puts members of one
+> cluster in both the training and the test fold. No complex is dropped for being in a
+> cluster. Counted on the 392 left after the extended exclusion, from sequence alone: 60
+> primary in 48 clusters (largest 5), 278 antibody in 239 (largest 9), 54 TCR-pMHC in 20
+> (largest 23, around 1AO7). The check leaves out chains under 10 residues, so it cannot
+> see the peptide of a pMHC, and TCRs often share constant domains; the TCR-pMHC clusters
+> are therefore probably larger than the true groups of variants. That errs towards wider
+> intervals, not narrower ones.
+>
+> **Reason:** Part A asks about complexes the model has not seen, and `CLAUDE.md` requires
+> all train/hold-out overlap to be removed. Under (a) the headline analysis would run on a
+> set known in advance to leak, with close to a third of the primary group being mutants of
+> benchmark complexes, 24 of the 27 of training ones. (c) would make a weak group: the 27
+> primary matches are seven independent systems, one of them contributing 16 variants, and
+> the differences between variants of one complex are in effect ddG, which this project
+> does not mix with dG. The list is kept because the size of the overlap is itself a
+> finding about exclusion by PDB code. Variants left inside the hold-out are resampled as
+> clusters rather than dropped, so no data is lost and the intervals do not count
+> near-copies as independent complexes.
 
 ### 3.2 Inclusion filters
 
@@ -211,7 +255,9 @@ Applied in order. Each filter logs how many entries it removed; the counts go in
 README as a table.
 
 1. Binary complexes, at least 30 amino acids on each side.
-2. Remove every complex overlapping the 144-complex exclusion set.
+2. Remove every complex overlapping the 144-complex exclusion set: by PDB code, and by
+   sequence, every complex matching one of the 144 entries on both sides at 90% identity
+   or more (`DECISION 14`).
 3. Run PRODIGY-CRYSTAL and record its class and P(BIO) — **not** as a filter; see
    `DECISION 12` below.
 4. Remove complexes where a modified residue sits **at the interface**; see
@@ -1230,3 +1276,4 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-11-29 | Hold-out structures cut to the two partners before PRODIGY (section 3.2) | Found by an independent review of the code and confirmed in the `prodigy-prot` 2.5.1 source: `--selection` restricts the contacts but not %NIS, which is computed over every residue in the file. The training archive holds only the two partners, so 225 of 438 hold-out files, which also carried other copies or molecules, were scored on a different surface. After the fix no contact count and no PRODIGY-CRYSTAL class changed; %NIS changed in 204 complexes and the predicted dG in 119, by 0.04 kcal/mol on average over all 438 and 0.4 at most (2VYR, 4KRP). `DECISION 13`'s residual was re-measured on the cut-down files: 0.014 to 0.020 on average, 0.039 at most. This was a bug; no decision changed and no metric had been computed. |
 | 2026-11-29 | The build reads `DECISION 1b`'s lookup table; hold-out 438 to 439 | `DECISION 1b` says the build takes its assignments from `data/other_method_lookup.csv`, but no script read that file, so 2B2X, assigned to the primary set under rule 7, was still filtered out as "Other". It now passes the method filter and every structural filter, and is antibody-antigen by SAbDab2: 298 / 54 / 87. The build also no longer resumes from an earlier table, which could keep rows computed by older code; a failed download now stops the build instead of being logged as a dropped complex; the modified-residue test counts only amino-acid atoms of the other side, which changes none of the 5 removals; and `kd_m` is now the geometric mean, matching `dg_exp`. No metric had been computed. |
 | 2026-11-29 | `DECISION 14`: overlap checked against the whole benchmark | The other 63 benchmark entries (62 codes) were downloaded from RCSB, with the author's agreement, and their sides taken from the benchmark's chain labels; all 63 could be read. Against all 144 entries, 47 of 439 hold-out complexes match on both sides at 90% identity or more, 27 of them among the 87 primary (against the 81 alone: 44 and 24). The added matches are barnase-barstar (1X1W, 1X1X, matching 1BRS) and urokinase with its receptor (3BT1, matching 2I9B). Sequence only; no affinity or prediction looked at. The decision is still open. |
+| 2026-11-29 | Settled `DECISION 14`: overlap removed by sequence, clusters resampled together | The author chose (b): every hold-out complex matching one of the 144 benchmark entries on both sides at 90% identity or more is removed as part of filter 2 and listed, with no metric computed on it; 47 go, leaving 278 antibody-antigen, 54 TCR-pMHC and 60 primary. 90% falls in an empty stretch of the primary distribution (74% to 93%); it was chosen after that distribution was known, from sequence alone. The 144 rather than the 81 keeps the rule consistent with the exclusion by code, at a cost of three complexes. Near-copies left inside the hold-out are grouped by the same rule and resampled as whole clusters in every bootstrap and cross-validation split. No affinity or prediction had been looked at. |
