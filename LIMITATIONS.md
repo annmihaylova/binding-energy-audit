@@ -20,8 +20,9 @@ Nothing marked *unverified* belongs in the README, an application, or a letter.
 **measured.** Pearson R responds to the spread of the target, not only to the accuracy of
 the predictions. In PRODIGY's training set, antibody complexes span a much narrower range
 of measured affinity than the rest: SD 1.07 against 2.87, a ratio of 2.68 with a bootstrap
-95% CI of [1.99, 4.46]. The candidate pool for the hold-out is about 63% antibody against
-15% in the training set.
+95% CI of [1.99, 4.46]. In the candidate pool for the hold-out, 63% of complexes come from
+SAbDab alone, against 15% antibody in the training set; SKEMPI adds antibody complexes of
+its own, so the true share is higher.
 
 A single pooled correlation on a hold-out of that composition would therefore mix a model
 effect with a composition effect. `DECISION 11` splits the hold-out by complex type to
@@ -64,8 +65,9 @@ localizes the artefact.
 
 ### The hold-out is selected by metadata completeness
 
-**measured.** Measurement method is recorded for only 804 of the 3032 unique complexes in
-PPB-Affinity. Requiring a recorded method is therefore not a neutral filter: complexes
+**measured.** Of the 3027 PDB codes in PPB-Affinity that carry a wild-type row, only 804
+have a measurement method recorded on one; PDBbind and Affinity Benchmark rows carry none
+at all. Requiring a recorded method is therefore not a neutral filter: complexes
 whose method was curated may differ systematically from those whose was not, in age,
 source database, or how carefully the original paper was read.
 
@@ -73,8 +75,57 @@ The resulting hold-out is a sample of what has been well annotated, not a sample
 protein-protein complexes. Nothing in this project corrects for that, and no conclusion
 should be phrased as being about protein-protein complexes in general.
 
-Experimental temperature is present on roughly half the candidate rows, which is why
-temperature is not used as a stratum.
+Experimental temperature is reported on 446 of the 1140 candidate rows, 39%. Another 91
+carry SKEMPI's `298(assumed)`, which means the paper gave none, and 603 are empty, all of
+them SAbDab rows. That is why temperature is not used as a stratum.
+
+### Experimental dG is computed at differing temperatures
+
+**measured.** dG = RT ln(KD) uses the temperature of each measurement, and 25 C where none
+is reported, which is the convention of the benchmark the training set comes from: 137 of
+its 141 point-Kd rows reproduce to rounding under it, against 99 under a uniform 25 C. So
+both sets put each complex at its own temperature: mostly 293 to 310 K, with a handful of
+proteins from thermophiles (cohesin-dockerin pairs, LysW with LysZ) measured at 318 to
+338 K.
+
+Converting every KD to a common temperature would need the binding enthalpy, which is not
+available for almost any complex here. The consequence is scatter in the target that no
+contact model can explain, the same in kind as in the training set. Where temperature is
+missing, the true value is unknown; at 37 C instead of 25 C a 1 nM complex would move by
+about 0.5 kcal/mol.
+
+### Modified residues are invisible to the model, including away from the interface
+
+**measured.** PRODIGY scores only the 20 standard amino acids. Modified residues —
+pyroglutamate, phosphoserine and the like — are stored as hetero records and are skipped
+entirely: running it on a structure containing them and on the same structure with them
+deleted gives identical contacts, identical NIS percentages and an identical dG.
+
+`DECISION 13` removes a complex only when such a residue sits within the 5.5 A contact
+cut-off of the other side, since only there can its absence change the contact count. That
+argument does not cover %NIS, which is computed over the whole surface, so an invisible
+residue anywhere shifts the prediction a little. Replacing each such residue by its
+standard parent and re-running PRODIGY moved the predicted dG by 0.012 to 0.016 kcal/mol on
+average and 0.039 at most over 17 of the 18 kept complexes, against the model's RMSE of
+1.88; no contact count changed. The eighteenth, 5E8E, also carries a residue with no
+standard parent and could not be measured.
+
+So 18 complexes are kept carrying a bias of a few hundredths of a kcal/mol each. It is
+small, it is not zero, and it is not corrected anywhere. Reproduce with
+`scripts/measure_modified_residue_bias.py`.
+
+### Complex type rests on two external databases
+
+**measured.** `DECISION 11a` takes complex type from SAbDab2 and STCRDab. Both can be
+incomplete. Three Fab complexes in the hold-out, 3L5Y, 3RVV and 3RVW, are missing from
+SAbDab2 altogether although their own structure records name heavy and light chains, and
+STCRDab's downloadable summary stops at depositions of August 2024. The script flags such
+cases rather than resolving them, and six were flagged. The three Fabs are assigned to
+antibody-antigen by a supplementary rule that needs two other annotations to agree. But an
+antibody or TCR complex
+that neither database lists and that no annotation names as such would pass as primary
+unnoticed. Checking the structures' own molecule names for the 90 primary complexes found
+no further case.
 
 ### Curation errors in an upstream source
 
@@ -112,10 +163,21 @@ because spread is estimated far more stably at that sample size than association
 
 ### Power of the secondary method comparison
 
-**measured.** Within SKEMPI the method groups above the floor are SPR 129, ITC 53, IASP 40,
-SP 24 and FL 19. At n = 19 the confidence interval on a correlation is roughly 0.4 wide in
-each direction. That comparison can detect a large difference between methods and nothing
-finer. It is diagnostic.
+**measured.** Within SKEMPI the method groups at or above the floor are SPR 127, ITC 51,
+IASP 36, SP 24 and FL 15, counted before the structural filters, which will reduce them.
+At n = 15 the 95% confidence interval on a correlation runs about +/- 0.5 around zero.
+That comparison can detect a large difference between methods and nothing finer. It is
+diagnostic, and fluorescence, the group it most wants to reach, may not survive the
+structural filters at all.
+
+### Stopped-flow cannot be matched
+
+**measured.** 8 of the 81 training complexes were measured by stopped-flow. SKEMPI codes
+stopped-flow as SFFL or SFSP, after Geng et al. 2016, but neither code occurs anywhere in
+PPB-Affinity, so no hold-out complex can be identified as stopped-flow. The primary set is
+therefore SPR, ITC and spectroscopy only: its measurement composition matches the training
+set's in kind but not in proportion. Where SKEMPI's stopped-flow rows went has not been
+traced.
 
 ---
 
@@ -153,10 +215,11 @@ This project does not inherit that silently: `DECISION 1` turns it into a questi
 
 ### The reproduction tolerances were generous, not well calibrated
 
-**measured.** Of the seven criteria fixed before the reproduction run, criteria 1 and 3
-passed with a wide margin: 100% exact contact agreement against a 90% threshold, and a
-worst NIS disagreement of 0.24 percentage points against a 1.0 allowance. Only criterion 5
-landed near its threshold.
+**measured.** All seven criteria fixed before the reproduction run passed with a wide
+margin: 100% exact contact agreement against a 90% threshold, a worst NIS disagreement of
+0.24 percentage points against a 1.0 allowance, a worst dG disagreement of 0.10 kcal/mol
+against 0.5, and R = 0.738 against 0.737 +/- 0.01. None came near its threshold. (An
+earlier version of this entry said criterion 5 did; at 0.10 against 0.5 it did not.)
 
 The criteria did their job, which was to be fixed in advance rather than fitted
 afterwards, but no claim is made that the tolerance levels were well predicted.
@@ -173,3 +236,8 @@ only the totals are treated as verified.
 
 One PDB code, 1NVU, appears twice with two different chain pairings. It is treated as a
 single code for exclusion purposes, which is the conservative reading.
+
+In 4 of the 141 point-Kd rows the transcribed Kd and dG disagree by more than rounding
+(1GXD, 1JMO, 1NW9, 2OOR; 1NW9 by 1.9 kcal/mol). Whether that is a transcription error here
+or an inconsistency in the original table has not been checked. It does not affect this
+project, which uses the table only for its PDB codes.

@@ -3,10 +3,11 @@
 **Project:** binding-energy-audit — auditing PRODIGY outside its training set.
 **Author:** Anna Mikhailova.
 **Drafted:** 2026-11-26.
-**Status:** DRAFT. Seven decisions are settled — `DECISION 1`, `DECISION 1a`,
-`DECISION 2`, `DECISION 3`, `DECISION 11`, `DECISION 12`, `DECISION 12a` — and seven
-remain open, `DECISION 4` through `DECISION 10`. Nothing further is needed to assemble the
-hold-out; everything still open governs Parts B and C.
+**Status:** DRAFT. Nine decisions are settled — `DECISION 1`, `DECISION 1a`,
+`DECISION 2`, `DECISION 3`, `DECISION 11`, `DECISION 11a`, `DECISION 12`, `DECISION 12a`,
+`DECISION 13` — and seven remain open, `DECISION 4` through `DECISION 10`. The hold-out is
+assembled and split by complex type (`DECISION 11a`): 290 antibody-antigen, 54 TCR-pMHC,
+87 primary. Everything still open governs Parts B and C.
 
 ## How this document works
 
@@ -95,9 +96,16 @@ reference point that is known in advance — which is unusual and worth exploiti
 | Pearson R, leave-one-out | 0.654 (RMSE 2.12) |
 | Pearson R, 4-fold repeated 10x | 0.636 (range over repeats 0.584–0.683) |
 | Optimism, in-sample minus honest resampling | 0.08 (LOO) to 0.10 (4-fold) |
-| Spearman(i_rmsd, abs error), 79-complex subset | 0.034, 95% CI [-0.187, +0.253] |
+| Spearman(i_rmsd, abs error), 79-complex subset | 0.034, 95% CI [-0.187, +0.253] (predictions from eLife supplementary file 4; with the Model 6 predictions of the 81-complex table, 0.011, CI [-0.206, +0.225]) |
 | Non-cognate complexes predicted stronger than measured | 8 of 8 |
 | Mean signed error, non-cognate minus rest | +1.97 kcal/mol, 95% CI [+0.93, +3.17] |
+
+Every row is reproduced by a script in `scripts/`: `reproduce_training_set.py` for the
+first, `resample_training_fit.py` for the resampling and non-cognate rows,
+`irmsd_error_correlation.py` for the i_rmsd row. The i_rmsd subset of 79 is the one in
+supplementary file 4 (1DE4 and 1M10 are absent from it); that file carries its own
+predictions, which differ from the 81-complex table's by up to 1.08 kcal/mol (1VFB), so
+both versions are given. Both are indistinguishable from zero.
 
 Two consequences the design must respect:
 
@@ -140,10 +148,26 @@ README as a table.
 2. Remove every complex overlapping the 144-complex exclusion set.
 3. Run PRODIGY-CRYSTAL and record its class and P(BIO) — **not** as a filter; see
    `DECISION 12` below.
-4. Remove complexes containing non-standard residues, since PRODIGY handles only the 20
-   standard amino acids. Count and report how many were dropped.
+4. Remove complexes where a modified residue sits **at the interface**; see
+   `DECISION 13` below. Count and report how many were dropped.
 5. Resolution threshold — see `DECISION 3` below.
 6. Measurement-method filter — see `DECISION 1` below.
+
+**Order of application.** Every filter tests a property of the complex alone, so the set
+that survives does not depend on the order. The order only decides which filter a
+complex is counted under when it fails several. `scripts/build_holdout.py` applies the
+filters that need only metadata first (6, 2, 5), then those that need the structure
+(1, then 4), and logs each removal under the first filter it fails in that sequence.
+
+**Experimental dG.** dG = RT ln(KD), with T the temperature at which KD was measured, and
+25 C (298.15 K) where the source does not state one. This is the convention of the
+Kastritis 2011 benchmark from which the training set's dG values come, so the two sets
+are on the same footing. PPB-Affinity writes temperature in three ways: a value in
+kelvin; `298(assumed)`, carried over from SKEMPI where the paper gave none; and empty.
+The last two both count as not reported. Temperature is not converted to a common value,
+because that needs the binding enthalpy, which is not available. Where a code has several
+rows, each row's dG is computed at its own temperature before the mean is taken
+(`DECISION 12a`).
 
 > **DECISION 12 — how PRODIGY-CRYSTAL is used.** **Settled 2026-11-28, revising filter 3
 > above, which until this date removed the interfaces it called crystallographic.**
@@ -178,6 +202,57 @@ reported as exploratory.
 come from 60 sampled complexes, not the full pool, and the proportion will shift when the
 hold-out is built; the decision does not depend on the exact figure, since it rests on the
 filter's premise rather than on its hit rate.
+
+> **DECISION 13 — which complexes a modified residue disqualifies.** **Settled
+> 2026-11-28, narrowing filter 4, which until this date removed any complex containing
+> one.**
+
+**Chosen: a complex is removed only when a modified residue lies within 5.5 A of the
+other side.** Modified residues elsewhere are counted and recorded, and the complex is
+kept.
+
+**What is at stake.** PRODIGY scores contacts between the 20 standard amino acids.
+Modified residues — pyroglutamate, phosphoserine, pyridoxal-linked lysine and the like —
+are stored as hetero records and are invisible to it. Measured directly: running PRODIGY
+on a structure with these residues and on the same structure with them deleted gives
+identical contacts, identical NIS percentages and an identical dG. The complex is scored
+exactly as though they were not there.
+
+**Why 5.5 A, and why it is not arbitrary.** That is PRODIGY's own contact cut-off. A
+residue closer than it to the other side would have been counted as a contact had it been
+standard; a residue further away would not have been. So the threshold separates the cases
+where invisibility changes the contact count from the cases where it cannot.
+
+**The part that argument does not cover, measured rather than assumed.** Model 6 also uses
+%NIS, computed over the whole surface rather than the interface, so an invisible residue
+anywhere shifts those percentages slightly. `scripts/measure_modified_residue_bias.py`
+measures this on exactly the complexes the rule keeps: each modified residue is replaced by
+its standard parent amino acid and PRODIGY is run again. Pyroglutamate, the residue in 17
+of the 18, is replaced both ways, as glutamine and as glutamate, because depositors name
+either parent and most recent files name none. Over the 17 complexes that could be fully
+converted, the predicted dG moved by **0.012 to 0.016 kcal/mol on average and 0.039 at
+most**, against the model's own RMSE of 1.88, and no contact count changed in any of them.
+(The eighteenth, 5E8E, also carries 0G6, which has no standard parent.) This residual is
+accepted and recorded in `LIMITATIONS.md`; it is not zero and is not claimed to be.
+
+An earlier version of this paragraph gave 0.05 on average and 0.10 at most. That came from a
+proxy, deleting one standard surface residue from six complexes, run once and not kept as a
+script. The direct measurement replaces it.
+
+**What it costs.** Of the 436 complexes that pass filter 1, 23 carry a genuinely modified
+amino acid and **5** have one at the interface. The narrower rule therefore keeps 18
+complexes that the original wording would have discarded, for a bias of a few hundredths of
+a kcal/mol each. Three more complexes, 2FX9, 3EYS and 3UIG, also have a modified residue at
+the interface, but each has a peptide partner shorter than 30 residues and is removed by
+filter 1 first.
+
+**A detection error found and corrected.** An earlier count reported 57 complexes. That
+test accepted any hetero group having an atom named CA, which matched calcium ions, whose
+single atom carries that name. The test now requires a backbone, N and CA and C together.
+Recounted on the 436 complexes above: the old test flags 58 complexes and 83 hetero groups,
+53 of them calcium; the backbone test flags 23 complexes and 29 residues. (The first count,
+57 and 52 of 82, was made before the TCR-pMHC chains were corrected, which changed which
+copy of some complexes is read.)
 
 > **DECISION 12a — the unit of analysis.** **Settled 2026-11-28.**
 
@@ -216,14 +291,26 @@ spread is recorded as a column alongside it.
 **Exclusion rule, fixed in advance.** A code whose rows span more than **10x in KD** is
 excluded rather than averaged. At 25 C that is 1.36 kcal/mol, about three quarters of the
 published model's RMSE, and at that point the complex does not have one measured affinity.
-No code in the current pool meets this, and the rule is written now so that it is not
-invented when one does.
 
-**A caveat, not verified.** For TCR-pMHC entries such as 1AO7, the several ATLAS rows may
-correspond to different peptides without that showing in the chain annotation. If so it
-strengthens the decision rather than weakening it: one structure means one set of
-interface features, so those rows could not be distinguished by any model here in any
-case. This has not been checked against ATLAS itself.
+The rule fires once. Over all 485 candidate codes, 466 carry a single consistent KD across
+their rows, 12 differ by under 2x, 6 by 2x to 10x, and one — **3IDX** — by **72x**: SKEMPI
+records 2.91e-07 and SAbDab 4.04e-09 for the same chains, a disagreement of 2.5 kcal/mol
+between two curations of one complex. It is excluded.
+
+Note that the counts in the paragraph above cover the 156 codes carrying more than one
+chain *pairing*, while these cover all 485 codes, including those whose several rows share
+one pairing. 3IDX is of the second kind, which is why it does not appear there.
+
+**A caveat, since checked.** For TCR-pMHC entries such as 1AO7, the several ATLAS rows
+might have been measurements on different peptides without that showing in the chain
+annotation. They are not. ATLAS names each row's peptide by its sequence, and across the
+47 ATLAS codes with wild-type rows every row of a code names the same peptide (1MI5 differs
+only by a trailing space). That peptide is the one in the structure: identical for class I,
+and contained in the deposited chain for class II, whose peptides carry flanking residues;
+4P23 and 4P5T carry it fused to the MHC. 1AO7's seven reliable ATLAS rows are the native
+Tax peptide from seven different papers, so they are repeated measurements of one complex.
+Altered peptides do appear in ATLAS, but in rows with a recorded mutation, which the
+wild-type filter removes.
 
 > **DECISION 1 — measurement-method filter for the hold-out.** **Settled 2026-11-27.**
 
@@ -260,10 +347,11 @@ project tests rather than assumes.
 not across the whole hold-out.
 
 Reason: in the candidate pool, measurement method is almost completely confounded with
-source dataset, and source dataset stands in for complex type. Counting unique complexes
-that are wild type, carry a recorded method, and are not among the PRODIGY 81:
+source dataset, and source dataset partly stands in for complex type. Counting unique
+complexes that are wild type, carry a recorded method, and are not in the 144-entry
+benchmark:
 
-| Method | ATLAS (TCR-pMHC) | SAbDab (antibody) | SKEMPI v2.0 |
+| Method | ATLAS | SAbDab | SKEMPI v2.0 |
 |---|---|---|---|
 | SPR | 43 | 329 | 127 |
 | ITC | 0 | 40 | 51 |
@@ -275,10 +363,26 @@ that are wild type, carry a recorded method, and are not among the PRODIGY 81:
 | ELISA | 0 | 8 | 2 |
 | RA | 0 | 0 | 8 |
 
-Every method the authors excluded occurs only in SKEMPI, while the antibody complexes are
-measured almost exclusively by SPR and ITC. A reliable-versus-unreliable comparison across
-the whole pool would therefore be a comparison of complex types wearing a measurement
-label. Restricting it to SKEMPI leaves groups in which complex type is far less entangled.
+Every method the authors excluded occurs only in SKEMPI, with one exception, 8 SAbDab
+complexes measured by ELISA, while SAbDab's antibody complexes are measured almost
+entirely by SPR and ITC. A reliable-versus-unreliable comparison across the whole pool
+would therefore be a comparison of complex types wearing a measurement label. Restricting
+it to SKEMPI leaves groups in which complex type is far less entangled.
+
+Source is not complex type, and the table should not be read as if it were: SKEMPI
+carries antibody-antigen and TCR-pMHC complexes of its own, and ATLAS entries reappear in
+SKEMPI. `DECISION 11` assigns complex type from the structures, not from source.
+
+**What the method codes mean.** PPB-Affinity does not define its method abbreviations; for
+SKEMPI rows they are SKEMPI's own, which extend the scheme of Geng et al. 2016
+(Protein Eng Des Sel, doi:10.1093/protein/gzw020), Table I: SP is spectroscopy, FL
+fluorescence, IASP an inhibition assay read by spectroscopy, RA radioactivity. That table
+codes stopped-flow separately, as SFFL (stopped-flow fluorescence) and SFSP (stopped-flow
+spectroscopy). **Neither code occurs anywhere in PPB-Affinity.** So stopped-flow, which
+the authors kept and which accounts for 8 of the 81 training complexes, cannot be
+identified in the hold-out pool, and the primary set is drawn from SPR, ITC and
+spectroscopy only. Where SKEMPI's stopped-flow rows went in PPB-Affinity has not been
+traced; doing so needs SKEMPI's own table.
 
 **Which groups can actually be analysed, and the risk that the interesting one cannot.**
 Against the 15-complex floor, the SKEMPI groups stand at SPR 127, ITC 51, IASP 36, SP 24
@@ -291,9 +395,9 @@ it may well fall below the floor once the hold-out is actually built. If it does
 comparison is not run on it and the README says so with the count, rather than the floor
 being relaxed to let it through.
 
-**Power, stated in advance.** At n = 15 the confidence interval on a correlation is
-roughly +/- 0.45 wide. This comparison can detect a large difference between methods and
-nothing finer. It is diagnostic, and the README reports it as such, with the detectable
+**Power, stated in advance.** At n = 15 the 95% confidence interval on a correlation
+(Fisher z) runs +/- 0.51 around a true value of zero, and about +/- 0.41 around 0.5. This
+comparison can detect a large difference between methods and nothing finer. It is diagnostic, and the README reports it as such, with the detectable
 difference named.
 
 > **DECISION 1a — how BLI is treated.** **Settled 2026-11-28.**
@@ -312,10 +416,12 @@ measured. BLI is not in the training set. Admitting it would mean the primary se
 longer "the same filter the authors applied", and that sentence is worth more than the
 complexes it costs.
 
-It costs very little. Of 34 BLI complexes with a known resolution, 27 are antibody-antigen
-and therefore fall to the secondary set under `DECISION 11` regardless. At the hold-out
-resolution threshold fixed in `DECISION 3`, BLI would contribute **3 complexes** to the
-primary set.
+It costs very little. All 34 BLI complexes have a known resolution; 27 come from SAbDab
+and one more, 4U6H from SKEMPI, is also a Fab complex, so 28 are antibody-antigen and would
+fall to the secondary set under `DECISION 11` regardless. At the hold-out resolution
+threshold fixed in `DECISION 3`, BLI would contribute **3 complexes** to the primary set:
+5CXB and 5CYK (YTM1 with ERB1) and 5F4E (Izumo with Juno), none of them antibody or TCR
+complexes.
 
 BLI also cannot be analysed as a group of its own: within SKEMPI, where the secondary
 method comparison is cut, it has 8 complexes, below the 15-complex floor. So these
@@ -424,9 +530,10 @@ R = X [CI], against Y under honest resampling on its own training set."
 ### 3.5 Hold-out composition
 
 The candidate pool is dominated by antibody-antigen complexes: 369 of the 584 that pass
-the method filter come from SAbDab. (One of the 584 carries no recorded resolution and is
-left out of that split.) The training set is 15% antibody (classes A and AB,
-12 of 81). Pooling a hold-out of that composition into one number would not be comparable
+the method filter come from SAbDab, 63%. (One of the 584 carries no recorded resolution and
+is left out of that split.) That is a lower bound on the antibody share, since SKEMPI
+contributes antibody complexes of its own. The training set is 15% antibody (classes A
+and AB, 12 of 81). Pooling a hold-out of that composition into one number would not be comparable
 to the published figure, for a reason that is about the metric rather than the model.
 
 **The measured affinities of antibody complexes span a much narrower range.** Within the
@@ -453,11 +560,21 @@ every look at it.
 > **DECISION 11 — hold-out composition.** **Settled 2026-11-27.**
 
 The hold-out is split by complex type **before any metric is computed**, and the split is
-determined from source and annotation, not from results.
+determined from curated structural annotation (`DECISION 11a`), not from results.
 
-- **Primary:** non-antibody complexes, whose composition is comparable to the training set.
+- **Primary:** complexes of kinds the training set contains, whose composition is
+  comparable to it.
 - **Secondary:** antibody-antigen complexes, reported separately with their own interval.
-- The two are never pooled into a single headline correlation.
+- **Third group, added 2026-11-28:** TCR-pMHC complexes, reported separately as well.
+- The groups are never pooled into a single headline correlation.
+
+**Why TCR-pMHC is its own group.** The training set contains none at all. Its functional
+classes are A, AB, EI, ER, ES, NC, OG, OR and OX; there is no T-cell receptor category
+among them. Folding these complexes into the primary set would mix two different things
+in one number — a model that fails to generalize, and a model shown a kind of complex it
+has never seen. That is the same confound this decision already separates out
+for antibodies, and it is handled the same way: by splitting, not by discarding. Every
+complex stays in the hold-out.
 
 This keeps all the data, unlike subsampling to match the training composition, and yields
 two interpretable numbers instead of one that mixes a model effect with a composition
@@ -469,6 +586,132 @@ draws on the same antibody-heavy sources. If their hold-out is antibody-dominate
 that drop measures composition rather than generalization. Neither their numbers nor their
 composition have been checked against the original paper. This is a question to settle,
 not a finding to cite.
+
+> **DECISION 11a — how complex type is assigned.** **Settled 2026-11-28**, opened the same day.
+
+**Why it had to be decided.** The first implementation assigned type by the source dataset of
+whichever row of a code sorted first: SAbDab meant antibody, ATLAS meant TCR-pMHC,
+anything else primary. That is wrong in two ways, found on the assembled hold-out before
+any metric was computed:
+
+- SKEMPI carries antibody-antigen and TCR-pMHC complexes of its own (HyHEL-5, -10 and -63
+  with lysozyme, D1.3, Herceptin, cetuximab; A6, 1G4, DMF5 and other TCRs), and many ATLAS
+  codes also have a SKEMPI row, which may sort first. Of 147 complexes the rule called
+  primary, roughly 30 are antibody complexes and roughly 30 TCR-pMHC, judged by hand from
+  the names in the structures' own records; the exact counts are what this decision will
+  produce.
+- PPB-Affinity's `Subgroup` column cannot replace it. It is not defined in the paper, is
+  never set for a SKEMPI antibody complex, and is set to TCR-pMHC for SAbDab antibodies
+  that bind MHC (1W72, 3GJF, 3HAE, 6DDM).
+
+Name matching on the structures' COMPND records is not reliable enough either: names such
+as "D5", "NB474" or "XA4813" give no sign that a chain is an antibody, and "immunoglobulin-
+like" and "immunoglobulin G-binding" match receptors that are not.
+
+**Options.**
+
+- (a) Use the curated databases: a complex is antibody-antigen if one side contains a chain
+  SAbDab lists as an antibody heavy or light chain for that PDB code, and TCR-pMHC if one
+  side contains a chain STCRDab lists as a TCR chain and the other an MHC. Needs the two
+  databases' summary files.
+- (b) Combine every annotation available here (source, `Subgroup`, names in the pool and
+  in COMPND) and resolve disagreements by hand, each with a written reason in a committed
+  table.
+
+**Cases either option must settle**, since they are neither of the two classes and not
+obviously like the training set: 1SBB (a TCR beta chain with a superantigen, no MHC),
+4N8V (an NK-cell receptor, KIR2DS2, with HLA), and engineered non-antibody binders (an
+affibody in 3MZW, a DARPin in 4HRN).
+
+**Chosen: (a), the curated databases**, as SAbDab2 and STCRDab, implemented in
+`scripts/classify_complex_type.py`:
+
+- **Antibody-antigen** if either side contains a chain that SAbDab2 lists as an antibody
+  heavy or light chain for that PDB entry. This includes single-domain antibodies (VHH,
+  VNAR) and antibody-antibody complexes such as the anti-idiotype pair in 1DVF.
+- **TCR-pMHC** if one side contains a chain STCRDab lists as a TCR chain and the other a
+  chain it lists as MHC class I or II. MHC-like presenters (CD1, MR1) are not included.
+- **Primary** otherwise.
+
+Both databases use the depositors' chain identifiers, the ones in the structure files used
+here. Where one physical chain carries two antibody domains, as in an scFv, SAbDab2 names
+them by chain plus digit (N1, N2), and those are mapped back to the chain.
+
+**Why (a).** It is the only option whose answer does not depend on judgement exercised on
+this hold-out. Both databases assign chain types from sequence and structure, for every
+entry in the PDB, independently of any affinity value.
+
+**What it gives**, on the 431 complexes: 290 antibody-antigen, 54 TCR-pMHC, 87 primary,
+counting the supplementary rule below. Against the source-of-first-row rule it replaces,
+30 complexes move from primary to antibody and 30 from primary to TCR-pMHC. Without the
+supplementary rule, 3 would have moved from antibody to primary.
+
+**An independent check came out of it.** STCRDab records which TCR, MHC and peptide chains
+belong together in each structure. For all 48 TCR-pMHC complexes whose chains
+`scripts/resolve_tcr_chains.py` assigned, STCRDab's pairing agrees with it; for the other
+six, whose chains come from SKEMPI, it agrees with SKEMPI's.
+
+**Snapshots.** SAbDab2 is updated weekly; the copy used was downloaded on 2026-11-28 and is
+pinned by checksum in `scripts/download_data.py`. STCRDab's summary file is older than its
+site suggests: the server dates it 2024-09-09 and its newest entry was deposited on
+2024-08-21. No TCR-pMHC complex in this hold-out is affected, since all 54 are in it, but a
+later structure would be missed.
+
+**Flagged by the script, to be settled by the author.** The rule is applied mechanically,
+and the script flags cases where other annotations disagree with it. Six were flagged, all
+assigned to primary by the rule as first written:
+
+- **3L5Y, 3RVV, 3RVW** — Fab complexes by their own structure records (M1295 and 4C1 heavy
+  and light chains), and listed under SAbDab in PPB-Affinity, but absent from SAbDab2
+  altogether: its API returns no entry for any of the three.
+- **1SBB** — a TCR beta chain bound to a superantigen, staphylococcal enterotoxin B, with
+  no MHC. A TCR chain, but not TCR-pMHC.
+- **4N8V** — an NK-cell receptor, KIR2DS2, bound to HLA-A*11:01. MHC, but no TCR.
+- **3MZW** — an affibody, an engineered domain derived from protein A, bound to HER2.
+  Flagged only because its chain is named "immunoglobulin G-binding protein A"; it is not
+  an antibody.
+
+**Decision on the flagged cases.** Taken one at a time, by the author.
+
+- **3L5Y, 3RVV, 3RVW: antibody-antigen**, settled 2026-11-28, by a supplementary rule
+  rather than an exception for three codes. *An entry absent from SAbDab2 altogether is
+  antibody-antigen if the structure's own records name a heavy and a light chain on one
+  side, and PPB-Affinity marks the complex antibody-antigen, by its `Subgroup` or by a row
+  taken from SAbDab.* Reason: `DECISION 11a` rests on external annotation, and here three
+  independent annotations agree while one database is incomplete; leaving the three in
+  primary would put antibody complexes into the group that is compared with the training
+  set, which is what `DECISION 11` exists to prevent. The rule applies to exactly these
+  three. Neither measured affinity nor predictions were looked at in deciding it.
+- **1SBB: primary**, settled 2026-11-28. A TCR beta chain bound to the superantigen
+  staphylococcal enterotoxin B, with no MHC; the superantigen binds the TCR from the side,
+  bypassing peptide and MHC, so it is not a TCR-pMHC interface. The reason the TCR-pMHC
+  group exists — that the training set contains nothing of the kind — does not hold here:
+  the training set contains 2AQ3, a TCR V beta domain bound to the related superantigen
+  SEC3 (checked against the RCSB entry). Recorded in the script as reviewed. Neither measured
+  affinity nor prediction was looked at. **Left for `DECISION 8`:** 2AQ3 carries the
+  non-cognate label (NC) in the training set, its TCR being an engineered variant, so
+  whether 1SBB counts as non-cognate for the directional prediction in section 6.1 is to be
+  settled there, by whatever rule `DECISION 8` adopts for labelling the hold-out.
+- **4N8V: primary**, settled 2026-11-28. The NK-cell receptor KIR2DS2 bound to
+  HLA-A*11:01 with a vaccinia peptide; no TCR. Same test as for 1SBB: the training set
+  does contain MHC class I bound by a non-TCR immune receptor, 1AKJ (HLA-A2 with the
+  coreceptor CD8, class OX). **Caveat, recorded so that it stays visible:** the two bind
+  different parts of the MHC. CD8 binds the alpha3 domain, below the groove, and does not
+  touch the peptide; KIR binds the alpha1/alpha2 platform and contacts the peptide's C
+  terminus, closer in geometry to a TCR. Placing 4N8V in the TCR-pMHC group instead would
+  have meant redefining that group, now defined by STCRDab alone, for one complex. Neither
+  measured affinity nor prediction was looked at.
+- **3MZW: primary**, settled 2026-11-28. The affibody ZHER2:342, a 58-residue three-helix
+  domain engineered from the Z domain of staphylococcal protein A and affinity-matured
+  against HER2. It is not an antibody: it has no immunoglobulin fold and SAbDab2 does not
+  list it; it was flagged only because its chain is named "immunoglobulin G-binding
+  protein A". The training set contains the same fold with its natural partner (1FC2,
+  fragment B of protein A with Fc) and contains non-natural pairs (the eight of class NC).
+  Neither measured affinity nor prediction was looked at. **Left for `DECISION 8`**, like
+  1SBB: whether an engineered binder counts as non-cognate.
+
+With this the six flagged cases are settled, and the split stands at **290 antibody-antigen,
+54 TCR-pMHC, 87 primary**.
 
 ---
 
@@ -615,8 +858,12 @@ exactly as mobile as the rest of the chain, which can be explained in one senten
 
 | Applies to | Threshold | Complexes available |
 |---|---|---|
-| Hold-out assembly, used by Parts A and B | **3.0 A** | 485 total, 180 non-antibody |
-| Part C subset, where B-factors are used | **2.5 A** | 305 total, 122 non-antibody |
+| Hold-out assembly, used by Parts A and B | **3.0 A** | 485 total, 180 not from SAbDab |
+| Part C subset, where B-factors are used | **2.5 A** | 305 total, 122 not from SAbDab |
+
+These are counts before the structural filters. "Not from SAbDab" overstates the
+non-antibody count, since some SKEMPI complexes are antibody-antigen or TCR-pMHC; the
+counts by actual complex type are the ones `DECISION 11` produces.
 
 **Reason for two rather than one.** The threshold serves two purposes with different
 stringency requirements. Contact counting at a 5.5 A cut-off needs usable atomic
@@ -630,8 +877,9 @@ are at or below 2.5 A. Filtering the hold-out at 2.5 A would make the test set *
 than the set the model was fit on, which reintroduces a train-test mismatch in the opposite
 direction from the usual one. 3.0 A keeps the hold-out inside the training set's own range.
 
-Sample size is not what drove either number. Even at 2.0 A the primary set would hold 57
-complexes, well above any floor used here. Both thresholds were chosen on data quality.
+Sample size is not what drove either number. Even at 2.0 A, 57 complexes not from SAbDab
+would remain before the structural filters, above any floor used here, though some of
+those are antibody or TCR complexes. Both thresholds were chosen on data quality.
 
 **What comparing the two thresholds may and may not be used for.** Part C's primary result
 is computed at 2.5 A. The same analysis at 3.0 A is a **pre-specified sensitivity check**:
@@ -704,6 +952,15 @@ measured more often than chance, in the same direction.
 > two-sided, and the minimum number of non-cognate complexes in the hold-out below which
 > the test is not run at all.
 >
+> Also needs, added 2026-11-28: how hold-out complexes are labelled non-cognate at all,
+> since PPB-Affinity carries no functional class. One case is already known to depend on
+> it: 1SBB, a TCR beta chain with a superantigen, whose training-set analogue 2AQ3 is
+> labelled NC (see `DECISION 11a`). So do the engineered binders in the primary group:
+> the affibody in 3MZW, the designed ankyrin repeat protein H10-2-G in 4HRN, and R11.1.6,
+> a 61-residue engineered binder on a scaffold from *Saccharolobus solfataricus* (per its
+> RCSB entry), with K-Ras in 5UFE and K-Ras G12D in 5UFQ. The training set's NC class
+> includes engineered and mutant partners, such as 2AQ3, so the question is a real one.
+>
 > **Chosen:** _______________
 >
 > **Minimum n:** _______________
@@ -719,7 +976,7 @@ In-sample, Spearman(i_rmsd, absolute error) = 0.034, CI [-0.187, +0.253].
 ## 7. Stratification
 
 Stratification is diagnostic, not the foundation of the project. At n = 15–25 per group a
-correlation has a confidence interval roughly +/-0.4 wide, and strata at R = 0.25 and
+correlation has a 95% confidence interval roughly +/-0.4 to +/-0.5 wide, and strata at R = 0.25 and
 R = 0.55 are statistically indistinguishable.
 
 **Settled by project rules:** no stratum with fewer than 15 complexes is analysed.
@@ -787,3 +1044,17 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-11-28 | Filter 1 reworded from "dimeric complexes" to "binary complexes, 30 residues per side" | The original wording was ambiguous about multi-chain sides. Reading it as exactly two chains would have excluded complexes of a kind present in the training set, which has sides such as C:AB. No substantive filter changed; the pilot applied the binary reading. |
 | 2026-11-28 | Opened `DECISION 12a` on the unit of analysis | The pilot found 156 of 485 codes carry more than one chain pairing. The preregistration never said whether an entry is a code or a pairing, and it affects a third of the set and every bootstrap interval. |
 | 2026-11-28 | Settled `DECISION 12a`: one entry per PDB code | Examining the duplicated rows showed they are the same complex recorded more than once — asymmetric-unit copies, differing database annotations, repeated measurements — with an identical KD in 141 of the 156 cases. Counting one per pairing would be pseudo-replication. |
+| 2026-11-28 | Corrected a claim in `DECISION 12a` | It said no code met the 10x exclusion rule. One does: 3IDX, where SKEMPI and SAbDab disagree by 72x on the same chains. The original count covered only codes with several chain pairings, missing those whose several rows share one pairing. The rule is unchanged; the claim about it was wrong. |
+| 2026-11-28 | `DECISION 11` gains a third group: TCR-pMHC | The hold-out turned out to contain 24 of them, a class with no representative at all among the training set's functional classes. Keeping them in the primary set would mix failure to generalize with never having seen the kind of complex. Same treatment as antibodies: split out, not discarded. |
+| 2026-11-28 | ATLAS chain annotations replaced by ones read from the structures | ATLAS names TCR-pMHC chains by a canonical scheme rather than by the structure's own identifiers. Ten entries failed outright and six of the fifteen that passed were silently assigned the wrong chains; the scheme also omits beta-2 microglobulin from the pMHC side, which changes NIS and so changes Model 6's prediction. `scripts/resolve_tcr_chains.py` reads the roles from each file's COMPND records and resolves all 79. No complex was discarded over this. |
+| 2026-11-28 | TCR-pMHC chain resolution corrected | The first resolver took the first-listed copy of each molecule. In 7 of 79 structures with several copies of the complex that mixed copies: in 3TF7 and 4H1L the chosen receptor did not touch the chosen pMHC at all, and in 4GG6, 4OZG and 4Z7U-W the peptide came from another copy. The resolver now assembles each side as a whole unit and pairs the first receptor with the pMHC it touches; every chain of all 79 is checked to be in contact. Four hold-out predictions moved, three of them by 3.5 to 4.7 kcal/mol. No decision changed; this was a bug. |
+| 2026-11-28 | Experimental dG computed at the measurement temperature (section 3.2) | The build had used 25 C for every row. The benchmark the training set comes from uses each measurement's own temperature, and 25 C only where none is stated (137 of its 141 point-Kd rows reproduce under that rule, 99 under a uniform 25 C). Using a different convention on the hold-out would have put the two sets on different scales. SKEMPI's `298(assumed)` is read as not reported. Recorded before any metric was computed. |
+| 2026-11-28 | Filter order written down; structural checks reordered to match it | The build had checked modified residues before the 30-residue rule, the reverse of section 3.2. The surviving set is the same either way; only which filter a complex is logged under changes. 2FX9, 3EYS and 3UIG are now logged under filter 1. |
+| 2026-11-28 | DECISION 13's residual re-measured | The 0.05 / 0.10 kcal/mol figures came from a one-off proxy (deleting a standard surface residue in six complexes) that was not kept as a script. `scripts/measure_modified_residue_bias.py` now measures the bias directly on the 18 kept complexes: 0.012 to 0.016 on average, 0.039 at most. The rule is unchanged. |
+| 2026-11-28 | Opened `DECISION 11a`, how complex type is assigned | Assigning type by the source of a code's first row put roughly 30 antibody and 30 TCR-pMHC complexes from SKEMPI into the primary group. Found on the assembled hold-out before any metric was computed. |
+| 2026-11-28 | Settled `DECISION 11a`: complex type from SAbDab2 and STCRDab | Chosen by the author as the only option not resting on judgement exercised on this hold-out. Gives 287 antibody, 54 TCR-pMHC, 90 primary. Six complexes are flagged where other annotations disagree and are left for the author to assign. STCRDab's pairings independently confirm the TCR-pMHC chain assignments. No metric had been computed. |
+| 2026-11-28 | `DECISION 11a`: supplementary rule for entries absent from SAbDab2 | 3L5Y, 3RVV and 3RVW are Fab complexes by their own structure records and by PPB-Affinity, but SAbDab2 has no entry for them. The author chose a written rule over a three-code exception; it moves exactly these three to antibody-antigen (now 290 / 54 / 87). Decided without reference to affinities or predictions. |
+| 2026-11-28 | `DECISION 11a`: 1SBB settled as primary; `DECISION 8` gains a labelling question | 1SBB is a TCR beta chain with a superantigen and no MHC. The training set contains the same kind of complex (2AQ3), so the reason for a separate TCR-pMHC group does not apply. Its non-cognate status is deferred to `DECISION 8`, which now also has to say how hold-out complexes are labelled non-cognate. |
+| 2026-11-28 | `DECISION 11a`: 4N8V settled as primary | KIR2DS2 with HLA-A*11:01, no TCR. The training set contains MHC class I with a non-TCR immune receptor (1AKJ, HLA-A2 with CD8), found by checking all 81 training entries against their RCSB titles. The difference in binding site is recorded as a caveat. |
+| 2026-11-28 | `DECISION 11a`: 3MZW settled as primary; flagged cases closed | An affibody, flagged only by the word "immunoglobulin" in its chain name. Not an antibody. The training set contains its fold (1FC2) and non-natural pairs. Its non-cognate status, and that of the other engineered binders (4HRN, 5UFE, 5UFQ), goes to `DECISION 8`. Final split 290 / 54 / 87. |
+| 2026-11-28 | Corrections to counts and wording, no decision changed | DECISION 1 said "not among the PRODIGY 81" where the counts exclude the 144-entry benchmark, and that every excluded method occurs only in SKEMPI (8 SAbDab ELISA complexes do not). DECISION 1a called 27 of 34 BLI complexes antibody; 27 are from SAbDab and a 28th is a Fab. The n = 15 correlation interval is +/- 0.51 around zero, not +/- 0.45. "Non-antibody" counts under DECISION 3 are counts not from SAbDab. Stopped-flow cannot be identified in PPB-Affinity. The DECISION 12a caveat about ATLAS peptides was checked and resolved. The i_rmsd figure now states which predictions it uses and has a script. |
