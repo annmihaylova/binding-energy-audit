@@ -1,0 +1,19 @@
+code,pmid,technique,assignment,quote,source,note
+1A4Y,9050852,inhibition assay (enzymatic activity) for the dissociation rate with stopped-flow fluorescence for the association rate,secondary,"Ki vales represent kd/ka",PMC19990 Table 1 legend; Kinetics and Dissociation Constants sections,composite determination; DECISION 1b rule 6 classifies by the equilibrium-determining measurement
+1Z7X,9050852,inhibition assay (enzymatic activity) for the dissociation rate with stopped-flow fluorescence for the association rate,secondary,"Ki vales represent kd/ka",PMC19990 Table 1 legend; Kinetics and Dissociation Constants sections,same paper and system as 1A4Y; the benchmark records the same system (1DFJ) as Inhibition
+1JTD,24947275,inhibition assay for Ki with stopped-flow tryptophan fluorescence for the association rate,secondary,"The dissociation rate (koff) was calculated from the inhibition constant (Ki)",PMC4243995 Table III legend,composite determination; DECISION 1b rule 6
+3F1S,25713144,fluorescence titration (equilibrium),secondary,"Equilibrium dissociation constants ... measured ... by titrating PZ into solutions of labeled ZPIs",PMC4392287 Experimental procedures,fluorescence is a method the PRODIGY authors excluded
+2B2X,16597831,SPR (Biacore) and KinExA; the paper states the two agree,primary,"Affinities (Kd) from both the surface plasmon resonance measurements (Biacore) and the solution-based assay (KinExA) agree well",PMC2242497 Combination mutants section; Table 2,DECISION 1b rule 7 classifies by SPR
+2NYY,17173035,KinExA (solution equilibrium) at 23 C,neither,"Equilibrium binding studies were conducted at 23 degC using a KinExA 3000 flow fluorimeter",nature.com/articles/nbt1269 Methods,KinExA is on neither list; treated as BLI is under DECISION 1a
+1B2S,7739054,undetermined,undetermined,,,full text behind publisher bot protection; the abstract names double-mutant-cycle analysis but no measurement technique
+1B2U,7739054,undetermined,undetermined,,,as 1B2S
+1B3S,7739054,undetermined,undetermined,,,as 1B2S
+1C1Y,15236966,undetermined,undetermined,,,full text behind publisher bot protection
+1DAN,7756258,undetermined,undetermined,,,full text behind publisher bot protection
+1E50,12807883,undetermined,undetermined,,,full text behind publisher bot protection
+1FR2,9425068,undetermined,undetermined,,,"full text behind publisher bot protection; the benchmark records the same system (1EMV, colicin E9 DNase with Im9) as stopped-flow, from a different paper"
+2GYK,9425068,undetermined,undetermined,,,as 1FR2
+1K8R,11709168,undetermined,undetermined,,,full text behind publisher bot protection
+1SMF,20656696,undetermined,undetermined,,,full text behind publisher bot protection
+1TM1,10065709,undetermined,undetermined,,,full text behind publisher bot protection
+3KUD,20361980,undetermined,undetermined,,,full text behind publisher bot protection

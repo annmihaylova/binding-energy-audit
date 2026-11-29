@@ -433,6 +433,76 @@ checked afterwards to confirm the principle was cheap. Had the count been large,
 decision would have deserved to be reconsidered on its merits rather than taken for
 convenience.
 
+> **DECISION 1b — complexes whose method is recorded as "Other".** **Settled 2026-11-29,
+> before any paper was read.**
+
+18 SKEMPI complexes that pass the metadata filters carry the method "Other": the method
+was not one of SKEMPI's standard categories, and PPB-Affinity does not say which. They can
+be placed in neither the primary set nor the secondary one as they stand, because both are
+defined by method. There is also reason to think many are not exotic at all: three
+complexes the Kastritis benchmark lists as stopped-flow (1EMV, 1HE8, 2WPT) appear in
+PPB-Affinity's SKEMPI rows as "Other", which suggests that this is where SKEMPI's
+stopped-flow codes went.
+
+**Chosen: look up the method in the publication each row cites**, by its affinity PubMed
+ID, under a procedure fixed here before any paper is read:
+
+1. Read the methods, results and figure legends of the cited paper, or its abstract if the
+   full text is not accessible, for how the dissociation constant of the **wild-type**
+   complex was measured. The value itself is not used to decide anything.
+2. Name the method in the categories of Geng et al. 2016, Table I (SPR, ITC, FL, SP, SFFL,
+   SFSP, IASP, IAFL, IARA, IAGE, RA, CSPRIA, ELFA, ELISA, EMSA), or by its own name if it
+   is none of them (for example BLI, KinExA, analytical ultracentrifugation).
+3. Record a short quote and where in the paper it was found.
+4. Assign the complex:
+   - **primary hold-out** if the method is on the training set's list: SPR, ITC,
+     spectroscopy (SP) or stopped-flow (SFFL, SFSP);
+   - **secondary set** if it is one the authors excluded: fluorescence (FL), an inhibition
+     assay (IASP, IAFL, IARA, IAGE), radioactivity (RA), ELISA;
+   - **neither**, and recorded with the reason, if the method is something else, if the
+     paper used several methods for the wild-type affinity without saying which gave the
+     value SKEMPI records, or if the method cannot be determined from what is accessible.
+5. Kinetic measurements count by their technique: a Kd from stopped-flow kon and koff is
+   stopped-flow, a Kd from SPR kinetics is SPR.
+6. **Composite determinations**, added 2026-11-29 after the first papers were read, since
+   the procedure above did not cover them. Where the Kd is the product of two measurements
+   made by different techniques — typically an association rate from one and a dissociation
+   rate or inhibition constant from another — the complex is classified by **the
+   measurement that fixes the equilibrium constant**, that is the dissociation or Ki side.
+
+   Reason: the authors whose filter this reproduces already met this case and decided it.
+   The Kastritis 2011 benchmark records **1DFJ**, ribonuclease inhibitor with RNase A, as
+   "Inhibition"; its Kd was obtained the same way, from a dissociation rate measured by
+   enzymatic activity and an association rate measured by stopped-flow fluorescence. That
+   complex is among the 144 and not among the 81, so their method filter removed it. A
+   second argument points the same way: the accuracy of such a Kd is dominated by the
+   equilibrium-determining measurement, while the stopped-flow contributes only one of the
+   two factors.
+
+   Under this rule 1A4Y, 1Z7X (both ribonuclease inhibitor complexes, the same system as
+   1DFJ) and 1JTD (TEM-1 with BLIP-II, Ki from an inhibition assay) join the **secondary
+   set** as inhibition assays.
+7. **Several techniques for the same wild-type affinity**, added 2026-11-29 for the same
+   reason. Where a paper reports the wild-type Kd by more than one technique **and states
+   that the values agree**, the complex is classified by whichever of them is on the
+   training set's list. Where the paper does not say the values agree, step 4's last clause
+   stands and the complex joins neither set.
+
+   Reason: the primary set exists so that measurement quality matches the training set's.
+   If the authors report that two techniques agree, then the recorded value is one a
+   training-list technique would also have produced, whichever measurement it was taken
+   from, so which one it came from does not affect what the primary set is for. This also
+   keeps the rule clear of the recorded affinity value, which step 1 reserves.
+
+   Under this rule 2B2X (the AQC2 Fab with the integrin alpha-1 I domain, reported by SPR
+   on a Biacore and by KinExA, which the paper says "agree well") joins the **primary set**
+   as SPR. It does not rescue 2NYY, whose only technique is KinExA, on neither list; that
+   complex joins neither set, as BLI does under `DECISION 1a`.
+
+The lookup table is committed as `data/other_method_lookup.csv`, one row per complex,
+with the quote and the source, and the build reads its assignments from there. Complexes
+that join the primary set this way go through every structural filter like any other.
+
 **Exclusion is done by PDB code, never by source label.** All 81 training complexes are
 present in the candidate pool, but only 56 of them are reachable through rows labelled
 "Affinity Benchmark v5.5"; the other 25 arrive via PDBbind and SKEMPI. Filtering on the
@@ -1061,4 +1131,7 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-11-28 | `DECISION 11a`: 4N8V settled as primary | KIR2DS2 with HLA-A*11:01, no TCR. The training set contains MHC class I with a non-TCR immune receptor (1AKJ, HLA-A2 with CD8), found by checking all 81 training entries against their RCSB titles. The difference in binding site is recorded as a caveat. |
 | 2026-11-28 | `DECISION 11a`: 3MZW settled as primary; flagged cases closed | An affibody, flagged only by the word "immunoglobulin" in its chain name. Not an antibody. The training set contains its fold (1FC2) and non-natural pairs. Its non-cognate status, and that of the other engineered binders (4HRN, 5UFE, 5UFQ), goes to `DECISION 8`. Final split 290 / 54 / 87. |
 | 2026-11-29 | Seven scFv complexes recovered; hold-out 431 to 438 | 3UX9, 5AAM, 5DFW, 5JYL, 5KVE, 6EJG and 6EJM had been dropped as "annotated chains absent". All seven are scFvs, with both antibody domains on one physical chain; the original SAbDab annotated the second domain as a chain of its own (B,b, or H,L where only L exists), which no structure file contains. SAbDab2 records the physical chain, and the build now reads the antibody side as that chain when SAbDab2 lists it as an scFv. No filter changed; this was a reading error. All seven are antibody-antigen, giving 297 / 54 / 87. No metric had been computed. |
+| 2026-11-29 | Settled `DECISION 1b`: method of "Other" complexes looked up in the cited papers | 18 SKEMPI complexes carry the method "Other" and fit neither set. Benchmark stopped-flow complexes appear under "Other", so some may belong in the primary set. The author chose a lookup in the cited publications; the procedure and assignment rule were written here before any paper was read. |
+| 2026-11-29 | `DECISION 1b` gains rule 6, for a Kd built from two techniques | The procedure, written before any paper was read, did not cover a Kd formed from an association rate measured one way and a dissociation rate or Ki measured another. The author chose to classify by the measurement that fixes the equilibrium constant, following the benchmark's own treatment of 1DFJ, the same system as 1Z7X, which it records as "Inhibition" and which its filter removed. 1A4Y, 1Z7X and 1JTD go to the secondary set. Decided without reference to any affinity value or prediction. |
+| 2026-11-29 | `DECISION 1b` gains rule 7, for several techniques in one paper | Also uncovered by the first papers read. Where a paper reports the wild-type Kd by several techniques and says the values agree, the author chose to classify by the one on the training set's list, which keeps the rule clear of the recorded value. 2B2X joins the primary set as SPR; 2NYY, measured only by KinExA, still joins neither. |
 | 2026-11-28 | Corrections to counts and wording, no decision changed | DECISION 1 said "not among the PRODIGY 81" where the counts exclude the 144-entry benchmark, and that every excluded method occurs only in SKEMPI (8 SAbDab ELISA complexes do not). DECISION 1a called 27 of 34 BLI complexes antibody; 27 are from SAbDab and a 28th is a Fab. The n = 15 correlation interval is +/- 0.51 around zero, not +/- 0.45. "Non-antibody" counts under DECISION 3 are counts not from SAbDab. Stopped-flow cannot be identified in PPB-Affinity. The DECISION 12a caveat about ATLAS peptides was checked and resolved. The i_rmsd figure now states which predictions it uses and has a script. |
