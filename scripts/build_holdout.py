@@ -8,8 +8,10 @@ It writes a table and a filter log. It computes no metric: assembling the
 hold-out and measuring performance on it are kept apart so the filter counts can
 be read before any result is seen.
 
-Resumable. Per-complex results are appended as they finish, so a re-run skips
-work already done.
+Every run starts from scratch. An earlier version resumed from the previous
+table, which silently kept rows computed by older code or for complexes no
+longer selected. Downloaded structures are cached, so a full run costs only
+the PRODIGY time.
 
 Usage:
     .venv/Scripts/python scripts/build_holdout.py [--limit N]
@@ -37,7 +39,10 @@ POOL = ROOT / "data" / "raw" / "PPB-Affinity.xlsx"
 EXCLUSION = ROOT / "data" / "kastritis2011_exclusion_set.txt"
 TCR_MAPPING = ROOT / "data" / "tcr_chain_mapping.csv"
 SABDAB = ROOT / "data" / "raw" / "sabdab2" / "sabdab_summary_all.csv"
+LOOKUP = ROOT / "data" / "other_method_lookup.csv"
 STRUCTURES = ROOT / "data" / "structures" / "holdout"
+# Copies holding only the two partners of each complex; see selected_chains().
+SELECTED = ROOT / "data" / "structures" / "holdout_selected"
 RESULTS = ROOT / "results"
 TABLE = RESULTS / "holdout.csv"
 LOG = RESULTS / "holdout_filter_log.csv"
@@ -123,6 +128,40 @@ def joined(values) -> str:
     return ";".join(sorted({str(v) for v in values if pd.notna(v)}))
 
 
+def selected_chains(text: str, chains: set[str]) -> str:
+    """The coordinate lines of the chosen chains, first model only.
+
+    PRODIGY computes %NIS over every residue in the file it is given, not only
+    over the chains in --selection: in prodigy-prot 2.5.1, cli.py parses the
+    structure without the selection, and the solvent accessibility is computed
+    on the whole model (modules/prodigy.py). The training archive holds only the
+    two partners of each complex, so a hold-out file that also carries other
+    copies or other molecules would be scored on a different surface. Cutting
+    each file down to the selected chains scores both sets the same way.
+    """
+    kept = []
+    for line in text.splitlines():
+        if line.startswith("ENDMDL"):
+            break
+        if line.startswith(("ATOM", "HETATM")) and line[21] in chains:
+            kept.append(line)
+    return "\n".join(kept + ["END"]) + "\n"
+
+
+def write_selected(path: Path, chains: list[str]) -> Path:
+    SELECTED.mkdir(parents=True, exist_ok=True)
+    out = SELECTED / path.name
+    out.write_text(selected_chains(path.read_text(encoding="latin-1"), set(chains)),
+                   encoding="latin-1")
+    return out
+
+
+def load_lookup_primary() -> set[str]:
+    """Codes whose "Other" method DECISION 1b assigns to the primary set."""
+    with LOOKUP.open(newline="", encoding="utf-8") as fh:
+        return {r["code"] for r in csv.DictReader(fh) if r["assignment"] == "primary"}
+
+
 def tool(name: str) -> Path:
     exe = Path(sys.executable).parent / (f"{name}.exe" if os.name == "nt" else name)
     if not exe.exists():
@@ -140,20 +179,26 @@ def select_candidates(log: list[tuple[str, int, int]]) -> pd.DataFrame:
              .str.extract(r"([0-9][A-Za-z0-9]{3})", expand=False).str.upper())
     method = df["Affinity Method"].astype("string").str.upper()
     resolution = pd.to_numeric(df["Resolution(Å)"], errors="coerce")
+    # DECISION 1b: an "Other" row joins the primary set when the lookup in its
+    # cited paper found a method on the training set's list.
+    from_lookup = ((method == "OTHER") & codes.isin(load_lookup_primary())).fillna(False)
     df = df.assign(code=codes, resolution=resolution)
+    df.loc[from_lookup, "Affinity Method"] = "Other (primary per DECISION 1b)"
 
     def step(label: str, mask: pd.Series, frame: pd.DataFrame) -> pd.DataFrame:
         kept = frame[mask.loc[frame.index]]
         log.append((label, len(frame) - len(kept), frame["code"].nunique() - kept["code"].nunique()))
         return kept
 
-    log.append(("start (rows in PPB-Affinity)", 0, 0))
+    # The first line records what the filters start from, in the same columns.
+    log.append(("start: rows and codes in PPB-Affinity (not removed)",
+                len(df), df["code"].nunique()))
     out = df
     out = step("wild type only", df["Mutations"].isna(), out)
     out = step("affinity method recorded",
                df["Affinity Method"].notna() & (method != "UNKNOWN"), out)
-    out = step("method on the reliable list (DECISION 1, 1a)",
-               method.isin(RELIABLE_METHODS).fillna(False), out)
+    out = step("method on the reliable list (DECISION 1, 1a, 1b)",
+               method.isin(RELIABLE_METHODS).fillna(False) | from_lookup, out)
     out = step("not in the Kastritis benchmark",
                ~codes.isin(exclusion).fillna(False), out)
     out = step(f"resolution <= {RESOLUTION_LIMIT} A (DECISION 3)",
@@ -195,7 +240,9 @@ def collapse(candidates: pd.DataFrame, log: list) -> pd.DataFrame:
             "methods": joined(group["Affinity Method"]),
             "resolution": first["resolution"],
             "structure_method": joined(group["Structure Method"]),
-            "kd_m": float(kd.mean()),
+            # Geometric mean, the KD that matches dg_exp at 25 C. An arithmetic
+            # mean would let one weak row dominate (DECISION 12a).
+            "kd_m": float(math.exp(sum(math.log(k) for k in kd) / len(kd))),
             "kd_spread": round(spread, 3),
             "n_rows": len(group),
             "temperature_k": round(sum(t for t, _ in temps) / len(temps), 2),
@@ -213,7 +260,13 @@ def collapse(candidates: pd.DataFrame, log: list) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def download(code: str) -> Path | None:
+def download(code: str) -> Path:
+    """The structure file, fetched once and cached.
+
+    A failed download stops the build. It is not a filter, and logging it as a
+    dropped complex would shrink the hold-out for a reason that has nothing to
+    do with the complex.
+    """
     STRUCTURES.mkdir(parents=True, exist_ok=True)
     path = STRUCTURES / f"{code}.pdb"
     if path.exists() and path.stat().st_size > 0:
@@ -222,9 +275,10 @@ def download(code: str) -> Path | None:
         request = urllib.request.Request(
             RCSB.format(code=code), headers={"User-Agent": "binding-energy-audit"})
         with urllib.request.urlopen(request, timeout=120) as response:
-            path.write_bytes(response.read())
-    except (urllib.error.URLError, OSError):
-        return None
+            data = response.read()
+    except (urllib.error.URLError, OSError) as exc:
+        sys.exit(f"{code}: download failed ({exc}); re-run when the network is back")
+    path.write_bytes(data)
     return path
 
 
@@ -298,9 +352,16 @@ def inspect(path: Path, ligand: list[str], receptor: list[str]) -> dict:
 
     # DECISION 13: only a modified residue within PRODIGY's own contact cut-off
     # of the other side can change the contact count, so only those disqualify.
+    # The other side is its amino acids, standard or modified: those are what a
+    # contact can be made with. Water, ions and ligands are not.
+    def amino_acid(residue) -> bool:
+        return (residue.id[0] == " " and is_aa(residue, standard=True)) \
+            or is_modified_residue(residue)
+
     at_interface = 0
     sides = {side: [atom for chain in chains if chain in present
-                    for residue in model[chain] for atom in residue]
+                    for residue in model[chain] if amino_acid(residue)
+                    for atom in residue]
              for side, chains in (("ligand", ligand), ("receptor", receptor))}
     if sides["ligand"] and sides["receptor"]:
         for chains, other in ((ligand, "receptor"), (receptor, "ligand")):
@@ -376,21 +437,17 @@ def main() -> int:
         print("WARNING: no TCR chain mapping found; ATLAS chains are unreliable.")
         print("  Run scripts/resolve_tcr_chains.py first.")
 
-    done = {}
-    if TABLE.exists():
-        with TABLE.open(newline="", encoding="utf-8") as fh:
-            done = {r["code"]: r for r in csv.DictReader(fh)}
-        print(f"resuming: {len(done)} already processed")
-
-    todo = [r for _, r in entries.iterrows() if r["code"] not in done]
+    todo = [r for _, r in entries.iterrows()]
     if args.limit:
         todo = todo[: args.limit]
-    print(f"to process now: {len(todo)}\n")
+    print(f"to process: {len(todo)}\n")
 
-    handle = TABLE.open("a", newline="", encoding="utf-8")
+    # Written under a temporary name and moved into place only when complete,
+    # so an interrupted run never leaves a partial table that looks finished.
+    partial = TABLE.with_suffix(".partial.csv")
+    handle = partial.open("w", newline="", encoding="utf-8")
     writer = csv.DictWriter(handle, fieldnames=FIELDS, extrasaction="ignore")
-    if not done:
-        writer.writeheader()
+    writer.writeheader()
 
     for i, entry in enumerate(todo, 1):
         code = entry["code"]
@@ -405,9 +462,6 @@ def main() -> int:
                        "chain_note": ""})
 
         path = download(code)
-        if path is None:
-            record.update(outcome="dropped", detail="structure download failed")
-            writer.writerow(record); handle.flush(); continue
         try:
             facts = inspect(path, ligand, receptor)
         except Exception as exc:                      # noqa: BLE001
@@ -453,6 +507,8 @@ def main() -> int:
                                  f"{facts['modified_names']}")
             writer.writerow(record); handle.flush(); continue
 
+        # Both tools see only the two partners, as the training complexes do.
+        path = write_selected(path, ligand + receptor)
         ok, out = run(crystal, path, ligand, receptor)
         if ok:
             match = re.search(r"Class:\s+(BIO|XTAL)\s+([\d.]+)", out)
@@ -482,18 +538,20 @@ def main() -> int:
             print(f"  {i}/{len(todo)} processed")
 
     handle.close()
+    partial.replace(TABLE)
 
     with TABLE.open(newline="", encoding="utf-8") as fh:
         final = list(csv.DictReader(fh))
     kept = [r for r in final if r["outcome"] == "ok"]
     dropped = [r for r in final if r["outcome"] != "ok"]
 
-    reasons: dict[str, int] = {}
+    # Each entry is one code by now, standing for n_rows rows of the pool.
+    reasons: dict[str, list[int]] = {}
     for r in dropped:
         key = re.sub(r"[:(].*", "", r["detail"]).strip() or "unstated"
-        reasons[key] = reasons.get(key, 0) + 1
-    for key, count in sorted(reasons.items(), key=lambda kv: -kv[1]):
-        log.append((f"structural: {key}", count, count))
+        reasons.setdefault(key, []).append(int(r["n_rows"]))
+    for key, rows_of in sorted(reasons.items(), key=lambda kv: -len(kv[1])):
+        log.append((f"structural: {key}", sum(rows_of), len(rows_of)))
 
     with LOG.open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
@@ -501,9 +559,10 @@ def main() -> int:
         w.writerows(log)
 
     print(f"\n{'=' * 70}")
-    print("FILTER LOG")
-    for label, rows_removed, codes_removed in log:
-        print(f"  {label:<52} -{rows_removed}")
+    print("FILTER LOG                                                rows    codes")
+    for n, (label, rows_removed, codes_removed) in enumerate(log):
+        sign = "" if n == 0 else "-"
+        print(f"  {label:<52} {sign}{rows_removed:>6} {sign}{codes_removed:>6}")
     print(f"\nhold-out size: {len(kept)}   dropped at the structure stage: {len(dropped)}")
 
     # DECISION 11's split by complex type is not made here. Source dataset is

@@ -105,7 +105,7 @@ deleted gives identical contacts, identical NIS percentages and an identical dG.
 cut-off of the other side, since only there can its absence change the contact count. That
 argument does not cover %NIS, which is computed over the whole surface, so an invisible
 residue anywhere shifts the prediction a little. Replacing each such residue by its
-standard parent and re-running PRODIGY moved the predicted dG by 0.012 to 0.016 kcal/mol on
+standard parent and re-running PRODIGY moved the predicted dG by 0.014 to 0.020 kcal/mol on
 average and 0.039 at most over 17 of the 18 kept complexes, against the model's RMSE of
 1.88; no contact count changed. The eighteenth, 5E8E, also carries a residue with no
 standard parent and could not be measured.

@@ -17,19 +17,21 @@ properties of its interface.
 
 ## Status
 
-In progress. As of 28 November 2026 the hold-out has been assembled and split by complex
-type (87 primary, 297 antibody-antigen, 54 TCR-pMHC), and no metric has been computed on
+In progress. As of 29 November 2026 the hold-out has been assembled and split by complex
+type (87 primary, 298 antibody-antigen, 54 TCR-pMHC), and no metric has been computed on
 it, so there is no out-of-distribution result yet. Every number below is computed inside the training set and
 is labelled as such.
 
 What is done: the pipeline reproduces the published model, the analysis is preregistered,
-and the data the hold-out will be drawn from has been surveyed.
+and the hold-out has been assembled and split by complex type. Seven decisions that govern
+the analysis are still open, and no number on the hold-out will be computed until they
+are settled.
 
 ## The three parts
 
 | Part | Question | State |
 |---|---|---|
-| A | How far does the contact model fall on complexes it has never seen? | hold-out not yet built |
+| A | How far does the contact model fall on complexes it has never seen? | hold-out assembled, no metric computed |
 | B | Is the limitation the functional form or the features? PRODIGY against ridge, gradient boosting and random forest on identical training data, with two feature sets. | waiting on A |
 | C | Can the model's absolute error be predicted from interface properties? | waiting on A |
 

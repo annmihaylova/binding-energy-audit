@@ -74,6 +74,7 @@ code,complex_type,evidence,flags,settled_by_author,ligand,receptor,pool_sources,
 2B0Z,primary,"no antibody chain in SAbDab2, no TCR-MHC pair in STCRDab",,,A,B,SKEMPI v2.0,,Cytochrome C peroxidase | Cytochrome C
 2B10,primary,"no antibody chain in SAbDab2, no TCR-MHC pair in STCRDab",,,A,B,PDBbind v2020;SKEMPI v2.0,,Cytochrome C peroxidase | Cytochrome C || F82S cytochrome c | cytochrome c peroxidase
 2B11,primary,"no antibody chain in SAbDab2, no TCR-MHC pair in STCRDab",,,A,B,PDBbind v2020;SKEMPI v2.0,,Cytochrome C peroxidase | Cytochrome C || F82W cytochrome c | cytochrome c peroxidase
+2B2X,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L",A,SAbDab;SKEMPI v2.0,Antibody-Antigen,AQC2 fab | Integrin alpha-1 || antibody | integrin alpha-1
 2BDN,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L",A,SAbDab;SKEMPI v2.0,,MCP-1 | 11K2 scFv || antibody | small inducible cytokine a2
 2BNQ,tcr_pmhc,"STCRDab TCR D,E with MH1 A,B",,,"A,B,C","D,E",ATLAS;PDBbind v2020;SKEMPI v2.0,TCR-pMHC,9-mer | hla class i histocompatibility antigen || HLA-A2 plus NY-ESO peptide | 1G4 TCR || SLLMWITQV-HLA-A*02:01 | 1G4
 2BNR,tcr_pmhc,"STCRDab TCR D,E with MH1 A,B",,,"A,B,C","D,E",ATLAS;PDBbind v2020;SKEMPI v2.0,TCR-pMHC,9-mer | hla class i histocompatibility antigen || HLA-A2 plus NY-ESO peptide | 1G4 TCR || SLLMWITQC-HLA-A*02:01 | 1G4 || SLLMWITQC-HLA-A*02:01 | BC1
@@ -223,6 +224,7 @@ code,complex_type,evidence,flags,settled_by_author,ligand,receptor,pool_sources,
 3T2N,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L",A,SAbDab,Antibody-Antigen,antibody | serine protease hepsin
 3TGK,primary,"no antibody chain in SAbDab2, no TCR-MHC pair in STCRDab",,,E,I,SKEMPI v2.0,,Mutant trypsinogen | BPTI
 3UTT,tcr_pmhc,"STCRDab TCR D,E with MH1 A,B",,,"A,B,C","D,E",ATLAS,TCR-pMHC,ALWGPDPAAA-HLA-A*02:01 | 1000000 || AQWGPDPAAA-HLA-A*02:01 | 1000000
+3UX9,antibody,SAbDab2 antibody chain(s) B,,,B,A,PDBbind v2020;SAbDab,Antibody-Antigen,"antibody | interferon alpha-1/13 || human anti-IFN antibody ScFv | human Interferon alpha-1, IFN-alpha1b"
 3VG9,antibody,"SAbDab2 antibody chain(s) B,C",,,"B,C",A,PDBbind v2020;SAbDab,Antibody-Antigen,allosteric inverse-agonist antibody fab2838 | human adenosine A2A receptor || antibody | adenosine receptor a2a
 3VR6,primary,"no antibody chain in SAbDab2, no TCR-MHC pair in STCRDab",,,"A,B,C,D,E,F","G,H",SKEMPI v2.0,,E. hirae V1-ATPase A3B3 complex | E. hirae V1-ATPase DF complex
 3VXM,tcr_pmhc,"STCRDab TCR D,E with MH1 A,B",,,"A,B,C","D,E",ATLAS,TCR-pMHC,RFPLTFGWCF-HLA-A*24:02 | C1-28 || RYPLTFGWCF-HLA-A*24:02 | C1-28
@@ -321,6 +323,7 @@ code,complex_type,evidence,flags,settled_by_author,ligand,receptor,pool_sources,
 4ZFF,antibody,"SAbDab2 antibody chain(s) A,B",,,"A,B",C,PDBbind v2020;SAbDab,Antibody-Antigen,"Vascular endothelial growth factor A, VEGF | Dual-acting Fab 5A12 || antibody | vascular endothelial growth factor a"
 4ZFG,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L",A,PDBbind v2020;SAbDab,Antibody-Antigen,Dual-acting Fab 5A12 | Angiopoietin-2 || antibody | angiopoietin-2
 4ZS7,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L",A,PDBbind v2020;SAbDab,Antibody-Antigen,Llama Fab fragment 68F2 | Interleukin-6 || antibody | interleukin-6
+5AAM,antibody,SAbDab2 antibody chain(s) A,,,A,C,PDBbind v2020;SAbDab,Antibody-Antigen,"ENVELOPE PROTEIN, dengue virus | redesigned cross-reactive antibody SCFV513	 || antibody | envelope protein"
 5B71,antibody,"SAbDab2 antibody chain(s) A,B",,,"A,B",E,PDBbind v2020;SAbDab,Antibody-Antigen,MG1 domain of human Complement C5 | SKY59 Fab || antibody | complement c5 beta chain
 5BK1,antibody,"SAbDab2 antibody chain(s) C,D",,,"C,D",B,PDBbind v2020;SAbDab,Antibody-Antigen,"antibody | maltose binding protein || endosteric synthetic antibody sAB-7O | maltose binding protein, MBP"
 5BO1,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L",B,PDBbind v2020;SAbDab,Antibody-Antigen,"anti-JAG1.b70 Fab | human Protein jagged-1, Jag1 fragment || antibody | protein jagged-1"
@@ -330,6 +333,7 @@ code,complex_type,evidence,flags,settled_by_author,ligand,receptor,pool_sources,
 5D2N,tcr_pmhc,"STCRDab TCR C,F with MH1 H,L",,,"H,L,G","C,F",ATLAS;PDBbind v2020,TCR-pMHC,HCMV NLV epitope presented by HLA-A2 | TCR C25 || NLVPMVATV-HLA-A*02:01 | C25
 5D8J,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L",A,PDBbind v2020;SAbDab,Antibody-Antigen,"HA3 antibody | secreted fatty acid-binding protein aP2 || antibody | fatty acid-binding protein, adipocyte"
 5DFV,antibody,"SAbDab2 antibody chain(s) C,D",,,"C,D",A,PDBbind v2020;SAbDab,Antibody-Antigen,MURINE FAB FRAGMENT K04 | CD81 antigen || antibody | cd81 antigen
+5DFW,antibody,SAbDab2 antibody chain(s) H,,,H,A,PDBbind v2020;SAbDab,Antibody-Antigen,antibody | cd81 antigen || murine SINGLE CHAIN FV FRAGMENT K13 | CD81 antigen
 5DMJ,antibody,SAbDab2 antibody chain(s) B,,,B,A,PDBbind v2020;SAbDab,Antibody-Antigen,3h-56-5 dAb FAB | extracellular domain of the CD40 || antibody | tumor necrosis factor receptor superfamily member 5
 5DO2,antibody,"SAbDab2 antibody chain(s) C,D",,,"C,D",B,PDBbind v2020;SAbDab,Antibody-Antigen,4C2 antibody | MERS-RBD || antibody | s protein
 5E7F,antibody,SAbDab2 antibody chain(s) A,,,A,G,PDBbind v2020;SAbDab,Antibody-Antigen,antibody | major structural protein 1 || nanobody (L06) | lactococcal phage Tuc2009 RBP head domain
@@ -353,8 +357,10 @@ code,complex_type,evidence,flags,settled_by_author,ligand,receptor,pool_sources,
 5JDS,antibody,SAbDab2 antibody chain(s) B,,,B,A,PDBbind v2020;SAbDab,Antibody-Antigen,(IgV) N-terminal immunoglobulin-variable domain of PDL1 | nanobody KN035 || antibody | programmed cell death 1 ligand 1
 5JHL,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L",A,PDBbind v2020;SAbDab,Antibody-Antigen,antibody | envelope protein || flavivirus broadly-protective antibody 2A10G6 | zika virus envelope protein
 5JQ6,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L",A,PDBbind v2020;SAbDab,Antibody-Antigen,"Tefibazumab FAB | Clumping factor A, ClfA (229-540) || antibody | clumping factor a"
+5JYL,antibody,SAbDab2 antibody chain(s) B,,,B,A,PDBbind v2020;SAbDab,Antibody-Antigen,antibody | cadherin-3 || scFv TSP7 antibody | Human P-cadherin MEC1
 5K39,primary,"no antibody chain in SAbDab2, no TCR-MHC pair in STCRDab",,,A,B,SKEMPI v2.0,,C. thermocellum ScaC2 cohesin 2 | C. thermocellum CipB dockerin
 5K59,antibody,"SAbDab2 antibody chain(s) E,F",,,"E,F",B,PDBbind v2020;SAbDab,Antibody-Antigen,antibody | uncharacterized leukocidin-like protein 1 || neutralising antibody (alpha LukGH-mAb#5.H1H2) | LukGH from Staphylococcus aureus
+5KVE,antibody,SAbDab2 antibody chain(s) L,,,L,E,PDBbind v2020;SAbDab,Antibody-Antigen,"Zika specific antibody, ZV-48 | ZIKA envelope DIII || antibody | zika envelope diii"
 5KVF,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L",E,PDBbind v2020;SAbDab,Antibody-Antigen,"Zika specific antibody, ZV-64 | ZIKA envelope DIII || antibody | zika envelope diii"
 5KVG,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L",E,PDBbind v2020;SAbDab,Antibody-Antigen,"Zika specific antibody, ZV-67 | ZIKA envelope DIII || antibody | zika envelope diii"
 5L6Y,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L",C,PDBbind v2020;SAbDab,Antibody-Antigen,antibody | interleukin-13 || tralokinumab FAb | Interleukin-13
@@ -422,6 +428,8 @@ code,complex_type,evidence,flags,settled_by_author,ligand,receptor,pool_sources,
 6E62,antibody,"SAbDab2 antibody chain(s) B,C",,,"B,C",A,PDBbind v2020;SAbDab,Antibody-Antigen,antibody 85RF45.1 | malaria transmission-blocking antigen Pfs48/45 6C || antibody | pf48/45
 6E63,antibody,"SAbDab2 antibody chain(s) B,C",,,"B,C",A,PDBbind v2020;SAbDab,Antibody-Antigen,antibody TB31F | malaria transmission-blocking antigen Pfs48/45 6C || antibody | pf48/45
 6EHG,antibody,SAbDab2 antibody chain(s) C,,,C,"A,B",PDBbind v2020;SAbDab,Antibody-Antigen,antibody | complement c3 | complement c3 || nanobody hC3Nb1 | complement component C3b
+6EJG,antibody,SAbDab2 antibody chain(s) C,,,C,A,PDBbind v2020;SAbDab,Antibody-Antigen,SINGLE CHAIN FV FRAGMENT 4 | Human CD81 antigen LARGE EXTRACELLULAR LOOP || antibody | cd81 antigen
+6EJM,antibody,SAbDab2 antibody chain(s) H,,,H,B,PDBbind v2020;SAbDab,Antibody-Antigen,SINGLE CHAIN FV FRAGMENT 5 | Human CD81 antigen LARGE EXTRACELLULAR LOOP || antibody | cd81 antigen
 6FE4,antibody,SAbDab2 antibody chain(s) F,,,F,A,PDBbind v2020;SAbDab,Antibody-Antigen,antibody | shiga-like toxin 2 subunit b || neutralising Nb113 | Shiga toxin Stx2 B subunit
 6FGB,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L","A,B",PDBbind v2020;SAbDab,Antibody-Antigen,1519.g57 Fab鈥?ProteinSource2=N/A | human FcRn (deglycosylated extracellular domain) || antibody | igg receptor fcrn large subunit p51 | beta-2-microglobulin
 6FLB,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L",G,PDBbind v2020;SAbDab,Antibody-Antigen,"3H5 Fab | Domain III of Dengue virus 2, EDIII of DenV 2 Xtal || antibody | domain iii of dengue virus 2"
@@ -430,10 +438,3 @@ code,complex_type,evidence,flags,settled_by_author,ligand,receptor,pool_sources,
 6MHR,antibody,"SAbDab2 antibody chain(s) A,B",,,"A,B",C,PDBbind v2020;SAbDab,Antibody-Antigen,"antibody | tumor necrosis factor receptor superfamily member 9 || urelumab Fab | Tumor necrosis factor receptor superfamily member 9, human 4-1BB"
 6MI2,antibody,"SAbDab2 antibody chain(s) A,B",,,"A,B",C,PDBbind v2020;SAbDab,Antibody-Antigen,"antibody | tumor necrosis factor receptor superfamily member 9 || utomilumab Fab | Tumor necrosis factor receptor superfamily member 9, human 4-1BB"
 6MLK,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L",A,PDBbind v2020;SAbDab,Antibody-Antigen,"Antibody 3A6 | terminal thioesterase (TE) domain of the 6-deoxyerythronolide B synthase || antibody | 6-deoxyerythronolide-b synthase erya3, modules 5 and 6"
-3UX9,antibody,SAbDab2 antibody chain(s) B,,,B,A,PDBbind v2020;SAbDab,Antibody-Antigen,"antibody | interferon alpha-1/13 || human anti-IFN antibody ScFv | human Interferon alpha-1, IFN-alpha1b"
-5AAM,antibody,SAbDab2 antibody chain(s) A,,,A,C,PDBbind v2020;SAbDab,Antibody-Antigen,"ENVELOPE PROTEIN, dengue virus | redesigned cross-reactive antibody SCFV513	 || antibody | envelope protein"
-5DFW,antibody,SAbDab2 antibody chain(s) H,,,H,A,PDBbind v2020;SAbDab,Antibody-Antigen,antibody | cd81 antigen || murine SINGLE CHAIN FV FRAGMENT K13 | CD81 antigen
-5JYL,antibody,SAbDab2 antibody chain(s) B,,,B,A,PDBbind v2020;SAbDab,Antibody-Antigen,antibody | cadherin-3 || scFv TSP7 antibody | Human P-cadherin MEC1
-5KVE,antibody,SAbDab2 antibody chain(s) L,,,L,E,PDBbind v2020;SAbDab,Antibody-Antigen,"Zika specific antibody, ZV-48 | ZIKA envelope DIII || antibody | zika envelope diii"
-6EJG,antibody,SAbDab2 antibody chain(s) C,,,C,A,PDBbind v2020;SAbDab,Antibody-Antigen,SINGLE CHAIN FV FRAGMENT 4 | Human CD81 antigen LARGE EXTRACELLULAR LOOP || antibody | cd81 antigen
-6EJM,antibody,SAbDab2 antibody chain(s) H,,,H,B,PDBbind v2020;SAbDab,Antibody-Antigen,SINGLE CHAIN FV FRAGMENT 5 | Human CD81 antigen LARGE EXTRACELLULAR LOOP || antibody | cd81 antigen

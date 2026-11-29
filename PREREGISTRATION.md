@@ -6,7 +6,7 @@
 **Status:** DRAFT. Nine decisions are settled — `DECISION 1`, `DECISION 1a`,
 `DECISION 2`, `DECISION 3`, `DECISION 11`, `DECISION 11a`, `DECISION 12`, `DECISION 12a`,
 `DECISION 13` — and seven remain open, `DECISION 4` through `DECISION 10`. The hold-out is
-assembled and split by complex type (`DECISION 11a`): 297 antibody-antigen, 54 TCR-pMHC,
+assembled and split by complex type (`DECISION 11a`): 298 antibody-antigen, 54 TCR-pMHC,
 87 primary. Everything still open governs Parts B and C.
 
 ## How this document works
@@ -169,6 +169,14 @@ because that needs the binding enthalpy, which is not available. Where a code ha
 rows, each row's dG is computed at its own temperature before the mean is taken
 (`DECISION 12a`).
 
+**What PRODIGY is given.** Each hold-out structure is cut down to the two partners — the
+chains of its ligand and receptor, first model only — before PRODIGY and PRODIGY-CRYSTAL
+are run. `prodigy-prot` 2.5.1 restricts only the contacts to `--selection`; it computes
+%NIS over every residue in the file. The training archive holds only the two partners of
+each complex (section 1.4), so a full deposited file, with other copies of the complex and
+other molecules, would put the hold-out's %NIS on a different surface from the training
+set's. Corrected 2026-11-29, before any metric; see the change log.
+
 > **DECISION 12 — how PRODIGY-CRYSTAL is used.** **Settled 2026-11-28, revising filter 3
 > above, which until this date removed the interfaces it called crystallographic.**
 
@@ -230,16 +238,18 @@ measures this on exactly the complexes the rule keeps: each modified residue is 
 its standard parent amino acid and PRODIGY is run again. Pyroglutamate, the residue in 17
 of the 18, is replaced both ways, as glutamine and as glutamate, because depositors name
 either parent and most recent files name none. Over the 17 complexes that could be fully
-converted, the predicted dG moved by **0.012 to 0.016 kcal/mol on average and 0.039 at
+converted, the predicted dG moved by **0.014 to 0.020 kcal/mol on average and 0.039 at
 most**, against the model's own RMSE of 1.88, and no contact count changed in any of them.
 (The eighteenth, 5E8E, also carries 0G6, which has no standard parent.) This residual is
 accepted and recorded in `LIMITATIONS.md`; it is not zero and is not claimed to be.
 
 An earlier version of this paragraph gave 0.05 on average and 0.10 at most. That came from a
 proxy, deleting one standard surface residue from six complexes, run once and not kept as a
-script. The direct measurement replaces it.
+script. The direct measurement replaces it. A second version gave 0.012 to 0.016 on
+average; that was measured on the full deposited files, before the structures given to
+PRODIGY were cut down to the two partners (section 3.2), and is replaced as well.
 
-**What it costs.** Of the 443 complexes that pass filter 1, 23 carry a genuinely modified
+**What it costs.** Of the 444 complexes that pass filter 1, 23 carry a genuinely modified
 amino acid and **5** have one at the interface. The narrower rule therefore keeps 18
 complexes that the original wording would have discarded, for a bias of a few hundredths of
 a kcal/mol each. Three more complexes, 2FX9, 3EYS and 3UIG, also have a modified residue at
@@ -725,12 +735,13 @@ them by chain plus digit (N1, N2), and those are mapped back to the chain.
 this hold-out. Both databases assign chain types from sequence and structure, for every
 entry in the PDB, independently of any affinity value.
 
-**What it gives**, on the 438 complexes: 297 antibody-antigen, 54 TCR-pMHC, 87 primary,
+**What it gives**, on the 439 complexes: 298 antibody-antigen, 54 TCR-pMHC, 87 primary,
 counting the supplementary rule below. Against the source-of-first-row rule it replaces,
-30 complexes move from primary to antibody and 30 from primary to TCR-pMHC. Without the
+31 complexes move from primary to antibody and 30 from primary to TCR-pMHC. Without the
 supplementary rule, 3 would have moved from antibody to primary. (The counts include seven scFv complexes,
 3UX9, 5AAM, 5DFW, 5JYL, 5KVE, 6EJG and 6EJM, recovered after this decision was first
-written; see the change log. All seven are antibody-antigen by SAbDab2.)
+written, and 2B2X, admitted under `DECISION 1b`; see the change log. All eight are
+antibody-antigen by SAbDab2.)
 
 **An independent check came out of it.** STCRDab records which TCR, MHC and peptide chains
 belong together in each structure. For all 48 TCR-pMHC complexes whose chains
@@ -796,7 +807,7 @@ assigned to primary by the rule as first written:
   Neither measured affinity nor prediction was looked at. **Left for `DECISION 8`**, like
   1SBB: whether an engineered binder counts as non-cognate.
 
-With this the six flagged cases are settled, and the split stands at **297 antibody-antigen,
+With this the six flagged cases are settled, and the split stands at **298 antibody-antigen,
 54 TCR-pMHC, 87 primary**.
 
 ---
@@ -1149,3 +1160,5 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-11-29 | `DECISION 1b` gains rule 7, for several techniques in one paper | Also uncovered by the first papers read. Where a paper reports the wild-type Kd by several techniques and says the values agree, the author chose to classify by the one on the training set's list, which keeps the rule clear of the recorded value. 2B2X joins the primary set as SPR; 2NYY, measured only by KinExA, still joins neither. |
 | 2026-11-28 | Corrections to counts and wording, no decision changed | DECISION 1 said "not among the PRODIGY 81" where the counts exclude the 144-entry benchmark, and that every excluded method occurs only in SKEMPI (8 SAbDab ELISA complexes do not). DECISION 1a called 27 of 34 BLI complexes antibody; 27 are from SAbDab and a 28th is a Fab. The n = 15 correlation interval is +/- 0.51 around zero, not +/- 0.45. "Non-antibody" counts under DECISION 3 are counts not from SAbDab. Stopped-flow cannot be identified in PPB-Affinity. The DECISION 12a caveat about ATLAS peptides was checked and resolved. The i_rmsd figure now states which predictions it uses and has a script. |
 | 2026-11-29 | Corrections from a second re-verification, no decision changed | Criterion 5's rationale in `DECISION 2` gave 2 x 0.227 + 1.0 x 0.187 + 1.0 x 0.138 as 0.45; it is 0.78, so the criterion is tighter than criteria 2 and 3 together rather than their sum. The 0.5 threshold is unchanged. `ICs_apolar-apolar` is the largest contact class, not the second largest. The 13 reliable and 9 other benchmark entries drop between 144 and 122, not at the interface-gap step alone. Complex type is assigned by `DECISION 11a`, not "from the structures". At the 3.0 A threshold, fluorescence in SKEMPI is already at 11, below the floor, recorded under `DECISION 1`. The reproduction check now also compares NIS_polar, divides criterion 1 by all 81 and no longer takes the absolute value of R; all seven criteria still pass with the same figures. |
+| 2026-11-29 | Hold-out structures cut to the two partners before PRODIGY (section 3.2) | Found by an independent review of the code and confirmed in the `prodigy-prot` 2.5.1 source: `--selection` restricts the contacts but not %NIS, which is computed over every residue in the file. The training archive holds only the two partners, so 225 of 438 hold-out files, which also carried other copies or molecules, were scored on a different surface. After the fix no contact count and no PRODIGY-CRYSTAL class changed; %NIS changed in 204 complexes and the predicted dG in 119, by 0.04 kcal/mol on average over all 438 and 0.4 at most (2VYR, 4KRP). `DECISION 13`'s residual was re-measured on the cut-down files: 0.014 to 0.020 on average, 0.039 at most. This was a bug; no decision changed and no metric had been computed. |
+| 2026-11-29 | The build reads `DECISION 1b`'s lookup table; hold-out 438 to 439 | `DECISION 1b` says the build takes its assignments from `data/other_method_lookup.csv`, but no script read that file, so 2B2X, assigned to the primary set under rule 7, was still filtered out as "Other". It now passes the method filter and every structural filter, and is antibody-antigen by SAbDab2: 298 / 54 / 87. The build also no longer resumes from an earlier table, which could keep rows computed by older code; a failed download now stops the build instead of being logged as a dropped complex; the modified-residue test counts only amino-acid atoms of the other side, which changes none of the 5 removals; and `kd_m` is now the geometric mean, matching `dg_exp`. No metric had been computed. |

@@ -31,6 +31,10 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# Run with -I the script's own folder is not on the import path, so it is added.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_holdout import selected_chains  # noqa: E402
+
 TABLE = ROOT / "results" / "holdout.csv"
 STRUCTURES = ROOT / "data" / "structures" / "holdout"
 OUT = ROOT / "results" / "modified_residue_bias.csv"
@@ -147,7 +151,12 @@ def main() -> int:
         for r in kept:
             source = STRUCTURES / f"{r['code']}.pdb"
             chains = set(r["ligand"].split(",")) | set(r["receptor"].split(","))
-            original = predict(source, r["ligand"], r["receptor"])
+            # Both versions are cut down to the two partners, as the build does
+            # before running PRODIGY, so the baseline is the build's own input.
+            text = source.read_text(encoding="latin-1")
+            deposited = Path(tmp) / f"{r['code']}_deposited.pdb"
+            deposited.write_text(selected_chains(text, chains), encoding="latin-1")
+            original = predict(deposited, r["ligand"], r["receptor"])
             if original is None:
                 sys.exit(f"{r['code']}: PRODIGY produced no features")
             before, f_before = original
@@ -163,10 +172,11 @@ def main() -> int:
                    "dg_pred_as_deposited": round(before, 3)}
             notes = []
             for pca_parent in ("GLN", "GLU"):
-                text, converted = standardize(source.read_text(errors="replace"),
-                                              chains, pca_parent)
+                # MODRES records sit in the header, so the parents are read from
+                # the full file before it is cut down to the selected chains.
+                standard_text, converted = standardize(text, chains, pca_parent)
                 fixed = Path(tmp) / f"{r['code']}_{pca_parent}.pdb"
-                fixed.write_text(text)
+                fixed.write_text(selected_chains(standard_text, chains), encoding="latin-1")
                 standard = predict(fixed, r["ligand"], r["receptor"])
                 if standard is None:
                     sys.exit(f"{r['code']}: PRODIGY produced no features")
