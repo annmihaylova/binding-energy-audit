@@ -3,9 +3,11 @@
 data/raw/ is not committed. This script plus the checksums below are what make
 the contents reproducible.
 
-Two of the three files download automatically from the PRODIGY site. The eLife
-supplement has to be fetched by hand: eLife serves an anti-bot challenge to
-scripted requests, and this script will not pretend otherwise.
+Five files download automatically: two from the PRODIGY site, PPB-Affinity from
+Zenodo, and the SAbDab2 and STCRDab summaries. Two have to be fetched by hand:
+the eLife supplement, because eLife serves an anti-bot challenge to scripted
+requests, and the Kastritis benchmark table, which Wiley refuses likewise. This
+script will not pretend otherwise.
 
 Usage:
     .venv/Scripts/python scripts/download_data.py
@@ -44,6 +46,27 @@ AUTOMATIC = {
         "from SKEMPI v2.0, PDBbind v2020, SAbDab, Affinity Benchmark v5.5 and "
         "ATLAS. Zenodo record 14271435, CC-BY-4.0. Only the spreadsheet is "
         "fetched; the 3.1 GB PDB archive in the same record is not needed.",
+    ),
+    # DECISION 11a: complex type is assigned from these two. Both are live
+    # databases; the checksums pin the snapshots downloaded on 2026-11-28, and a
+    # later download is expected to differ. If it does, keep the recorded copy or
+    # re-run scripts/classify_complex_type.py and compare before using a new one.
+    "sabdab2/sabdab_summary_all.csv": (
+        "https://sabdab.opig.stats.ox.ac.uk/api/download/all-summary",
+        "b663dec438240d97a1c6a675185303af7096d9c56d4db74ab3b4ecfe3b040eb3",
+        17680714,
+        "SAbDab2 summary of every antibody instance in the PDB, one row per "
+        "antibody instance, author chain identifiers. Updated weekly; snapshot "
+        "of 2026-11-28 (latest deposition 2026-11-02). CC-BY 4.0.",
+    ),
+    "stcrdab/stcrdab_summary_all.tsv": (
+        "https://opig.stats.ox.ac.uk/webapps/stcrdab-stcrpred/summary/all",
+        "98588365b72de9e8b755ad0b862f5b57ad1bc78886cd6644adf191afe0ae34bd",
+        344768,
+        "STCRDab summary of every TCR structure: TCR, antigen and MHC chains per "
+        "row. The server reports the file as last modified 2024-09-09, and its "
+        "latest deposition is 2024-08-21, so later structures are absent. No "
+        "licence is stated on the site.",
     ),
 }
 
@@ -107,6 +130,7 @@ def main() -> int:
             print("    already present and verified")
             continue
         print(f"    downloading from {url}")
+        path.parent.mkdir(parents=True, exist_ok=True)
         try:
             urllib.request.urlretrieve(url, path)
         except Exception as exc:                      # noqa: BLE001
