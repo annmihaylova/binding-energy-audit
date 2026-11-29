@@ -372,7 +372,7 @@ it to SKEMPI leaves groups in which complex type is far less entangled.
 
 Source is not complex type, and the table should not be read as if it were: SKEMPI
 carries antibody-antigen and TCR-pMHC complexes of its own, and ATLAS entries reappear in
-SKEMPI. `DECISION 11` assigns complex type from the structures, not from source.
+SKEMPI. `DECISION 11a` assigns complex type from SAbDab2 and STCRDab, not from source.
 
 **What the method codes mean.** PPB-Affinity does not define its method abbreviations; for
 SKEMPI rows they are SKEMPI's own, which extend the scheme of Geng et al. 2016
@@ -395,6 +395,13 @@ authors excluded without an independent argument. It is therefore recorded in ad
 it may well fall below the floor once the hold-out is actually built. If it does, the
 comparison is not run on it and the README says so with the count, rather than the floor
 being relaxed to let it through.
+
+*Count added 2026-11-29, from metadata only.* At the hold-out's resolution threshold of
+3.0 A (`DECISION 3`), and still before the structural filters, the SKEMPI groups are SPR
+103, ITC 41, IASP 36, SP 21, FL 11, RA 7 and ELISA 2 (`scripts/survey_holdout_source.py`).
+Fluorescence on SKEMPI's own code is therefore already below the floor. `DECISION 1b`
+adds one fluorescence complex, 3F1S, and could add more from the 12 complexes whose method
+is still being looked up, so the final count is not yet known. The rule above stands.
 
 **Power, stated in advance.** At n = 15 the 95% confidence interval on a correlation
 (Fisher z) runs +/- 0.51 around a true value of zero, and about +/- 0.41 around 0.5. This
@@ -523,7 +530,8 @@ Three independent checks on the transcription, all of which hold:
   which are the three the eLife paper names as removed for a non-unique dG.
 - Methods across the 144 split 94 on PRODIGY's reliable list against 50 others. The
   published chain 144 to 122 to 81 then requires 13 reliable and 9 other entries to drop
-  at the interface-gap step, leaving 81 and 41 — and 41 is the count the paper states.
+  between 144 and 122, at the bounded-Kd and interface-gap steps together, leaving 81 and
+  41 — and 41 is the count the paper states.
   Per-method naming differs slightly between the benchmark table and the paper's prose,
   so only the totals are treated as verified.
 
@@ -542,8 +550,9 @@ NIS values — so each level can be compared complex by complex.
 Checking only dG would be insufficient for two reasons. First, dG is a linear combination
 and an error in one input can be masked by an error in another. Second, AIC selection gave
 `ICs_charged-polar`, `ICs_apolar-apolar` and `NIS_polar` a weight of exactly zero in Model
-6, so a parsing bug affecting those inputs — `ICs_apolar-apolar` is the second largest
-contact class, mean 16.6 — would be invisible to a dG comparison while still corrupting
+6, so a parsing bug affecting those inputs — `ICs_apolar-apolar` is the largest contact
+class, mean 16.6, just ahead of `ICs_charged-apolar` at 16.5 — would be invisible to a dG
+comparison while still corrupting
 FS1 in Part B, where those features are used.
 
 **Reproduction counts as successful only if all seven criteria below pass.** Not "mostly
@@ -574,10 +583,14 @@ Reasoning behind the thresholds:
   finding for `LIMITATIONS.md`, not grounds for quietly widening the tolerance.
 - **4.** The floor is 0.05 kcal/mol: the `DG_pred` column is printed to one decimal, so no
   pipeline can agree with it more closely than that. 0.15 leaves threefold headroom.
-- **5.** This is what accumulates if criteria 2 and 3 are both saturated
-  (2 x 0.227 + 1.0 x 0.187 + 1.0 x 0.138 = 0.45). It is also a quarter of the model's own
-  RMSE of 1.88, so even a complex sitting at the tolerance edge cannot change any
-  conclusion.
+- **5.** A quarter of the model's own RMSE of 1.88, so even a complex sitting at the
+  tolerance edge cannot change any conclusion. It is tighter than criteria 2 and 3 taken
+  together: one contact class off by 2 and both weighted NIS values off by 1 point would
+  move dG by up to 2 x 0.227 + 1.0 x 0.187 + 1.0 x 0.138 = 0.78 kcal/mol, so criterion 5
+  can fail on a complex that passes 2 and 3. (Corrected 2026-11-29: this sum was first
+  given as 0.45, which is the contact term alone, and the criterion was described as what
+  accumulates when 2 and 3 are saturated. The threshold of 0.5 is unchanged, and the
+  reproduction's worst disagreement, 0.10, is below both figures.)
 - **6.** These 81 are the set the model was built on. A complex that will not run means a
   missing dependency on this end, not a problem with the data.
 - **7.** A tripwire, not a criterion. If the per-complex checks pass, R follows
@@ -1135,3 +1148,4 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-11-29 | `DECISION 1b` gains rule 6, for a Kd built from two techniques | The procedure, written before any paper was read, did not cover a Kd formed from an association rate measured one way and a dissociation rate or Ki measured another. The author chose to classify by the measurement that fixes the equilibrium constant, following the benchmark's own treatment of 1DFJ, the same system as 1Z7X, which it records as "Inhibition" and which its filter removed. 1A4Y, 1Z7X and 1JTD go to the secondary set. Decided without reference to any affinity value or prediction. |
 | 2026-11-29 | `DECISION 1b` gains rule 7, for several techniques in one paper | Also uncovered by the first papers read. Where a paper reports the wild-type Kd by several techniques and says the values agree, the author chose to classify by the one on the training set's list, which keeps the rule clear of the recorded value. 2B2X joins the primary set as SPR; 2NYY, measured only by KinExA, still joins neither. |
 | 2026-11-28 | Corrections to counts and wording, no decision changed | DECISION 1 said "not among the PRODIGY 81" where the counts exclude the 144-entry benchmark, and that every excluded method occurs only in SKEMPI (8 SAbDab ELISA complexes do not). DECISION 1a called 27 of 34 BLI complexes antibody; 27 are from SAbDab and a 28th is a Fab. The n = 15 correlation interval is +/- 0.51 around zero, not +/- 0.45. "Non-antibody" counts under DECISION 3 are counts not from SAbDab. Stopped-flow cannot be identified in PPB-Affinity. The DECISION 12a caveat about ATLAS peptides was checked and resolved. The i_rmsd figure now states which predictions it uses and has a script. |
+| 2026-11-29 | Corrections from a second re-verification, no decision changed | Criterion 5's rationale in `DECISION 2` gave 2 x 0.227 + 1.0 x 0.187 + 1.0 x 0.138 as 0.45; it is 0.78, so the criterion is tighter than criteria 2 and 3 together rather than their sum. The 0.5 threshold is unchanged. `ICs_apolar-apolar` is the largest contact class, not the second largest. The 13 reliable and 9 other benchmark entries drop between 144 and 122, not at the interface-gap step alone. Complex type is assigned by `DECISION 11a`, not "from the structures". At the 3.0 A threshold, fluorescence in SKEMPI is already at 11, below the floor, recorded under `DECISION 1`. The reproduction check now also compares NIS_polar, divides criterion 1 by all 81 and no longer takes the absolute value of R; all seven criteria still pass with the same figures. |

@@ -140,9 +140,13 @@ def main() -> int:
         if check(path, want_hash, want_size):
             print("    downloaded and verified")
         else:
+            # Moved aside so that no later script can read it by accident: they
+            # find the file missing and stop, rather than run on other data.
+            aside = path.with_name(path.name + ".mismatch")
+            path.replace(aside)
             print("    downloaded but does NOT match the recorded checksum.")
-            print("    The file upstream may have changed. Do not use it until "
-                  "this is understood.")
+            print(f"    Moved to {aside.name}. The file upstream may have changed "
+                  "(SAbDab2 is updated weekly); do not use it until this is understood.")
             problems.append(name)
 
     for name, (where, want_hash, want_size, note) in MANUAL.items():

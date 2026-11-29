@@ -86,9 +86,9 @@ def main() -> int:
         n = codes[mask].nunique()
         print(f"  {label:<34} {n:>5}   -{previous - n}")
         previous = n
-    print("\n  Structural filters are not applied here: dimers only, at least 30")
-    print("  residues per chain, PRODIGY-CRYSTAL screening and the non-standard")
-    print("  residue check all need the structures. This count is an upper bound.")
+    print("\n  Neither the resolution threshold nor the structural filters are applied")
+    print("  here: at least 30 residues per side and the modified-residue check need")
+    print("  the structures. This count is an upper bound.")
 
     # Confounding between method and source. This is what forced the secondary
     # comparison in DECISION 1 to be cut within SKEMPI rather than across the pool.
@@ -102,10 +102,26 @@ def main() -> int:
     print("\n  Rows do not sum to a pool-wide total: a complex present in two")
     print("  source datasets is counted once in each column.")
 
+    # SKEMPI's own method groups at the hold-out's resolution threshold. This is
+    # metadata only, before the structural filters, which can only lower it.
+    skempi = candidates & (df[SRC] == "SKEMPI v2.0")
+    resolution_all = pd.to_numeric(df[RES], errors="coerce")
+    at_limit = skempi & (resolution_all <= 3.0)
+    by_method = (df[at_limit].assign(code=codes[at_limit])
+                 .groupby(METHOD)["code"].nunique().sort_values(ascending=False))
+    print("\n--- SKEMPI method groups at <= 3.0 A (DECISION 3), unique complexes ---")
+    print("  " + ", ".join(f"{m} {n}" for m, n in by_method.items()))
+    print("  Before the structural filters, which can only lower these counts.")
+
     print("\n--- metadata completeness over the candidate rows ---")
-    for label, column in [("temperature", TEMP), ("resolution", RES)]:
-        present = df.loc[candidates, column].notna().sum()
-        print(f"  {label:<12} {present}/{candidates.sum()} rows")
+    # PPB-Affinity writes "298(assumed)" where SKEMPI had no temperature from the
+    # paper, so a non-empty cell is not the same as a reported temperature.
+    temp_text = df.loc[candidates, TEMP].astype("string").str.strip()
+    assumed = temp_text.str.contains("assumed", na=False)
+    print(f"  temperature  {(temp_text.notna() & ~assumed).sum()} reported, "
+          f"{assumed.sum()} '298(assumed)', {temp_text.isna().sum()} empty, "
+          f"of {candidates.sum()} rows")
+    print(f"  resolution   {df.loc[candidates, RES].notna().sum()}/{candidates.sum()} rows")
 
     # Resolution: what DECISION 3's two thresholds cost, and why the hold-out
     # threshold is not stricter than the training set the model was fit on.
@@ -127,19 +143,22 @@ def main() -> int:
     rel_sub = df[reliable_candidates].assign(code=codes[reliable_candidates],
                                              res=resolution[reliable_candidates])
     best = rel_sub.groupby("code")["res"].min()
-    is_antibody = rel_sub.groupby("code")[SRC].apply(
+    # Source is not complex type: SKEMPI carries antibody and TCR complexes of
+    # its own. "From SAbDab" is therefore a lower bound on the antibody count;
+    # the actual types come from scripts/classify_complex_type.py (DECISION 11a).
+    from_sabdab = rel_sub.groupby("code")[SRC].apply(
         lambda s: s.astype("string").str.contains("SAbDab", na=False).any())
 
     print("\n--- what each resolution threshold leaves, reliable methods only ---")
-    print(f"  {'threshold':<14} {'total':>6} {'antibody':>9} {'non-antibody':>13}")
+    print(f"  {'threshold':<14} {'total':>6} {'from SAbDab':>12} {'not from SAbDab':>16}")
     for threshold in (2.0, 2.5, 2.8, 3.0, None):
         keep = best.notna() if threshold is None else best <= threshold
         label = "no threshold" if threshold is None else f"<= {threshold} A"
-        print(f"  {label:<14} {keep.sum():>6} {(keep & is_antibody).sum():>9} "
-              f"{(keep & ~is_antibody).sum():>13}")
+        print(f"  {label:<14} {keep.sum():>6} {(keep & from_sabdab).sum():>12} "
+              f"{(keep & ~from_sabdab).sum():>16}")
     print("  DECISION 3 takes 3.0 A for the hold-out and 2.5 A for the Part C subset.")
-    print("  The antibody share stays near 60% at every threshold, so resolution")
-    print("  does not address the composition problem; DECISION 11 does.")
+    print("  The SAbDab share stays near 60% at every threshold, so resolution does")
+    print("  not address the composition problem; DECISION 11 does.")
 
     # DECISION 1a: how much admitting BLI would actually add.
     bli = candidates & (df[METHOD].astype("string").str.upper() == "BLI")
@@ -151,9 +170,11 @@ def main() -> int:
     print(f"\n--- BLI, which DECISION 1a excludes from the primary set ---")
     print(f"  complexes with a known resolution: {bbest.notna().sum()}")
     print(f"  at <= 3.0 A: {at_threshold.sum()} total, "
-          f"{(at_threshold & bab).sum()} antibody, "
-          f"{(at_threshold & ~bab).sum()} non-antibody")
-    print("  So excluding BLI costs the primary set the non-antibody figure above.")
+          f"{(at_threshold & bab).sum()} from SAbDab, "
+          f"{(at_threshold & ~bab).sum()} not from SAbDab")
+    print(f"  not from SAbDab: {', '.join(sorted(bbest[at_threshold & ~bab].index))}")
+    print("  DECISION 1a checks these by hand: none is an antibody or TCR complex,")
+    print("  so excluding BLI costs the primary set that last figure.")
 
     # DECISION 12a: a PDB code can appear with several ligand/receptor pairings.
     # Whether those are separate complexes or copies of one decides the unit of

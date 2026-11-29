@@ -14,6 +14,7 @@ Usage:
 from __future__ import annotations
 
 import csv
+import math
 import sys
 from collections import Counter
 from pathlib import Path
@@ -26,6 +27,9 @@ OUT = ROOT / "data" / "kastritis2011_exclusion_set.txt"
 EXPECTED_ROWS = 144
 # The four methods the PRODIGY authors kept when they cut 122 down to 81.
 RELIABLE = {"spr", "itc", "spectroscopy", "stoppedflow"}
+
+GAS_CONSTANT = 1.987204e-3      # kcal / (mol K), as in build_holdout.py
+ROUNDING = 0.05                 # the table prints dG to one decimal
 
 
 def normalise_method(raw: str) -> str:
@@ -86,9 +90,38 @@ def main() -> int:
     print(f"\n  on PRODIGY's reliable list: {reliable}")
     print(f"  other methods:              {len(rows) - reliable}")
     print("  The published chain 144 -> 122 -> 81 needs 13 reliable and 9 other")
-    print("  entries to drop at the interface-gap step, which leaves 81 and 41.")
+    print("  entries to drop between 144 and 122 (bounded Kd and interface gaps")
+    print("  together), which leaves 81 and 41.")
     print("  Per-method names differ slightly between the benchmark table and the")
     print("  eLife paper's prose, so only the totals are treated as checked.")
+
+    # Which temperature the benchmark's dG uses. This fixes the convention the
+    # hold-out follows (PREREGISTRATION.md section 3.2): the rule under which
+    # the table's own Kd and dG agree to the rounding of its dG column.
+    point = []
+    for r in rows:
+        try:
+            kd, dg = float(r["kd_M"]), float(r["dg_kcal_mol"])
+        except ValueError:
+            continue                                  # the three bounded entries
+        # The table writes "ambient" or nothing where the paper gave no number;
+        # both are read as not reported, and so as 25 C.
+        try:
+            temp_c = float(r["temp_C"])
+        except ValueError:
+            temp_c = 25.0
+        point.append((r["pdb"], kd, dg, temp_c))
+    def agrees(kelvin_of) -> list[str]:
+        """Codes whose |RT ln Kd| matches the table's dG within its rounding."""
+        return [code for code, kd, dg, t in point
+                if abs(-GAS_CONSTANT * kelvin_of(t) * math.log(kd) - dg) <= ROUNDING]
+    own = agrees(lambda t: t + 273.15)
+    uniform = agrees(lambda t: 298.15)
+    print(f"\npoint-Kd entries whose Kd and dG agree to rounding ({ROUNDING} kcal/mol):")
+    print(f"  dG at each measurement's temperature, 25 C if none: {len(own)} of {len(point)}")
+    print(f"  dG at 25 C for every entry:                        {len(uniform)} of {len(point)}")
+    print(f"  disagreeing under the first rule: "
+          f"{', '.join(sorted(set(c for c, *_ in point) - set(own)))}")
 
     OUT.write_text("\n".join(unique) + "\n", encoding="utf-8")
     print(f"\nwrote {OUT.relative_to(ROOT)} with {len(unique)} codes")

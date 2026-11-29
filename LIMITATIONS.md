@@ -35,9 +35,9 @@ Reproduce with `scripts/training_set_composition.py`.
 ### Measurement method against complex type
 
 **measured.** In the candidate pool, every measurement method the PRODIGY authors excluded
-occurs only in SKEMPI, while antibody complexes are measured almost entirely by SPR and
-ITC. A comparison of reliable against unreliable methods across the whole pool would
-therefore be a comparison of complex types wearing a measurement label.
+occurs only in SKEMPI, apart from 8 SAbDab complexes measured by ELISA, while antibody
+complexes are measured almost entirely by SPR and ITC. A comparison of reliable against
+unreliable methods across the whole pool would therefore be a comparison of complex types wearing a measurement label.
 
 `DECISION 1` restricts that comparison to SKEMPI, where the entanglement is weaker. It is
 not absent: SKEMPI itself over-represents the complexes people choose to mutate, mostly
@@ -84,9 +84,9 @@ them SAbDab rows. That is why temperature is not used as a stratum.
 **measured.** dG = RT ln(KD) uses the temperature of each measurement, and 25 C where none
 is reported, which is the convention of the benchmark the training set comes from: 137 of
 its 141 point-Kd rows reproduce to rounding under it, against 99 under a uniform 25 C. So
-both sets put each complex at its own temperature: mostly 293 to 310 K, with a handful of
-proteins from thermophiles (cohesin-dockerin pairs, LysW with LysZ) measured at 318 to
-338 K.
+both sets put each complex at its own temperature: mostly 293 to 310 K, three hold-out
+complexes at 277 to 288 K, and a handful of proteins from thermophiles (cohesin-dockerin
+pairs, LysW with LysZ) measured at 318 to 338 K.
 
 Converting every KD to a common temperature would need the binding enthalpy, which is not
 available for almost any complex here. The consequence is scatter in the target that no
@@ -124,8 +124,13 @@ cases rather than resolving them, and six were flagged. The three Fabs are assig
 antibody-antigen by a supplementary rule that needs two other annotations to agree. But an
 antibody or TCR complex
 that neither database lists and that no annotation names as such would pass as primary
-unnoticed. Checking the structures' own molecule names for the 90 primary complexes found
-no further case.
+unnoticed. Checking the structures' own molecule names (COMPND records) of the 87 primary
+complexes for antibody, TCR and MHC terms finds only the three settled by hand, 1SBB, 3MZW
+and 4N8V. A name such as "D5" would slip past that check too.
+
+STCRDab and SAbDab2 are also moving targets. SAbDab2 serves only its current weekly
+summary, so the snapshot used here cannot be downloaded again; `download_data.py` sets a
+mismatching download aside rather than using it.
 
 ### Curation errors in an upstream source
 
@@ -163,12 +168,16 @@ because spread is estimated far more stably at that sample size than association
 
 ### Power of the secondary method comparison
 
-**measured.** Within SKEMPI the method groups at or above the floor are SPR 127, ITC 51,
-IASP 36, SP 24 and FL 15, counted before the structural filters, which will reduce them.
-At n = 15 the 95% confidence interval on a correlation runs about +/- 0.5 around zero.
-That comparison can detect a large difference between methods and nothing finer. It is
-diagnostic, and fluorescence, the group it most wants to reach, may not survive the
-structural filters at all.
+**measured.** Within SKEMPI, before any resolution threshold, the method groups at or
+above the floor are SPR 127, ITC 51, IASP 36, SP 24 and FL 15. At the hold-out's own
+threshold of 3.0 A they are SPR 103, ITC 41, IASP 36, SP 21 and FL 11, still before the
+structural filters, which can only lower them. So fluorescence, the group the comparison
+most wants to reach, is already below the floor on SKEMPI's own code. `DECISION 1b` adds
+one fluorescence complex (3F1S), and 12 complexes whose method is still being looked up
+could add more, so whether it reaches 15 is not settled; the floor is not relaxed to let
+it through. At n = 15 the 95% confidence interval on a correlation runs about +/- 0.5
+around zero. The comparison can detect a large difference between methods and nothing
+finer.
 
 ### Stopped-flow cannot be matched
 

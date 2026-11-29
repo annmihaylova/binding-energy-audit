@@ -183,9 +183,12 @@ def main() -> int:
     diffs.sort()
     lo = diffs[int(0.025 * len(diffs))]
     hi = diffs[int(0.975 * len(diffs))]
-    print(f"  mean signed error: non-cognate {sum(signed[i] for i in noncognate) / len(noncognate):+.2f}, "
-          f"rest {sum(signed[i] for i in cognate) / len(cognate):+.2f}")
-    print(f"  bootstrap difference: {sum(diffs) / len(diffs):+.2f}, 95% CI [{lo:+.2f}, {hi:+.2f}]")
+    mean_nc = sum(signed[i] for i in noncognate) / len(noncognate)
+    mean_rest = sum(signed[i] for i in cognate) / len(cognate)
+    print(f"  mean signed error: non-cognate {mean_nc:+.2f}, rest {mean_rest:+.2f}")
+    # The point estimate is the observed difference; the bootstrap gives only
+    # the interval around it.
+    print(f"  difference: {mean_nc - mean_rest:+.2f}, bootstrap 95% CI [{lo:+.2f}, {hi:+.2f}]")
 
     classes = len(set(klass))
     print(f"\n  This was found by inspecting all {classes} functional classes rather than")

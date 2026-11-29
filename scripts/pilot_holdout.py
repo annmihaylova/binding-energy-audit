@@ -39,7 +39,9 @@ STRUCTURES = ROOT / "data" / "structures" / "holdout"
 RESULTS = ROOT / "results"
 
 SEED = 0
-DEFAULT_SAMPLE = 20
+# DECISION 12 quotes the pilot over 60 complexes, and results/pilot_holdout.csv
+# is that run, so 60 is the default that reproduces it.
+DEFAULT_SAMPLE = 60
 
 # Filters fixed in PREREGISTRATION.md. DECISION 1 and 1a give the method list,
 # DECISION 3 gives the resolution threshold for hold-out assembly.
@@ -159,8 +161,9 @@ def main() -> int:
     print(f"rows passing the preregistered filters: {len(candidates)}")
     print(f"unique PDB codes: {candidates['code'].nunique()}")
 
-    # One entry per distinct chain pairing. A code offering more than one pairing
-    # is a question the preregistration has not settled, so it is reported.
+    # A code offering more than one chain pairing raised the question of the
+    # unit of analysis, which DECISION 12a settled after this pilot. The pilot
+    # still reports it as it found it.
     candidates["pairing"] = (candidates["Ligand Chains"].astype(str) + " | "
                              + candidates["Receptor Chains"].astype(str))
     pairings = candidates.groupby("code")["pairing"].nunique()
@@ -168,8 +171,8 @@ def main() -> int:
     print(f"codes with more than one chain pairing: {len(multi)}")
     if len(multi):
         print(f"  e.g. {', '.join(multi.index[:6])}")
-        print("  The unit of analysis is not settled: one code or one pairing?")
-        print("  The pilot takes the first pairing per code and flags this.")
+        print("  The pilot takes the first pairing per code. The question this raised")
+        print("  was settled after the pilot by DECISION 12a: one entry per code.")
 
     entries = (candidates.sort_values(["code", "pairing"])
                .groupby("code").first().reset_index())
@@ -284,9 +287,8 @@ def main() -> int:
             probs = sorted(r["p_bio"] for r in xtal)
             print(f"  P(BIO) on those: min {probs[0]:.2f}, median "
                   f"{probs[len(probs) // 2]:.2f}, max {probs[-1]:.2f}")
-        print("  PREREGISTRATION.md section 3.2 uses this tool as a filter. That")
-        print("  needs revisiting before the full build, and the decision is the")
-        print("  author's, not this script's.")
+        print("  This finding led to DECISION 12 (2026-11-28): PRODIGY-CRYSTAL is")
+        print("  recorded, not applied as a filter.")
     print(f"\nper-complex detail written to {out_path.relative_to(ROOT)}")
     return 0 if not unexplained else 1
 
