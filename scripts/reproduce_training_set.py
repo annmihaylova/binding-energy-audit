@@ -44,10 +44,10 @@ CONTACT_COLUMNS = {
     "ICS_polar-apolar": "apolar-polar",   # "ICS" is a typo in the published file
     "ICs_apolar-apolar": "apolar-apolar",
 }
-# PRODIGY prints only apolar and charged NIS. The three NIS percentages sum to
-# 100 by construction, so NIS_polar is determined by the other two and checking
-# two of them is equivalent to checking all three.
-NIS_COLUMNS = {"NIS_apolar": "apolar", "NIS_charged": "charged"}
+# All three NIS values are checked, as criterion 3 says. PRODIGY prints the
+# polar one only with -s (--showall). The three sum to 100, but checking two is
+# not enough: each can sit within 1 point while the third is off by nearly 2.
+NIS_COLUMNS = {"NIS_polar": "Polar", "NIS_apolar": "apolar", "NIS_charged": "charged"}
 
 # Thresholds, from PREREGISTRATION.md section 3.3. Fixed before this ran.
 C1_MIN_EXACT_FRACTION = 0.90      # share of complexes with all six classes exact
@@ -111,7 +111,8 @@ def parse_prodigy_output(text: str) -> dict:
 
 def run_one(exe: Path, pdb: Path) -> dict:
     proc = subprocess.run(
-        [str(exe), str(pdb), "--selection", "A", "B"],
+        [str(exe), str(pdb), "--selection", "A", "B",
+         "--distance-cutoff", str(CONTACT_CUTOFF_ANGSTROM), "-s"],
         capture_output=True, text=True, timeout=300,
     )
     if proc.returncode != 0:
@@ -192,10 +193,13 @@ def main() -> int:
         1 for r in rows
         if all(abs(r[f"{c}_diff"]) < 1e-9 for c in CONTACT_COLUMNS)
     )
-    frac = exact / len(rows) if rows else 0.0
+    # Out of every complex in the table, not only those that ran: a complex
+    # that failed is not one whose contacts matched.
+    total = len(published)
+    frac = exact / total if total else 0.0
     verdicts.append((
         "1. all six contact classes exact",
-        f"{exact}/{len(rows)} = {frac:.1%}",
+        f"{exact}/{total} = {frac:.1%}",
         f">= {C1_MIN_EXACT_FRACTION:.0%}",
         frac >= C1_MIN_EXACT_FRACTION,
     ))
@@ -244,8 +248,10 @@ def main() -> int:
     ))
 
     if rows:
-        r_value = abs(pearson([abs(r["DG_got"]) for r in rows],
-                              [abs(r["DG_exp"]) for r in rows]))
+        # Signed: on absolute dG a working pipeline correlates positively, and
+        # taking abs() of R would let an anticorrelated one pass.
+        r_value = pearson([abs(r["DG_got"]) for r in rows],
+                          [abs(r["DG_exp"]) for r in rows])
         ok7 = abs(r_value - C7_EXPECTED_R) <= C7_MAX_R_DIFF
     else:
         r_value, ok7 = 0.0, False
