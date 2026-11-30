@@ -3,7 +3,8 @@
 Produces the numbers quoted in PREREGISTRATION.md section 3.5: the spread of
 measured affinities inside the antibody subgroup against the rest, with a
 bootstrap interval on the ratio, plus the correlation on that subgroup shown
-only to make clear why it is not used.
+only to make clear why it is not used. It also gives the share of the total
+error carried by the worst few complexes, quoted in DECISION 4.
 
 Runs on the training set. No hold-out, no model fitting.
 
@@ -28,6 +29,8 @@ BOOTSTRAP_REPEATS = 10_000
 ANTIBODY_CLASSES = {"A", "AB"}
 # Strata below this many complexes are not analysed; see CLAUDE.md.
 STRATUM_FLOOR = 15
+# How many of the worst-predicted complexes DECISION 4's error share counts.
+WORST = 4
 
 
 def sd(values: list[float]) -> float:
@@ -113,6 +116,14 @@ def main() -> int:
     print(f"  n = {len(antibody)} is below the {STRATUM_FLOOR}-complex floor, and the")
     print("  interval runs from negative to strong. This number is NOT used anywhere;")
     print("  it is computed here only to show why the design rests on the spread.")
+
+    # DECISION 4: how much of RMSE and of MAE comes from a few complexes. The four
+    # worst are the same either way, since squaring keeps the order.
+    errors = sorted((abs(p - m) for p, m in zip(predicted, measured)), reverse=True)
+    squares = [e * e for e in errors]
+    print(f"\n--- share of the error from the {WORST} worst of {len(errors)} complexes ---")
+    print(f"  squared error (RMSE)  {sum(squares[:WORST]) / sum(squares):.0%}")
+    print(f"  absolute error (MAE)  {sum(errors[:WORST]) / sum(errors):.0%}")
     return 0
 
 

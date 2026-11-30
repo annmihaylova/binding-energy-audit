@@ -23,7 +23,7 @@ it, so there is no out-of-distribution result yet. Every number below is compute
 is labelled as such.
 
 What is done: the pipeline reproduces the published model, the analysis is preregistered,
-and the hold-out has been assembled and split by complex type. Seven decisions that govern
+and the hold-out has been assembled and split by complex type. Six decisions that govern
 the analysis are still open, and no number on the hold-out will be computed until they
 are settled.
 

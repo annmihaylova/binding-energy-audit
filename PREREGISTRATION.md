@@ -3,9 +3,10 @@
 **Project:** binding-energy-audit — auditing PRODIGY outside its training set.
 **Author:** Anna Mikhailova.
 **Drafted:** 2026-11-26.
-**Status:** DRAFT. Ten decisions are settled — `DECISION 1`, `DECISION 1a`,
-`DECISION 2`, `DECISION 3`, `DECISION 11`, `DECISION 11a`, `DECISION 12`, `DECISION 12a`,
-`DECISION 13`, `DECISION 14` — and seven remain open, `DECISION 4` through `DECISION 10`.
+**Status:** DRAFT. Twelve decisions are settled — `DECISION 1`, `DECISION 1a`,
+`DECISION 1b`, `DECISION 2`, `DECISION 3`, `DECISION 4`, `DECISION 11`, `DECISION 11a`,
+`DECISION 12`, `DECISION 12a`, `DECISION 13`, `DECISION 14` — and six remain open,
+`DECISION 5` through `DECISION 10`.
 The hold-out is assembled and split by complex type (`DECISION 11a`): 297 antibody-antigen,
 54 TCR-pMHC, 90 primary. `DECISION 14` removes 50 near-copies of benchmark complexes,
 which leaves 277, 54 and 60, 391 in all, and groups the rest for resampling. Everything
@@ -1029,7 +1030,7 @@ R on the hold-out against training-set size at **20, 40, 60, 81**, for PRODIGY, 
 and FS2-ML on the same axes, with spread across repeats shown. Drawn regardless of how
 anything else turns out.
 
-> **DECISION 4 — primary metric for the head-to-head.** Not yet made.
+> **DECISION 4 — primary metric for the head-to-head.** **Settled 2026-11-30.**
 >
 > One metric is named as primary in advance; the others are reported alongside it.
 >
@@ -1040,9 +1041,17 @@ anything else turns out.
 > and R remains what the published work reports, which is worth something for
 > comparability.
 >
-> **Chosen:** _______________
+> **Chosen:** MAE, in kcal/mol, on the primary hold-out. Pearson R, Spearman rho and RMSE
+> are reported alongside it for every model, each with its interval, together with the MAE
+> of a constant prediction (the mean measured dG of the 81 training complexes) as a
+> reference. If MAE and another metric rank the models differently, the README says so.
 >
-> **Reason:** _______________
+> **Reason:** Part B asks whose predictions are closer to the measured dG, and MAE answers
+> that in kcal/mol. It is the quantity Part C models. Unlike R it sees a constant shift, and
+> it does not get worse merely because the affinities span a narrow range; the constant
+> prediction shows when that range makes a small MAE easy. Unlike RMSE it does not rest on a
+> few complexes: on the training set the 4 worst of 81 carry 44% of PRODIGY's squared error
+> and 19% of its absolute error (`scripts/training_set_composition.py`).
 
 > **DECISION 5 — what difference counts as meaningful.** Not yet made.
 >
@@ -1349,3 +1358,4 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-11-29 | Section 3.1's reason for excluding all 144 corrected; exclusion unchanged | Re-reading the eLife paper for `DECISION 14` showed the reason overstated what the 144 went through: the 22 entries removed first were never used in any calculation, and the AIC selection used the 81 only. The cut-off scan and the per-method comparison behind the method filter used the 122. The paragraph now says this; the exclusion of all 144 stands. |
 | 2026-11-29 | `DECISION 14` applied | `scripts/check_sequence_overlap.py` now removes the hold-out complexes that match one of the 144 benchmark entries on both sides at 90% or more, lists them in `results/benchmark_near_copies.csv` and adds the filter's line to the filter log (52 pool rows, 47 codes), then groups the remaining 392 by the same rule and writes `results/holdout_analysis_set.csv`. The counts are those the decision recorded: 278 antibody-antigen, 54 TCR-pMHC and 60 primary, in 239, 20 and 48 groups. It runs after the complex type is assigned, so it is the last filter applied. No affinity or prediction was used. |
 | 2026-11-29 | `DECISION 1b` gains rules 8 and 9; 2B2X and 1Z7X reassigned; analysis set 392 to 391 | The author chose to read "wild type" in step 1 as the complex as crystallized, since PPB-Affinity's wild-type row is the complex in the structure and some structures are mutants (rule 8). Three papers the author supplied were read. 1B2S, 1B2U and 1B3S (barnase-barstar double mutants) join the primary set as stopped-flow; 1E50 was measured by EMSA and joins neither. For 1C1Y the author chose neither over ITC, recorded as rule 9. Checking the rows assigned earlier against the two rules changed two of them. 2B2X, admitted as SPR under rule 7, is a quadruple mutant measured only by ELISA and KinExA, and joins neither; 1Z7X is human RNase 1, while the paper measured bovine RNase A, and moves from the secondary set to neither. 1C1Y had not been in the hold-out, so it changes no count. The three new primary complexes pass every structural filter and match 1BRS at 93%, so `DECISION 14` removes them: the hold-out before it is 441 (297 / 54 / 90), the filter removes 50, and 391 are left (277 / 54 / 60). Of the 7 complexes still unread, 1FR2, 2GYK and 1TM1 match benchmark entries at 94-99% and 1SMF has a 9-residue side, so only 1DAN, 1K8R and 3KUD could still reach the hold-out. What was seen: the recorded Kd values, compared with the papers; and, after rule 8 was chosen but before 2B2X was reassigned, its row of the hold-out table, with its PRODIGY prediction and measured dG, printed while locating the entry. The reassignment follows from rule 8 and the paper's tables, not from that row. The rebuild ran PRODIGY on the three new complexes before this entry was committed, as it does for every entry; those predictions were not looked at and `DECISION 14` removes all three. No metric was computed. |
+| 2026-11-30 | Settled `DECISION 4`: MAE is the primary metric of the head-to-head | The author chose MAE on the primary hold-out, with R, Spearman rho and RMSE reported for every model and a constant prediction as a reference. The reasons and the figures behind them come from the training set with PRODIGY's published predictions; no model was fitted and nothing on the hold-out was used. Part A is unaffected and still reports all four metrics. The header's list of settled decisions also gains `DECISION 1b`, which it had left out. |
