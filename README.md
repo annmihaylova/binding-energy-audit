@@ -30,7 +30,8 @@ are settled.
 Excluding the benchmark by PDB code turned out not to be enough: 47 hold-out complexes are
 other structures of benchmark complexes, mostly point mutants, 27 of them among the 87
 primary. `DECISION 14` removes them by sequence, which leaves 278 antibody-antigen, 54
-TCR-pMHC and 60 primary; the build script does not apply that filter yet.
+TCR-pMHC and 60 primary, 392 in all, and groups the near-copies that remain inside the
+hold-out so that they are resampled together.
 
 ## The three parts
 
@@ -110,7 +111,7 @@ python -m venv .venv
 .venv/Scripts/python scripts/build_holdout.py            # assemble the hold-out, no metric
 .venv/Scripts/python scripts/classify_complex_type.py    # DECISION 11a: antibody, TCR-pMHC, primary
 .venv/Scripts/python scripts/measure_modified_residue_bias.py  # DECISION 13 residual
-.venv/Scripts/python scripts/check_sequence_overlap.py   # DECISION 14: same complexes, other codes
+.venv/Scripts/python scripts/check_sequence_overlap.py   # DECISION 14: remove near-copies, group the rest
 ```
 
 Two raw files cannot be fetched automatically, and `download_data.py` says so rather than

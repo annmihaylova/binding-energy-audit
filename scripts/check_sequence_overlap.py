@@ -1,4 +1,4 @@
-"""Which hold-out complexes are, by sequence, the same complex as a benchmark one?
+"""DECISION 14: remove hold-out complexes that are benchmark complexes by sequence.
 
 Section 3.1 of PREREGISTRATION.md excludes the 144-entry Kastritis benchmark by
 PDB code. A PDB code is a structure, not a complex: the same pair of proteins is
@@ -7,13 +7,24 @@ re-refinements, and each such structure can reach the pool as "wild type"
 relative to its own sequence. Such entries pass the code-based exclusion while
 being, for the model, almost exactly what it was built on.
 
-This script measures that. For every hold-out complex and every benchmark
-complex it asks whether both sides match: some chain of the hold-out ligand is
-found in one benchmark partner, and some chain of the hold-out receptor in the
-other, each at or above a sequence-identity threshold. Identity is the number
-of identical aligned positions in a local alignment divided by the length of
-the hold-out chain, so it reads as "how much of this chain the benchmark
-partner reproduces".
+For every hold-out complex and every benchmark complex this script asks whether
+both sides match: some chain of the hold-out ligand is found in one benchmark
+partner, and some chain of the hold-out receptor in the other, each at or above
+a sequence-identity threshold. Identity is the number of identical aligned
+positions in a local alignment divided by the length of the hold-out chain, so
+it reads as "how much of this chain the benchmark partner reproduces".
+
+It then applies DECISION 14 as the author settled it:
+- a complex matching any of the 144 entries on both sides at 90% or more is
+  removed. The removed complexes are listed with their match, and the removal
+  is written into the hold-out filter log;
+- the complexes that remain are grouped by the same rule applied hold-out
+  against hold-out, with single linkage (a complex joins a group if it
+  matches any member). Every bootstrap and cross-validation split later draws
+  whole groups, so near-copies are not counted as independent complexes.
+
+It runs after classify_complex_type.py, because the tables are split by complex
+type. It uses no affinity and no prediction.
 
 The two kinds of benchmark complex are kept apart in the output:
 - the 81 the model was fitted on, from the authors' archive, whose files carry
@@ -22,12 +33,12 @@ The two kinds of benchmark complex are kept apart in the output:
   from the chain labels in the benchmark table. Where a labelled chain is not
   in the file the entry is reported and left unchecked, not guessed.
 
-It is a diagnostic for DECISION 14. It removes nothing, and it uses no affinity
-and no prediction.
-
-Caveat for antibodies: two different antibodies built on the same framework
-can share well over 90% of their sequence, so a match on the antibody side does
-not by itself mean the same antibody.
+Caveats. Identity is taken over whole chains, and a Fab chain carries a constant
+domain and a framework shared by many antibodies, so two different antibodies
+can match at over 90%: for antibodies the rule errs towards removing too much.
+Chains under 10 residues are left out, so the peptide of a pMHC is invisible,
+and TCRs share constant domains: the TCR-pMHC groups are probably larger than
+the true groups of variants, which makes intervals wider, not narrower.
 
 Usage:
     .venv/Scripts/python scripts/check_sequence_overlap.py
@@ -39,7 +50,7 @@ import csv
 import sys
 import urllib.error
 import urllib.request
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 from Bio.Align import PairwiseAligner
@@ -53,11 +64,21 @@ TRAINING = ROOT / "data" / "structures" / "PRODIGYdataset"
 BENCHMARK_STRUCTURES = ROOT / "data" / "structures" / "benchmark"
 HOLDOUT = ROOT / "data" / "structures" / "holdout"
 TYPES = ROOT / "data" / "complex_types.csv"
+HOLDOUT_TABLE = ROOT / "results" / "holdout.csv"
+FILTER_LOG = ROOT / "results" / "holdout_filter_log.csv"
 OUT = ROOT / "results" / "sequence_overlap.csv"
+REMOVED = ROOT / "results" / "benchmark_near_copies.csv"
+ANALYSIS_SET = ROOT / "results" / "holdout_analysis_set.csv"
 
 RCSB = "https://files.rcsb.org/download/{code}.pdb"
 THRESHOLDS = (0.9, 0.7, 0.5)
 MIN_CHAIN_LENGTH = 10
+
+# DECISION 14: both sides at 90% or more, against all 144 benchmark entries,
+# the same threshold for every complex type. The same rule groups the rest.
+REMOVE_AT = 0.9
+CLUSTER_AT = 0.9
+LOG_LABEL = "benchmark complex by sequence, both sides >= 90% (DECISION 14)"
 
 parser = PDBParser(QUIET=True)
 
@@ -185,6 +206,53 @@ def load_references() -> tuple[dict[str, dict], list[str]]:
     return references, unchecked
 
 
+def complex_identity(lig: list[str], rec: list[str], sides) -> float:
+    """Both-sides identity of a hold-out complex to a complex given as two sides.
+
+    Either orientation: the hold-out ligand may match either side. The weaker
+    of the two sides decides, so both must match.
+    """
+    one, two = sides
+    return max(min(side_identity(lig, one), side_identity(rec, two)),
+               min(side_identity(lig, two), side_identity(rec, one)))
+
+
+def group_near_copies(sides: dict[str, tuple[list[str], list[str]]]) -> dict[str, str]:
+    """Code -> its group, by single linkage at CLUSTER_AT on both sides.
+
+    A group is named after its alphabetically first member. Pairs already in the
+    same group are not aligned again, which keeps this to a few minutes.
+    """
+    parent = {code: code for code in sides}
+
+    def root(code: str) -> str:
+        while parent[code] != code:
+            code = parent[code]
+        return code
+
+    codes = sorted(sides)
+    as_targets = {c: (with_kmers(sides[c][0]), with_kmers(sides[c][1])) for c in codes}
+    for i, a in enumerate(codes):
+        for b in codes[i + 1:]:
+            if root(a) == root(b):
+                continue
+            if complex_identity(sides[a][0], sides[a][1], as_targets[b]) >= CLUSTER_AT:
+                ra, rb = root(a), root(b)
+                parent[max(ra, rb)] = min(ra, rb)     # the first code names the group
+    return {code: root(code) for code in codes}
+
+
+def write_log_line(rows_removed: int, codes_removed: int) -> None:
+    """Add this filter's line to the build's filter log, replacing an older one."""
+    with FILTER_LOG.open(newline="", encoding="utf-8") as fh:
+        log = list(csv.reader(fh))
+    header, lines = log[0], [r for r in log[1:] if r[0] != LOG_LABEL]
+    with FILTER_LOG.open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.writer(fh)
+        writer.writerow(header)
+        writer.writerows(lines + [[LOG_LABEL, rows_removed, codes_removed]])
+
+
 def main() -> int:
     references, unchecked = load_references()
     sets = Counter(r["set"] for r in references.values())
@@ -199,28 +267,32 @@ def main() -> int:
         holdout = list(csv.DictReader(fh))
     print(f"hold-out complexes: {len(holdout)}\n")
 
-    rows = []
+    rows, sides, best_any = [], {}, {}
     for h in holdout:
         ligand, receptor = h["ligand"].split(","), h["receptor"].split(",")
         seqs = chain_sequences(HOLDOUT / f"{h['code']}.pdb", set(ligand + receptor))
         lig = [seqs[c] for c in ligand if c in seqs]
         rec = [seqs[c] for c in receptor if c in seqs]
+        sides[h["code"]] = (lig, rec)
         row = {"code": h["code"], "complex_type": h["complex_type"]}
+        best = {}
         for which in ("training", "other benchmark"):
             best_score, best_ref = 0.0, ""
             for name, ref in references.items():
                 if ref["set"] != which:
                     continue
-                one, two = ref["sides"]
-                # Either orientation: the hold-out ligand may match either side.
-                score = max(min(side_identity(lig, one), side_identity(rec, two)),
-                            min(side_identity(lig, two), side_identity(rec, one)))
+                score = complex_identity(lig, rec, ref["sides"])
                 if score > best_score:
                     best_score, best_ref = score, name
+            best[which] = (best_score, best_ref)
             key = "training" if which == "training" else "other_benchmark"
             row[f"best_{key}_match"] = best_ref
             row[f"identity_{key}"] = round(best_score, 3)
         row["identity_any"] = max(row["identity_training"], row["identity_other_benchmark"])
+        # The decision uses the unrounded identity, so rounding cannot move a
+        # complex across the threshold.
+        best_any[h["code"]] = max(best.values())
+        row["removed_decision_14"] = "yes" if best_any[h["code"]][0] >= REMOVE_AT else "no"
         rows.append(row)
 
     OUT.parent.mkdir(exist_ok=True)
@@ -248,8 +320,55 @@ def main() -> int:
         counts = Counter(r[f"best_{key}_match"] for r in rows if r[f"identity_{key}"] >= top)
         print(f"{title} matched at >= {top}:")
         print("  " + (", ".join(f"{c} {n}" for c, n in counts.most_common()) or "none"))
-    print(f"\ntable: {OUT.relative_to(ROOT)}")
-    print("Diagnostic only: nothing is removed, and no affinity or prediction is used.")
+
+    # --- DECISION 14, part 1: remove the near-copies and list them.
+    removed = [r for r in rows if r["removed_decision_14"] == "yes"]
+    with REMOVED.open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.writer(fh)
+        writer.writerow(["code", "complex_type", "matches", "benchmark_set", "identity"])
+        for r in removed:
+            score, name = best_any[r["code"]]
+            writer.writerow([r["code"], r["complex_type"], name,
+                             references[name]["set"], round(score, 3)])
+    # Each hold-out entry stands for n_rows rows of the pool, as in the build log.
+    with HOLDOUT_TABLE.open(newline="", encoding="utf-8") as fh:
+        n_rows = {r["code"]: int(r["n_rows"]) for r in csv.DictReader(fh)}
+    write_log_line(sum(n_rows[r["code"]] for r in removed), len(removed))
+    kept = [r for r in rows if r["removed_decision_14"] == "no"]
+    left = Counter(r["complex_type"] for r in kept)
+    print(f"\nDECISION 14: removed {len(removed)} at >= {REMOVE_AT:.0%} against all "
+          f"144 entries; left " + ", ".join(f"{t} {left[t]}" for t in types)
+          + f", {len(kept)} in all")
+
+    # --- DECISION 14, part 2: group what is left, for resampling by group.
+    print("grouping the rest, hold-out against hold-out (a few minutes)...")
+    group = group_near_copies({r["code"]: sides[r["code"]] for r in kept})
+    size = Counter(group.values())
+    with ANALYSIS_SET.open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.writer(fh)
+        writer.writerow(["code", "complex_type", "cluster", "cluster_size"])
+        for r in kept:
+            writer.writerow([r["code"], r["complex_type"], group[r["code"]],
+                             size[group[r["code"]]]])
+    types_in = defaultdict(set)
+    for r in kept:
+        types_in[group[r["code"]]].add(r["complex_type"])
+    mixed = sorted(g for g, ts in types_in.items() if len(ts) > 1)
+    if mixed:
+        print(f"  groups spanning complex types: {', '.join(mixed)}")
+    for t in types:
+        groups = Counter(group[r["code"]] for r in kept if r["complex_type"] == t)
+        sizes = sorted(groups.values(), reverse=True)
+        print(f"  {t:<10} {sum(sizes):>4} complexes in {len(sizes):>4} groups, "
+              f"{sizes.count(1)} alone; largest {sizes[:5]}")
+        for g, n in groups.most_common(3):
+            if n > 1:
+                print(f"    {g}: {n}")
+
+    print(f"\ntables: {OUT.relative_to(ROOT)}, {REMOVED.relative_to(ROOT)}, "
+          f"{ANALYSIS_SET.relative_to(ROOT)}")
+    print(f"filter log line added to {FILTER_LOG.relative_to(ROOT)}")
+    print("No affinity or prediction is used.")
     return 0
 
 

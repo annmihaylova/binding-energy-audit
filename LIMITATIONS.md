@@ -134,14 +134,14 @@ mismatching download aside rather than using it.
 
 ### Excluding by PDB code leaves the same complexes in the hold-out
 
-**measured; decided, not yet applied.** The benchmark is excluded by PDB code, but the pool
+**measured; removed.** The benchmark is excluded by PDB code, but the pool
 holds other structures of the same protein pairs, mostly point mutants. Matching sequences
 on both sides, 44 of the 439 hold-out complexes match one of the 81 training complexes at
 90% identity or more, and 47 match some entry of the full 144-entry benchmark; among the 87
 primary complexes the figures are 24 and 27. 3SGB alone, a protease with turkey
 ovomucoid, has 16 variants in the hold-out. `DECISION 14` removes all 47, which leaves 278
-antibody-antigen, 54 TCR-pMHC and 60 primary; the build script does not apply it yet.
-Reproduce with `scripts/check_sequence_overlap.py`.
+antibody-antigen, 54 TCR-pMHC and 60 primary. `scripts/check_sequence_overlap.py` applies
+it and lists the 47 in `results/benchmark_near_copies.csv`.
 
 What remains after that filter:
 

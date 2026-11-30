@@ -10,3 +10,4 @@ KD spread over 10.0x within a code (DECISION 12a),2,1
 collapsed to one entry per code (DECISION 12a),246,0
 structural: side under 30 residues,60,41
 structural: modified residue at the interface,6,5
+"benchmark complex by sequence, both sides >= 90% (DECISION 14)",52,47
