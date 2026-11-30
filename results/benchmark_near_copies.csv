@@ -1,4 +1,7 @@
 code,complex_type,matches,benchmark_set,identity
+1B2S,primary,1BRS_A:D,other benchmark,0.933
+1B2U,primary,1BRS_A:D,other benchmark,0.933
+1B3S,primary,1BRS_A:D,other benchmark,0.933
 1CSO,primary,3SGB,training,0.961
 1CT0,primary,3SGB,training,0.961
 1CT2,primary,3SGB,training,0.961

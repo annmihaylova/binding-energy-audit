@@ -1,6 +1,9 @@
 code,complex_type,best_training_match,identity_training,best_other_benchmark_match,identity_other_benchmark,identity_any,removed_decision_14
 1A22,primary,1DE4,0.021,2OZA_B:A,0.022,0.022,no
 1AO7,tcr_pmhc,2AQ3,0.03,1WDW_BD:A,0.035,0.035,no
+1B2S,primary,1GXD,0.036,1BRS_A:D,0.933,0.933,yes
+1B2U,primary,1GXD,0.036,1BRS_A:D,0.933,0.933,yes
+1B3S,primary,1GXD,0.036,1BRS_A:D,0.933,0.933,yes
 1BD2,tcr_pmhc,1JPS,0.037,1AHW_AB:C,0.032,0.037,no
 1CSO,primary,3SGB,0.961,1NCA_HL:N,0.027,0.961,yes
 1CT0,primary,3SGB,0.961,1KXP_A:D,0.027,0.961,yes
@@ -74,7 +77,6 @@ code,complex_type,best_training_match,identity_training,best_other_benchmark_mat
 2B0Z,primary,2PCC,0.991,1KLU_AB:D,0.017,0.991,yes
 2B10,primary,2PCC,0.991,1KLU_AB:D,0.017,0.991,yes
 2B11,primary,2PCC,0.991,1KLU_AB:D,0.017,0.991,yes
-2B2X,antibody,1E6J,0.032,1NCA_HL:N,0.021,0.032,no
 2BDN,antibody,1JPS,0.059,1AHW_AB:C,0.059,0.059,no
 2BNQ,tcr_pmhc,1JPS,0.037,1ZM4_A:B,0.025,0.037,no
 2BNR,tcr_pmhc,1JPS,0.037,1ZM4_A:B,0.025,0.037,no

@@ -1,6 +1,9 @@
 code,complex_type,evidence,flags,settled_by_author,ligand,receptor,pool_sources,pool_subgroup,pool_names
 1A22,primary,"no antibody chain in SAbDab2, no TCR-MHC pair in STCRDab",,,A,B,PDBbind v2020;SKEMPI v2.0,,G120R mutant human growth hormone (hGH) | GROWTH HORMONE RECEPTOR || Human growth hormone | hGH binding protein
 1AO7,tcr_pmhc,"STCRDab TCR D,E with MH1 A,B",,,"A,B,C","D,E",ATLAS;SKEMPI v2.0,TCR-pMHC,ALFGYPVYV-HLA-A*02:01 | A6 || HLA-A2 plus tax peptide | A6 TCR || LLFGAPVYV-HLA-A*02:01 | A6 || LLFGFPVYV-HLA-A*02:01 | A6 || LLFGYPVAV-HLA-A*02:01 | A6 || LLFGYPVFV-HLA-A*02:01 | A6 || LLFGYPVYV-HLA-
+1B2S,primary,"no antibody chain in SAbDab2, no TCR-MHC pair in STCRDab",,,A,D,PDBbind v2020;SKEMPI v2.0,,Barnase | Barstar || barstar(T43A) | barnase(K27A)
+1B2U,primary,"no antibody chain in SAbDab2, no TCR-MHC pair in STCRDab",,,A,D,PDBbind v2020;SKEMPI v2.0,,Barnase | Barstar || barstar(D36A) | barnase(K27A)
+1B3S,primary,"no antibody chain in SAbDab2, no TCR-MHC pair in STCRDab",,,A,D,PDBbind v2020;SKEMPI v2.0,,Barnase | Barstar || barstar(Y30F) | barnase(H102A)
 1BD2,tcr_pmhc,"STCRDab TCR D,E with MH1 A,B",,,"A,B,C","D,E",ATLAS;SKEMPI v2.0,TCR-pMHC,HLA-A2 plus tax peptide | B7 TCR || LLFGAPVYV-HLA-A*02:01 | B7 || LLFGFPVYV-HLA-A*02:01 | B7 || LLFGYPVAV-HLA-A*02:01 | B7 || LLFGYPVYV-HLA-A*02:01 | B7
 1CSO,primary,"no antibody chain in SAbDab2, no TCR-MHC pair in STCRDab",,,E,I,SKEMPI v2.0,,Streptomyces griseus proteinase B | Turkey ovomucoid third domain
 1CT0,primary,"no antibody chain in SAbDab2, no TCR-MHC pair in STCRDab",,,E,I,SKEMPI v2.0,,Streptomyces griseus proteinase B | Turkey ovomucoid third domain
@@ -74,7 +77,6 @@ code,complex_type,evidence,flags,settled_by_author,ligand,receptor,pool_sources,
 2B0Z,primary,"no antibody chain in SAbDab2, no TCR-MHC pair in STCRDab",,,A,B,SKEMPI v2.0,,Cytochrome C peroxidase | Cytochrome C
 2B10,primary,"no antibody chain in SAbDab2, no TCR-MHC pair in STCRDab",,,A,B,PDBbind v2020;SKEMPI v2.0,,Cytochrome C peroxidase | Cytochrome C || F82S cytochrome c | cytochrome c peroxidase
 2B11,primary,"no antibody chain in SAbDab2, no TCR-MHC pair in STCRDab",,,A,B,PDBbind v2020;SKEMPI v2.0,,Cytochrome C peroxidase | Cytochrome C || F82W cytochrome c | cytochrome c peroxidase
-2B2X,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L",A,SAbDab;SKEMPI v2.0,Antibody-Antigen,AQC2 fab | Integrin alpha-1 || antibody | integrin alpha-1
 2BDN,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L",A,SAbDab;SKEMPI v2.0,,MCP-1 | 11K2 scFv || antibody | small inducible cytokine a2
 2BNQ,tcr_pmhc,"STCRDab TCR D,E with MH1 A,B",,,"A,B,C","D,E",ATLAS;PDBbind v2020;SKEMPI v2.0,TCR-pMHC,9-mer | hla class i histocompatibility antigen || HLA-A2 plus NY-ESO peptide | 1G4 TCR || SLLMWITQV-HLA-A*02:01 | 1G4
 2BNR,tcr_pmhc,"STCRDab TCR D,E with MH1 A,B",,,"A,B,C","D,E",ATLAS;PDBbind v2020;SKEMPI v2.0,TCR-pMHC,9-mer | hla class i histocompatibility antigen || HLA-A2 plus NY-ESO peptide | 1G4 TCR || SLLMWITQC-HLA-A*02:01 | 1G4 || SLLMWITQC-HLA-A*02:01 | BC1

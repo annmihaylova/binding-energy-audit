@@ -18,7 +18,7 @@ properties of its interface.
 ## Status
 
 In progress. As of 29 November 2026 the hold-out has been assembled and split by complex
-type (87 primary, 298 antibody-antigen, 54 TCR-pMHC), and no metric has been computed on
+type (90 primary, 297 antibody-antigen, 54 TCR-pMHC), and no metric has been computed on
 it, so there is no out-of-distribution result yet. Every number below is computed inside the training set and
 is labelled as such.
 
@@ -27,10 +27,10 @@ and the hold-out has been assembled and split by complex type. Seven decisions t
 the analysis are still open, and no number on the hold-out will be computed until they
 are settled.
 
-Excluding the benchmark by PDB code turned out not to be enough: 47 hold-out complexes are
-other structures of benchmark complexes, mostly point mutants, 27 of them among the 87
-primary. `DECISION 14` removes them by sequence, which leaves 278 antibody-antigen, 54
-TCR-pMHC and 60 primary, 392 in all, and groups the near-copies that remain inside the
+Excluding the benchmark by PDB code turned out not to be enough: 50 hold-out complexes are
+other structures of benchmark complexes, mostly point mutants, 30 of them among the 90
+primary. `DECISION 14` removes them by sequence, which leaves 277 antibody-antigen, 54
+TCR-pMHC and 60 primary, 391 in all, and groups the near-copies that remain inside the
 hold-out so that they are resampled together.
 
 ## The three parts

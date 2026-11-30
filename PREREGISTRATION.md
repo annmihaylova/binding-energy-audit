@@ -6,9 +6,9 @@
 **Status:** DRAFT. Ten decisions are settled — `DECISION 1`, `DECISION 1a`,
 `DECISION 2`, `DECISION 3`, `DECISION 11`, `DECISION 11a`, `DECISION 12`, `DECISION 12a`,
 `DECISION 13`, `DECISION 14` — and seven remain open, `DECISION 4` through `DECISION 10`.
-The hold-out is assembled and split by complex type (`DECISION 11a`): 298 antibody-antigen,
-54 TCR-pMHC, 87 primary. `DECISION 14` removes 47 near-copies of benchmark complexes,
-which leaves 278, 54 and 60, 392 in all, and groups the rest for resampling. Everything
+The hold-out is assembled and split by complex type (`DECISION 11a`): 297 antibody-antigen,
+54 TCR-pMHC, 90 primary. `DECISION 14` removes 50 near-copies of benchmark complexes,
+which leaves 277, 54 and 60, 391 in all, and groups the rest for resampling. Everything
 still open governs Parts B and C.
 
 ## How this document works
@@ -178,6 +178,13 @@ with BLIP) 2, 2GOX (Efb-C with C3d) 2 and 1AK4 (cyclophilin A with HIV-1 capsid)
 rest of the benchmark adds 1BRS (barnase with barstar) twice, as 1X1W and 1X1X, and 2I9B
 (urokinase with its receptor) once, as 3BT1. In the primary group that is 27 of 87, close
 to a third.
+
+*Counts updated 2026-11-29.* Rule 8 of `DECISION 1b` later admitted three more primary
+complexes, 1B2S, 1B2U and 1B3S, all barnase with barstar. Each matches 1BRS at 93% on
+both sides, so on the hold-out of 441 (90 primary) the rows above read 44 against the 81
+and 50 against all 144, 30 of them primary, and 1BRS is matched five times. The same rule
+takes out one antibody complex, 2B2X, a group of its own, so 391 are left rather than 392
+and the antibody groups are 238.
 
 **Why it matters.** Part A asks how the model does on complexes it has not seen, and
 `CLAUDE.md` requires all train/hold-out overlap to be removed. A point mutant of a
@@ -538,8 +545,8 @@ being relaxed to let it through.
 3.0 A (`DECISION 3`), and still before the structural filters, the SKEMPI groups are SPR
 103, ITC 41, IASP 36, SP 21, FL 11, RA 7 and ELISA 2 (`scripts/survey_holdout_source.py`).
 Fluorescence on SKEMPI's own code is therefore already below the floor. `DECISION 1b`
-adds one fluorescence complex, 3F1S, and could add more from the 12 complexes whose method
-is still being looked up, so the final count is not yet known. The rule above stands.
+adds one fluorescence complex, 3F1S, and could add more from the 7 complexes whose papers
+are still unread, so the final count is not yet known. The rule above stands.
 
 **Power, stated in advance.** At n = 15 the 95% confidence interval on a correlation
 (Fisher z) runs +/- 0.51 around a true value of zero, and about +/- 0.41 around 0.5. This
@@ -643,6 +650,51 @@ ID, under a procedure fixed here before any paper is read:
    on a Biacore and by KinExA, which the paper says "agree well") joins the **primary set**
    as SPR. It does not rescue 2NYY, whose only technique is KinExA, on neither list; that
    complex joins neither set, as BLI does under `DECISION 1a`.
+8. **"Wild type" means the complex as crystallized**, added 2026-11-29 after the
+   barnase-barstar paper was read. In PPB-Affinity the wild-type row of a PDB entry is the
+   complex in that structure, and some structures are themselves mutants: 1B2S, 1B2U and
+   1B3S are barnase-barstar with one mutation on each side. The author chose to classify by
+   how the Kd of that crystallized complex was measured, since that is the value the
+   hold-out would use and the "wild type only" filter already reads wild type this way.
+
+   Under this rule the three join the **primary set** as stopped-flow. Schreiber and Fersht
+   (J Mol Biol 1995) measured association by stopped-flow fluorescence, and dissociation by
+   stopped-flow for rate constants faster than 5 x 10^-3 s^-1; the three complexes
+   dissociate at 6.8 x 10^-3, 3.6 and 4.5 x 10^-2 s^-1 (their Table 1). The unmutated
+   complex dissociates at 3.7 x 10^-6 s^-1, far too slowly for stopped-flow, so it was
+   presumably measured by the radiolabel chase and would have gone to the secondary set. The
+   paper prints the radiolabel range as "5 x 10^-3 s^-1 or more", which contradicts the
+   stopped-flow sentence and is read here as a misprint for "or less". 1B2S sits only
+   1.4-fold above the switch, so its assignment rests most on that reading. None of this
+   reaches the analysis: all three are 93% identical on both sides to 1BRS and
+   `DECISION 14` removes them.
+
+   The rule also overturns **2B2X**, which rule 7 had placed in the primary set. The crystal
+   is a quadruple mutant of AQC2 (H:T50V/K64E, L:S28Q/N52Y). The paper gives that mutant by
+   ELISA and KinExA only (Table 1); the Biacore values that agree with KinExA are for the
+   parent and two other variants (Table 2). Its Kd is therefore a KinExA one, and it joins
+   **neither set**, as 2NYY does. Rule 7 now covers no complex.
+9. **The cited paper must have measured the crystallized complex**, added 2026-11-29. If it
+   measured a different protein, or if it is unclear that it measured this one and the
+   recorded value is not in it, the technique behind that value cannot be determined and
+   the complex joins **neither set**. This is the one exception to step 1's last sentence:
+   the recorded value may be used as evidence of which measurement it came from. Its size
+   plays no part, and the rule can only leave complexes out.
+
+   The author chose this for **1C1Y** (Rap1A with the Raf RBD) over assigning it as ITC. The
+   cited paper measures Raf RBD binding by ITC, and its text gives Rap/Raf as -8.6 kcal/mol,
+   but Table 4 prints that value for "Raps", defined as Rap1A E30D/K31E, while the crystal
+   holds wild-type Rap1A; and the recorded 1.2e-6 M is not stated in the paper. **1Z7X**
+   falls under the same rule: the crystal is human ribonuclease inhibitor with human RNase
+   1, and the recorded 3.1e-14 M is the paper's value for bovine RNase A. It leaves the
+   secondary set.
+
+The papers for barnase-barstar, 1C1Y and 1E50 were read on 2026-11-29 under this procedure.
+1E50 (Runt domain with CBF-beta) was measured by EMSA and joins **neither set**. The rows
+already assigned were then checked against rules 8 and 9, in the papers' text and tables:
+1A4Y, 1JTD and 3F1S are unchanged, 2B2X and 1Z7X change as above, and the 2NYY paper could
+not be opened again. The quotes for 1JTD and 3F1S described a different pair or a different
+titration and were replaced; the secondary assignments stand.
 
 The lookup table is committed as `data/other_method_lookup.csv`, one row per complex,
 with the quote and the source, and the build reads its assignments from there. Complexes
@@ -936,7 +988,8 @@ assigned to primary by the rule as first written:
   1SBB: whether an engineered binder counts as non-cognate.
 
 With this the six flagged cases are settled, and the split stands at **298 antibody-antigen,
-54 TCR-pMHC, 87 primary**.
+54 TCR-pMHC, 87 primary**. Rule 8 of `DECISION 1b` later admitted three barnase-barstar
+complexes, primary by the databases, and took out 2B2X: 297, 54 and 90.
 
 ---
 
@@ -1295,3 +1348,4 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-11-29 | Settled `DECISION 14`: overlap removed by sequence, clusters resampled together | The author chose (b): every hold-out complex matching one of the 144 benchmark entries on both sides at 90% identity or more is removed as part of filter 2 and listed, with no metric computed on it; 47 go, leaving 278 antibody-antigen, 54 TCR-pMHC and 60 primary. 90% falls in an empty stretch of the primary distribution (74% to 93%); it was chosen after that distribution was known, from sequence alone. The 144 rather than the 81 keeps the rule consistent with the exclusion by code, at a cost of three complexes. Near-copies left inside the hold-out are grouped by the same rule and resampled as whole clusters in every bootstrap and cross-validation split. No affinity or prediction had been looked at. |
 | 2026-11-29 | Section 3.1's reason for excluding all 144 corrected; exclusion unchanged | Re-reading the eLife paper for `DECISION 14` showed the reason overstated what the 144 went through: the 22 entries removed first were never used in any calculation, and the AIC selection used the 81 only. The cut-off scan and the per-method comparison behind the method filter used the 122. The paragraph now says this; the exclusion of all 144 stands. |
 | 2026-11-29 | `DECISION 14` applied | `scripts/check_sequence_overlap.py` now removes the hold-out complexes that match one of the 144 benchmark entries on both sides at 90% or more, lists them in `results/benchmark_near_copies.csv` and adds the filter's line to the filter log (52 pool rows, 47 codes), then groups the remaining 392 by the same rule and writes `results/holdout_analysis_set.csv`. The counts are those the decision recorded: 278 antibody-antigen, 54 TCR-pMHC and 60 primary, in 239, 20 and 48 groups. It runs after the complex type is assigned, so it is the last filter applied. No affinity or prediction was used. |
+| 2026-11-29 | `DECISION 1b` gains rules 8 and 9; 2B2X and 1Z7X reassigned; analysis set 392 to 391 | The author chose to read "wild type" in step 1 as the complex as crystallized, since PPB-Affinity's wild-type row is the complex in the structure and some structures are mutants (rule 8). Three papers the author supplied were read. 1B2S, 1B2U and 1B3S (barnase-barstar double mutants) join the primary set as stopped-flow; 1E50 was measured by EMSA and joins neither. For 1C1Y the author chose neither over ITC, recorded as rule 9. Checking the rows assigned earlier against the two rules changed two of them. 2B2X, admitted as SPR under rule 7, is a quadruple mutant measured only by ELISA and KinExA, and joins neither; 1Z7X is human RNase 1, while the paper measured bovine RNase A, and moves from the secondary set to neither. 1C1Y had not been in the hold-out, so it changes no count. The three new primary complexes pass every structural filter and match 1BRS at 93%, so `DECISION 14` removes them: the hold-out before it is 441 (297 / 54 / 90), the filter removes 50, and 391 are left (277 / 54 / 60). Of the 7 complexes still unread, 1FR2, 2GYK and 1TM1 match benchmark entries at 94-99% and 1SMF has a 9-residue side, so only 1DAN, 1K8R and 3KUD could still reach the hold-out. What was seen: the recorded Kd values, compared with the papers; and, after rule 8 was chosen but before 2B2X was reassigned, its row of the hold-out table, with its PRODIGY prediction and measured dG, printed while locating the entry. The reassignment follows from rule 8 and the paper's tables, not from that row. The rebuild ran PRODIGY on the three new complexes before this entry was committed, as it does for every entry; those predictions were not looked at and `DECISION 14` removes all three. No metric was computed. |

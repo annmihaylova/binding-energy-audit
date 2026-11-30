@@ -94,6 +94,18 @@ contact model can explain, the same in kind as in the training set. Where temper
 missing, the true value is unknown; at 37 C instead of 25 C a 1 nM complex would move by
 about 0.5 kcal/mol.
 
+### The recorded affinity may be for a different protein than the structure
+
+**measured on 11 complexes, unverified for the rest.** The papers of 11 of the 18 complexes
+under `DECISION 1b` were read, and the recorded affinity was compared with the crystallized
+proteins. 1Z7X pairs the structure of human RNase 1 with the affinity of bovine RNase A; the
+1C1Y value is not stated in the paper cited for it; and 2B2X, a quadruple mutant, had first
+been classified by the method used for its parent. All three are left out (rules 8 and 9).
+2NYY could not be reopened for the comparison and is left out on method. Every other
+hold-out complex takes its affinity and method as recorded in PPB-Affinity. The 11 are the
+rows SKEMPI could not classify, so the rate says little about the others, but the same kind
+of error can be present there.
+
 ### Modified residues are invisible to the model, including away from the interface
 
 **measured.** PRODIGY scores only the 20 standard amino acids. Modified residues —
@@ -126,7 +138,8 @@ antibody or TCR complex
 that neither database lists and that no annotation names as such would pass as primary
 unnoticed. Checking the structures' own molecule names (COMPND records) of the 87 primary
 complexes for antibody, TCR and MHC terms finds only the three settled by hand, 1SBB, 3MZW
-and 4N8V. A name such as "D5" would slip past that check too.
+and 4N8V; the three added later are barnase with barstar. A name such as "D5" would slip
+past that check too.
 
 STCRDab and SAbDab2 are also moving targets. SAbDab2 serves only its current weekly
 summary, so the snapshot used here cannot be downloaded again; `download_data.py` sets a
@@ -136,12 +149,12 @@ mismatching download aside rather than using it.
 
 **measured; removed.** The benchmark is excluded by PDB code, but the pool
 holds other structures of the same protein pairs, mostly point mutants. Matching sequences
-on both sides, 44 of the 439 hold-out complexes match one of the 81 training complexes at
-90% identity or more, and 47 match some entry of the full 144-entry benchmark; among the 87
-primary complexes the figures are 24 and 27. 3SGB alone, a protease with turkey
-ovomucoid, has 16 variants in the hold-out. `DECISION 14` removes all 47, which leaves 278
+on both sides, 44 of the 441 hold-out complexes match one of the 81 training complexes at
+90% identity or more, and 50 match some entry of the full 144-entry benchmark; among the 90
+primary complexes the figures are 24 and 30. 3SGB alone, a protease with turkey
+ovomucoid, has 16 variants in the hold-out. `DECISION 14` removes all 50, which leaves 277
 antibody-antigen, 54 TCR-pMHC and 60 primary. `scripts/check_sequence_overlap.py` applies
-it and lists the 47 in `results/benchmark_near_copies.csv`.
+it and lists the 50 in `results/benchmark_near_copies.csv`.
 
 What remains after that filter:
 
@@ -198,8 +211,8 @@ above the floor are SPR 127, ITC 51, IASP 36, SP 24 and FL 15. At the hold-out's
 threshold of 3.0 A they are SPR 103, ITC 41, IASP 36, SP 21 and FL 11, still before the
 structural filters, which can only lower them. So fluorescence, the group the comparison
 most wants to reach, is already below the floor on SKEMPI's own code. `DECISION 1b` adds
-one fluorescence complex (3F1S), and 12 complexes whose method is still being looked up
-could add more, so whether it reaches 15 is not settled; the floor is not relaxed to let
+one fluorescence complex (3F1S), and 7 complexes whose papers are still unread could add
+more, so whether it reaches 15 is not settled; the floor is not relaxed to let
 it through. At n = 15 the 95% confidence interval on a correlation runs about +/- 0.5
 around zero. The comparison can detect a large difference between methods and nothing
 finer.
