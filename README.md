@@ -23,7 +23,7 @@ it, so there is no out-of-distribution result yet. Every number below is compute
 is labelled as such.
 
 What is done: the pipeline reproduces the published model, the analysis is preregistered,
-and the hold-out has been assembled and split by complex type. Six decisions that govern
+and the hold-out has been assembled and split by complex type. Five decisions that govern
 the analysis are still open, and no number on the hold-out will be computed until they
 are settled.
 
@@ -112,6 +112,7 @@ python -m venv .venv
 .venv/Scripts/python scripts/classify_complex_type.py    # DECISION 11a: antibody, TCR-pMHC, primary
 .venv/Scripts/python scripts/measure_modified_residue_bias.py  # DECISION 13 residual
 .venv/Scripts/python scripts/check_sequence_overlap.py   # DECISION 14: remove near-copies, group the rest
+.venv/Scripts/python scripts/head_to_head_power.py       # DECISION 5: what difference in MAE can be detected
 ```
 
 Two raw files cannot be fetched automatically, and `download_data.py` says so rather than

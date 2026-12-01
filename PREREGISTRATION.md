@@ -3,10 +3,10 @@
 **Project:** binding-energy-audit — auditing PRODIGY outside its training set.
 **Author:** Anna Mikhailova.
 **Drafted:** 2026-11-26.
-**Status:** DRAFT. Twelve decisions are settled — `DECISION 1`, `DECISION 1a`,
-`DECISION 1b`, `DECISION 2`, `DECISION 3`, `DECISION 4`, `DECISION 11`, `DECISION 11a`,
-`DECISION 12`, `DECISION 12a`, `DECISION 13`, `DECISION 14` — and six remain open,
-`DECISION 5` through `DECISION 10`.
+**Status:** DRAFT. Thirteen decisions are settled — `DECISION 1`, `DECISION 1a`,
+`DECISION 1b`, `DECISION 2`, `DECISION 3`, `DECISION 4`, `DECISION 5`, `DECISION 11`,
+`DECISION 11a`, `DECISION 12`, `DECISION 12a`, `DECISION 13`, `DECISION 14` — and five
+remain open, `DECISION 6` through `DECISION 10`.
 The hold-out is assembled and split by complex type (`DECISION 11a`): 297 antibody-antigen,
 54 TCR-pMHC, 90 primary. `DECISION 14` removes 50 near-copies of benchmark complexes,
 which leaves 277, 54 and 60, 391 in all, and groups the rest for resampling. Everything
@@ -1053,12 +1053,41 @@ anything else turns out.
 > few complexes: on the training set the 4 worst of 81 carry 44% of PRODIGY's squared error
 > and 19% of its absolute error (`scripts/training_set_composition.py`).
 
-> **DECISION 5 — what difference counts as meaningful.** Not yet made.
+> **DECISION 5 — what difference counts as meaningful.** **Settled 2026-11-30.**
 >
 > For example: dR >= 0.10 with a confidence interval on the difference that excludes
 > zero. The number is fixed here, before any comparison is run.
 >
-> **Chosen:** _______________
+> **Chosen:** a threshold of 0.25 kcal/mol on the difference in MAE (the metric of
+> `DECISION 4`) between a model and PRODIGY, with three possible verdicts, the same in both
+> directions. The interval is the 95% bootstrap interval on the difference, resampled by
+> cluster as `DECISION 14` requires.
+>
+> 1. **Meaningfully better or worse:** the difference is at least 0.25 and its interval
+>    excludes zero.
+> 2. **Practically the same:** the whole interval lies within +/-0.25.
+> 3. **Unclear:** anything else. The interval and the detectable difference are reported.
+>    Unclear is never written up as "the same".
+>
+> **Reason:** 0.25 kcal/mol is a factor of 1.5 in Kd at 25 C and 18% of PRODIGY's own
+> training MAE of 1.41. It is the author's judgement of what matters in practice and comes
+> from no paper. Without a threshold, a difference too small to matter could count; at 0.50
+> a model that cut the error by 30% would not.
+>
+> **What the 60 primary complexes can resolve, stated in advance**
+> (`scripts/head_to_head_power.py`, spread of paired differences on the training set; which
+> model was better was not computed). The low end treats every complex as independent, the
+> high end treats the near-copies in a group as one complex. The training set may
+> understate the spread on new complexes.
+>
+> | Against PRODIGY | 95% half-width | Detected with 80% power |
+> |---|---|---|
+> | ridge | 0.12 – 0.19 | 0.18 – 0.27 |
+> | random forest | 0.26 – 0.35 | 0.38 – 0.50 |
+> | gradient boosting | 0.32 – 0.42 | 0.45 – 0.60 |
+>
+> So for the forest and boosting a true difference of 0.25 would usually come out as
+> unclear, and "practically the same" is out of reach; only ridge can reach it.
 
 ---
 
@@ -1359,3 +1388,4 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-11-29 | `DECISION 14` applied | `scripts/check_sequence_overlap.py` now removes the hold-out complexes that match one of the 144 benchmark entries on both sides at 90% or more, lists them in `results/benchmark_near_copies.csv` and adds the filter's line to the filter log (52 pool rows, 47 codes), then groups the remaining 392 by the same rule and writes `results/holdout_analysis_set.csv`. The counts are those the decision recorded: 278 antibody-antigen, 54 TCR-pMHC and 60 primary, in 239, 20 and 48 groups. It runs after the complex type is assigned, so it is the last filter applied. No affinity or prediction was used. |
 | 2026-11-29 | `DECISION 1b` gains rules 8 and 9; 2B2X and 1Z7X reassigned; analysis set 392 to 391 | The author chose to read "wild type" in step 1 as the complex as crystallized, since PPB-Affinity's wild-type row is the complex in the structure and some structures are mutants (rule 8). Three papers the author supplied were read. 1B2S, 1B2U and 1B3S (barnase-barstar double mutants) join the primary set as stopped-flow; 1E50 was measured by EMSA and joins neither. For 1C1Y the author chose neither over ITC, recorded as rule 9. Checking the rows assigned earlier against the two rules changed two of them. 2B2X, admitted as SPR under rule 7, is a quadruple mutant measured only by ELISA and KinExA, and joins neither; 1Z7X is human RNase 1, while the paper measured bovine RNase A, and moves from the secondary set to neither. 1C1Y had not been in the hold-out, so it changes no count. The three new primary complexes pass every structural filter and match 1BRS at 93%, so `DECISION 14` removes them: the hold-out before it is 441 (297 / 54 / 90), the filter removes 50, and 391 are left (277 / 54 / 60). Of the 7 complexes still unread, 1FR2, 2GYK and 1TM1 match benchmark entries at 94-99% and 1SMF has a 9-residue side, so only 1DAN, 1K8R and 3KUD could still reach the hold-out. What was seen: the recorded Kd values, compared with the papers; and, after rule 8 was chosen but before 2B2X was reassigned, its row of the hold-out table, with its PRODIGY prediction and measured dG, printed while locating the entry. The reassignment follows from rule 8 and the paper's tables, not from that row. The rebuild ran PRODIGY on the three new complexes before this entry was committed, as it does for every entry; those predictions were not looked at and `DECISION 14` removes all three. No metric was computed. |
 | 2026-11-30 | Settled `DECISION 4`: MAE is the primary metric of the head-to-head | The author chose MAE on the primary hold-out, with R, Spearman rho and RMSE reported for every model and a constant prediction as a reference. The reasons and the figures behind them come from the training set with PRODIGY's published predictions; no model was fitted and nothing on the hold-out was used. Part A is unaffected and still reports all four metrics. The header's list of settled decisions also gains `DECISION 1b`, which it had left out. |
+| 2026-11-30 | Settled `DECISION 5`: 0.25 kcal/mol in MAE, three verdicts | The author chose a threshold of 0.25 kcal/mol with the verdicts meaningful, practically the same and unclear, applied in both directions. What the hold-out can resolve was estimated by fitting simple models on the training set and taking only the spread of the paired differences; the mean differences were never computed or printed. From the hold-out the estimate reads the group sizes. While it was being prepared the spread of repeated Kd values of hold-out complexes was also looked at; it was not used. No metric was computed. |

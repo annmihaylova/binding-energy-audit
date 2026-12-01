@@ -217,6 +217,16 @@ it through. At n = 15 the 95% confidence interval on a correlation runs about +/
 around zero. The comparison can detect a large difference between methods and nothing
 finer.
 
+### Power of the head-to-head
+
+**anticipated.** On the 60 primary complexes, worth 35 to 60 independent ones, the 95%
+interval on the difference in MAE against PRODIGY is expected to be +/- 0.12 to 0.19
+kcal/mol for ridge, 0.26 to 0.35 for the random forest and 0.32 to 0.42 for gradient
+boosting (`scripts/head_to_head_power.py`). Against the 0.25 threshold of `DECISION 5`, the
+forest and boosting can be told from PRODIGY only if the difference is large, roughly 0.4 to
+0.6, and cannot be shown to be practically the same. The estimate takes the spread from the
+training set and from simple stand-in models, and new complexes may be noisier.
+
 ### Stopped-flow cannot be matched
 
 **measured.** 8 of the 81 training complexes were measured by stopped-flow. SKEMPI codes
