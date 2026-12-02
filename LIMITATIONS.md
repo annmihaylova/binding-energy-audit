@@ -159,6 +159,44 @@ STCRDab and SAbDab2 are also moving targets. SAbDab2 serves only its current wee
 summary, so the snapshot used here cannot be downloaded again; `download_data.py` sets a
 mismatching download aside rather than using it.
 
+### Stratification can only see very large differences
+
+**measured; recorded, not fixed.** `DECISION 9` splits the analysis set into three strata,
+each into tertiles by rank. A tertile of the 379 holds about 126 complexes, and two strata
+of that size can only resolve a difference in R of 0.36 or more. Inside the primary group
+of 48 complexes any split leaves at most 24 a side, where the figure is 0.72 — larger
+than any difference that plausibly exists. This is why the strata are computed on the whole
+analysis set and why none of them is a primary test under `DECISION 10`.
+
+The consequence for how results are written: when no stratum differs, that is not evidence
+that PRODIGY behaves the same across the groups. The README states the difference that
+could have been seen at the sizes involved, as section 7 of the preregistration requires.
+
+The affinity stratum carries a second limit of its own. The quantity being stratified,
+dG_exp, enters the target |dG_pred - dG_exp| directly, and any fitted model pulls its
+predictions toward the middle of its range, so a larger error in the outer tertiles is
+expected for a partly mechanical reason. The stratum cannot separate that from a genuine
+failure on tight binders, and it is reported with that sentence attached.
+
+### Part C's primary result is mostly about antibody-antigen complexes
+
+**measured; recorded, not fixed.** `DECISION 6` fits the error model on all three complex
+types, because the primary group alone has 35 complexes in 30 clusters and cannot detect a
+correlation below rho = 0.43. The pooled subset has 219 complexes in 178 clusters, and 160
+of them — 73% — are antibody-antigen. Complex type is a feature of the model, which
+holds the difference between the groups, but it does not change where the information comes
+from: a positive pooled result is in the main a statement about antibodies, and the primary
+group is the part of the hold-out the project's question is really about.
+
+This is why the 35 primary complexes are reported every time as a pre-specified secondary
+result, with their interval and the detectable effect beside them. The honest reading of a
+positive pooled result with an inconclusive primary subset is "visible on the pooled
+subset, not resolvable on 30 clusters", and that is how the README states it.
+
+The alternative was to fit on the primary group alone and accept a test with no power,
+which would have produced a null result that no reader could distinguish from an absent
+effect. Neither option is good; this one at least reports what it can and cannot see.
+
 ### Excluding by PDB code leaves the same complexes in the hold-out
 
 **measured; removed.** The benchmark is excluded by PDB code, but the pool

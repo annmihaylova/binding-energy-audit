@@ -114,6 +114,7 @@ python -m venv .venv
 .venv/Scripts/python scripts/check_sequence_overlap.py   # DECISION 14: remove near-copies, group the rest
 .venv/Scripts/python scripts/crystal_substitutions.py    # DECISION 1c: substitutions and their distance to the interface
 .venv/Scripts/python scripts/head_to_head_power.py       # DECISION 5: what difference in MAE can be detected
+.venv/Scripts/python scripts/part_c_power.py             # DECISION 6: what correlation Part C can detect
 ```
 
 Two raw files cannot be fetched automatically, and `download_data.py` says so rather than

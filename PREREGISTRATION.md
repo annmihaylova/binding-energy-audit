@@ -3,15 +3,17 @@
 **Project:** binding-energy-audit — auditing PRODIGY outside its training set.
 **Author:** Anna Mikhailova.
 **Drafted:** 2026-11-26.
-**Status:** DRAFT. Fourteen decisions are settled — `DECISION 1`, `DECISION 1a`,
+**Status:** DRAFT. All nineteen decisions are settled — `DECISION 1`, `DECISION 1a`,
 `DECISION 1b`, `DECISION 1c`, `DECISION 2`, `DECISION 3`, `DECISION 4`, `DECISION 5`,
-`DECISION 11`, `DECISION 11a`, `DECISION 12`, `DECISION 12a`, `DECISION 13`,
-`DECISION 14` — and five remain open, `DECISION 6` through `DECISION 10`.
+`DECISION 6`, `DECISION 7`, `DECISION 8`, `DECISION 9`, `DECISION 10`, `DECISION 11`,
+`DECISION 11a`, `DECISION 12`, `DECISION 12a`, `DECISION 13`, `DECISION 14` — and none
+remain open.
 The hold-out is assembled and split by complex type (`DECISION 11a`): 297 antibody-antigen,
 54 TCR-pMHC, 78 primary, after `DECISION 1c` removed 12 primary complexes whose papers did
 not support the recorded affinity. `DECISION 14` removes 50 near-copies of benchmark
-complexes, which leaves 277, 54 and 48, 379 in all, and groups the rest for resampling. Everything
-still open governs Parts B and C.
+complexes, which leaves 277, 54 and 48, 379 in all, and groups the rest for resampling.
+Nothing in the design of Parts A, B or C is left open; what remains is to write the code
+that runs them.
 
 ## How this document works
 
@@ -1186,8 +1188,7 @@ be trusted. Signed error is a single secondary figure, not a second branch of an
 
 ### 5.2 Primary endpoint
 
-> **DECISION 6 — the primary endpoint of Part C.** Not yet made. This is the most
-> consequential open decision in the project.
+> **DECISION 6 — the primary endpoint of Part C.** **Settled 2026-12-02.**
 >
 > Background: the best available in-sample proxy for conformational rearrangement
 > (i_rmsd, a directly measured quantity) showed essentially no relationship with PRODIGY's
@@ -1203,14 +1204,57 @@ be trusted. Signed error is a single secondary figure, not a second branch of an
 >   among several.
 >
 > An earlier review recommended (b), on the grounds that the benchmark is known in
-> advance, the test is directional, and the result is informative either way. The
-> recommendation is recorded here; the choice is not made.
+> advance, the test is directional, and the result is informative either way. That
+> recommendation was computed at n = 90. The subset Part C actually has is smaller, and at
+> its size (b) cannot work: comparing two correlations carries the error of both, so
+> detecting a difference from the in-sample 0.034 with 80% power would need a hold-out rho
+> of 0.53 to 0.55 on the primary complexes, or 0.37 to 0.38 on all three types pooled,
+> against an in-sample interval that tolerates nothing above +0.253
+> (`scripts/part_c_power.py`). The recommendation is recorded here; it was not followed.
 >
-> **Chosen:** _______________
+> **Chosen: (c), general error predictability.** The primary endpoint is the
+> cross-validated Spearman correlation between the error the model predicts and the error
+> PRODIGY actually makes, with its 95% bootstrap interval resampled by cluster. The model
+> is a **random forest** with hyperparameters and seed fixed in the script before it is
+> run, fitted on the features of `DECISION 7` in repeated nested cross-validation (5x5)
+> split by cluster, never by complex, as `DECISION 14` requires. Variance explained (R^2)
+> against an intercept-only model, which predicts the mean error for every complex, is
+> reported alongside it as a secondary figure and never in its place.
 >
-> **One-sided or two-sided, and the direction:** _______________
+> **Fitted on all three complex types, with complex type as a feature.** This settles the
+> question section 5.4 left open. Part C's subset carries the 2.5 A threshold of
+> `DECISION 3` and is X-ray only, which leaves 219 complexes in 178 clusters: 160 antibody
+> in 138, 35 primary in 30, 24 TCR-pMHC in 10. Fitting on the 35 primary alone is the
+> cleaner question but has no power (see 5.7). Pooling without complex type as a feature is
+> excluded, because 73% of the subset is antibody-antigen and the training set shows that
+> group has a 2.7x narrower range of affinities and a *lower* mean absolute error (1.09
+> against 1.46, section 3.5): a correlation on the pooled set could be a difference between
+> groups reported as a relationship within them. Complex type as a feature holds that
+> difference, so the other features answer what is left. `DECISION 11` forbids pooling the
+> groups into one headline *correlation* of prediction against measurement; the quantity
+> here is predicted error against actual error, a different object, so that prohibition
+> does not reach it.
 >
-> **Reason:** _______________
+> **The 35 primary complexes are reported every time**, as a pre-specified secondary
+> result with their own interval and their own power, whatever they show. If the pooled
+> result is positive and the primary subset's interval does not exclude zero, that is the
+> finding, stated in those words: the relationship is visible on the pooled subset, and
+> 30 clusters cannot resolve it on the primary group.
+>
+> **One-sided, in the direction of predictability.** The alternative is rho > 0: the error
+> model does better than chance. The mobility hypothesis is carried separately, by the
+> directional statement in section 6.2. A relationship in the opposite direction is
+> reported as what was found and never counted as support.
+>
+> **Reason:** three, in order of weight.
+>
+> 1. It is the question `CLAUDE.md` sets for Part C — whether the absolute error can be
+>    predicted from interface properties — rather than a narrower one put in its place.
+> 2. A null result means something under (c) and nothing under (a) or (b). The better proxy
+>    already gave zero in-sample, so a zero from the B-factor cannot be told apart from the
+>    proxy being poor. Under (c) mobility is one named feature of several and its failure is
+>    a result about mobility, not about whether error is predictable at all.
+> 3. It is the only option with power at the sample size that exists.
 
 ### 5.3 Pre-specified robustness check
 
@@ -1287,10 +1331,10 @@ depends on structure quality, by this much. Choosing between the thresholds afte
 which produces a better number is excluded, and this paragraph exists so that doing so
 later would be visible in the history.
 
-**Still open, and belonging to `DECISION 6` and `DECISION 7` rather than here:** whether
-Part C is fitted on the primary subset only, on each subset separately, or on both pooled
-with complex type as a feature. `DECISION 11` forbids pooling the two into one headline
-*correlation*, which is not the same object as an error model, so it does not settle this.
+**Settled by `DECISION 6` on 2026-12-02**, and recorded here because this section raised
+it: Part C is fitted on all three complex types pooled, with complex type as a feature,
+and the 35 primary complexes are reported as a pre-specified secondary result. The reason
+and the counts are in `DECISION 6`.
 
 ### 5.5 Features
 
@@ -1300,18 +1344,60 @@ polarity (6 classes); NIS apolar and NIS charged; normalized interface B-factor;
 fraction at the interface; resolution; complex type; measured-affinity range; spatial
 contact features (cluster count, contact density).
 
-> **DECISION 7 — the final feature list.** Not yet made. Name each feature individually.
+> **DECISION 7 — the final feature list.** **Settled 2026-12-02.**
 >
-> 1. _______________
-> 2. _______________
-> 3. _______________
-> 4. _______________
-> 5. _______________
-> 6. _______________
-> 7. _______________
-> 8. _______________
-> 9. _______________
-> 10. _______________
+> **Eight features, the primary set.** Each is named here, and each is here because a
+> hypothesis puts it here, not because a search found it.
+>
+> 1. **Complex type** — antibody-antigen, TCR-pMHC or primary, as `DECISION 11a` assigns
+>    it. Required by `DECISION 6`: it holds the difference between the groups, so that the
+>    other seven answer what is left inside them.
+> 2. **Normalized interface B-factor** — the ratio of mean interface B to mean chain B,
+>    as `DECISION 3` fixes it. This feature is the entropy hypothesis.
+> 3. **Resolution**, in angstroms. Section 5.4 explains why it cannot be left out: feature
+>    2 is confounded with crystal quality, and without resolution beside it a test of the
+>    hypothesis is partly a test of refinement.
+> 4. **Number of interface contacts** (`ics_total`) — PRODIGY's own leading quantity.
+> 5. **Fraction of apolar-apolar contacts** — `ics_apolar_apolar / ics_total`, the
+>    largest of the six classes.
+> 6. **Fraction of charged-charged contacts** — `ics_charged_charged / ics_total`.
+>    Electrostatics, which counting contacts does not distinguish.
+> 7. **NIS apolar** — apolar percentage of the non-interacting surface.
+> 8. **NIS charged** — charged percentage of the non-interacting surface.
+>
+> **Sensitivity set, ten features:** the eight above plus **contact cluster count** and
+> **contact density** (contacts per 100 A^2 of buried surface). It is reported whatever it
+> shows, beside the primary set and never in place of it — the same arrangement
+> `DECISION 3` uses for its two resolution thresholds. The author asked for both sets to be
+> run and compared, and this is how that is done without giving the project two chances at
+> a positive result. Choosing between them after seeing which produced the better number is
+> excluded, and this sentence exists so that doing it later would be visible in the history.
+>
+> **Excluded, with reasons.**
+>
+> - **BSA.** It correlates strongly with the number of contacts, and section 5.6 warns that
+>   permutation importance divides the contribution between correlated features
+>   arbitrarily. One of the two is kept, and it is the one PRODIGY uses. BSA is reported as
+>   a correlate of feature 4, not as a feature. Contact density, in the sensitivity set,
+>   brings BSA back as a denominator, which is one reason that set is not the primary one.
+> - **The other four contact fractions.** The six fractions sum to one, so any one of them
+>   can be recovered from the other five. Four of the ten slots would buy redundancy at the
+>   cost of features that test something.
+> - **Loop fraction at the interface.** Reserved for the robustness check of section 5.3,
+>   where it is substituted *for* the B-factor. Inside one model the two would compete for
+>   the same importance and the check would lose its meaning.
+> - **Measured affinity (dG_exp).** The target is |dG_pred - dG_exp|, so dG_exp enters it
+>   directly; and any regression pulls its predictions toward the middle of the range,
+>   which makes a larger error at an extreme affinity partly mechanical rather than
+>   informative. It would most likely come out as the most important feature for that
+>   reason and drown the rest. `CLAUDE.md` also asks Part C about interface properties, and
+>   an affinity is not one. The question it would answer — does PRODIGY fail on the
+>   tightest binders — is asked instead as a stratum under `DECISION 9`.
+>
+> **What still has to be computed.** Feature 1 comes from
+> `results/holdout_analysis_set.csv`; features 3 to 8 are in `results/holdout.csv` or are a
+> ratio of two of its columns. Feature 2, the loop fraction of section 5.3 and the two
+> sensitivity features need scripts that do not exist yet.
 
 ### 5.6 Importance
 
@@ -1323,9 +1409,23 @@ number.
 ### 5.7 Power
 
 Power for the primary endpoint is recomputed on the final n and reported. The earlier
-estimate (Fisher z, Spearman efficiency correction, n = 90, one-sided) gave roughly
-85–90% at true rho = 0.30, 75% at 0.25, 55–60% at 0.20. A moderate effect is detectable;
-a weak one is not.
+estimate assumed n = 90, which no longer exists: the 2.5 A X-ray subset of `DECISION 3`
+holds 219 complexes in 178 clusters, of which 35 in 30 clusters are primary.
+
+Recomputed (Fisher z with the Spearman efficiency correction 1.06, one-sided, alpha 0.05;
+the cluster count is the conservative n, since `DECISION 14` resamples whole clusters):
+
+| n | rho = 0.20 | 0.25 | 0.30 | 0.40 | rho needed for 80% power |
+|---|---|---|---|---|---|
+| 219 (pooled, complexes) | 0.88 | 0.97 | 1.00 | 1.00 | 0.18 |
+| 178 (pooled, clusters) | 0.81 | 0.94 | 0.99 | 1.00 | 0.20 |
+| 35 (primary, complexes) | 0.29 | 0.39 | 0.50 | 0.73 | 0.43 |
+| 30 (primary, clusters) | 0.26 | 0.35 | 0.45 | 0.67 | 0.47 |
+
+On the pooled subset a moderate effect is detectable and a weak one is borderline. On the
+primary group alone nothing below rho = 0.43 is detectable, which is why `DECISION 6`
+fits on the pooled subset and reports the primary group as a secondary result with this
+table beside it. `scripts/part_c_power.py` reproduces the numbers.
 
 ---
 
@@ -1344,7 +1444,7 @@ nine functional classes.
 **Prediction:** on the hold-out, non-cognate complexes are predicted stronger than
 measured more often than chance, in the same direction.
 
-> **DECISION 8 — how this is tested.** Not yet made.
+> **DECISION 8 — how this is tested.** **Settled 2026-12-02.**
 >
 > Needs: the test (sign test, or difference in mean signed error), one-sided or
 > two-sided, and the minimum number of non-cognate complexes in the hold-out below which
@@ -1359,15 +1459,73 @@ measured more often than chance, in the same direction.
 > RCSB entry), with K-Ras in 5UFE and K-Ras G12D in 5UFQ. The training set's NC class
 > includes engineered and mutant partners, such as 2AQ3, so the question is a real one.
 >
-> **Chosen:** _______________
+> *Updated 2026-12-02.* `DECISION 1c` has since removed 4HRN, 5UFE and 5UFQ from the
+> hold-out: their cited papers do not measure the complex that was crystallized, or use a
+> method the hold-out does not admit. Of the five candidates named above, **1SBB and 3MZW
+> remain**. The labelling rule below may find others, but the engineered binders it was
+> written for are mostly gone.
 >
-> **Minimum n:** _______________
+> **Chosen: a one-sided sign test.** The statistic is how many non-cognate complexes are
+> predicted stronger than measured, against a null of half. Signed error is
+> predicted minus measured on the magnitude of dG, so a positive signed error means the
+> model predicts a stronger complex than was measured
+> (`scripts/resample_training_fit.py` uses the same convention, and the in-sample figure
+> of +1.97 is on that scale). One-sided, in the direction section 6.1 states in advance:
+> more than half predicted stronger. The difference in mean signed error between the
+> non-cognate complexes and the rest, with its bootstrap interval, is reported beside it as
+> a descriptive figure, because it is directly comparable with the in-sample +1.97
+> (CI [+0.93, +3.17]); it is not the test.
+>
+> The sign test is chosen over that difference because it is what section 6.1 literally
+> predicts — more often than chance, in the same direction — and because it keeps its
+> meaning at the sample size this test will actually have, where an interval on a mean
+> difference would be too wide to constrain anything.
+>
+> **Labelled non-cognate by a written rule**, fixed here before the labels are assigned. A
+> hold-out complex is non-cognate if either holds:
+>
+> 1. at least one partner is an engineered or designed protein — an antibody mimetic or
+>    a binder built on a scaffold (affibody, DARPin, monobody, designed repeat protein),
+>    or a protein described by its own RCSB entry as designed, engineered or selected for
+>    this target;
+> 2. the two partners come from different species and no natural complex between them is
+>    recorded.
+>
+> The rule is applied from the structure's RCSB entry and the source databases, never from
+> judgement exercised while the hold-out is in front of us, and the label for every
+> complex it marks is written to a table with the sentence it rests on, as
+> `data/primary_paper_check.csv` does for `DECISION 1c`. An antibody raised against its
+> antigen is cognate under this rule: raising an antibody is not designing a scaffold, and
+> treating all 277 as non-cognate would make the class meaningless. 1SBB is non-cognate
+> under clause 2, which matches its training-set analogue 2AQ3.
+>
+> **Minimum n: 5.** Below five the test is not run, and the README says so rather than
+> reporting a result. Five is not a round number chosen for comfort: at n = 4 a one-sided
+> sign test cannot reach p < 0.05 even when every complex falls the predicted way
+> (0.5^4 = 0.0625), and at n = 5 it can (0.5^5 = 0.031). A minimum below the point where
+> the test can produce a significant result would be a test in name only.
+>
+> **Expected outcome, recorded in advance:** with 1SBB and 3MZW known to qualify and the
+> other three candidates removed, this test will most likely not be run. That is a
+> stopping rule firing, listed in section 9, and not a result. It is written here so that
+> the test's absence from the README can be checked against a decision made before anyone
+> looked.
 
 ### 6.2 Interface mobility
 
-In-sample, Spearman(i_rmsd, absolute error) = 0.034, CI [-0.187, +0.253].
+In-sample, Spearman(i_rmsd, absolute error) = 0.034, CI [-0.187, +0.253], on the
+79-complex subset that carries i_rmsd.
 
-**Prediction:** stated as part of `DECISION 6`, since the two are the same test.
+**Prediction:** on the hold-out, a more mobile interface carries a larger absolute error.
+Stated, as `DECISION 6` requires, in the terms Part C actually measures: the permutation
+importance of the normalized interface B-factor is above zero, and the partial direction
+of that feature in the fitted model is positive — larger B-factor ratio, larger error.
+One-sided. The robustness check of section 5.3 repeats it with loop fraction in place of
+B-factor.
+
+This is a named secondary result, not the primary endpoint. `DECISION 6` explains why: the
+direct proxy gave zero in-sample, so a zero here would not distinguish a wrong hypothesis
+from a poor proxy, and the project will not put its headline on that.
 
 ---
 
@@ -1378,6 +1536,22 @@ correlation has a 95% confidence interval roughly +/-0.4 to +/-0.5 wide, and str
 R = 0.55 are statistically indistinguishable.
 
 **Settled by project rules:** no stratum with fewer than 15 complexes is analysed.
+`DECISION 9` reads that floor in **clusters**, not complexes, which is stricter: a stratum
+of 20 complexes in 8 clusters holds 8 independent observations, not 20. The floor in
+`CLAUDE.md` is written in complexes, and counting clusters never admits a stratum that
+reading would exclude — it only excludes more.
+
+**What a stratum can resolve** (Fisher z, Spearman efficiency factor 1.06, two strata
+compared, two-sided, alpha 0.05, 80% power; the table is printed by
+`scripts/part_c_power.py`):
+
+| n per stratum | detectable difference in R |
+|---|---|
+| 16 | 0.82 |
+| 24 | 0.72 |
+| 50 | 0.55 |
+| 126 (a tertile of 379) | 0.36 |
+| 190 (half of 379) | 0.30 |
 
 Candidate strata: interface size (contact count, BSA); complex type; contact composition
 by polarity; measured-affinity range; measurement method and temperature; structure
@@ -1386,34 +1560,105 @@ resolution.
 If no stratum shows a difference, the README states the detectable difference given the
 sample size, not "no pattern was found".
 
-> **DECISION 9 — stratum list and split thresholds.** Not yet made.
+> **DECISION 9 — stratum list and split thresholds.** **Settled 2026-12-02.**
 >
 > An earlier review suggested 3–4 groups of roughly equal size rather than nine narrow
 > bins, on the grounds that R values are then comparable across groups; it also computed
-> that at n = 90 only dR >= 0.33 is distinguishable. Recorded, not chosen.
+> that at n = 90 only dR >= 0.33 is distinguishable. The first suggestion is followed. The
+> second figure **does not reproduce** and is not used: with 90 complexes in each of two
+> strata the detectable difference is 0.42, and with 90 split into two strata of 45 it is
+> 0.57. The table in section 7 holds the figures this project uses.
 >
-> **Strata chosen:** _______________
+> **Computed on the whole analysis set, 379 complexes in 300 clusters.** Not on the
+> primary group alone: inside 48 complexes any split leaves at most 24 a side, where only
+> a difference of 0.72 in R could be seen, and differences that large do not occur. The
+> primary group is not lost by this — it is itself a level of the first stratum, with its
+> own interval.
 >
-> **Thresholds:** _______________
+> **Three strata chosen.** Each is split **by rank**, into tertiles of equal size, and not
+> by a threshold on the value:
+>
+> 1. **Complex type** — antibody-antigen (277 complexes, 238 clusters), TCR-pMHC (54, 20),
+>    primary (48, 42). Three levels given by `DECISION 11a`, not by rank. This is the
+>    stratum that answers Part A's own question, and all three levels clear the floor.
+> 2. **Interface size** — tertiles of the total number of interface contacts. PRODIGY's
+>    leading quantity: whether it has a working range of interface sizes.
+> 3. **Measured affinity** — tertiles of dG_exp. This is where the question excluded from
+>    `DECISION 7`'s feature list is asked: whether PRODIGY fails on the tightest binders.
+>
+> **Why by rank.** A threshold on a value has to be chosen, and the only way to choose one
+> sensibly is to look at the distribution first — which for dG_exp means looking at half
+> of the error before any result exists. Tertiles by rank need no such look: the rule is
+> fully specified here, the group sizes are known in advance (126, 126, 127 complexes), and
+> nothing about the distribution has been seen. The distribution of dG_exp in the hold-out
+> has not been examined and will not be before Part A runs.
+>
+> **A caution that must be repeated wherever stratum 3 is reported.** The target of Part C
+> is |dG_pred - dG_exp|, and dG_exp enters it directly; any fitted model pulls its
+> predictions toward the middle of its range. A larger error in the outer affinity tertiles
+> is therefore expected for a partly mechanical reason, and the stratum cannot separate
+> that from a genuine failure on tight binders. It is reported with this sentence attached,
+> and `DECISION 7` gives the same reason for keeping dG_exp out of the features.
+>
+> **Strata not chosen, and why:** measurement method (SPR 327 complexes against ITC 50, SP
+> dropped at 2) and whether the temperature was reported (132 against 240) were both
+> available and both clear the floor. They are left out to keep the number of tests down;
+> either can be run later and labelled exploratory under `DECISION 10`, never promoted to
+> primary. Contact composition by polarity and resolution are already features of
+> `DECISION 7`, where they are tested with more power than a three-way split gives.
+>
+> **Reported whatever they show.** If no stratum differs, the README states the detectable
+> difference at the sizes above, as section 7 requires, and not "no pattern was found".
 
 ---
 
 ## 8. Multiplicity
 
-> **DECISION 10 — multiplicity policy.** Not yet made.
+> **DECISION 10 — multiplicity policy.** **Settled 2026-12-02.**
 >
 > The project will run more than one test on the hold-out: the Part C primary endpoint,
 > its robustness check, the non-cognate prediction, the head-to-head comparison, and the
 > strata. Without a policy fixed in advance, the temptation is to report whichever came
 > out best.
 >
-> Needs: how many tests are designated primary, what correction (if any) is applied
-> across them, and the explicit statement that everything else is exploratory and labelled
-> as such in the README.
+> **Four primary tests, one for each question the project asks.** Nothing else is primary,
+> and no fifth can be added later without a change-log entry explaining why.
 >
-> **Number of primary tests:** _______________
+> | # | Primary test | Where |
+> |---|---|---|
+> | 1 | PRODIGY's performance on the primary hold-out group, against its published figure | Part A, section 3 |
+> | 2 | Head-to-head: does any model beat PRODIGY in MAE by at least 0.25 kcal/mol | Part B, `DECISION 4`, `DECISION 5` |
+> | 3 | Cross-validated Spearman of predicted against actual absolute error | Part C, `DECISION 6` |
+> | 4 | Sign test on the non-cognate complexes | section 6.1, `DECISION 8` |
 >
-> **Correction:** _______________
+> **Correction: Holm within a family, none across families.** A family is a set of tests of
+> one hypothesis; the four primary tests are four different questions, and correcting
+> across them would trade power the project does not have against a multiplicity that is
+> not there. Each of the four is reported with its confidence interval, which is the
+> protection that matters.
+>
+> Holm applies inside these families:
+>
+> - **Test 2**, where one hypothesis — a model beats PRODIGY — is tested three times,
+>   against ridge, random forest and gradient boosting. Holm across the three.
+> - **The strata of `DECISION 9`**, where three strata are examined for a difference. Holm
+>   across the levels within each stratum, and the strata are not primary in any case.
+>
+> **Everything else is exploratory and labelled so in the README.** By name: the 3.0 A
+> sensitivity subset of `DECISION 3`; the ten-feature sensitivity set of `DECISION 7`; the
+> loop-fraction robustness check of section 5.3; the R^2 reported beside test 3; the
+> difference in mean signed error reported beside test 4; the primary-group subset of
+> Part C; the PRODIGY-CRYSTAL sensitivity analysis of `DECISION 12`; the strata; and any
+> stratum or split added after this date. An exploratory result is never written up as a
+> finding, and never appears in the README's summary without the word.
+>
+> **Reason.** Correcting across unrelated questions is not standard practice and would
+> cost what little power Part C has: at a Holm-adjusted 0.0125 its endpoint would need a
+> rho of about 0.26 instead of 0.20. Correcting within a family is standard and costs
+> almost nothing, because the three model comparisons of test 2 are not expected to be
+> near the threshold together. The part of this decision that does the real work is not
+> the correction at all — it is fixing the number of primary tests at four, before any of
+> them has been run.
 
 ---
 
@@ -1472,3 +1717,8 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-11-30 | Settled `DECISION 4`: MAE is the primary metric of the head-to-head | The author chose MAE on the primary hold-out, with R, Spearman rho and RMSE reported for every model and a constant prediction as a reference. The reasons and the figures behind them come from the training set with PRODIGY's published predictions; no model was fitted and nothing on the hold-out was used. Part A is unaffected and still reports all four metrics. The header's list of settled decisions also gains `DECISION 1b`, which it had left out. |
 | 2026-11-30 | Settled `DECISION 5`: 0.25 kcal/mol in MAE, three verdicts | The author chose a threshold of 0.25 kcal/mol with the verdicts meaningful, practically the same and unclear, applied in both directions. What the hold-out can resolve was estimated by fitting simple models on the training set and taking only the spread of the paired differences; the mean differences were never computed or printed. From the hold-out the estimate reads the group sizes. While it was being prepared the spread of repeated Kd values of hold-out complexes was also looked at; it was not used. No metric was computed. |
 | 2026-12-02 | Settled `DECISION 1c`: rules 8 and 9 applied to every primary complex; analysis set 391 to 379 | The author chose to extend rules 8 and 9 of `DECISION 1b` from the 18 complexes whose method is recorded as "Other" to all 60 primary complexes of the analysis set, with a threshold of 5.5 A - PRODIGY's own contact cut-off, the one `DECISION 13` already uses - for construct differences the cited paper does not explain. All 60 papers were read. Twelve complexes go: three because the method the paper used is not on `DECISION 1`'s list (1F5R, an inhibition constant from enzyme kinetics; 5UFE and 5UFQ, yeast surface display read by flow cytometry), and nine because the paper did not measure the complex that was crystallized (1WQJ, 2DVW, 3MZG, 3N06, 3N0P, 3NCB, 3NCC, 4HRN, 5K39). The verdict for each, with the sentence it rests on, is in `data/primary_paper_check.csv`, which the build reads. `scripts/crystal_substitutions.py` measures how far every SEQADV substitution sits from the other side of its complex: 155 of 505 are within 5.5 A, in 51 complexes, 15 of them primary. Distance alone decides nothing - most of those 15 are chimeras and engineered binders measured in exactly the form crystallized - so the paper decides and the threshold only sharpens the case where the paper is silent. The hold-out is now 429 (297 / 54 / 78) and `DECISION 14` leaves 379 (277 / 54 / 48); the head-to-head's power was recomputed on 48 and its threshold of 0.25 kcal/mol is unchanged. The 331 antibody and TCR-pMHC complexes were not checked this way, which `LIMITATIONS.md` records. Also corrected in passing: the antibody cost under `DECISION 14` reads 5 of 297, not 5 of 298. What was seen: the recorded Kd values, compared with the papers, and the code, chain and type columns of the hold-out tables. No affinity prediction and no metric was looked at. |
+| 2026-12-02 | Settled `DECISION 6`: Part C's primary endpoint is general error predictability, fitted on all three complex types | The author chose option (c). The endpoint is the cross-validated Spearman correlation between predicted and actual absolute error, one-sided, from a random forest with fixed hyperparameters and seed, in repeated nested cross-validation (5x5) split by cluster; R^2 against an intercept-only model is secondary. Option (b), which an earlier review had recommended, was rejected on power: that recommendation assumed n = 90, and the subset DECISION 3 actually fixes for Part C (X-ray, 2.5 A or better) holds 219 complexes in 178 clusters, of which only 35 in 30 clusters are primary. At that size (b) would need a hold-out rho of 0.53 to 0.55 on the primary complexes, or 0.37 to 0.38 pooled, against an in-sample interval that tolerates nothing above +0.253. This also settles the question section 5.4 left open: Part C is fitted on all three types with complex type as a feature, because 73% of the subset is antibody-antigen and a correlation on the pooled set without that feature could be a difference between groups reported as a relationship within them; the 35 primary complexes are reported every time as a pre-specified secondary result with their own interval and power. Section 6.2's mobility prediction is restated in the terms Part C measures: the permutation importance of the normalized interface B-factor is above zero and its direction is positive, one-sided, with loop fraction as the robustness check. `scripts/part_c_power.py` computes the power table of section 5.7; it reads only the code, resolution, structure method, complex type and cluster columns. No affinity, no prediction and no feature value was looked at, and no metric was computed. |
+| 2026-12-02 | Settled `DECISION 7`: eight features named, ten as a pre-specified sensitivity set | The author chose eight features as the primary set — complex type, normalized interface B-factor, resolution, number of contacts, the apolar-apolar and charged-charged contact fractions, NIS apolar and NIS charged — and asked that a ten-feature set adding contact cluster count and contact density be run and compared. To keep that from being two chances at a positive result, the eight are primary and the ten are a pre-specified sensitivity analysis reported whatever it shows, the arrangement `DECISION 3` already uses for its two resolution thresholds. Excluded with reasons recorded: BSA (collinear with the contact count, which section 5.6 warns about), the other four contact fractions (the six sum to one), loop fraction (reserved for the robustness check of 5.3, where it replaces the B-factor) and the measured affinity, which enters the target directly and would make a larger error at an extreme affinity partly mechanical; that question becomes a stratum under `DECISION 9` instead. No feature value was looked at. |
+| 2026-12-02 | Settled `DECISION 8`: one-sided sign test, minimum of five, non-cognate labelled by a written rule | The author chose a one-sided sign test on how many non-cognate complexes are predicted stronger than measured, with the difference in mean signed error reported beside it as a descriptive figure comparable with the in-sample +1.97. The minimum is five, the smallest n at which a one-sided sign test can reach p < 0.05 at all (0.5^4 = 0.0625, 0.5^5 = 0.031). Labelling is by a written rule fixed before any label is assigned: an engineered or designed partner, or two partners from different species with no natural complex recorded, applied from RCSB entries and the source databases and written to a table with the sentence it rests on. An antibody raised against its antigen is cognate. Recorded in advance: `DECISION 1c` removed 4HRN, 5UFE and 5UFQ, so of the five known candidates only 1SBB and 3MZW remain and this test will most likely not run — a stopping rule firing, not a result. No affinity or prediction was looked at. |
+| 2026-12-02 | Settled `DECISION 9`: three strata, split by rank, computed on the whole analysis set; the floor is read in clusters | The author chose complex type, interface size and measured affinity, each split by rank into tertiles rather than by a threshold on the value, so that no boundary has to be chosen after seeing a distribution; the distribution of dG_exp in the hold-out has not been examined. The strata are computed on all 379 complexes in 300 clusters, because inside the primary group of 48 any split leaves at most 24 a side, where only a difference of 0.72 in R could be seen; the primary group is a level of the first stratum instead. The 15-complex floor is read in clusters, which is stricter than the wording in `CLAUDE.md` and never admits a stratum that wording would exclude. Measurement method and whether the temperature was reported were available and clear the floor, but are left out to hold the number of tests down and may only be run as exploratory. The review's figure of dR >= 0.33 at n = 90 does not reproduce and is replaced by a computed table in section 7; it was recorded as unverified. The affinity stratum carries a caution repeated wherever it is reported: dG_exp enters the target directly, so a larger error in the outer tertiles is partly mechanical. |
+| 2026-12-02 | Settled `DECISION 10`: four primary tests, Holm within families and none across them | The author fixed four primary tests, one per question the project asks: Part A's performance against the published figure, Part B's head-to-head in MAE, Part C's cross-validated Spearman, and the non-cognate sign test. No correction is applied across the four, because they are four different hypotheses and correcting across unrelated questions would cost power that does not exist — at a Holm-adjusted 0.0125 Part C's endpoint would need rho 0.26 instead of 0.20. Holm applies inside the two families where one hypothesis is tested several times: the three model comparisons of Part B, and the levels within each stratum. Everything else is named and labelled exploratory, including the 3.0 A subset, the ten-feature set, the loop-fraction check, R^2, the mean signed error, Part C's primary-group subset, the PRODIGY-CRYSTAL analysis of `DECISION 12` and anything added later. The decision's real work is fixing the count at four before any of them runs. |
