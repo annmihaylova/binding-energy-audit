@@ -1,0 +1,1158 @@
+code,complex_type,chain,reference_residue,number,crystal_residue,comment,distance_to_other_side,in_interface,outcome
+1A22,primary,A,GLY,120,ARG,ENGINEERED MUTATION,15.6,False,measured
+1AO7,tcr_pmhc,B,TYR,67,CYS,CONFLICT,33.5,False,measured
+1AO7,tcr_pmhc,B,LYS,91,CYS,CONFLICT,39.7,False,measured
+1AO7,tcr_pmhc,E,SER,95,ARG,CONFLICT,3.2,True,measured
+1AO7,tcr_pmhc,E,PHE,96,PRO,CONFLICT,6.7,False,measured
+1AO7,tcr_pmhc,E,PRO,97,GLY,CONFLICT,4.7,True,measured
+1AO7,tcr_pmhc,E,ARG,98,LEU,CONFLICT,3.3,True,measured
+1AO7,tcr_pmhc,E,GLN,99,ALA,CONFLICT,4.1,True,measured
+1AO7,tcr_pmhc,E,PRO,100,GLY,CONFLICT,3.9,True,measured
+1AO7,tcr_pmhc,E,SER,101,GLY,CONFLICT,2.7,True,measured
+1AO7,tcr_pmhc,E,TYR,102,ARG,CONFLICT,3.1,True,measured
+1AO7,tcr_pmhc,E,ASN,103,PRO,CONFLICT,3.3,True,measured
+1AO7,tcr_pmhc,E,PHE,107,TYR,CONFLICT,8.6,False,measured
+1AO7,tcr_pmhc,E,LEU,116A,THR,CONFLICT,36.5,False,measured
+1AO7,tcr_pmhc,E,CYS,191,ALA,CONFLICT,40.7,False,measured
+1BD2,tcr_pmhc,D,GLU,56,ALA,CONFLICT,12.2,False,measured
+1BD2,tcr_pmhc,D,GLY,93,MET,CONFLICT,3.4,True,measured
+1BD2,tcr_pmhc,D,ALA,94,GLU,CONFLICT,2.6,True,measured
+1BD2,tcr_pmhc,D,SER,102,GLN,CONFLICT,3.9,True,measured
+1BD2,tcr_pmhc,D,THR,105,VAL,CONFLICT,7.4,False,measured
+1BD2,tcr_pmhc,D,THR,108,GLN,CONFLICT,15.8,False,measured
+1BD2,tcr_pmhc,D,GLN,113,THR,CONFLICT,28.4,False,measured
+1BD2,tcr_pmhc,D,VAL,114,ILE,CONFLICT,30.0,False,measured
+1BD2,tcr_pmhc,D,THR,115,ASN,CONFLICT,33.1,False,measured
+1BD2,tcr_pmhc,D,LEU,116,PRO,CONFLICT,36.0,False,measured
+1BD2,tcr_pmhc,D,ASP,117,ASN,CONFLICT,36.3,False,measured
+1BD2,tcr_pmhc,E,PHE,96,TYR,CONFLICT,3.9,True,measured
+1BD2,tcr_pmhc,E,ARG,98,GLY,CONFLICT,2.8,True,measured
+1BD2,tcr_pmhc,E,GLN,99,GLY,CONFLICT,4.1,True,measured
+1BD2,tcr_pmhc,E,PRO,100,GLY,CONFLICT,3.9,True,measured
+1BD2,tcr_pmhc,E,SER,101,PHE,CONFLICT,6.2,False,measured
+1BD2,tcr_pmhc,E,PHE,107,TYR,CONFLICT,12.2,False,measured
+1BD2,tcr_pmhc,E,LEU,117,THR,CONFLICT,31.9,False,measured
+1BD2,tcr_pmhc,E,CYS,192,ALA,CONFLICT,40.0,False,measured
+1BD2,tcr_pmhc,E,ASN,206,ASP,CONFLICT,56.9,False,measured
+1DVF,antibody,A,GLU,3,VAL,CONFLICT,13.8,False,measured
+1DVF,antibody,A,LYS,50,TYR,CONFLICT,3.3,True,measured
+1DVF,antibody,A,ALA,51,THR,CONFLICT,8.8,False,measured
+1DVF,antibody,A,GLN,52,THR,CONFLICT,6.4,False,measured
+1DVF,antibody,A,TRP,96,ARG,CONFLICT,4.9,True,measured
+1DVF,antibody,B,VAL,112,LEU,CONFLICT,24.9,False,measured
+1DVF,antibody,C,MET,4,LEU,CONFLICT,13.7,False,measured
+1DVF,antibody,C,THR,7,SER,CONFLICT,23.5,False,measured
+1DVF,antibody,C,THR,8,PRO,CONFLICT,26.5,False,measured
+1EO8,antibody,L,PRO,40,SER,CONFLICT,15.9,False,measured
+1EO8,antibody,H,ARG,64,LYS,CONFLICT,17.1,False,measured
+1EO8,antibody,H,THR,187,PRO,CONFLICT,27.4,False,measured
+1EO8,antibody,H,TRP,188,ARG,CONFLICT,30.9,False,measured
+1F5R,primary,A,GLN,156,LYS,ENGINEERED MUTATION,12.1,False,measured
+1FO0,tcr_pmhc,A,ARG,27,GLN,CONFLICT,3.4,True,measured
+1FO0,tcr_pmhc,A,ASN,101,GLY,CONFLICT,7.3,False,measured
+1FO0,tcr_pmhc,A,GLU,102,ASN,CONFLICT,7.0,False,measured
+1FO0,tcr_pmhc,A,ILE,104,LEU,CONFLICT,13.0,False,measured
+1FO0,tcr_pmhc,A,THR,105,ILE,CONFLICT,11.0,False,measured
+1FO0,tcr_pmhc,A,ALA,108,THR,CONFLICT,21.4,False,measured
+1FO0,tcr_pmhc,A,LYS,111,LEU,CONFLICT,29.6,False,measured
+1FO0,tcr_pmhc,A,THR,113,SER,CONFLICT,32.1,False,measured
+1FO0,tcr_pmhc,A,ILE,114,VAL,CONFLICT,31.0,False,measured
+1FO0,tcr_pmhc,B,GLY,96,ALA,CONFLICT,3.8,True,measured
+1FO0,tcr_pmhc,B,GLY,97,ASP,CONFLICT,2.6,True,measured
+1FO0,tcr_pmhc,B,THR,98,ARG,CONFLICT,3.0,True,measured
+1FO0,tcr_pmhc,B,GLY,99,VAL,CONFLICT,2.7,True,measured
+1FO0,tcr_pmhc,B,GLN,106,LEU,CONFLICT,9.9,False,measured
+1FO0,tcr_pmhc,B,PRO,110,GLU,CONFLICT,22.4,False,measured
+1FO0,tcr_pmhc,B,THR,112,SER,CONFLICT,24.1,False,measured
+1FO0,tcr_pmhc,B,LEU,115,ILE,CONFLICT,32.2,False,measured
+1FO0,tcr_pmhc,B,LEU,116,VAL,CONFLICT,33.1,False,measured
+1FY8,primary,E,VAL,6,GLU,CONFLICT,,,residue not modelled
+1FYT,tcr_pmhc,E,CYS,192,SER,ENGINEERED MUTATION,41.6,False,measured
+1G6R,tcr_pmhc,A,GLN,127,ALA,CONFLICT,55.0,False,measured
+1G6R,tcr_pmhc,A,LYS,165,ALA,CONFLICT,38.0,False,measured
+1G6R,tcr_pmhc,C,GLN,127,ALA,CONFLICT,,,chain is not part of the complex
+1G6R,tcr_pmhc,C,LYS,165,ALA,CONFLICT,,,chain is not part of the complex
+1G6R,tcr_pmhc,B,GLN,97,GLY,CONFLICT,3.7,True,measured
+1G6R,tcr_pmhc,B,ARG,105,THR,CONFLICT,4.0,True,measured
+1G6R,tcr_pmhc,B,ALA,11,LYS,CONFLICT,29.0,False,measured
+1G6R,tcr_pmhc,B,GLU,107,TYR,CONFLICT,7.3,False,measured
+1G6R,tcr_pmhc,B,GLN,108,PHE,CONFLICT,12.6,False,measured
+1G6R,tcr_pmhc,B,PHE,109,GLY,CONFLICT,15.8,False,measured
+1G6R,tcr_pmhc,B,PHE,110,ALA,CONFLICT,18.6,False,measured
+1G6R,tcr_pmhc,B,THR,115,SER,CONFLICT,31.3,False,measured
+1G6R,tcr_pmhc,D,GLN,97,GLY,CONFLICT,,,chain is not part of the complex
+1G6R,tcr_pmhc,D,ARG,105,THR,CONFLICT,,,chain is not part of the complex
+1G6R,tcr_pmhc,D,ALA,11,LYS,CONFLICT,,,chain is not part of the complex
+1G6R,tcr_pmhc,D,GLU,107,TYR,CONFLICT,,,chain is not part of the complex
+1G6R,tcr_pmhc,D,GLN,108,PHE,CONFLICT,,,chain is not part of the complex
+1G6R,tcr_pmhc,D,PHE,109,GLY,CONFLICT,,,chain is not part of the complex
+1G6R,tcr_pmhc,D,PHE,110,ALA,CONFLICT,,,chain is not part of the complex
+1G6R,tcr_pmhc,D,THR,115,SER,CONFLICT,,,chain is not part of the complex
+1GUA,primary,A,GLU,30,ASP,ENGINEERED MUTATION,7.1,False,measured
+1GUA,primary,A,LYS,31,GLU,ENGINEERED MUTATION,3.2,True,measured
+1IAR,primary,B,CYS,182,ALA,ENGINEERED MUTATION,3.9,True,measured
+1IAR,primary,B,MET,1,PHE,ENGINEERED MUTATION,31.2,False,measured
+1JRH,antibody,L,ALA,9,SER,CONFLICT,24.8,False,measured
+1JRH,antibody,L,LEU,11,PHE,CONFLICT,27.3,False,measured
+1JRH,antibody,L,VAL,15,LEU,CONFLICT,33.7,False,measured
+1JRH,antibody,L,GLU,17,ASP,CONFLICT,30.1,False,measured
+1JRH,antibody,L,SER,18,ARG,CONFLICT,27.4,False,measured
+1JRH,antibody,L,ARG,24,LYS,CONFLICT,9.8,False,measured
+1JRH,antibody,L,ASN,28,ASP,CONFLICT,3.6,True,measured
+1JRH,antibody,L,SER,31,ASN,CONFLICT,6.9,False,measured
+1JRH,antibody,L,ASN,32,ARG,CONFLICT,3.3,True,measured
+1JRH,antibody,L,GLN,40,PRO,CONFLICT,26.2,False,measured
+1JRH,antibody,L,LYS,42,ASN,CONFLICT,21.7,False,measured
+1JRH,antibody,L,SER,43,ALA,CONFLICT,19.5,False,measured
+1JRH,antibody,L,GLN,45,ARG,CONFLICT,17.2,False,measured
+1JRH,antibody,L,VAL,48,ILE,CONFLICT,11.3,False,measured
+1JRH,antibody,L,TYR,49,SER,CONFLICT,9.0,False,measured
+1JRH,antibody,L,VAL,50,GLY,CONFLICT,7.6,False,measured
+1JRH,antibody,L,LYS,53,SER,CONFLICT,11.5,False,measured
+1JRH,antibody,L,VAL,55,GLU,CONFLICT,12.4,False,measured
+1JRH,antibody,L,ASP,56,THR,CONFLICT,17.4,False,measured
+1JRH,antibody,L,GLY,57,GLU,CONFLICT,20.9,False,measured
+1JRH,antibody,L,THR,69,LYS,CONFLICT,5.8,False,measured
+1JRH,antibody,L,GLN,70,ASP,CONFLICT,10.5,False,measured
+1JRH,antibody,L,SER,72,THR,CONFLICT,16.9,False,measured
+1JRH,antibody,L,LYS,74,SER,CONFLICT,20.6,False,measured
+1JRH,antibody,L,ASN,76,THR,CONFLICT,26.0,False,measured
+1JRH,antibody,L,SER,80,THR,CONFLICT,30.0,False,measured
+1JRH,antibody,L,PHE,83,VAL,CONFLICT,27.5,False,measured
+1JRH,antibody,L,GLY,84,ALA,CONFLICT,24.6,False,measured
+1JRH,antibody,L,SER,85,THR,CONFLICT,21.2,False,measured
+1JRH,antibody,L,HIS,90,GLN,CONFLICT,6.0,False,measured
+1JRH,antibody,L,PHE,91,TYR,CONFLICT,3.2,True,measured
+1JRH,antibody,L,ASP,93,SER,CONFLICT,3.0,True,measured
+1JRH,antibody,L,PHE,96,TRP,CONFLICT,3.7,True,measured
+1JRH,antibody,L,SER,100,GLY,CONFLICT,17.5,False,measured
+1JRH,antibody,L,MET,106,ILE,CONFLICT,33.4,False,measured
+1JRH,antibody,I,CYS,105,SER,ENGINEERED MUTATION,12.6,False,measured
+1KXT,antibody,A,GLN,243,LYS,SEE REMARK 999,6.9,False,measured
+1KXT,antibody,A,ALA,310,SER,SEE REMARK 999,2.8,True,measured
+1KXT,antibody,A,VAL,323,ILE,SEE REMARK 999,15.5,False,measured
+1KXT,antibody,A,GLU,404,GLN,SEE REMARK 999,19.1,False,measured
+1KXT,antibody,C,GLN,243,LYS,SEE REMARK 999,,,chain is not part of the complex
+1KXT,antibody,C,ALA,310,SER,SEE REMARK 999,,,chain is not part of the complex
+1KXT,antibody,C,VAL,323,ILE,SEE REMARK 999,,,chain is not part of the complex
+1KXT,antibody,C,GLU,404,GLN,SEE REMARK 999,,,chain is not part of the complex
+1KXT,antibody,E,GLN,243,LYS,SEE REMARK 999,,,chain is not part of the complex
+1KXT,antibody,E,ALA,310,SER,SEE REMARK 999,,,chain is not part of the complex
+1KXT,antibody,E,VAL,323,ILE,SEE REMARK 999,,,chain is not part of the complex
+1KXT,antibody,E,GLU,404,GLN,SEE REMARK 999,,,chain is not part of the complex
+1KXV,antibody,A,GLN,243,LYS,SEE REMARK 999,3.7,True,measured
+1KXV,antibody,A,ALA,310,SER,SEE REMARK 999,22.8,False,measured
+1KXV,antibody,A,VAL,323,ILE,SEE REMARK 999,21.5,False,measured
+1KXV,antibody,A,GLU,404,GLN,SEE REMARK 999,11.0,False,measured
+1KXV,antibody,B,GLN,243,LYS,SEE REMARK 999,,,chain is not part of the complex
+1KXV,antibody,B,ALA,310,SER,SEE REMARK 999,,,chain is not part of the complex
+1KXV,antibody,B,VAL,323,ILE,SEE REMARK 999,,,chain is not part of the complex
+1KXV,antibody,B,GLU,404,GLN,SEE REMARK 999,,,chain is not part of the complex
+1LP9,tcr_pmhc,,,,,,,,no substitution
+1MHP,antibody,A,GLY,217,VAL,ENGINEERED MUTATION,5.5,True,measured
+1MHP,antibody,A,ARG,218,GLN,ENGINEERED MUTATION,2.7,True,measured
+1MHP,antibody,A,GLN,219,ARG,ENGINEERED MUTATION,3.2,True,measured
+1MHP,antibody,A,LEU,222,ARG,ENGINEERED MUTATION,3.0,True,measured
+1MHP,antibody,B,GLY,217,VAL,ENGINEERED MUTATION,,,chain is not part of the complex
+1MHP,antibody,B,ARG,218,GLN,ENGINEERED MUTATION,,,chain is not part of the complex
+1MHP,antibody,B,GLN,219,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+1MHP,antibody,B,LEU,222,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+1MI5,tcr_pmhc,,,,,,,,no substitution
+1MWA,tcr_pmhc,A,GLN,127,ALA,SEE REMARK 999,54.1,False,measured
+1MWA,tcr_pmhc,A,LYS,165,ALA,SEE REMARK 999,37.6,False,measured
+1MWA,tcr_pmhc,C,GLN,127,ALA,SEE REMARK 999,,,chain is not part of the complex
+1MWA,tcr_pmhc,C,LYS,165,ALA,SEE REMARK 999,,,chain is not part of the complex
+1MWA,tcr_pmhc,B,GLN,97,GLY,SEE REMARK 999,3.7,True,measured
+1MWA,tcr_pmhc,B,ARG,,,SEE REMARK 999,,,no residue number in the SEQADV line
+1MWA,tcr_pmhc,B,ALA,,,SEE REMARK 999,,,no residue number in the SEQADV line
+1MWA,tcr_pmhc,B,GLU,105,THR,SEE REMARK 999,6.2,False,measured
+1MWA,tcr_pmhc,B,GLN,106,LEU,SEE REMARK 999,8.7,False,measured
+1MWA,tcr_pmhc,B,PHE,107,TYR,SEE REMARK 999,5.9,False,measured
+1MWA,tcr_pmhc,B,PRO,110,ALA,SEE REMARK 999,17.6,False,measured
+1MWA,tcr_pmhc,B,THR,115,SER,SEE REMARK 999,30.8,False,measured
+1MWA,tcr_pmhc,D,GLN,97,GLY,SEE REMARK 999,,,chain is not part of the complex
+1MWA,tcr_pmhc,D,ARG,,,SEE REMARK 999,,,chain is not part of the complex
+1MWA,tcr_pmhc,D,ALA,,,SEE REMARK 999,,,chain is not part of the complex
+1MWA,tcr_pmhc,D,GLU,105,THR,SEE REMARK 999,,,chain is not part of the complex
+1MWA,tcr_pmhc,D,GLN,106,LEU,SEE REMARK 999,,,chain is not part of the complex
+1MWA,tcr_pmhc,D,PHE,107,TYR,SEE REMARK 999,,,chain is not part of the complex
+1MWA,tcr_pmhc,D,PRO,110,ALA,SEE REMARK 999,,,chain is not part of the complex
+1MWA,tcr_pmhc,D,THR,115,SER,SEE REMARK 999,,,chain is not part of the complex
+1MWA,tcr_pmhc,H,ASP,77,SER,CONFLICT,6.4,False,measured
+1MWA,tcr_pmhc,H,LYS,89,ALA,CONFLICT,13.6,False,measured
+1MWA,tcr_pmhc,H,GLU,275,ARG,CONFLICT,,,residue not modelled
+1MWA,tcr_pmhc,I,ASP,77,SER,CONFLICT,,,chain is not part of the complex
+1MWA,tcr_pmhc,I,LYS,89,ALA,CONFLICT,,,chain is not part of the complex
+1MWA,tcr_pmhc,I,GLU,275,ARG,CONFLICT,,,chain is not part of the complex
+1N8Z,antibody,,,,,,,,no substitution
+1NAM,tcr_pmhc,,,,,,,,no substitution
+1NMB,antibody,L,GLU,3,GLN,CONFLICT,9.9,False,measured
+1NMB,antibody,L,LEU,4,MET,CONFLICT,12.0,False,measured
+1NMB,antibody,H,SER,7,PRO,CONFLICT,24.7,False,measured
+1NMB,antibody,H,VAL,109,LEU,CONFLICT,22.7,False,measured
+1OGA,tcr_pmhc,E,ASN,118,LYS,CONFLICT,40.2,False,measured
+1OGA,tcr_pmhc,E,LYS,119,ASN,CONFLICT,37.6,False,measured
+1OGA,tcr_pmhc,E,PHE,151,TYR,CONFLICT,34.0,False,measured
+1OGA,tcr_pmhc,E,CYS,189,SER,CONFLICT,41.8,False,measured
+1OHZ,primary,,,,,,,,no substitution
+1OP9,antibody,,,,,,,,no substitution
+1QFU,antibody,,,,,,,,no substitution
+1QSE,tcr_pmhc,B,ALA,0,MET,ENGINEERED MUTATION,25.0,False,measured
+1REW,primary,,,,,,,,no substitution
+1RI8,antibody,,,,,,,,no substitution
+1SBB,primary,A,ASN,24,GLN,ENGINEERED MUTATION,9.1,False,measured
+1SBB,primary,A,ASN,74,GLN,ENGINEERED MUTATION,7.6,False,measured
+1SBB,primary,A,ASN,121,GLN,ENGINEERED MUTATION,27.7,False,measured
+1SBB,primary,C,ASN,24,GLN,ENGINEERED MUTATION,,,chain is not part of the complex
+1SBB,primary,C,ASN,74,GLN,ENGINEERED MUTATION,,,chain is not part of the complex
+1SBB,primary,C,ASN,121,GLN,ENGINEERED MUTATION,,,chain is not part of the complex
+1SY6,antibody,,,,,,,,no substitution
+1W72,antibody,,,,,,,,no substitution
+1WQJ,primary,,,,,,,,no substitution
+1YCS,primary,,,,,,,,no substitution
+1YQV,antibody,,,,,,,,no substitution
+1YY9,antibody,A,SER,474,LYS,CONFLICT,5.3,True,measured
+1YY9,antibody,A,GLU,610,ARG,CONFLICT,79.9,False,measured
+1YYL,antibody,,,,,,,,no substitution
+1YYM,antibody,,,,,,,,no substitution
+1ZMY,antibody,,,,,,,,no substitution
+1ZV5,antibody,,,,,,,,no substitution
+1ZVY,antibody,,,,,,,,no substitution
+2AK4,tcr_pmhc,,,,,,,,no substitution
+2AW2,primary,,,,,,,,no substitution
+2B0U,primary,,,,,,,,no substitution
+2BDN,antibody,,,,,,,,no substitution
+2BNQ,tcr_pmhc,E,ASN,116,LYS,CONFLICT,41.9,False,measured
+2BNQ,tcr_pmhc,E,LYS,117,ASN,CONFLICT,40.4,False,measured
+2BNQ,tcr_pmhc,E,PHE,149,TYR,CONFLICT,36.0,False,measured
+2BNQ,tcr_pmhc,E,SER,169,CYS,CONFLICT,37.8,False,measured
+2BNQ,tcr_pmhc,E,CYS,187,ALA,CONFLICT,40.1,False,measured
+2BNQ,tcr_pmhc,E,ASN,201,ASP,CONFLICT,53.4,False,measured
+2BNR,tcr_pmhc,E,ASN,116,LYS,CONFLICT,41.2,False,measured
+2BNR,tcr_pmhc,E,LYS,117,ASN,CONFLICT,39.7,False,measured
+2BNR,tcr_pmhc,E,PHE,149,TYR,CONFLICT,35.8,False,measured
+2BNR,tcr_pmhc,E,SER,169,CYS,CONFLICT,38.1,False,measured
+2BNR,tcr_pmhc,E,CYS,187,ALA,CONFLICT,40.3,False,measured
+2BNR,tcr_pmhc,E,ASN,201,ASP,CONFLICT,53.5,False,measured
+2CCL,primary,B,SER,45,ALA,ENGINEERED MUTATION,8.9,False,measured
+2CCL,primary,B,THR,46,ALA,ENGINEERED MUTATION,11.1,False,measured
+2CCL,primary,D,SER,45,ALA,ENGINEERED MUTATION,,,chain is not part of the complex
+2CCL,primary,D,THR,46,ALA,ENGINEERED MUTATION,,,chain is not part of the complex
+2CMR,antibody,,,,,,,,no substitution
+2DD8,antibody,,,,,,,,no substitution
+2DSQ,primary,,,,,,,,no substitution
+2DVW,primary,,,,,,,,no substitution
+2E7L,tcr_pmhc,A,LEU,43,PRO,ENGINEERED MUTATION,16.5,False,measured
+2E7L,tcr_pmhc,A,TRP,82,ARG,ENGINEERED MUTATION,29.1,False,measured
+2E7L,tcr_pmhc,A,GLY,99,HIS,ENGINEERED MUTATION,6.2,False,measured
+2E7L,tcr_pmhc,A,PHE,100,GLN,ENGINEERED MUTATION,3.1,True,measured
+2E7L,tcr_pmhc,A,ALA,101,GLY,ENGINEERED MUTATION,3.2,True,measured
+2E7L,tcr_pmhc,A,SER,102,ARG,ENGINEERED MUTATION,3.7,True,measured
+2E7L,tcr_pmhc,A,ALA,103,TYR,ENGINEERED MUTATION,6.5,False,measured
+2E7L,tcr_pmhc,B,LEU,43,PRO,ENGINEERED MUTATION,,,chain is not part of the complex
+2E7L,tcr_pmhc,B,TRP,82,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+2E7L,tcr_pmhc,B,GLY,99,HIS,ENGINEERED MUTATION,,,chain is not part of the complex
+2E7L,tcr_pmhc,B,PHE,100,GLN,ENGINEERED MUTATION,,,chain is not part of the complex
+2E7L,tcr_pmhc,B,ALA,101,GLY,ENGINEERED MUTATION,,,chain is not part of the complex
+2E7L,tcr_pmhc,B,SER,102,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+2E7L,tcr_pmhc,B,ALA,103,TYR,ENGINEERED MUTATION,,,chain is not part of the complex
+2E7L,tcr_pmhc,C,GLY,17,GLU,ENGINEERED MUTATION,,,chain is not part of the complex
+2E7L,tcr_pmhc,C,GLY,42,GLU,ENGINEERED MUTATION,,,chain is not part of the complex
+2E7L,tcr_pmhc,C,HIS,47,TYR,ENGINEERED MUTATION,,,chain is not part of the complex
+2E7L,tcr_pmhc,C,ILE,78,THR,ENGINEERED MUTATION,,,chain is not part of the complex
+2E7L,tcr_pmhc,C,LEU,81,SER,ENGINEERED MUTATION,,,chain is not part of the complex
+2E7L,tcr_pmhc,C,ASP,97,GLY,ENGINEERED MUTATION,,,chain is not part of the complex
+2E7L,tcr_pmhc,C,GLN,106,LEU,ENGINEERED MUTATION,,,chain is not part of the complex
+2E7L,tcr_pmhc,C,PRO,110,ALA,ENGINEERED MUTATION,,,chain is not part of the complex
+2E7L,tcr_pmhc,C,LEU,115,SER,ENGINEERED MUTATION,,,chain is not part of the complex
+2E7L,tcr_pmhc,D,GLY,17,GLU,ENGINEERED MUTATION,27.7,False,measured
+2E7L,tcr_pmhc,D,GLY,42,GLU,ENGINEERED MUTATION,18.9,False,measured
+2E7L,tcr_pmhc,D,HIS,47,TYR,ENGINEERED MUTATION,12.0,False,measured
+2E7L,tcr_pmhc,D,ILE,78,THR,ENGINEERED MUTATION,18.6,False,measured
+2E7L,tcr_pmhc,D,LEU,81,SER,ENGINEERED MUTATION,25.5,False,measured
+2E7L,tcr_pmhc,D,ASP,97,GLY,ENGINEERED MUTATION,3.4,True,measured
+2E7L,tcr_pmhc,D,GLN,106,LEU,ENGINEERED MUTATION,9.1,False,measured
+2E7L,tcr_pmhc,D,PRO,110,ALA,ENGINEERED MUTATION,19.2,False,measured
+2E7L,tcr_pmhc,D,LEU,115,SER,ENGINEERED MUTATION,30.9,False,measured
+2E7L,tcr_pmhc,E,PRO,15,ARG,ENGINEERED MUTATION,15.0,False,measured
+2E7L,tcr_pmhc,E,ASN,30,ASP,ENGINEERED MUTATION,21.7,False,measured
+2E7L,tcr_pmhc,E,ALA,49,VAL,ENGINEERED MUTATION,20.3,False,measured
+2E7L,tcr_pmhc,E,ILE,66,VAL,ENGINEERED MUTATION,3.9,True,measured
+2E7L,tcr_pmhc,E,TRP,97,ARG,ENGINEERED MUTATION,8.5,False,measured
+2E7L,tcr_pmhc,E,LYS,131,ARG,ENGINEERED MUTATION,6.4,False,measured
+2E7L,tcr_pmhc,F,PRO,15,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+2E7L,tcr_pmhc,F,ASN,30,ASP,ENGINEERED MUTATION,,,chain is not part of the complex
+2E7L,tcr_pmhc,F,ALA,49,VAL,ENGINEERED MUTATION,,,chain is not part of the complex
+2E7L,tcr_pmhc,F,ILE,66,VAL,ENGINEERED MUTATION,,,chain is not part of the complex
+2E7L,tcr_pmhc,F,TRP,97,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+2E7L,tcr_pmhc,F,LYS,131,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+2ESV,tcr_pmhc,,,,,,,,no substitution
+2F54,tcr_pmhc,B,TYR,67,CYS,ENGINEERED MUTATION,30.3,False,measured
+2F54,tcr_pmhc,B,LYS,91,CYS,ENGINEERED MUTATION,35.9,False,measured
+2F54,tcr_pmhc,G,TYR,67,CYS,ENGINEERED MUTATION,,,chain is not part of the complex
+2F54,tcr_pmhc,G,LYS,91,CYS,ENGINEERED MUTATION,,,chain is not part of the complex
+2H9G,antibody,,,,,,,,no substitution
+2I26,antibody,,,,,,,,no substitution
+2I5Y,antibody,,,,,,,,no substitution
+2I60,antibody,,,,,,,,no substitution
+2J12,primary,,,,,,,,no substitution
+2J1K,primary,,,,,,,,no substitution
+2J4W,antibody,D,SER,178,ASN,ENGINEERED MUTATION,,,residue not modelled
+2J4W,antibody,D,ASN,226,ASP,ENGINEERED MUTATION,,,residue not modelled
+2J4W,antibody,D,ASN,441,GLU,ENGINEERED MUTATION,11.8,False,measured
+2J5L,antibody,A,ASN,499,GLN,ENGINEERED MUTATION,9.4,False,measured
+2J8U,tcr_pmhc,A,LYS,66,ALA,ENGINEERED MUTATION,3.5,True,measured
+2J8U,tcr_pmhc,H,LYS,66,ALA,ENGINEERED MUTATION,,,chain is not part of the complex
+2JCC,tcr_pmhc,A,TRP,167,ALA,ENGINEERED MUTATION,6.3,False,measured
+2JCC,tcr_pmhc,H,TRP,167,ALA,ENGINEERED MUTATION,,,chain is not part of the complex
+2NOJ,primary,A,CYS,1010,ALA,ENGINEERED MUTATION,21.1,False,measured
+2NOJ,primary,C,CYS,1010,ALA,ENGINEERED MUTATION,,,chain is not part of the complex
+2NOJ,primary,E,CYS,1010,ALA,ENGINEERED MUTATION,,,chain is not part of the complex
+2NOJ,primary,G,CYS,1010,ALA,ENGINEERED MUTATION,,,chain is not part of the complex
+2NOJ,primary,B,ASN,63,GLU,ENGINEERED MUTATION,14.3,False,measured
+2NOJ,primary,D,ASN,63,GLU,ENGINEERED MUTATION,,,chain is not part of the complex
+2NOJ,primary,F,ASN,63,GLU,ENGINEERED MUTATION,,,chain is not part of the complex
+2NOJ,primary,H,ASN,63,GLU,ENGINEERED MUTATION,,,chain is not part of the complex
+2NXY,antibody,,,,,,,,no substitution
+2NXZ,antibody,,,,,,,,no substitution
+2NY0,antibody,,,,,,,,no substitution
+2NY1,antibody,,,,,,,,no substitution
+2NY2,antibody,,,,,,,,no substitution
+2NY3,antibody,,,,,,,,no substitution
+2NY4,antibody,,,,,,,,no substitution
+2NY5,antibody,,,,,,,,no substitution
+2NY6,antibody,,,,,,,,no substitution
+2NY7,antibody,,,,,,,,no substitution
+2OI9,tcr_pmhc,,,,,,,,no substitution
+2OL3,tcr_pmhc,,,,,,,,no substitution
+2P5E,tcr_pmhc,B,LYS,91,CYS,CONFLICT,34.9,False,measured
+2PYE,tcr_pmhc,B,LYS,91,CYS,CONFLICT,36.5,False,measured
+2QJ9,primary,D,LYS,88,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+2QJ9,primary,D,SER,90,THR,ENGINEERED MUTATION,,,chain is not part of the complex
+2QJ9,primary,D,LYS,92,ILE,ENGINEERED MUTATION,,,chain is not part of the complex
+2QJ9,primary,D,ALA,93,PRO,ENGINEERED MUTATION,,,chain is not part of the complex
+2QJ9,primary,D,GLN,94,HIS,ENGINEERED MUTATION,,,chain is not part of the complex
+2QJ9,primary,D,LEU,95,GLN,ENGINEERED MUTATION,,,chain is not part of the complex
+2QJ9,primary,D,THR,98,SER,ENGINEERED MUTATION,,,chain is not part of the complex
+2QJ9,primary,C,LYS,88,ARG,ENGINEERED MUTATION,3.3,True,measured
+2QJ9,primary,C,SER,90,THR,ENGINEERED MUTATION,3.2,True,measured
+2QJ9,primary,C,LYS,92,ILE,ENGINEERED MUTATION,4.4,True,measured
+2QJ9,primary,C,ALA,93,PRO,ENGINEERED MUTATION,3.6,True,measured
+2QJ9,primary,C,GLN,94,HIS,ENGINEERED MUTATION,2.7,True,measured
+2QJ9,primary,C,LEU,95,GLN,ENGINEERED MUTATION,5.2,True,measured
+2QJ9,primary,C,THR,98,SER,ENGINEERED MUTATION,6.8,False,measured
+2QJA,primary,C,ALA,74,THR,ENGINEERED MUTATION,5.7,False,measured
+2QJA,primary,C,MET,78,LEU,ENGINEERED MUTATION,3.7,True,measured
+2QJA,primary,C,LYS,79,GLY,ENGINEERED MUTATION,3.8,True,measured
+2QJA,primary,C,TYR,80,LEU,ENGINEERED MUTATION,5.2,True,measured
+2QJA,primary,C,LYS,88,ARG,ENGINEERED MUTATION,3.1,True,measured
+2QJA,primary,C,SER,90,THR,ENGINEERED MUTATION,2.6,True,measured
+2QJA,primary,C,LYS,92,ILE,ENGINEERED MUTATION,4.5,True,measured
+2QJA,primary,C,ALA,93,PRO,ENGINEERED MUTATION,3.5,True,measured
+2QJA,primary,C,GLN,94,HIS,ENGINEERED MUTATION,2.9,True,measured
+2QJA,primary,C,LEU,95,GLN,ENGINEERED MUTATION,5.2,True,measured
+2QJA,primary,C,THR,98,SER,ENGINEERED MUTATION,6.7,False,measured
+2QJA,primary,D,ALA,74,THR,ENGINEERED MUTATION,,,chain is not part of the complex
+2QJA,primary,D,MET,78,LEU,ENGINEERED MUTATION,,,chain is not part of the complex
+2QJA,primary,D,LYS,79,GLY,ENGINEERED MUTATION,,,chain is not part of the complex
+2QJA,primary,D,TYR,80,LEU,ENGINEERED MUTATION,,,chain is not part of the complex
+2QJA,primary,D,LYS,88,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+2QJA,primary,D,SER,90,THR,ENGINEERED MUTATION,,,chain is not part of the complex
+2QJA,primary,D,LYS,92,ILE,ENGINEERED MUTATION,,,chain is not part of the complex
+2QJA,primary,D,ALA,93,PRO,ENGINEERED MUTATION,,,chain is not part of the complex
+2QJA,primary,D,GLN,94,HIS,ENGINEERED MUTATION,,,chain is not part of the complex
+2QJA,primary,D,LEU,95,GLN,ENGINEERED MUTATION,,,chain is not part of the complex
+2QJA,primary,D,THR,98,SER,ENGINEERED MUTATION,,,chain is not part of the complex
+2QJB,primary,C,GLY,42,HIS,ENGINEERED MUTATION,5.9,False,measured
+2QJB,primary,C,ASP,46,GLU,ENGINEERED MUTATION,4.0,True,measured
+2QJB,primary,C,ALA,61,THR,ENGINEERED MUTATION,7.1,False,measured
+2QJB,primary,C,ILE,62,MET,ENGINEERED MUTATION,3.6,True,measured
+2QJB,primary,C,ALA,74,THR,ENGINEERED MUTATION,6.0,False,measured
+2QJB,primary,C,MET,78,LEU,ENGINEERED MUTATION,3.9,True,measured
+2QJB,primary,C,LYS,79,GLY,ENGINEERED MUTATION,3.4,True,measured
+2QJB,primary,C,TYR,80,LEU,ENGINEERED MUTATION,5.0,True,measured
+2QJB,primary,C,LYS,88,ARG,ENGINEERED MUTATION,3.0,True,measured
+2QJB,primary,C,SER,90,THR,ENGINEERED MUTATION,3.5,True,measured
+2QJB,primary,C,LYS,92,ILE,ENGINEERED MUTATION,3.5,True,measured
+2QJB,primary,C,ALA,93,PRO,ENGINEERED MUTATION,3.5,True,measured
+2QJB,primary,C,GLN,94,HIS,ENGINEERED MUTATION,3.5,True,measured
+2QJB,primary,C,LEU,95,GLN,ENGINEERED MUTATION,6.3,False,measured
+2QJB,primary,C,THR,98,SER,ENGINEERED MUTATION,6.8,False,measured
+2QJB,primary,D,GLY,42,HIS,ENGINEERED MUTATION,,,chain is not part of the complex
+2QJB,primary,D,ASP,46,GLU,ENGINEERED MUTATION,,,chain is not part of the complex
+2QJB,primary,D,ALA,61,THR,ENGINEERED MUTATION,,,chain is not part of the complex
+2QJB,primary,D,ILE,62,MET,ENGINEERED MUTATION,,,chain is not part of the complex
+2QJB,primary,D,ALA,74,THR,ENGINEERED MUTATION,,,chain is not part of the complex
+2QJB,primary,D,MET,78,LEU,ENGINEERED MUTATION,,,chain is not part of the complex
+2QJB,primary,D,LYS,79,GLY,ENGINEERED MUTATION,,,chain is not part of the complex
+2QJB,primary,D,TYR,80,LEU,ENGINEERED MUTATION,,,chain is not part of the complex
+2QJB,primary,D,LYS,88,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+2QJB,primary,D,SER,90,THR,ENGINEERED MUTATION,,,chain is not part of the complex
+2QJB,primary,D,LYS,92,ILE,ENGINEERED MUTATION,,,chain is not part of the complex
+2QJB,primary,D,ALA,93,PRO,ENGINEERED MUTATION,,,chain is not part of the complex
+2QJB,primary,D,GLN,94,HIS,ENGINEERED MUTATION,,,chain is not part of the complex
+2QJB,primary,D,LEU,95,GLN,ENGINEERED MUTATION,,,chain is not part of the complex
+2QJB,primary,D,THR,98,SER,ENGINEERED MUTATION,,,chain is not part of the complex
+2R0L,antibody,,,,,,,,no substitution
+2R56,antibody,,,,,,,,no substitution
+2REX,primary,,,,,,,,no substitution
+2UWE,tcr_pmhc,A,THR,163,ALA,ENGINEERED MUTATION,3.4,True,measured
+2UWE,tcr_pmhc,H,THR,163,ALA,ENGINEERED MUTATION,,,chain is not part of the complex
+2UZI,antibody,R,GLY,12,VAL,ENGINEERED MUTATION,5.2,True,measured
+2VLR,tcr_pmhc,,,,,,,,no substitution
+2VN5,primary,B,ALA,47,SER,CONFLICT,9.3,False,measured
+2VN5,primary,B,PHE,48,THR,CONFLICT,11.5,False,measured
+2VN5,primary,D,ALA,47,SER,CONFLICT,,,chain is not part of the complex
+2VN5,primary,D,PHE,48,THR,CONFLICT,,,chain is not part of the complex
+2VXQ,antibody,,,,,,,,no substitution
+2VXS,antibody,,,,,,,,no substitution
+2VXT,antibody,I,CYS,74,ALA,ENGINEERED MUTATION,16.0,False,measured
+2VXT,antibody,I,CYS,104,ALA,ENGINEERED MUTATION,27.5,False,measured
+2VXT,antibody,I,CYS,112,ALA,ENGINEERED MUTATION,14.3,False,measured
+2VXT,antibody,I,CYS,163,ALA,ENGINEERED MUTATION,8.1,False,measured
+2VYR,antibody,,,,,,,,no substitution
+2WUB,antibody,,,,,,,,no substitution
+2WUC,antibody,,,,,,,,no substitution
+2X89,antibody,,,,,,,,no substitution
+2XQB,antibody,,,,,,,,no substitution
+2XRA,antibody,,,,,,,,no substitution
+2XTJ,antibody,A,HIS,417,LEU,SEE REMARK 999,23.7,False,measured
+2YPV,antibody,,,,,,,,no substitution
+3AAA,primary,,,,,,,,no substitution
+3B2U,antibody,,,,,,,,no substitution
+3B4V,primary,,,,,,,,no substitution
+3BE1,antibody,,,,,,,,no substitution
+3BGF,antibody,,,,,,,,no substitution
+3BK3,primary,A,PHE,41,MET,ENGINEERED MUTATION,12.4,False,measured
+3BK3,primary,A,TYR,91,MET,ENGINEERED MUTATION,5.5,True,measured
+3BK3,primary,B,PHE,41,MET,ENGINEERED MUTATION,,,chain is not part of the complex
+3BK3,primary,B,TYR,91,MET,ENGINEERED MUTATION,,,chain is not part of the complex
+3DVG,antibody,Y,LYS,63,ARG,ENGINEERED MUTATION,21.3,False,measured
+3DVN,antibody,Y,LYS,63,ARG,ENGINEERED MUTATION,21.1,False,measured
+3DVN,antibody,V,LYS,63,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,A,PHE,8,TYR,ENGINEERED MUTATION,16.8,False,measured
+3E3Q,tcr_pmhc,A,VAL,12,THR,ENGINEERED MUTATION,15.8,False,measured
+3E3Q,tcr_pmhc,A,PRO,15,ARG,ENGINEERED MUTATION,17.9,False,measured
+3E3Q,tcr_pmhc,A,ILE,23,THR,ENGINEERED MUTATION,15.2,False,measured
+3E3Q,tcr_pmhc,A,ASN,30,ASP,ENGINEERED MUTATION,22.2,False,measured
+3E3Q,tcr_pmhc,A,ALA,49,VAL,ENGINEERED MUTATION,22.1,False,measured
+3E3Q,tcr_pmhc,A,ILE,66,VAL,ENGINEERED MUTATION,6.6,False,measured
+3E3Q,tcr_pmhc,A,TRP,97,ARG,ENGINEERED MUTATION,8.3,False,measured
+3E3Q,tcr_pmhc,A,LYS,131,ARG,ENGINEERED MUTATION,5.9,False,measured
+3E3Q,tcr_pmhc,D,LEU,43,PRO,ENGINEERED MUTATION,16.3,False,measured
+3E3Q,tcr_pmhc,D,TRP,82,ARG,ENGINEERED MUTATION,28.4,False,measured
+3E3Q,tcr_pmhc,D,GLY,99,ASP,ENGINEERED MUTATION,6.9,False,measured
+3E3Q,tcr_pmhc,D,PHE,100,PRO,ENGINEERED MUTATION,6.2,False,measured
+3E3Q,tcr_pmhc,D,ALA,101,PRO,ENGINEERED MUTATION,3.0,True,measured
+3E3Q,tcr_pmhc,D,SER,102,PRO,ENGINEERED MUTATION,3.4,True,measured
+3E3Q,tcr_pmhc,D,ALA,103,LEU,ENGINEERED MUTATION,6.6,False,measured
+3E3Q,tcr_pmhc,B,PHE,8,TYR,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,B,VAL,12,THR,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,B,PRO,15,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,B,ILE,23,THR,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,B,ASN,30,ASP,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,B,ALA,49,VAL,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,B,ILE,66,VAL,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,B,TRP,97,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,B,LYS,131,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,C,LEU,43,PRO,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,C,TRP,82,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,C,GLY,99,ASP,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,C,PHE,100,PRO,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,C,ALA,101,PRO,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,C,SER,102,PRO,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,C,ALA,103,LEU,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,c,PHE,8,TYR,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,c,VAL,12,THR,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,c,PRO,15,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,c,ILE,23,THR,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,c,ASN,30,ASP,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,c,ALA,49,VAL,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,c,ILE,66,VAL,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,c,TRP,97,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,c,LYS,131,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,d,LEU,43,PRO,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,d,TRP,82,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,d,GLY,99,ASP,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,d,PHE,100,PRO,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,d,ALA,101,PRO,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,d,SER,102,PRO,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,d,ALA,103,LEU,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,H,PHE,8,TYR,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,H,VAL,12,THR,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,H,PRO,15,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,H,ILE,23,THR,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,H,ASN,30,ASP,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,H,ALA,49,VAL,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,H,ILE,66,VAL,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,H,TRP,97,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,H,LYS,131,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,I,LEU,43,PRO,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,I,TRP,82,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,I,GLY,99,ASP,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,I,PHE,100,PRO,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,I,ALA,101,PRO,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,I,SER,102,PRO,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,I,ALA,103,LEU,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,L,PHE,8,TYR,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,L,VAL,12,THR,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,L,PRO,15,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,L,ILE,23,THR,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,L,ASN,30,ASP,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,L,ALA,49,VAL,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,L,ILE,66,VAL,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,L,TRP,97,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,L,LYS,131,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,M,LEU,43,PRO,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,M,TRP,82,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,M,GLY,99,ASP,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,M,PHE,100,PRO,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,M,ALA,101,PRO,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,M,SER,102,PRO,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,M,ALA,103,LEU,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,P,PHE,8,TYR,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,P,VAL,12,THR,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,P,PRO,15,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,P,ILE,23,THR,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,P,ASN,30,ASP,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,P,ALA,49,VAL,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,P,ILE,66,VAL,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,P,TRP,97,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,P,LYS,131,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,R,LEU,43,PRO,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,R,TRP,82,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,R,GLY,99,ASP,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,R,PHE,100,PRO,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,R,ALA,101,PRO,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,R,SER,102,PRO,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,R,ALA,103,LEU,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,U,PHE,8,TYR,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,U,VAL,12,THR,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,U,PRO,15,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,U,ILE,23,THR,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,U,ASN,30,ASP,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,U,ALA,49,VAL,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,U,ILE,66,VAL,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,U,TRP,97,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,U,LYS,131,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,V,LEU,43,PRO,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,V,TRP,82,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,V,GLY,99,ASP,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,V,PHE,100,PRO,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,V,ALA,101,PRO,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,V,SER,102,PRO,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,V,ALA,103,LEU,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,Y,PHE,8,TYR,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,Y,VAL,12,THR,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,Y,PRO,15,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,Y,ILE,23,THR,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,Y,ASN,30,ASP,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,Y,ALA,49,VAL,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,Y,ILE,66,VAL,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,Y,TRP,97,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,Y,LYS,131,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,Z,LEU,43,PRO,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,Z,TRP,82,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,Z,GLY,99,ASP,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,Z,PHE,100,PRO,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,Z,ALA,101,PRO,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,Z,SER,102,PRO,ENGINEERED MUTATION,,,chain is not part of the complex
+3E3Q,tcr_pmhc,Z,ALA,103,LEU,ENGINEERED MUTATION,,,chain is not part of the complex
+3EBA,antibody,,,,,,,,no substitution
+3EG5,primary,B,ASN,164,THR,ENGINEERED MUTATION,3.3,True,measured
+3EG5,primary,B,ASN,165,SER,ENGINEERED MUTATION,3.4,True,measured
+3EG5,primary,B,ASN,166,HIS,ENGINEERED MUTATION,2.8,True,measured
+3EG5,primary,D,ASN,164,THR,ENGINEERED MUTATION,,,chain is not part of the complex
+3EG5,primary,D,ASN,165,SER,ENGINEERED MUTATION,,,chain is not part of the complex
+3EG5,primary,D,ASN,166,HIS,ENGINEERED MUTATION,,,chain is not part of the complex
+3EOA,antibody,,,,,,,,no substitution
+3GJF,antibody,,,,,,,,no substitution
+3GSN,tcr_pmhc,H,ALA,245,VAL,ENGINEERED MUTATION,43.5,False,measured
+3H9S,tcr_pmhc,E,GLN,100,GLY,CONFLICT,3.4,True,measured
+3H9S,tcr_pmhc,E,THR,102,ARG,CONFLICT,3.8,True,measured
+3H9S,tcr_pmhc,E,GLU,103,PRO,CONFLICT,3.6,True,measured
+3H9S,tcr_pmhc,E,THR,105,GLU,CONFLICT,6.6,False,measured
+3H9S,tcr_pmhc,E,LEU,115,THR,CONFLICT,32.8,False,measured
+3H9S,tcr_pmhc,E,LEU,116A,THR,CONFLICT,36.5,False,measured
+3H9S,tcr_pmhc,E,CYS,191,ALA,CONFLICT,42.4,False,measured
+3H9S,tcr_pmhc,E,ASN,205,ASP,CONFLICT,53.0,False,measured
+3HAE,antibody,,,,,,,,no substitution
+3HG1,tcr_pmhc,,,,,,,,no substitution
+3HH2,primary,,,,,,,,no substitution
+3HI1,antibody,,,,,,,,no substitution
+3HI6,antibody,A,LEU,161,CYS,ENGINEERED MUTATION,26.4,False,measured
+3HI6,antibody,A,ARG,189,TRP,VARIANT,23.4,False,measured
+3HI6,antibody,A,PHE,299,CYS,ENGINEERED MUTATION,27.2,False,measured
+3HI6,antibody,B,LEU,161,CYS,ENGINEERED MUTATION,,,chain is not part of the complex
+3HI6,antibody,B,ARG,189,TRP,VARIANT,,,chain is not part of the complex
+3HI6,antibody,B,PHE,299,CYS,ENGINEERED MUTATION,,,chain is not part of the complex
+3IU3,antibody,,,,,,,,no substitution
+3K2U,antibody,,,,,,,,no substitution
+3KR3,antibody,,,,,,,,no substitution
+3L5W,antibody,,,,,,,,no substitution
+3L5X,antibody,,,,,,,,no substitution
+3L5Y,antibody,,,,,,,,no substitution
+3L95,antibody,,,,,,,,no substitution
+3LEV,antibody,A,GLN,105,GLU,ENGINEERED MUTATION,5.0,True,measured
+3LEV,antibody,A,PRO,107,LEU,ENGINEERED MUTATION,3.6,True,measured
+3LEV,antibody,A,LEU,108,GLU,ENGINEERED MUTATION,2.9,True,measured
+3LEV,antibody,A,THR,110,ASP,ENGINEERED MUTATION,2.7,True,measured
+3LEV,antibody,A,LEU,111,LYS,ENGINEERED MUTATION,2.7,True,measured
+3LEV,antibody,A,GLU,112,TRP,ENGINEERED MUTATION,2.8,True,measured
+3LEV,antibody,A,GLU,113,ALA,ENGINEERED MUTATION,3.5,True,measured
+3LEV,antibody,A,ILE,115,LEU,ENGINEERED MUTATION,4.2,True,measured
+3LEV,antibody,A,ASP,116,GLY,ENGINEERED MUTATION,3.6,True,measured
+3LEV,antibody,A,LEU,117,ALA,ENGINEERED MUTATION,5.3,True,measured
+3LEV,antibody,A,ARG,119,ALA,ENGINEERED MUTATION,7.0,False,measured
+3LEV,antibody,A,ARG,155,ALA,ENGINEERED MUTATION,7.8,False,measured
+3LEV,antibody,A,ARG,247,GLY,ENGINEERED MUTATION,6.3,False,measured
+3LEV,antibody,A,LYS,249,ALA,ENGINEERED MUTATION,4.2,True,measured
+3LH2,antibody,,,,,,,,no substitution
+3LHP,antibody,,,,,,,,no substitution
+3LZF,antibody,,,,,,,,no substitution
+3M62,primary,A,SER,102,LEU,ENGINEERED MUTATION,7.8,False,measured
+3M62,primary,A,ASP,677,VAL,ENGINEERED MUTATION,80.0,False,measured
+3M63,primary,A,SER,102,LEU,ENGINEERED MUTATION,7.0,False,measured
+3M63,primary,A,ASP,677,VAL,ENGINEERED MUTATION,79.9,False,measured
+3MA9,antibody,,,,,,,,no substitution
+3MAC,antibody,,,,,,,,no substitution
+3MJ9,antibody,A,LYS,124,ARG,ENGINEERED MUTATION,19.1,False,measured
+3MJ9,antibody,A,ARG,211,GLN,ENGINEERED MUTATION,22.5,False,measured
+3MXW,antibody,,,,,,,,no substitution
+3MZG,primary,A,GLY,129,ARG,ENGINEERED MUTATION,16.3,False,measured
+3MZW,primary,B,ALA,1,VAL,ENGINEERED MUTATION,,,residue not modelled
+3MZW,primary,B,GLN,9,MET,ENGINEERED MUTATION,4.2,True,measured
+3MZW,primary,B,GLN,10,ARG,ENGINEERED MUTATION,3.0,True,measured
+3MZW,primary,B,PHE,13,TYR,ENGINEERED MUTATION,2.6,True,measured
+3MZW,primary,B,TYR,14,TRP,ENGINEERED MUTATION,3.0,True,measured
+3MZW,primary,B,LEU,17,ALA,ENGINEERED MUTATION,3.9,True,measured
+3MZW,primary,B,HIS,18,LEU,ENGINEERED MUTATION,3.7,True,measured
+3MZW,primary,B,GLU,24,ASN,ENGINEERED MUTATION,3.3,True,measured
+3MZW,primary,B,GLU,25,GLN,ENGINEERED MUTATION,6.4,False,measured
+3MZW,primary,B,ARG,27,LYS,ENGINEERED MUTATION,4.4,True,measured
+3MZW,primary,B,ASN,28,ARG,ENGINEERED MUTATION,2.6,True,measured
+3MZW,primary,B,GLY,29,ALA,ENGINEERED MUTATION,6.9,False,measured
+3MZW,primary,B,GLN,32,ARG,ENGINEERED MUTATION,3.0,True,measured
+3MZW,primary,B,LYS,35,TYR,ENGINEERED MUTATION,2.7,True,measured
+3N06,primary,A,HIS,27,ALA,ENGINEERED MUTATION,3.8,True,measured
+3N06,primary,A,GLY,129,ARG,ENGINEERED MUTATION,16.1,False,measured
+3N0P,primary,A,HIS,30,ALA,ENGINEERED MUTATION,3.8,True,measured
+3N0P,primary,A,GLY,129,ARG,ENGINEERED MUTATION,16.3,False,measured
+3NCB,primary,A,GLY,129,ARG,ENGINEERED MUTATION,16.1,False,measured
+3NCB,primary,A,HIS,180,ALA,ENGINEERED MUTATION,3.7,True,measured
+3NCC,primary,A,GLY,129,ARG,ENGINEERED MUTATION,16.2,False,measured
+3NCC,primary,B,HIS,188,ALA,ENGINEERED MUTATION,3.9,True,measured
+3NFP,antibody,,,,,,,,no substitution
+3NGB,antibody,,,,,,,,no substitution
+3NH7,antibody,,,,,,,,no substitution
+3NVN,primary,,,,,,,,no substitution
+3NVQ,primary,,,,,,,,no substitution
+3O4L,tcr_pmhc,B,LYS,91,CYS,ENGINEERED MUTATION,36.1,False,measured
+3P0Y,antibody,,,,,,,,no substitution
+3P9W,antibody,,,,,,,,no substitution
+3PWP,tcr_pmhc,,,,,,,,no substitution
+3Q1S,antibody,I,SER,64,TRP,ENGINEERED MUTATION,2.7,True,measured
+3Q1S,antibody,I,LEU,65,ASN,ENGINEERED MUTATION,2.7,True,measured
+3Q1S,antibody,I,ALA,66,TRP,ENGINEERED MUTATION,3.5,True,measured
+3Q1S,antibody,I,ASN,68,ASP,ENGINEERED MUTATION,2.8,True,measured
+3Q1S,antibody,I,ASN,69,ILE,ENGINEERED MUTATION,2.8,True,measured
+3Q3G,antibody,,,,,,,,no substitution
+3Q3J,primary,,,,,,,,no substitution
+3QDG,tcr_pmhc,,,,,,,,no substitution
+3QDJ,tcr_pmhc,,,,,,,,no substitution
+3QFJ,tcr_pmhc,,,,,,,,no substitution
+3QIB,tcr_pmhc,,,,,,,,no substitution
+3QSK,antibody,,,,,,,,no substitution
+3QWO,antibody,,,,,,,,no substitution
+3R1G,antibody,,,,,,,,no substitution
+3R9A,primary,,,,,,,,no substitution
+3RKD,antibody,A,TYR,532,HIS,ENGINEERED MUTATION,,,chain is not part of the complex
+3RKD,antibody,B,TYR,532,HIS,ENGINEERED MUTATION,7.9,False,measured
+3RU8,antibody,,,,,,,,no substitution
+3RVV,antibody,,,,,,,,no substitution
+3RVW,antibody,,,,,,,,no substitution
+3S9D,primary,A,LYS,23,ARG,CONFLICT,8.3,False,measured
+3S9D,primary,A,HIS,57,ALA,ENGINEERED MUTATION,16.2,False,measured
+3S9D,primary,A,GLU,58,ALA,ENGINEERED MUTATION,17.1,False,measured
+3S9D,primary,A,GLN,61,ALA,ENGINEERED MUTATION,17.3,False,measured
+3S9D,primary,C,LYS,23,ARG,CONFLICT,,,chain is not part of the complex
+3S9D,primary,C,HIS,57,ALA,ENGINEERED MUTATION,,,chain is not part of the complex
+3S9D,primary,C,GLU,58,ALA,ENGINEERED MUTATION,,,chain is not part of the complex
+3S9D,primary,C,GLN,61,ALA,ENGINEERED MUTATION,,,chain is not part of the complex
+3SE8,antibody,,,,,,,,no substitution
+3SE9,antibody,,,,,,,,no substitution
+3SEK,primary,,,,,,,,no substitution
+3SF4,primary,,,,,,,,no substitution
+3SKJ,antibody,,,,,,,,no substitution
+3SQO,antibody,A,VAL,474,ILE,CONFLICT,42.6,False,measured
+3SQO,antibody,A,GLY,670,GLU,CONFLICT,55.1,False,measured
+3T2N,antibody,,,,,,,,no substitution
+3TGK,primary,E,ASN,189,ASP,ENGINEERED MUTATION,3.4,True,measured
+3UTT,tcr_pmhc,,,,,,,,no substitution
+3UX9,antibody,,,,,,,,no substitution
+3VG9,antibody,A,ASN,154,GLN,ENGINEERED MUTATION,,,residue not modelled
+3VR6,primary,,,,,,,,no substitution
+3VXM,tcr_pmhc,,,,,,,,no substitution
+3WIH,antibody,,,,,,,,no substitution
+3WWN,primary,,,,,,,,no substitution
+3ZKQ,antibody,,,,,,,,no substitution
+4B0M,primary,,,,,,,,no substitution
+4CNI,antibody,,,,,,,,no substitution
+4CVW,primary,A,LYS,82,ARG,ENGINEERED MUTATION,31.1,False,measured
+4CVW,primary,A,VAL,485,ARG,ENGINEERED MUTATION,22.1,False,measured
+4CVW,primary,A,THR,486,ALA,ENGINEERED MUTATION,19.2,False,measured
+4CVW,primary,B,LYS,82,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+4CVW,primary,B,VAL,485,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+4CVW,primary,B,THR,486,ALA,ENGINEERED MUTATION,,,chain is not part of the complex
+4D9Q,antibody,A,LEU,47,VAL,CONFLICT,,,chain is not part of the complex
+4D9Q,antibody,B,LEU,47,VAL,CONFLICT,22.2,False,measured
+4D9R,antibody,,,,,,,,no substitution
+4DGI,antibody,,,,,,,,no substitution
+4DKE,antibody,,,,,,,,no substitution
+4DKF,antibody,,,,,,,,no substitution
+4DTG,antibody,,,,,,,,no substitution
+4E6K,primary,G,CYS,43,SER,ENGINEERED MUTATION,4.4,True,measured
+4E6K,primary,H,CYS,43,SER,ENGINEERED MUTATION,,,chain is not part of the complex
+4E6K,primary,I,CYS,43,SER,ENGINEERED MUTATION,,,chain is not part of the complex
+4EIG,antibody,,,,,,,,no substitution
+4EIZ,antibody,,,,,,,,no substitution
+4ETQ,antibody,,,,,,,,no substitution
+4F37,antibody,,,,,,,,no substitution
+4F3F,antibody,,,,,,,,no substitution
+4FTV,tcr_pmhc,,,,,,,,no substitution
+4G0N,primary,,,,,,,,no substitution
+4G3Y,antibody,,,,,,,,no substitution
+4G6J,antibody,,,,,,,,no substitution
+4G6M,antibody,,,,,,,,no substitution
+4H88,antibody,A,THR,189,VAL,CONFLICT,22.2,False,measured
+4HFK,primary,,,,,,,,no substitution
+4HJ0,antibody,,,,,,,,no substitution
+4HKX,antibody,,,,,,,,no substitution
+4HRN,primary,C,ASN,8,ASP,ENGINEERED MUTATION,,,chain is not part of the complex
+4HRN,primary,C,ASN,49,ASP,ENGINEERED MUTATION,,,chain is not part of the complex
+4HRN,primary,D,ASN,8,ASP,ENGINEERED MUTATION,,,residue not modelled
+4HRN,primary,D,ASN,49,ASP,ENGINEERED MUTATION,3.1,True,measured
+4I3R,antibody,,,,,,,,no substitution
+4I77,antibody,,,,,,,,no substitution
+4J4P,antibody,A,ASN,265,GLN,ENGINEERED MUTATION,,,chain is not part of the complex
+4J4P,antibody,A,ASN,371,GLN,ENGINEERED MUTATION,,,chain is not part of the complex
+4J4P,antibody,B,ASN,265,GLN,ENGINEERED MUTATION,25.8,False,measured
+4J4P,antibody,B,ASN,371,GLN,ENGINEERED MUTATION,14.6,False,measured
+4JFD,tcr_pmhc,,,,,,,,no substitution
+4JFE,tcr_pmhc,,,,,,,,no substitution
+4JFF,tcr_pmhc,,,,,,,,no substitution
+4JGH,primary,C,ALA,100,PRO,SEE REMARK 999,11.0,False,measured
+4JGH,primary,D,VAL,341,ARG,ENGINEERED MUTATION,64.3,False,measured
+4JGH,primary,D,LEU,345,ASP,ENGINEERED MUTATION,60.5,False,measured
+4JKP,antibody,,,,,,,,no substitution
+4JLR,antibody,,,,,,,,no substitution
+4JPK,antibody,,,,,,,,no substitution
+4JZJ,antibody,C,ASN,144,LYS,SEE REMARK 999,,,chain is not part of the complex
+4JZJ,antibody,C,ALA,298,VAL,ENGINEERED MUTATION,,,chain is not part of the complex
+4JZJ,antibody,D,ASN,144,LYS,SEE REMARK 999,20.5,False,measured
+4JZJ,antibody,D,ALA,298,VAL,ENGINEERED MUTATION,,,residue not modelled
+4K2U,antibody,,,,,,,,no substitution
+4K3J,antibody,A,CYS,604,SER,ENGINEERED MUTATION,,,chain is not part of the complex
+4K9E,antibody,,,,,,,,no substitution
+4KHT,antibody,,,,,,,,no substitution
+4KHX,antibody,,,,,,,,no substitution
+4KRL,antibody,,,,,,,,no substitution
+4KRP,antibody,,,,,,,,no substitution
+4KXZ,antibody,,,,,,,,no substitution
+4L3E,tcr_pmhc,C,ALA,2,LEU,ENGINEERED MUTATION,3.6,True,measured
+4LEO,antibody,,,,,,,,no substitution
+4LIQ,antibody,,,,,,,,no substitution
+4LQF,antibody,A,SER,89,MET,ENGINEERED MUTATION,,,residue not modelled
+4LQF,antibody,A,LEU,118,MET,ENGINEERED MUTATION,3.4,True,measured
+4LQF,antibody,A,LYS,123,ALA,ENGINEERED MUTATION,7.0,False,measured
+4LQF,antibody,A,LEU,140,MET,ENGINEERED MUTATION,14.9,False,measured
+4LU5,antibody,A,SER,89,MET,ENGINEERED MUTATION,,,chain is not part of the complex
+4LU5,antibody,A,LEU,118,MET,ENGINEERED MUTATION,,,chain is not part of the complex
+4LU5,antibody,A,LYS,123,ALA,ENGINEERED MUTATION,,,chain is not part of the complex
+4LU5,antibody,A,LEU,140,MET,ENGINEERED MUTATION,,,chain is not part of the complex
+4LU5,antibody,B,SER,89,MET,ENGINEERED MUTATION,,,residue not modelled
+4LU5,antibody,B,LEU,118,MET,ENGINEERED MUTATION,3.6,True,measured
+4LU5,antibody,B,LYS,123,ALA,ENGINEERED MUTATION,7.6,False,measured
+4LU5,antibody,B,LEU,140,MET,ENGINEERED MUTATION,15.5,False,measured
+4M1G,antibody,A,SER,89,MET,ENGINEERED MUTATION,,,residue not modelled
+4M1G,antibody,A,LEU,118,MET,ENGINEERED MUTATION,9.5,False,measured
+4M1G,antibody,A,LYS,123,ALA,ENGINEERED MUTATION,15.9,False,measured
+4M1G,antibody,A,LEU,140,MET,ENGINEERED MUTATION,9.4,False,measured
+4M1G,antibody,B,SER,89,MET,ENGINEERED MUTATION,,,residue not modelled
+4M1G,antibody,B,LEU,118,MET,ENGINEERED MUTATION,3.0,True,measured
+4M1G,antibody,B,LYS,123,ALA,ENGINEERED MUTATION,8.7,False,measured
+4M1G,antibody,B,LEU,140,MET,ENGINEERED MUTATION,14.9,False,measured
+4M62,antibody,L,TRP,96,SER,CONFLICT,3.5,True,measured
+4M62,antibody,M,TRP,96,SER,CONFLICT,,,chain is not part of the complex
+4M8Q,antibody,B,TRP,96,SER,CONFLICT,3.5,True,measured
+4M8Q,antibody,L,TRP,96,SER,CONFLICT,,,chain is not part of the complex
+4MJI,tcr_pmhc,,,,,,,,no substitution
+4MNQ,tcr_pmhc,D,ALA,27,ASP,CONFLICT,4.7,True,measured
+4MNQ,tcr_pmhc,D,GLN,33,TRP,CONFLICT,10.8,False,measured
+4MNQ,tcr_pmhc,E,VAL,50,ILE,CONFLICT,3.3,True,measured
+4MNQ,tcr_pmhc,E,GLY,51,HIS,CONFLICT,3.3,True,measured
+4MNQ,tcr_pmhc,E,ALA,52,PRO,CONFLICT,6.5,False,measured
+4MNQ,tcr_pmhc,E,GLY,53,GLU,CONFLICT,7.5,False,measured
+4MNQ,tcr_pmhc,E,ILE,54,TYR,CONFLICT,3.4,True,measured
+4MNQ,tcr_pmhc,E,PHE,148,TYR,CONFLICT,36.0,False,measured
+4MNQ,tcr_pmhc,E,SER,168,CYS,CONFLICT,33.9,False,measured
+4MNQ,tcr_pmhc,E,CYS,186,ALA,CONFLICT,39.8,False,measured
+4MNQ,tcr_pmhc,E,ASN,200,ASP,CONFLICT,49.3,False,measured
+4N8V,primary,,,,,,,,no substitution
+4NP4,antibody,,,,,,,,no substitution
+4OZF,tcr_pmhc,,,,,,,,no substitution
+4OZG,tcr_pmhc,,,,,,,,no substitution
+4P23,tcr_pmhc,D,ASN,19,ASP,CONFLICT,20.8,False,measured
+4PGJ,antibody,,,,,,,,no substitution
+4POU,antibody,,,,,,,,no substitution
+4PRI,tcr_pmhc,,,,,,,,no substitution
+4PS4,antibody,,,,,,,,no substitution
+4PY8,antibody,,,,,,,,no substitution
+4QCI,antibody,,,,,,,,no substitution
+4QOK,tcr_pmhc,,,,,,,,no substitution
+4QRP,tcr_pmhc,,,,,,,,no substitution
+4QTI,antibody,,,,,,,,no substitution
+4R8W,antibody,,,,,,,,no substitution
+4U6V,antibody,,,,,,,,no substitution
+4UU9,antibody,,,,,,,,no substitution
+4UYP,primary,B,ILE,15,SER,ENGINEERED MUTATION,,,chain is not part of the complex
+4UYP,primary,B,ASN,16,ILE,ENGINEERED MUTATION,,,chain is not part of the complex
+4UYP,primary,D,ILE,15,SER,ENGINEERED MUTATION,8.3,False,measured
+4UYP,primary,D,ASN,16,ILE,ENGINEERED MUTATION,9.7,False,measured
+4UYQ,primary,B,ILE,51,SER,ENGINEERED MUTATION,8.3,False,measured
+4UYQ,primary,B,ASN,52,ILE,ENGINEERED MUTATION,9.5,False,measured
+4W6W,antibody,,,,,,,,no substitution
+4W6Y,antibody,,,,,,,,no substitution
+4WEM,antibody,,,,,,,,no substitution
+4WEN,antibody,,,,,,,,no substitution
+4WEU,antibody,,,,,,,,no substitution
+4WV1,antibody,,,,,,,,no substitution
+4X7D,antibody,,,,,,,,no substitution
+4X7E,antibody,,,,,,,,no substitution
+4X7F,antibody,,,,,,,,no substitution
+4XNM,antibody,,,,,,,,no substitution
+4YPG,antibody,A,ALA,9,GLY,CONFLICT,23.9,False,measured
+4YPG,antibody,A,ILE,28,SER,CONFLICT,3.6,True,measured
+4YPG,antibody,A,ALA,32,THR,CONFLICT,2.6,True,measured
+4YPG,antibody,A,MET,49,ILE,CONFLICT,7.1,False,measured
+4YPG,antibody,A,PHE,50,TYR,CONFLICT,3.0,True,measured
+4YPG,antibody,A,SER,52,ALA,CONFLICT,3.6,True,measured
+4YPG,antibody,A,GLN,96,PRO,CONFLICT,4.9,True,measured
+4YPG,antibody,A,GLY,97,ARG,CONFLICT,3.7,True,measured
+4YPG,antibody,A,PRO,101,GLN,CONFLICT,18.1,False,measured
+4YPG,antibody,A,ASP,106,GLU,CONFLICT,24.8,False,measured
+4YPG,antibody,L,ALA,9,GLY,CONFLICT,,,chain is not part of the complex
+4YPG,antibody,L,ILE,28,SER,CONFLICT,,,chain is not part of the complex
+4YPG,antibody,L,ALA,32,THR,CONFLICT,,,chain is not part of the complex
+4YPG,antibody,L,MET,49,ILE,CONFLICT,,,chain is not part of the complex
+4YPG,antibody,L,PHE,50,TYR,CONFLICT,,,chain is not part of the complex
+4YPG,antibody,L,SER,52,ALA,CONFLICT,,,chain is not part of the complex
+4YPG,antibody,L,GLN,96,PRO,CONFLICT,,,chain is not part of the complex
+4YPG,antibody,L,GLY,97,ARG,CONFLICT,,,chain is not part of the complex
+4YPG,antibody,L,PRO,101,GLN,CONFLICT,,,chain is not part of the complex
+4YPG,antibody,L,ASP,106,GLU,CONFLICT,,,chain is not part of the complex
+4Z5R,antibody,,,,,,,,no substitution
+4Z7U,tcr_pmhc,,,,,,,,no substitution
+4Z7V,tcr_pmhc,,,,,,,,no substitution
+4Z7W,tcr_pmhc,,,,,,,,no substitution
+4Z9K,antibody,,,,,,,,no substitution
+4ZFG,antibody,,,,,,,,no substitution
+4ZS7,antibody,,,,,,,,no substitution
+5AAM,antibody,C,PHE,357,LEU,CONFLICT,10.1,False,measured
+5AAM,antibody,C,ASP,384,ASN,CONFLICT,5.3,True,measured
+5AAM,antibody,J,PHE,357,LEU,CONFLICT,,,chain is not part of the complex
+5AAM,antibody,J,ASP,384,ASN,CONFLICT,,,chain is not part of the complex
+5B71,antibody,,,,,,,,no substitution
+5BK1,antibody,,,,,,,,no substitution
+5BO1,antibody,,,,,,,,no substitution
+5BVP,antibody,,,,,,,,no substitution
+5C0N,antibody,,,,,,,,no substitution
+5CZX,antibody,,,,,,,,no substitution
+5D2N,tcr_pmhc,,,,,,,,no substitution
+5D8J,antibody,,,,,,,,no substitution
+5DFV,antibody,A,LEU,202,HIS,CONFLICT,22.5,False,measured
+5DFV,antibody,B,LEU,202,HIS,CONFLICT,,,chain is not part of the complex
+5DFW,antibody,,,,,,,,no substitution
+5DMJ,antibody,A,ASN,153,ASP,SEE REMARK 999,6.5,False,measured
+5DMJ,antibody,A,ASN,180,ASP,SEE REMARK 999,12.4,False,measured
+5DMJ,antibody,D,ASN,153,ASP,SEE REMARK 999,,,chain is not part of the complex
+5DMJ,antibody,D,ASN,180,ASP,SEE REMARK 999,,,chain is not part of the complex
+5DMJ,antibody,F,ASN,153,ASP,SEE REMARK 999,,,chain is not part of the complex
+5DMJ,antibody,F,ASN,180,ASP,SEE REMARK 999,,,chain is not part of the complex
+5DO2,antibody,,,,,,,,no substitution
+5E7F,antibody,,,,,,,,no substitution
+5E8E,antibody,,,,,,,,no substitution
+5F3B,antibody,,,,,,,,no substitution
+5FCU,antibody,,,,,,,,no substitution
+5FHX,antibody,,,,,,,,no substitution
+5GZO,antibody,,,,,,,,no substitution
+5HDQ,antibody,,,,,,,,no substitution
+5HGG,antibody,A,CYS,122,ALA,ENGINEERED MUTATION,,,chain is not part of the complex
+5HGG,antibody,A,ASN,145,GLN,ENGINEERED MUTATION,,,chain is not part of the complex
+5HGG,antibody,B,CYS,122,ALA,ENGINEERED MUTATION,20.1,False,measured
+5HGG,antibody,B,ASN,145,GLN,ENGINEERED MUTATION,7.8,False,measured
+5HVF,antibody,A,SER,305,CYS,ENGINEERED MUTATION,23.2,False,measured
+5HVF,antibody,A,THR,329,ILE,ENGINEERED MUTATION,3.6,True,measured
+5HVF,antibody,A,HIS,333,TYR,ENGINEERED MUTATION,10.7,False,measured
+5HVF,antibody,A,HIS,335,GLN,ENGINEERED MUTATION,14.0,False,measured
+5HYS,antibody,G,CYS,328,ALA,ENGINEERED MUTATION,,,residue not modelled
+5HYS,antibody,G,GLY,335,CYS,ENGINEERED MUTATION,16.3,False,measured
+5HYS,antibody,I,CYS,328,ALA,ENGINEERED MUTATION,,,chain is not part of the complex
+5HYS,antibody,I,GLY,335,CYS,ENGINEERED MUTATION,,,chain is not part of the complex
+5HYS,antibody,J,CYS,328,ALA,ENGINEERED MUTATION,,,chain is not part of the complex
+5HYS,antibody,J,GLY,335,CYS,ENGINEERED MUTATION,,,chain is not part of the complex
+5HYS,antibody,K,CYS,328,ALA,ENGINEERED MUTATION,,,chain is not part of the complex
+5HYS,antibody,K,GLY,335,CYS,ENGINEERED MUTATION,,,chain is not part of the complex
+5IES,antibody,,,,,,,,no substitution
+5IKC,antibody,A,THR,7,SER,CONFLICT,22.3,False,measured
+5IKC,antibody,A,PRO,8,GLN,CONFLICT,24.3,False,measured
+5IKC,antibody,A,PHE,10,LEU,CONFLICT,27.4,False,measured
+5IKC,antibody,A,LEU,11,MET,CONFLICT,25.4,False,measured
+5IKC,antibody,A,PHE,12,SER,CONFLICT,29.6,False,measured
+5IKC,antibody,A,VAL,13,THR,CONFLICT,27.2,False,measured
+5IKC,antibody,A,ALA,15,VAL,CONFLICT,29.0,False,measured
+5IKC,antibody,A,THR,20,SER,CONFLICT,23.2,False,measured
+5IKC,antibody,A,SER,22,THR,CONFLICT,20.0,False,measured
+5IKC,antibody,A,ARG,28,ILE,CONFLICT,8.1,False,measured
+5IKC,antibody,A,LEU,30,ASP,CONFLICT,6.4,False,measured
+5IKC,antibody,A,ASN,31,THR,CONFLICT,7.9,False,measured
+5IKC,antibody,A,ASP,32,ALA,CONFLICT,7.0,False,measured
+5IKC,antibody,A,GLU,38,GLN,CONFLICT,17.0,False,measured
+5IKC,antibody,A,LEU,46,PRO,CONFLICT,7.3,False,measured
+5IKC,antibody,A,TYR,50,LEU,CONFLICT,3.5,True,measured
+5IKC,antibody,A,PHE,55,HIS,CONFLICT,3.4,True,measured
+5IKC,antibody,A,SER,63,THR,CONFLICT,15.2,False,measured
+5IKC,antibody,A,TYR,67,SER,CONFLICT,13.5,False,measured
+5IKC,antibody,A,PHE,73,LEU,CONFLICT,15.3,False,measured
+5IKC,antibody,A,SER,76,ASN,CONFLICT,20.3,False,measured
+5IKC,antibody,A,THR,77,ASN,CONFLICT,23.8,False,measured
+5IKC,antibody,A,ALA,80,SER,CONFLICT,24.5,False,measured
+5IKC,antibody,A,GLU,81,ASP,CONFLICT,19.4,False,measured
+5IKC,antibody,A,VAL,85,ASP,CONFLICT,18.4,False,measured
+5IKC,antibody,A,GLN,89,LEU,CONFLICT,8.1,False,measured
+5IKC,antibody,A,ASP,91,HIS,CONFLICT,3.1,True,measured
+5IKC,antibody,A,TYR,92,TRP,CONFLICT,2.9,True,measured
+5IKC,antibody,A,ARG,93,ASN,CONFLICT,3.5,True,measured
+5IKC,antibody,A,SER,94,TYR,CONFLICT,3.4,True,measured
+5IKC,antibody,A,TRP,96,LEU,CONFLICT,3.8,True,measured
+5IKC,antibody,A,GLY,100,ALA,CONFLICT,17.7,False,measured
+5IKC,antibody,A,ILE,106,LEU,CONFLICT,29.7,False,measured
+5IKC,antibody,A,ARG,108,GLY,CONFLICT,35.5,False,measured
+5IKC,antibody,B,LEU,5,GLN,CONFLICT,13.9,False,measured
+5IKC,antibody,B,THR,9,ALA,CONFLICT,24.7,False,measured
+5IKC,antibody,B,GLU,10,ASP,CONFLICT,26.4,False,measured
+5IKC,antibody,B,SER,28,ASP,CONFLICT,6.4,False,measured
+5IKC,antibody,B,SER,32,ASP,CONFLICT,2.7,True,measured
+5IKC,antibody,B,LEU,33,TYR,CONFLICT,3.4,True,measured
+5IKC,antibody,B,LEU,34,VAL,CONFLICT,7.2,False,measured
+5IKC,antibody,B,MET,38,LYS,CONFLICT,15.6,False,measured
+5IKC,antibody,B,TRP,50,ARG,CONFLICT,3.5,True,measured
+5IKC,antibody,B,GLU,54,ALA,CONFLICT,3.3,True,measured
+5IKC,antibody,B,ASP,55,ASN,CONFLICT,3.4,True,measured
+5IKC,antibody,B,GLU,57,ALA,CONFLICT,6.2,False,measured
+5IKC,antibody,B,VAL,61,ALA,CONFLICT,11.5,False,measured
+5IKC,antibody,B,ALA,73,ASP,CONFLICT,11.1,False,measured
+5IKC,antibody,B,GLY,89,GLU,CONFLICT,23.6,False,measured
+5IKC,antibody,B,THR,93,VAL,CONFLICT,19.8,False,measured
+5IKC,antibody,B,ASP,97,GLY,CONFLICT,7.3,False,measured
+5IKC,antibody,B,GLY,98,ARG,CONFLICT,3.3,True,measured
+5IKC,antibody,B,ARG,99,SER,CONFLICT,2.8,True,measured
+5IKC,antibody,B,ASP,100,LYS,CONFLICT,2.7,True,measured
+5IKC,antibody,B,TYR,104,SER,CONFLICT,6.1,False,measured
+5IKC,antibody,B,ILE,111,LEU,CONFLICT,24.5,False,measured
+5IKC,antibody,H,LEU,5,GLN,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,H,THR,9,ALA,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,H,GLU,10,ASP,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,H,SER,28,ASP,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,H,SER,32,ASP,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,H,LEU,33,TYR,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,H,LEU,34,VAL,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,H,MET,38,LYS,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,H,TRP,50,ARG,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,H,GLU,54,ALA,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,H,ASP,55,ASN,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,H,GLU,57,ALA,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,H,VAL,61,ALA,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,H,ALA,73,ASP,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,H,GLY,89,GLU,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,H,THR,93,VAL,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,H,ASP,97,GLY,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,H,GLY,98,ARG,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,H,ARG,99,SER,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,H,ASP,100,LYS,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,H,TYR,104,SER,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,H,ILE,111,LEU,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,THR,7,SER,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,PRO,8,GLN,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,PHE,10,LEU,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,LEU,11,MET,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,PHE,12,SER,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,VAL,13,THR,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,ALA,15,VAL,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,THR,20,SER,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,SER,22,THR,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,ARG,28,ILE,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,LEU,30,ASP,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,ASN,31,THR,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,ASP,32,ALA,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,GLU,38,GLN,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,LEU,46,PRO,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,TYR,50,LEU,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,PHE,55,HIS,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,SER,63,THR,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,TYR,67,SER,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,PHE,73,LEU,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,SER,76,ASN,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,THR,77,ASN,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,ALA,80,SER,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,GLU,81,ASP,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,VAL,85,ASP,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,GLN,89,LEU,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,ASP,91,HIS,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,TYR,92,TRP,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,ARG,93,ASN,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,SER,94,TYR,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,TRP,96,LEU,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,GLY,100,ALA,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,ILE,106,LEU,CONFLICT,,,chain is not part of the complex
+5IKC,antibody,L,ARG,108,GLY,CONFLICT,,,chain is not part of the complex
+5IMK,antibody,,,,,,,,no substitution
+5IMM,antibody,,,,,,,,no substitution
+5IP4,antibody,,,,,,,,no substitution
+5J13,antibody,,,,,,,,no substitution
+5J56,antibody,,,,,,,,no substitution
+5J57,antibody,,,,,,,,no substitution
+5JDS,antibody,,,,,,,,no substitution
+5JHL,antibody,,,,,,,,no substitution
+5JQ6,antibody,A,ASP,327,CYS,ENGINEERED MUTATION,56.8,False,measured
+5JQ6,antibody,A,LYS,541,CYS,ENGINEERED MUTATION,59.3,False,measured
+5JYL,antibody,,,,,,,,no substitution
+5K39,primary,,,,,,,,no substitution
+5K59,antibody,,,,,,,,no substitution
+5KVE,antibody,,,,,,,,no substitution
+5KVF,antibody,,,,,,,,no substitution
+5KVG,antibody,,,,,,,,no substitution
+5L6Y,antibody,,,,,,,,no substitution
+5LHN,antibody,A,CYS,122,ALA,ENGINEERED MUTATION,19.4,False,measured
+5M2I,antibody,,,,,,,,no substitution
+5M2J,antibody,,,,,,,,no substitution
+5M2M,antibody,,,,,,,,no substitution
+5M2O,primary,,,,,,,,no substitution
+5MI0,antibody,A,ILE,157,LEU,CONFLICT,,,residue not modelled
+5MI0,antibody,A,ASP,183,GLU,CONFLICT,13.6,False,measured
+5MI0,antibody,A,THR,216,ALA,CONFLICT,3.8,True,measured
+5MI0,antibody,A,ALA,233,LYS,CONFLICT,30.6,False,measured
+5MI0,antibody,A,THR,299,ALA,CONFLICT,44.3,False,measured
+5MI0,antibody,A,MET,304,PHE,CONFLICT,36.4,False,measured
+5MI0,antibody,A,LYS,312,ASN,CONFLICT,25.5,False,measured
+5MI0,antibody,A,LEU,314,PHE,CONFLICT,20.8,False,measured
+5MI0,antibody,A,LYS,316,ASN,CONFLICT,20.6,False,measured
+5MI0,antibody,A,MET,330,ASN,CONFLICT,6.0,False,measured
+5MI0,antibody,A,SER,370,ALA,CONFLICT,28.6,False,measured
+5MI0,antibody,A,SER,381,ASN,CONFLICT,40.1,False,measured
+5MI0,antibody,A,THR,384,LYS,CONFLICT,40.7,False,measured
+5MI0,antibody,A,LEU,392,LYS,CONFLICT,49.5,False,measured
+5MI0,antibody,A,THR,395,ASN,CONFLICT,50.6,False,measured
+5MI0,antibody,A,ASN,398,GLU,CONFLICT,55.7,False,measured
+5MI0,antibody,A,ARG,458,LYS,CONFLICT,10.2,False,measured
+5MI0,antibody,A,ASN,464,LYS,CONFLICT,14.0,False,measured
+5MI0,antibody,A,SER,467,ALA,CONFLICT,16.9,False,measured
+5MI0,antibody,A,PHE,505,LEU,CONFLICT,,,residue not modelled
+5MY6,antibody,,,,,,,,no substitution
+5N7W,antibody,,,,,,,,no substitution
+5N88,antibody,,,,,,,,no substitution
+5NMV,antibody,,,,,,,,no substitution
+5O03,antibody,,,,,,,,no substitution
+5O05,antibody,,,,,,,,no substitution
+5O0W,antibody,,,,,,,,no substitution
+5O2U,antibody,,,,,,,,no substitution
+5OMM,antibody,,,,,,,,no substitution
+5OMN,antibody,,,,,,,,no substitution
+5OTJ,antibody,,,,,,,,no substitution
+5SV3,antibody,,,,,,,,no substitution
+5SX4,antibody,M,ASN,328,ASP,CONFLICT,,,chain is not part of the complex
+5SX4,antibody,M,ASN,420,ASP,CONFLICT,,,chain is not part of the complex
+5SX4,antibody,N,ASN,328,ASP,CONFLICT,12.3,False,measured
+5SX4,antibody,N,ASN,420,ASP,CONFLICT,3.4,True,measured
+5SX5,antibody,M,ASN,328,ASP,CONFLICT,,,chain is not part of the complex
+5SX5,antibody,M,ASN,420,ASP,CONFLICT,,,chain is not part of the complex
+5SX5,antibody,M,SER,468,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+5SX5,antibody,N,ASN,328,ASP,CONFLICT,12.3,False,measured
+5SX5,antibody,N,ASN,420,ASP,CONFLICT,3.5,True,measured
+5SX5,antibody,N,SER,468,ARG,ENGINEERED MUTATION,2.9,True,measured
+5SY8,antibody,,,,,,,,no substitution
+5T29,antibody,,,,,,,,no substitution
+5T5B,antibody,,,,,,,,no substitution
+5T5F,antibody,,,,,,,,no substitution
+5T6L,antibody,,,,,,,,no substitution
+5TE4,antibody,,,,,,,,no substitution
+5TE6,antibody,,,,,,,,no substitution
+5TE7,antibody,,,,,,,,no substitution
+5TFW,antibody,,,,,,,,no substitution
+5TZ2,antibody,C,CYS,15,GLY,ENGINEERED MUTATION,28.5,False,measured
+5U4M,antibody,,,,,,,,no substitution
+5UFE,primary,,,,,,,,no substitution
+5UFQ,primary,A,GLY,12,ASP,ENGINEERED MUTATION,12.1,False,measured
+5UFQ,primary,B,GLY,12,ASP,ENGINEERED MUTATION,,,chain is not part of the complex
+5USH,antibody,,,,,,,,no substitution
+5USL,antibody,,,,,,,,no substitution
+5UTZ,antibody,,,,,,,,no substitution
+5VAG,antibody,,,,,,,,no substitution
+5VPG,antibody,,,,,,,,no substitution
+5VPL,antibody,C,LYS,3,VAL,CONFLICT,13.0,False,measured
+5VPL,antibody,C,SER,9,PHE,CONFLICT,25.0,False,measured
+5VPL,antibody,C,SER,14,THR,CONFLICT,27.6,False,measured
+5VPL,antibody,C,ASN,30,TYR,CONFLICT,3.2,True,measured
+5VPL,antibody,C,PHE,36,LEU,CONFLICT,17.8,False,measured
+5VPL,antibody,C,PRO,44,LEU,CONFLICT,22.6,False,measured
+5VPL,antibody,C,VAL,55,ILE,CONFLICT,10.8,False,measured
+5VPL,antibody,C,ASP,56,THR,CONFLICT,11.9,False,measured
+5VPL,antibody,C,ARG,96,TYR,CONFLICT,8.8,False,measured
+5VPL,antibody,C,ILE,106,MET,CONFLICT,27.7,False,measured
+5VYF,antibody,F,ASN,33,ALA,ENGINEERED MUTATION,,,chain is not part of the complex
+5VYF,antibody,F,VAL,152,LEU,VARIANT,,,chain is not part of the complex
+5VYF,antibody,C,ASN,33,ALA,ENGINEERED MUTATION,6.8,False,measured
+5VYF,antibody,C,VAL,152,LEU,VARIANT,11.5,False,measured
+5W06,antibody,,,,,,,,no substitution
+5W08,antibody,,,,,,,,no substitution
+5WHK,antibody,,,,,,,,no substitution
+5WI9,antibody,,,,,,,,no substitution
+5WT9,antibody,,,,,,,,no substitution
+5WUX,antibody,,,,,,,,no substitution
+5XMH,antibody,,,,,,,,no substitution
+5XWD,antibody,,,,,,,,no substitution
+5Y11,antibody,,,,,,,,no substitution
+6A0Z,antibody,,,,,,,,no substitution
+6A67,antibody,,,,,,,,no substitution
+6AOD,antibody,C,ASN,432,GLN,ENGINEERED MUTATION,11.6,False,measured
+6AOD,antibody,C,ASN,473,GLN,ENGINEERED MUTATION,24.2,False,measured
+6AOD,antibody,C,CYS,482,SER,ENGINEERED MUTATION,20.6,False,measured
+6AOD,antibody,C,SER,557,ALA,ENGINEERED MUTATION,5.4,True,measured
+6B0S,antibody,,,,,,,,no substitution
+6B3S,antibody,A,SER,468,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+6B3S,antibody,B,SER,468,ARG,ENGINEERED MUTATION,2.5,True,measured
+6B3S,antibody,E,SER,468,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+6B3S,antibody,I,SER,468,ARG,ENGINEERED MUTATION,,,chain is not part of the complex
+6B9J,antibody,,,,,,,,no substitution
+6BF4,antibody,,,,,,,,no substitution
+6BIT,antibody,,,,,,,,no substitution
+6CMG,antibody,,,,,,,,no substitution
+6DDM,antibody,,,,,,,,no substitution
+6DDR,antibody,,,,,,,,no substitution
+6DDV,antibody,C,CYS,273,SER,ENGINEERED MUTATION,18.7,False,measured
+6E62,antibody,,,,,,,,no substitution
+6E63,antibody,,,,,,,,no substitution
+6EHG,antibody,A,ASP,395,GLU,CONFLICT,62.6,False,measured
+6EHG,antibody,A,LEU,431,ILE,CONFLICT,51.7,False,measured
+6EHG,antibody,B,GLN,1013,GLU,CONFLICT,100.4,False,measured
+6EHG,antibody,B,ALA,1380,ASN,CONFLICT,29.2,False,measured
+6EJG,antibody,,,,,,,,no substitution
+6EJM,antibody,,,,,,,,no substitution
+6FE4,antibody,,,,,,,,no substitution
+6FGB,antibody,,,,,,,,no substitution
+6FLB,antibody,,,,,,,,no substitution
+6FLC,antibody,,,,,,,,no substitution
+6MFT,antibody,,,,,,,,no substitution
+6MHR,antibody,,,,,,,,no substitution
+6MI2,antibody,,,,,,,,no substitution
+6MLK,antibody,,,,,,,,no substitution
