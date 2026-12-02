@@ -3,13 +3,14 @@
 **Project:** binding-energy-audit — auditing PRODIGY outside its training set.
 **Author:** Anna Mikhailova.
 **Drafted:** 2026-11-26.
-**Status:** DRAFT. Thirteen decisions are settled — `DECISION 1`, `DECISION 1a`,
-`DECISION 1b`, `DECISION 2`, `DECISION 3`, `DECISION 4`, `DECISION 5`, `DECISION 11`,
-`DECISION 11a`, `DECISION 12`, `DECISION 12a`, `DECISION 13`, `DECISION 14` — and five
-remain open, `DECISION 6` through `DECISION 10`.
+**Status:** DRAFT. Fourteen decisions are settled — `DECISION 1`, `DECISION 1a`,
+`DECISION 1b`, `DECISION 1c`, `DECISION 2`, `DECISION 3`, `DECISION 4`, `DECISION 5`,
+`DECISION 11`, `DECISION 11a`, `DECISION 12`, `DECISION 12a`, `DECISION 13`,
+`DECISION 14` — and five remain open, `DECISION 6` through `DECISION 10`.
 The hold-out is assembled and split by complex type (`DECISION 11a`): 297 antibody-antigen,
-54 TCR-pMHC, 90 primary. `DECISION 14` removes 50 near-copies of benchmark complexes,
-which leaves 277, 54 and 60, 391 in all, and groups the rest for resampling. Everything
+54 TCR-pMHC, 78 primary, after `DECISION 1c` removed 12 primary complexes whose papers did
+not support the recorded affinity. `DECISION 14` removes 50 near-copies of benchmark
+complexes, which leaves 277, 54 and 48, 379 in all, and groups the rest for resampling. Everything
 still open governs Parts B and C.
 
 ## How this document works
@@ -185,7 +186,10 @@ complexes, 1B2S, 1B2U and 1B3S, all barnase with barstar. Each matches 1BRS at 9
 both sides, so on the hold-out of 441 (90 primary) the rows above read 44 against the 81
 and 50 against all 144, 30 of them primary, and 1BRS is matched five times. The same rule
 takes out one antibody complex, 2B2X, a group of its own, so 391 are left rather than 392
-and the antibody groups are 238.
+and the antibody groups are 238. *Counts updated 2026-12-02.* `DECISION 1c` then removed
+12 primary complexes, none of them a near-copy, so the hold-out before `DECISION 14` is 429
+(78 primary), the filter still removes 50, and 379 are left: 277 antibody-antigen, 54
+TCR-pMHC and 48 primary, in 238, 20 and 42 groups.
 
 **Why it matters.** Part A asks how the model does on complexes it has not seen, and
 `CLAUDE.md` requires all train/hold-out overlap to be removed. A point mutant of a
@@ -232,26 +236,27 @@ and no affinity or prediction was looked at.
 > change which complexes go. Below it lie other proteins, not the same complex: the same
 > BPTI with another trypsin (72-74%), and other antibodies against the same antigen. For
 > antibodies it probably also removes a few different antibodies built on one framework
-> (see above); that errs on the side of removing too much, at a cost of about 5 of 298, and
+> (see above); that errs on the side of removing too much, at a cost of about 5 of 297, and
 > a separate antibody threshold would complicate the rule for those few. The threshold was
 > chosen after the distribution of identities was known; only sequences had been looked
 > at, no affinity or prediction.
 >
 > **Scope (all 144 entries or the 81):** all 144 entries, the same scope as the exclusion by
-> code. Against the 81 alone the rule would remove 44; the 144 add three primary complexes,
-> 1X1W and 1X1X (matching 1BRS) and 3BT1 (matching 2I9B). PRODIGY was never fitted on
-> either of those two, so the reason is not leakage into the fit but consistency: 1BRS and
-> 2I9B are already excluded by code, and keeping near-copies of an excluded complex would
-> make the two rules disagree. The cost is three complexes, 60 primary instead of 63.
+> code. Against the 81 alone the rule would remove 44; the 144 add six primary complexes,
+> 1B2S, 1B2U, 1B3S, 1X1W and 1X1X (matching 1BRS) and 3BT1 (matching 2I9B). PRODIGY was
+> never fitted on either of those two, so the reason is not leakage into the fit but
+> consistency: 1BRS and 2I9B are already excluded by code, and keeping near-copies of an
+> excluded complex would make the two rules disagree. The cost is six complexes, 48 primary
+> instead of 54.
 >
 > **Clustering of variants within the hold-out:** resampled together. Hold-out complexes are
 > grouped by the same rule applied hold-out against hold-out, both sides at 90% or more,
 > with single linkage (a complex joins a cluster if it matches any member). Every bootstrap
 > draws whole clusters, and cross-validation in Parts B and C never puts members of one
 > cluster in both the training and the test fold. No complex is dropped for being in a
-> cluster. Counted on the 392 left after the extended exclusion, from sequence alone: 60
-> primary in 48 clusters (largest 5), 278 antibody in 239 (largest 9), 54 TCR-pMHC in 20
-> (largest 23, around 1AO7). The check leaves out chains under 10 residues, so it cannot
+> cluster. Counted on the 379 left after the extended exclusion, from sequence alone: 48
+> primary in 42 clusters (largest 4, around 1REW), 277 antibody in 238 (largest 9), 54
+> TCR-pMHC in 20 (largest 23, around 1AO7). The check leaves out chains under 10 residues, so it cannot
 > see the peptide of a pMHC, and TCRs often share constant domains; the TCR-pMHC clusters
 > are therefore probably larger than the true groups of variants. That errs towards wider
 > intervals, not narrower ones.
@@ -701,6 +706,71 @@ The lookup table is committed as `data/other_method_lookup.csv`, one row per com
 with the quote and the source, and the build reads its assignments from there. Complexes
 that join the primary set this way go through every structural filter like any other.
 
+> **DECISION 1c — rules 8 and 9 applied to every primary complex.** **Settled 2026-12-01,
+> after the papers were read and before any metric.**
+
+Rules 8 and 9 were written for the 18 complexes whose method is recorded as "Other".
+Nothing in either rule is special to that group. A recorded affinity belongs to a
+structure only if the paper measured the protein that was crystallized, and only if the
+technique it used is on `DECISION 1`'s list; both questions can be asked of any row.
+
+**Chosen: extend both rules to every complex of the primary group**, by reading the
+publication each affinity row cites. The alternative the author weighed was to leave the
+recorded metadata as it stands and describe the mismatches in `LIMITATIONS.md`. The
+reason for extending: where the Kd was measured on a different protein, the
+"experimental" dG does not belong to that structure, and the error it produces is charged
+to PRODIGY for something PRODIGY was not asked to do. Removing such rows is defensible
+only while no prediction has been seen, which is the case here.
+
+**A construct difference removes a complex only when it reaches the interface.** Where
+the crystallized protein differs from the measured one by substituted residues, the
+complex is removed only if a substituted residue lies within **5.5 A** of the other side
+— PRODIGY's own contact cut-off, the distance `DECISION 13` already uses for modified
+residues. A substitution further away cannot enter any contact the model counts, so it
+cannot move the prediction. `scripts/crystal_substitutions.py` reads the SEQADV records
+of every structure in the analysis set and measures these distances into
+`results/crystal_substitutions.csv`. That measurement was made before the threshold was
+fixed, and it covers all three complex types.
+
+The threshold does not license keeping a complex whose paper measured a different
+protein: rule 9 removes those at any distance. It settles the narrower case in which the
+same protein carries substitutions the paper does not account for. Of the 60 primary
+complexes, 30 carry at least one substitution and 15 have one within 5.5 A, but most of
+those 15 were measured in exactly the crystallized form — the three BMPR-IA/IB chimeras
+of 2QJ9, 2QJA and 2QJB, and the affibody of 3MZW, carry their substitutions in the
+binding site because the substituted protein is the subject of the paper. Distance alone
+therefore decides nothing; it only sharpens rule 9 where the paper is silent.
+
+**What the check removed — 12 of 60.**
+
+| Complexes | Rule | Why |
+|---|---|---|
+| 1F5R | method list | Recorded as ITC. The paper's constant is Ki for BPTI inhibition from enzyme kinetics. |
+| 5UFE, 5UFQ | method list | Recorded as spectroscopy. The values come from yeast surface display titrations read by flow cytometry, with bio-layer interferometry alongside. |
+| 1WQJ | rule 9 | The paper measures IGF-I against IGFBP-1 and the IGF-I receptor; the recorded 5.78e-9 is 1/KA for the receptor. The crystal is IGF-I with IGFBP-4. |
+| 5K39 | rule 9 | The paper states the affinity of this pair exceeded what ITC could determine and leaves its Ka indeterminate. |
+| 2DVW | rule 9 | The ITC measured gankyrin against a graft of the S6 ATPase domain onto E. coli FtsH; the crystal holds S6 ATPase. |
+| 3MZG, 3N06, 3N0P, 3NCB, 3NCC | rule 9 | The crystals are of the prolactin antagonist, a deletion mutant carrying G129R; the SPR used full-length wild-type hPRL. The affinity is also strongly pH dependent and the recorded value carries no pH. |
+| 4HRN | rule 9 with the threshold | The crystallized HER2 domain IV carries N530D and N571D, which the SPR construct does not; N571D is 3.1 A from the DARPin. |
+
+**What it kept with a note.** 1REW, 3M62, 3M63, 4CVW, 3S9D, 2DSQ, 2NOJ, 2J1K and 2AW2
+raised a question that the rules do not remove them for; each is written out in the
+table. The three unexplained construct differences that survive are 3M62 and 3M63
+(S102L, 7.8 and 7.0 A) and 4CVW (three substitutions, 19 to 31 A).
+
+**Scope.** The check covers the primary group only. The antibody-antigen and TCR-pMHC
+complexes were not read against their papers, and 24 and 12 of them respectively carry a
+substitution within 5.5 A of the other side. This is recorded in `LIMITATIONS.md`.
+
+**What was seen.** The papers, the structure files and the recorded Kd values, which rule
+9 admits as evidence of which measurement a value came from. No prediction and no metric
+was read; the prediction column of the hold-out table was not opened for any of these
+complexes.
+
+The verdicts are committed as `data/primary_paper_check.csv`, one row per primary
+complex, with the sentence each rests on and its source. The build removes the rows
+marked `remove` in a step of its own, so the filter log counts them separately.
+
 **Exclusion is done by PDB code, never by source label.** All 81 training complexes are
 present in the candidate pool, but only 56 of them are reachable through rows labelled
 "Affinity Benchmark v5.5"; the other 25 arrive via PDBbind and SKEMPI. Filtering on the
@@ -922,7 +992,9 @@ counting the supplementary rule below. Against the source-of-first-row rule it r
 supplementary rule, 3 would have moved from antibody to primary. (The counts include seven scFv complexes,
 3UX9, 5AAM, 5DFW, 5JYL, 5KVE, 6EJG and 6EJM, recovered after this decision was first
 written, and 2B2X, admitted under `DECISION 1b`; see the change log. All eight are
-antibody-antigen by SAbDab2.)
+antibody-antigen by SAbDab2. Rule 8 of `DECISION 1b` later removed 2B2X again, and
+`DECISION 1c` removed 12 primary complexes, so the rule now runs on 429 and gives 297
+antibody-antigen, 54 TCR-pMHC and 78 primary.)
 
 **An independent check came out of it.** STCRDab records which TCR, MHC and peptide chains
 belong together in each structure. For all 48 TCR-pMHC complexes whose chains
@@ -990,7 +1062,9 @@ assigned to primary by the rule as first written:
 
 With this the six flagged cases are settled, and the split stands at **298 antibody-antigen,
 54 TCR-pMHC, 87 primary**. Rule 8 of `DECISION 1b` later admitted three barnase-barstar
-complexes, primary by the databases, and took out 2B2X: 297, 54 and 90.
+complexes, primary by the databases, and took out 2B2X: 297, 54 and 90. `DECISION 1c`
+then took out 12 primary complexes whose cited papers do not support the recorded value:
+**297 antibody-antigen, 54 TCR-pMHC, 78 primary**.
 
 ---
 
@@ -1074,7 +1148,7 @@ anything else turns out.
 > from no paper. Without a threshold, a difference too small to matter could count; at 0.50
 > a model that cut the error by 30% would not.
 >
-> **What the 60 primary complexes can resolve, stated in advance**
+> **What the primary complexes can resolve, stated in advance**
 > (`scripts/head_to_head_power.py`, spread of paired differences on the training set; which
 > model was better was not computed). The low end treats every complex as independent, the
 > high end treats the near-copies in a group as one complex. The training set may
@@ -1082,12 +1156,20 @@ anything else turns out.
 >
 > | Against PRODIGY | 95% half-width | Detected with 80% power |
 > |---|---|---|
-> | ridge | 0.12 – 0.19 | 0.18 – 0.27 |
-> | random forest | 0.26 – 0.35 | 0.38 – 0.50 |
-> | gradient boosting | 0.32 – 0.42 | 0.45 – 0.60 |
+> | ridge | 0.14 – 0.19 | 0.20 – 0.27 |
+> | random forest | 0.30 – 0.35 | 0.42 – 0.50 |
+> | gradient boosting | 0.35 – 0.42 | 0.51 – 0.60 |
 >
 > So for the forest and boosting a true difference of 0.25 would usually come out as
 > unclear, and "practically the same" is out of reach; only ridge can reach it.
+>
+> *Recomputed 2026-12-02 on the 48 primary complexes that `DECISION 1c` leaves, worth 35
+> to 48 independent ones; the table as first written was for 60, worth 35 to 60. The
+> threshold of 0.25 is unchanged — it was chosen from what matters in practice, not from
+> what this sample can detect — and the conclusion drawn from the table is unchanged too.
+> The best case is what narrowed: the figures stated on the right of each range, which
+> assume the near-copies behave as one complex, are the same, because the smaller sample
+> happens to carry the same effective size.*
 
 ---
 
@@ -1389,3 +1471,4 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-11-29 | `DECISION 1b` gains rules 8 and 9; 2B2X and 1Z7X reassigned; analysis set 392 to 391 | The author chose to read "wild type" in step 1 as the complex as crystallized, since PPB-Affinity's wild-type row is the complex in the structure and some structures are mutants (rule 8). Three papers the author supplied were read. 1B2S, 1B2U and 1B3S (barnase-barstar double mutants) join the primary set as stopped-flow; 1E50 was measured by EMSA and joins neither. For 1C1Y the author chose neither over ITC, recorded as rule 9. Checking the rows assigned earlier against the two rules changed two of them. 2B2X, admitted as SPR under rule 7, is a quadruple mutant measured only by ELISA and KinExA, and joins neither; 1Z7X is human RNase 1, while the paper measured bovine RNase A, and moves from the secondary set to neither. 1C1Y had not been in the hold-out, so it changes no count. The three new primary complexes pass every structural filter and match 1BRS at 93%, so `DECISION 14` removes them: the hold-out before it is 441 (297 / 54 / 90), the filter removes 50, and 391 are left (277 / 54 / 60). Of the 7 complexes still unread, 1FR2, 2GYK and 1TM1 match benchmark entries at 94-99% and 1SMF has a 9-residue side, so only 1DAN, 1K8R and 3KUD could still reach the hold-out. What was seen: the recorded Kd values, compared with the papers; and, after rule 8 was chosen but before 2B2X was reassigned, its row of the hold-out table, with its PRODIGY prediction and measured dG, printed while locating the entry. The reassignment follows from rule 8 and the paper's tables, not from that row. The rebuild ran PRODIGY on the three new complexes before this entry was committed, as it does for every entry; those predictions were not looked at and `DECISION 14` removes all three. No metric was computed. |
 | 2026-11-30 | Settled `DECISION 4`: MAE is the primary metric of the head-to-head | The author chose MAE on the primary hold-out, with R, Spearman rho and RMSE reported for every model and a constant prediction as a reference. The reasons and the figures behind them come from the training set with PRODIGY's published predictions; no model was fitted and nothing on the hold-out was used. Part A is unaffected and still reports all four metrics. The header's list of settled decisions also gains `DECISION 1b`, which it had left out. |
 | 2026-11-30 | Settled `DECISION 5`: 0.25 kcal/mol in MAE, three verdicts | The author chose a threshold of 0.25 kcal/mol with the verdicts meaningful, practically the same and unclear, applied in both directions. What the hold-out can resolve was estimated by fitting simple models on the training set and taking only the spread of the paired differences; the mean differences were never computed or printed. From the hold-out the estimate reads the group sizes. While it was being prepared the spread of repeated Kd values of hold-out complexes was also looked at; it was not used. No metric was computed. |
+| 2026-12-02 | Settled `DECISION 1c`: rules 8 and 9 applied to every primary complex; analysis set 391 to 379 | The author chose to extend rules 8 and 9 of `DECISION 1b` from the 18 complexes whose method is recorded as "Other" to all 60 primary complexes of the analysis set, with a threshold of 5.5 A - PRODIGY's own contact cut-off, the one `DECISION 13` already uses - for construct differences the cited paper does not explain. All 60 papers were read. Twelve complexes go: three because the method the paper used is not on `DECISION 1`'s list (1F5R, an inhibition constant from enzyme kinetics; 5UFE and 5UFQ, yeast surface display read by flow cytometry), and nine because the paper did not measure the complex that was crystallized (1WQJ, 2DVW, 3MZG, 3N06, 3N0P, 3NCB, 3NCC, 4HRN, 5K39). The verdict for each, with the sentence it rests on, is in `data/primary_paper_check.csv`, which the build reads. `scripts/crystal_substitutions.py` measures how far every SEQADV substitution sits from the other side of its complex: 155 of 505 are within 5.5 A, in 51 complexes, 15 of them primary. Distance alone decides nothing - most of those 15 are chimeras and engineered binders measured in exactly the form crystallized - so the paper decides and the threshold only sharpens the case where the paper is silent. The hold-out is now 429 (297 / 54 / 78) and `DECISION 14` leaves 379 (277 / 54 / 48); the head-to-head's power was recomputed on 48 and its threshold of 0.25 kcal/mol is unchanged. The 331 antibody and TCR-pMHC complexes were not checked this way, which `LIMITATIONS.md` records. Also corrected in passing: the antibody cost under `DECISION 14` reads 5 of 297, not 5 of 298. What was seen: the recorded Kd values, compared with the papers, and the code, chain and type columns of the hold-out tables. No affinity prediction and no metric was looked at. |
