@@ -96,15 +96,29 @@ about 0.5 kcal/mol.
 
 ### The recorded affinity may be for a different protein than the structure
 
-**measured on 11 complexes, unverified for the rest.** The papers of 11 of the 18 complexes
-under `DECISION 1b` were read, and the recorded affinity was compared with the crystallized
-proteins. 1Z7X pairs the structure of human RNase 1 with the affinity of bovine RNase A; the
-1C1Y value is not stated in the paper cited for it; and 2B2X, a quadruple mutant, had first
-been classified by the method used for its parent. All three are left out (rules 8 and 9).
-2NYY could not be reopened for the comparison and is left out on method. Every other
-hold-out complex takes its affinity and method as recorded in PPB-Affinity. The 11 are the
-rows SKEMPI could not classify, so the rate says little about the others, but the same kind
-of error can be present there.
+**measured on the primary group, unverified for the antibody and TCR-pMHC groups.** Under
+`DECISION 1b` the papers of 11 of the 18 "Other" complexes were read: 1Z7X pairs the
+structure of human RNase 1 with the affinity of bovine RNase A, the 1C1Y value is not
+stated in the paper cited for it, and 2B2X, a quadruple mutant, had first been classified
+by the method used for its parent. All three are left out under rules 8 and 9, and 2NYY,
+which could not be reopened, is left out on method.
+
+`DECISION 1c` then put the same two questions to every complex of the primary group. All
+60 papers were read and 12 complexes were removed: three because the technique is not the
+one recorded (1F5R by enzyme inhibition, 5UFE and 5UFQ by yeast surface display read with
+flow cytometry), and nine because the paper did not measure the crystallized complex
+(1WQJ, 5K39, 2DVW, 4HRN and the five prolactin structures 3MZG, 3N06, 3N0P, 3NCB, 3NCC).
+That is one complex in five.
+
+**The antibody-antigen and TCR-pMHC groups were not checked this way**, and they are the
+larger part of the hold-out. They take their affinity and method as recorded in
+PPB-Affinity. There is direct reason not to treat that as safe:
+`scripts/crystal_substitutions.py` finds a substituted residue within PRODIGY's 5.5 A
+contact cut-off of the other side in 24 antibody-antigen and 12 TCR-pMHC complexes. In
+the primary group that same signal was sometimes innocent — a chimera or an engineered
+binder measured in exactly the crystallized form — and sometimes not, and only the paper
+could tell the two apart. One in five is the only rate available for what the unchecked
+331 may contain, and the groups differ enough that it is a guide and not an estimate.
 
 ### Modified residues are invisible to the model, including away from the interface
 
@@ -136,7 +150,7 @@ cases rather than resolving them, and six were flagged. The three Fabs are assig
 antibody-antigen by a supplementary rule that needs two other annotations to agree. But an
 antibody or TCR complex
 that neither database lists and that no annotation names as such would pass as primary
-unnoticed. Checking the structures' own molecule names (COMPND records) of the 87 primary
+unnoticed. Checking the structures' own molecule names (COMPND records) of the primary
 complexes for antibody, TCR and MHC terms finds only the three settled by hand, 1SBB, 3MZW
 and 4N8V; the three added later are barnase with barstar. A name such as "D5" would slip
 past that check too.
@@ -149,11 +163,11 @@ mismatching download aside rather than using it.
 
 **measured; removed.** The benchmark is excluded by PDB code, but the pool
 holds other structures of the same protein pairs, mostly point mutants. Matching sequences
-on both sides, 44 of the 441 hold-out complexes match one of the 81 training complexes at
-90% identity or more, and 50 match some entry of the full 144-entry benchmark; among the 90
+on both sides, 44 of the 429 hold-out complexes match one of the 81 training complexes at
+90% identity or more, and 50 match some entry of the full 144-entry benchmark; among the 78
 primary complexes the figures are 24 and 30. 3SGB alone, a protease with turkey
-ovomucoid, has 16 variants in the hold-out. `DECISION 14` removes all 50, which leaves 277
-antibody-antigen, 54 TCR-pMHC and 60 primary. `scripts/check_sequence_overlap.py` applies
+ovomucoid, has 16 variants in the hold-out. `DECISION 14` removes all 50, which after
+`DECISION 1c` leaves 277 antibody-antigen, 54 TCR-pMHC and 48 primary, 379 in all. `scripts/check_sequence_overlap.py` applies
 it and lists the 50 in `results/benchmark_near_copies.csv`.
 
 What remains after that filter:
@@ -219,10 +233,10 @@ finer.
 
 ### Power of the head-to-head
 
-**anticipated.** On the 60 primary complexes, worth 35 to 60 independent ones, the 95%
-interval on the difference in MAE against PRODIGY is expected to be +/- 0.12 to 0.19
-kcal/mol for ridge, 0.26 to 0.35 for the random forest and 0.32 to 0.42 for gradient
-boosting (`scripts/head_to_head_power.py`). Against the 0.25 threshold of `DECISION 5`, the
+**anticipated.** On the 48 primary complexes `DECISION 1c` leaves, worth 35 to 48
+independent ones, the 95% interval on the difference in MAE against PRODIGY is expected to
+be +/- 0.14 to 0.19 kcal/mol for ridge, 0.30 to 0.35 for the random forest and 0.35 to
+0.42 for gradient boosting (`scripts/head_to_head_power.py`). Against the 0.25 threshold of `DECISION 5`, the
 forest and boosting can be told from PRODIGY only if the difference is large, roughly 0.4 to
 0.6, and cannot be shown to be practically the same. The estimate takes the spread from the
 training set and from simple stand-in models, and new complexes may be noisier.

@@ -12,7 +12,6 @@ code,complex_type,evidence,flags,settled_by_author,ligand,receptor,pool_sources,
 1CZ8,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L","V,W",SAbDab;SKEMPI v2.0,Antibody-Antigen,Fab-12 | VEGF || antibody | vascular endothelial growth factor
 1DVF,antibody,"SAbDab2 antibody chain(s) A,B,C,D",,,"A,B","C,D",SKEMPI v2.0,,IgG1-kappa D1.3 Fv | E5.2 Fv
 1EO8,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L",A,SAbDab,Antibody-Antigen,antibody | hemagglutinin (ha1 chain)
-1F5R,primary,"no antibody chain in SAbDab2, no TCR-MHC pair in STCRDab",,,A,I,SKEMPI v2.0,,Mutant trypsinogen | BPTI
 1FO0,tcr_pmhc,"STCRDab TCR A,B with MH1 H,L",,,"H,L,P","A,B",ATLAS,TCR-pMHC,INFDFNTI-H-2Kb | BM3.3
 1FY8,primary,"no antibody chain in SAbDab2, no TCR-MHC pair in STCRDab",,,E,I,SKEMPI v2.0,,Mutant trypsinogen | BPTI
 1FYT,tcr_pmhc,"STCRDab TCR D,E with MH2 A,B",,,"A,B,C","D,E",ATLAS,TCR-pMHC,PKYVKQNTLKLAR-HLA-DRA*01:01 | HLA-DRB1*01:01 | HA1.7 || PKYVKQNTLKLAT-HLA-DRA*01:01 | HLA-DRB1*01:01 | HA1.7 || PKYVKQNTLKLRT-HLA-DRA*01:01 | HLA-DRB1*01:01 | HA1.7
@@ -54,7 +53,6 @@ code,complex_type,evidence,flags,settled_by_author,ligand,receptor,pool_sources,
 1TZH,antibody,"SAbDab2 antibody chain(s) A,B",,,"A,B",W,SAbDab,Antibody-Antigen,antibody | vascular endothelial growth factor a
 1TZI,antibody,"SAbDab2 antibody chain(s) A,B",,,"A,B",V,SAbDab,Antibody-Antigen,antibody | vascular endothelial growth factor a
 1W72,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L","A,C",PDBbind v2020;SAbDab,TCR-pMHC,antibody | hla class i histocompatibility antigen | melanoma-associated antigen 1 || protein | hla class i histocompatibility antigen
-1WQJ,primary,"no antibody chain in SAbDab2, no TCR-MHC pair in STCRDab",,,I,B,PDBbind v2020;SKEMPI v2.0,,IGF-I | IGF-1R || IGF-I | NBP-4(3-82)
 1X1W,primary,"no antibody chain in SAbDab2, no TCR-MHC pair in STCRDab",,,A,D,PDBbind v2020;SKEMPI v2.0,,Barnase | Barstar || barstar(E80A) | barnase(wt)
 1X1X,primary,"no antibody chain in SAbDab2, no TCR-MHC pair in STCRDab",,,A,D,PDBbind v2020;SKEMPI v2.0,,Barnase | Barstar || barstar(E76A) | barnase(wt)
 1XGP,antibody,"SAbDab2 antibody chain(s) A,B",,,"A,B",C,SKEMPI v2.0,,HyHEL-63 fab | HEW Lysozyme
@@ -84,7 +82,6 @@ code,complex_type,evidence,flags,settled_by_author,ligand,receptor,pool_sources,
 2CMR,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L",A,SAbDab,Antibody-Antigen,antibody | transmembrane glycoprotein
 2DD8,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L",S,Affinity Benchmark v5.5;SAbDab,Antibody-Antigen,antibody | spike glycoprotein || m396 | SARS spike
 2DSQ,primary,"no antibody chain in SAbDab2, no TCR-MHC pair in STCRDab",,,I,G,PDBbind v2020;SKEMPI v2.0,,IGF-I | IGFBP1 || hybrid IGFBP1-C terminal and IGFBP4-N terminal | insulin-like growth factor IGF1
-2DVW,primary,"no antibody chain in SAbDab2, no TCR-MHC pair in STCRDab",,,A,B,SKEMPI v2.0,,Gankyrin | S6 ATPase
 2E7L,tcr_pmhc,"STCRDab TCR A,D with MH1 E",,,"E,Q","A,D",SKEMPI v2.0,TCR-pMHC,H2-L plus QL9-Ld peptide | 2C-m6 TCR
 2ESV,tcr_pmhc,"STCRDab TCR D,E with MH1 A,B",,,"A,B,P","D,E",ATLAS,TCR-pMHC,VMAPRTLIL-HLA-E*01:01 | KK50.4  || VMAPRTLIL-HLA-E*01:03 | KK50.4  || VMAPRTLVL-HLA-E*01:03 | KK50.4 
 2F54,tcr_pmhc,"STCRDab TCR D,E with MH1 A,B",,,"A,B,C","D,E",ATLAS,TCR-pMHC,SLLMWITQC-HLA-A*02:01 | 1G4
@@ -186,12 +183,7 @@ code,complex_type,evidence,flags,settled_by_author,ligand,receptor,pool_sources,
 3MAC,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L",A,SAbDab,Antibody-Antigen,antibody | transmembrane glycoprotein
 3MJ9,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L",A,Affinity Benchmark v5.5;SAbDab,Antibody-Antigen,HL4E10 | JAML || antibody | junctional adhesion molecule-like
 3MXW,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L",A,SAbDab,Antibody-Antigen,antibody | sonic hedgehog protein
-3MZG,primary,"no antibody chain in SAbDab2, no TCR-MHC pair in STCRDab",,,A,B,SKEMPI v2.0,,Prolactin | Prolactin receptor
 3MZW,primary,"no antibody chain in SAbDab2, no TCR-MHC pair in STCRDab",immune-receptor words in the structure's COMPND records: IMMUNOGLOBULIN G-BINDING PROTEIN A,"affibody ZHER2:342, an engineered three-helix domain from protein A, with HER2; not an antibody (flagged only by the word 'immunoglobulin' in its name); the training set contains the protein A fold (1FC2) and non-natural pairs (class NC)",A,B,PDBbind v2020;SKEMPI v2.0,,58-mer | Tyrosine kinase-type cell surface receptor HER2 Extracellular domain || Affibody ZHER2:342 | erbB-2
-3N06,primary,"no antibody chain in SAbDab2, no TCR-MHC pair in STCRDab",,,A,B,SKEMPI v2.0,,Prolactin | Prolactin receptor
-3N0P,primary,"no antibody chain in SAbDab2, no TCR-MHC pair in STCRDab",,,A,B,SKEMPI v2.0,,Prolactin | Prolactin receptor
-3NCB,primary,"no antibody chain in SAbDab2, no TCR-MHC pair in STCRDab",,,A,B,SKEMPI v2.0,,Prolactin | Prolactin receptor
-3NCC,primary,"no antibody chain in SAbDab2, no TCR-MHC pair in STCRDab",,,A,B,SKEMPI v2.0,,Prolactin | Prolactin receptor
 3NFP,antibody,"SAbDab2 antibody chain(s) A,B",,,"A,B",K,SAbDab,Antibody-Antigen,antibody | interleukin-2 receptor subunit alpha
 3NGB,antibody,"SAbDab2 antibody chain(s) B,C",,,"B,C",A,SAbDab;SKEMPI v2.0,Antibody-Antigen,VRC01 fab | gp120 || antibody | envelope glycoprotein gp160
 3NH7,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L",A,PDBbind v2020;SAbDab,Antibody-Antigen,129-mer | Antibody fragment Fab AbD1556 || antibody | bone morphogenetic protein receptor type-1a
@@ -257,7 +249,6 @@ code,complex_type,evidence,flags,settled_by_author,ligand,receptor,pool_sources,
 4HFK,primary,"no antibody chain in SAbDab2, no TCR-MHC pair in STCRDab",,,A,"B,D",SKEMPI v2.0,,Tae4 | Tai4
 4HJ0,antibody,"SAbDab2 antibody chain(s) C,D",,,"C,D",B,PDBbind v2020;SAbDab,Antibody-Antigen,"Gipg013 Fab | human Gastric inhibitory polypeptide receptor, GIPr ECD || antibody | gastric inhibitory polypeptide receptor"
 4HKX,antibody,"SAbDab2 antibody chain(s) A,B",,,"A,B",E,PDBbind v2020;SAbDab,Antibody-Antigen,CH67 Fab antibody | Influenza hemagglutinin HA1 (A/Solomon Islands/3/2006(H1N1)) || antibody | hemagglutinin ha1
-4HRN,primary,"no antibody chain in SAbDab2, no TCR-MHC pair in STCRDab",,,A,D,SKEMPI v2.0,,Designed Ankyrin Repeat Protein H10-2-G | erbB-2
 4I3R,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L",G,PDBbind v2020;SAbDab,Antibody-Antigen,VRC-PG04 Fab | Outer domain of HIV-1 gp120 (KER2018 OD4.2.2) space group P3221 || antibody | outer domain of hiv-1 gp120 (ker2018 od4.2.2)
 4I77,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L",Z,SKEMPI v2.0,,Lebrikizumab fab | Interleukin-13
 4J4P,antibody,"SAbDab2 antibody chain(s) C,D",,,"C,D",B,PDBbind v2020;SAbDab,Antibody-Antigen,"Immunoglobulin G Fab Fragment (a epsilon Fab) | Ig epsilon chain C region, IgE-Fc || antibody | ig epsilon chain c region"
@@ -360,7 +351,6 @@ code,complex_type,evidence,flags,settled_by_author,ligand,receptor,pool_sources,
 5JHL,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L",A,PDBbind v2020;SAbDab,Antibody-Antigen,antibody | envelope protein || flavivirus broadly-protective antibody 2A10G6 | zika virus envelope protein
 5JQ6,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L",A,PDBbind v2020;SAbDab,Antibody-Antigen,"Tefibazumab FAB | Clumping factor A, ClfA (229-540) || antibody | clumping factor a"
 5JYL,antibody,SAbDab2 antibody chain(s) B,,,B,A,PDBbind v2020;SAbDab,Antibody-Antigen,antibody | cadherin-3 || scFv TSP7 antibody | Human P-cadherin MEC1
-5K39,primary,"no antibody chain in SAbDab2, no TCR-MHC pair in STCRDab",,,A,B,SKEMPI v2.0,,C. thermocellum ScaC2 cohesin 2 | C. thermocellum CipB dockerin
 5K59,antibody,"SAbDab2 antibody chain(s) E,F",,,"E,F",B,PDBbind v2020;SAbDab,Antibody-Antigen,antibody | uncharacterized leukocidin-like protein 1 || neutralising antibody (alpha LukGH-mAb#5.H1H2) | LukGH from Staphylococcus aureus
 5KVE,antibody,SAbDab2 antibody chain(s) L,,,L,E,PDBbind v2020;SAbDab,Antibody-Antigen,"Zika specific antibody, ZV-48 | ZIKA envelope DIII || antibody | zika envelope diii"
 5KVF,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L",E,PDBbind v2020;SAbDab,Antibody-Antigen,"Zika specific antibody, ZV-64 | ZIKA envelope DIII || antibody | zika envelope diii"
@@ -397,8 +387,6 @@ code,complex_type,evidence,flags,settled_by_author,ligand,receptor,pool_sources,
 5TFW,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L",O,PDBbind v2020;SAbDab,Antibody-Antigen,10E8 EPITOPE SCAFFOLD T117v2 | 10E8 Fab light chain mutant 2 || antibody | 10e8 epitope scaffold t117v2
 5TZ2,antibody,"SAbDab2 antibody chain(s) H,L",,,"H,L",C,PDBbind v2020;SAbDab,Antibody-Antigen,antibody | leukocyte surface antigen cd47 || human Leukocyte surface antigen CD47 ECD | C47B222 Fab
 5U4M,antibody,SAbDab2 antibody chain(s) B,,,B,A,PDBbind v2020;SAbDab,Antibody-Antigen,V1C7 VHH antibody G29R variant | ricin enzymatic subunit (RTA) || antibody | ricin
-5UFE,primary,"no antibody chain in SAbDab2, no TCR-MHC pair in STCRDab",,,A,B,SKEMPI v2.0,,K-Ras | R11.1.6
-5UFQ,primary,"no antibody chain in SAbDab2, no TCR-MHC pair in STCRDab",,,A,C,SKEMPI v2.0,,K-Ras | R11.1.6
 5USH,antibody,"SAbDab2 antibody chain(s) D,E",,,"D,E",A,PDBbind v2020;SAbDab,Antibody-Antigen,antibody | imv membrane protein || human Fab vv66 | vaccinia virus D8 protein
 5USL,antibody,"SAbDab2 antibody chain(s) B,C",,,"B,C",A,PDBbind v2020;SAbDab,Antibody-Antigen,antibody | imv membrane protein || human Fab vv304 | vaccinia virus D8 protein
 5UTZ,antibody,"SAbDab2 antibody chain(s) B,C",,,"B,C",A,PDBbind v2020;SAbDab,Antibody-Antigen,"antibody | interleukin-2 || human Interleukin-2, IL-2 | F5111 Fab"

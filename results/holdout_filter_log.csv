@@ -3,6 +3,7 @@ start: rows and codes in PPB-Affinity (not removed),12062,3032
 wild type only,6832,5
 affinity method recorded,4019,2223
 "method on the reliable list (DECISION 1, 1a, 1b)",238,186
+paper check of the primary complexes (DECISION 1c),12,12
 not in the Kastritis benchmark,39,31
 resolution <= 3.0 A (DECISION 3),200,99
 no usable KD (DECISION 12a),0,0

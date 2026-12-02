@@ -12,7 +12,6 @@ code,complex_type,best_training_match,identity_training,best_other_benchmark_mat
 1CZ8,antibody,1BJ1,0.995,1NCA_HL:N,0.053,0.995,yes
 1DVF,antibody,2VIR,0.065,1H1V_A:G,0.037,0.065,no
 1EO8,antibody,2VIR,0.493,1KXP_A:D,0.019,0.493,no
-1F5R,primary,2TGP,0.736,2PTC_E:I,0.736,0.736,no
 1FO0,tcr_pmhc,1E6J,0.04,1AHW_AB:C,0.04,0.04,no
 1FY8,primary,2TGP,0.735,2PTC_E:I,0.735,0.735,no
 1FYT,tcr_pmhc,1JPS,0.029,1IQD_AB:C,0.035,0.035,no
@@ -54,7 +53,6 @@ code,complex_type,best_training_match,identity_training,best_other_benchmark_mat
 1TZH,antibody,1BJ1,0.919,1NCA_HL:N,0.053,0.919,yes
 1TZI,antibody,1BJ1,0.921,1NCA_HL:N,0.052,0.921,yes
 1W72,antibody,1AKJ,0.019,1H1V_A:G,0.018,0.019,no
-1WQJ,primary,1FSK,0.048,1ZM4_A:B,0.05,0.05,no
 1X1W,primary,2AJF,0.033,1BRS_A:D,0.956,0.956,yes
 1X1X,primary,1GXD,0.036,1BRS_A:D,0.966,0.966,yes
 1XGP,antibody,1DQJ,0.995,1NCA_HL:N,0.031,0.995,yes
@@ -84,7 +82,6 @@ code,complex_type,best_training_match,identity_training,best_other_benchmark_mat
 2CMR,antibody,1DE4,0.019,1JIW_P:I,0.024,0.024,no
 2DD8,antibody,1ATN,0.021,1KLU_AB:D,0.026,0.026,no
 2DSQ,primary,1DE4,0.041,1IB1_AB:E,0.068,0.068,no
-2DVW,primary,1E6J,0.022,1XD3_A:B,0.022,0.022,no
 2E7L,tcr_pmhc,1E6J,0.034,1KLU_AB:D,0.027,0.034,no
 2ESV,tcr_pmhc,1JPS,0.035,1AHW_AB:C,0.035,0.035,no
 2F54,tcr_pmhc,2AQ3,0.03,1ZM4_A:B,0.024,0.03,no
@@ -186,12 +183,7 @@ code,complex_type,best_training_match,identity_training,best_other_benchmark_mat
 3MAC,antibody,1DE4,0.018,1H1V_A:G,0.021,0.021,no
 3MJ9,antibody,1ATN,0.024,1H1V_A:G,0.024,0.024,no
 3MXW,antibody,1DE4,0.026,1H1V_A:G,0.026,0.026,no
-3MZG,primary,1EER,0.019,1JIW_P:I,0.022,0.022,no
 3MZW,primary,1DE4,0.009,1F6M_A:C,0.011,0.011,no
-3N06,primary,1EER,0.019,1JIW_P:I,0.022,0.022,no
-3N0P,primary,1EER,0.019,1JIW_P:I,0.022,0.022,no
-3NCB,primary,1EER,0.019,1JIW_P:I,0.022,0.022,no
-3NCC,primary,1EER,0.019,1JIW_P:I,0.022,0.022,no
 3NFP,antibody,1KXQ,0.027,1NCA_HL:N,0.045,0.045,no
 3NGB,antibody,1M10,0.017,1H1V_A:G,0.011,0.017,no
 3NH7,antibody,1E4K,0.033,1H1V_A:G,0.024,0.033,no
@@ -257,7 +249,6 @@ code,complex_type,best_training_match,identity_training,best_other_benchmark_mat
 4HFK,primary,1DE4,0.041,1F6M_A:C,0.025,0.041,no
 4HJ0,antibody,1KXQ,0.044,2B42_A:B,0.044,0.044,no
 4HKX,antibody,2VIR,0.038,1KLU_AB:D,0.024,0.038,no
-4HRN,primary,1DE4,0.041,1NCA_HL:N,0.033,0.041,no
 4I3R,antibody,1ATN,0.021,1NCA_HL:N,0.024,0.024,no
 4I77,antibody,1E4K,0.032,1JMO_A:HL,0.028,0.032,no
 4J4P,antibody,2VIR,0.025,1AHW_AB:C,0.016,0.025,no
@@ -360,7 +351,6 @@ code,complex_type,best_training_match,identity_training,best_other_benchmark_mat
 5JHL,antibody,1DE4,0.016,1WDW_BD:A,0.016,0.016,no
 5JQ6,antibody,1ATN,0.016,1AHW_AB:C,0.016,0.016,no
 5JYL,antibody,1FSK,0.031,1AVX_A:B,0.026,0.031,no
-5K39,primary,1GLA,0.03,1AVX_A:B,0.024,0.03,no
 5K59,antibody,1DE4,0.017,1AHW_AB:C,0.017,0.017,no
 5KVE,antibody,1KXQ,0.043,1NCA_HL:N,0.04,0.043,no
 5KVF,antibody,1KXQ,0.05,1NCA_HL:N,0.038,0.05,no
@@ -397,8 +387,6 @@ code,complex_type,best_training_match,identity_training,best_other_benchmark_mat
 5TFW,antibody,1DE4,0.026,2B42_A:B,0.026,0.026,no
 5TZ2,antibody,1DE4,0.028,1NCA_HL:N,0.035,0.035,no
 5U4M,antibody,1FSK,0.027,1ZM4_A:B,0.02,0.027,no
-5UFE,primary,1HE8,0.074,1WQ1_R:G,0.074,0.074,no
-5UFQ,primary,1LFD,0.071,1WQ1_R:G,0.071,0.071,no
 5USH,antibody,1JPS,0.019,1GRN_A:B,0.022,0.022,no
 5USL,antibody,1JPS,0.019,1GRN_A:B,0.019,0.019,no
 5UTZ,antibody,1ATN,0.023,1KXP_A:D,0.023,0.023,no

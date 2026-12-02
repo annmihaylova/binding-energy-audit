@@ -18,7 +18,7 @@ properties of its interface.
 ## Status
 
 In progress. As of 29 November 2026 the hold-out has been assembled and split by complex
-type (90 primary, 297 antibody-antigen, 54 TCR-pMHC), and no metric has been computed on
+type (78 primary, 297 antibody-antigen, 54 TCR-pMHC), and no metric has been computed on
 it, so there is no out-of-distribution result yet. Every number below is computed inside the training set and
 is labelled as such.
 
@@ -30,7 +30,7 @@ are settled.
 Excluding the benchmark by PDB code turned out not to be enough: 50 hold-out complexes are
 other structures of benchmark complexes, mostly point mutants, 30 of them among the 90
 primary. `DECISION 14` removes them by sequence, which leaves 277 antibody-antigen, 54
-TCR-pMHC and 60 primary, 391 in all, and groups the near-copies that remain inside the
+TCR-pMHC and 48 primary, 379 in all, and groups the near-copies that remain inside the
 hold-out so that they are resampled together.
 
 ## The three parts
@@ -112,6 +112,7 @@ python -m venv .venv
 .venv/Scripts/python scripts/classify_complex_type.py    # DECISION 11a: antibody, TCR-pMHC, primary
 .venv/Scripts/python scripts/measure_modified_residue_bias.py  # DECISION 13 residual
 .venv/Scripts/python scripts/check_sequence_overlap.py   # DECISION 14: remove near-copies, group the rest
+.venv/Scripts/python scripts/crystal_substitutions.py    # DECISION 1c: substitutions and their distance to the interface
 .venv/Scripts/python scripts/head_to_head_power.py       # DECISION 5: what difference in MAE can be detected
 ```
 

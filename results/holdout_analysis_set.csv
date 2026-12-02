@@ -4,9 +4,8 @@ code,complex_type,cluster,cluster_size
 1BD2,tcr_pmhc,1AO7,23
 1DVF,antibody,1DVF,1
 1EO8,antibody,1EO8,1
-1F5R,primary,1F5R,3
 1FO0,tcr_pmhc,1FO0,3
-1FY8,primary,1F5R,3
+1FY8,primary,1FY8,2
 1FYT,tcr_pmhc,1FYT,1
 1G6R,tcr_pmhc,1G6R,2
 1GUA,primary,1GUA,1
@@ -31,7 +30,6 @@ code,complex_type,cluster,cluster_size
 1SBB,primary,1SBB,1
 1SY6,antibody,1SY6,1
 1W72,antibody,1W72,1
-1WQJ,primary,1WQJ,1
 1YCS,primary,1YCS,1
 1YQV,antibody,1YQV,1
 1YY9,antibody,1YY9,1
@@ -50,7 +48,6 @@ code,complex_type,cluster,cluster_size
 2CMR,antibody,2CMR,1
 2DD8,antibody,2DD8,1
 2DSQ,primary,2DSQ,1
-2DVW,primary,2DVW,1
 2E7L,tcr_pmhc,2E7L,3
 2ESV,tcr_pmhc,2ESV,1
 2F54,tcr_pmhc,1AO7,23
@@ -137,12 +134,7 @@ code,complex_type,cluster,cluster_size
 3MAC,antibody,3MA9,2
 3MJ9,antibody,3MJ9,1
 3MXW,antibody,3MXW,1
-3MZG,primary,3MZG,5
 3MZW,primary,3MZW,1
-3N06,primary,3MZG,5
-3N0P,primary,3MZG,5
-3NCB,primary,3MZG,5
-3NCC,primary,3MZG,5
 3NFP,antibody,3NFP,1
 3NGB,antibody,3NGB,2
 3NH7,antibody,3NH7,1
@@ -175,7 +167,7 @@ code,complex_type,cluster,cluster_size
 3SKJ,antibody,3SKJ,1
 3SQO,antibody,3SQO,1
 3T2N,antibody,3T2N,1
-3TGK,primary,1F5R,3
+3TGK,primary,1FY8,2
 3UTT,tcr_pmhc,3UTT,1
 3UX9,antibody,3UX9,1
 3VG9,antibody,3VG9,1
@@ -208,7 +200,6 @@ code,complex_type,cluster,cluster_size
 4HFK,primary,4HFK,1
 4HJ0,antibody,4HJ0,1
 4HKX,antibody,4HKX,1
-4HRN,primary,4HRN,1
 4I3R,antibody,4I3R,1
 4I77,antibody,4I77,1
 4J4P,antibody,4J4P,1
@@ -310,7 +301,6 @@ code,complex_type,cluster,cluster_size
 5JHL,antibody,5JHL,1
 5JQ6,antibody,5JQ6,1
 5JYL,antibody,5JYL,1
-5K39,primary,5K39,1
 5K59,antibody,5K59,1
 5KVE,antibody,5KVE,1
 5KVF,antibody,5KVF,1
@@ -347,8 +337,6 @@ code,complex_type,cluster,cluster_size
 5TFW,antibody,5SY8,5
 5TZ2,antibody,5TZ2,1
 5U4M,antibody,5J56,2
-5UFE,primary,5UFE,2
-5UFQ,primary,5UFE,2
 5USH,antibody,5USH,1
 5USL,antibody,5USL,1
 5UTZ,antibody,5UTZ,1

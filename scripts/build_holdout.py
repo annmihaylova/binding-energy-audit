@@ -40,6 +40,7 @@ EXCLUSION = ROOT / "data" / "kastritis2011_exclusion_set.txt"
 TCR_MAPPING = ROOT / "data" / "tcr_chain_mapping.csv"
 SABDAB = ROOT / "data" / "raw" / "sabdab2" / "sabdab_summary_all.csv"
 LOOKUP = ROOT / "data" / "other_method_lookup.csv"
+PAPER_CHECK = ROOT / "data" / "primary_paper_check.csv"
 STRUCTURES = ROOT / "data" / "structures" / "holdout"
 # Copies holding only the two partners of each complex; see selected_chains().
 SELECTED = ROOT / "data" / "structures" / "holdout_selected"
@@ -162,6 +163,18 @@ def load_lookup_primary() -> set[str]:
         return {r["code"] for r in csv.DictReader(fh) if r["assignment"] == "primary"}
 
 
+def load_paper_check_removals() -> set[str]:
+    """Codes DECISION 1c removes after the cited paper was read.
+
+    Rules 8 and 9 of DECISION 1b ask whether the paper measured the complex that
+    was crystallized, and whether the method it used is on DECISION 1's list.
+    DECISION 1c applies both to every complex of the primary group. The verdict
+    for each, with the sentence it rests on, is in the table this reads.
+    """
+    with PAPER_CHECK.open(newline="", encoding="utf-8") as fh:
+        return {r["code"] for r in csv.DictReader(fh) if r["verdict"] == "remove"}
+
+
 def tool(name: str) -> Path:
     exe = Path(sys.executable).parent / (f"{name}.exe" if os.name == "nt" else name)
     if not exe.exists():
@@ -199,6 +212,8 @@ def select_candidates(log: list[tuple[str, int, int]]) -> pd.DataFrame:
                df["Affinity Method"].notna() & (method != "UNKNOWN"), out)
     out = step("method on the reliable list (DECISION 1, 1a, 1b)",
                method.isin(RELIABLE_METHODS).fillna(False) | from_lookup, out)
+    out = step("paper check of the primary complexes (DECISION 1c)",
+               ~codes.isin(load_paper_check_removals()).fillna(False), out)
     out = step("not in the Kastritis benchmark",
                ~codes.isin(exclusion).fillna(False), out)
     out = step(f"resolution <= {RESOLUTION_LIMIT} A (DECISION 3)",

@@ -1,0 +1,61 @@
+code,verdict,rule,reason,quote,source
+1A22,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+1F5R,remove,DECISION 1 method list,"Recorded as ITC. The paper's constant is Ki for BPTI inhibition, obtained from enzyme kinetics. An inhibition constant is a secondary method, which the hold-out does not admit.",A correlation is observed between Ki for BPTI inhibition and kcat/Km for substrate hydrolysis for a series of trypsin(ogen) variants.,"Protein Sci 2001;10:1669, Results"
+1FY8,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+1GUA,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+1IAR,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+1OHZ,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+1REW,keep,,"Wild-type BMP-2 with the BMPR-IA ectodomain, BIAcore at 25 C. The paper gives an apparent Kd of about 1 nM from equilibrium binding; the recorded 6.67e-10 is not printed in the text. Kotzsch 2008 gives 0.7 nM for the same pair.",The concentration dependence of BMP-2 equilibrium binding as evaluated in Figure 3A yields an apparent Kd of ~1 nM.,"EMBO J 2000;19:3314, Results; Biosensor interaction analysis"
+1SBB,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+1WQJ,remove,rule 9,"The paper measures IGF-I against IGFBP-1 and against the IGF-I receptor. The recorded 5.78e-9 is 1/KA for the receptor (Table II, KA 1.73e8 M-1). The crystal is IGF-I with IGFBP-4, which the paper does not measure.","The binding affinities of the IGF-I variants were measured using BIAcore real time kinetic interaction analysis (Biacore AB, Uppsala, Sweden). The measurements were performed as previously published (23), with IGFBP-1 or IGF-IR as the immobilized part of the complex.","J Biol Chem 1998;273:24701, Biosensor Kinetic Measurements; Table II"
+1YCS,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+2AW2,keep,,"SPR at 25 C, Kd 0.22 microM for HVEMh(L1-Y103) with BTLA (Table 2). The temperature is reported, although the hold-out table records it as not reported; the assumed 298.15 K is the same value.",,"J Mol Biol 2011;413:762, Tables 1 and 2"
+2B0U,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+2CCL,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+2DSQ,keep,,"The recorded 4.14e-10 is 1/KA for IGF-I with IGFBP-1 (Table II, KA 2.41e9 M-1), which is the chosen pair. The crystal is ternary: IGF-I touches IGFBP-1 over 15 residues and IGFBP-4 over 22 at the same time.",The binding affinities of the IGF-I variants were measured using BIAcore real time kinetic interaction analysis,J Biol Chem 1998;273:24701; Table II
+2DVW,remove,rule 9,The ITC measured gankyrin against a graft in which the C-terminal part of E. coli FtsH carries the S6 ATPase domain. The crystal holds S6 ATPase itself.,We replaced the C-terminal portion of FtsH from Escherichia coli with the structurally homologous C-terminal portion of S6 ATPase and used this grafted protein to characterize the gankyrin-S6 ATPase binding interaction by isothermal titration calorimetry.,"Biochemistry 2014;53:6893, Abstract and Results"
+2J12,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+2J1K,keep,,The paper states the affinity as about 1 nM in the text; the exact 1.1e-9 is read from Figure 6.,The CAV-2 fiber head bound CAR DI with an affinity of about 1 nM,"J Biol Chem 2006;281:33704, Results"
+2NOJ,keep,,"The recorded 1.3e-8 is the N63E row of the ITC table, and the crystal is Ehp(N63E) with C3d(C1010A), so value and structure agree. Wild-type Ehp gives two sites, 0.18 and 125 nM. N63E is 14.3 A from the other side.",,"J Biol Chem 2007;282:30051, Table 1"
+2QJ9,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+2QJA,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+2QJB,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+2REX,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+2VN5,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+3AAA,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+3B4V,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+3BK3,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+3EG5,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+3HH2,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+3M62,keep,,"The crystallized Ufd2 carries S102L and D677V, which the paper does not explain. S102L is 7.8 A from the other side and D677V is 80 A away, both outside the 5.5 A cut-off.",,J Biol Chem 2010;285:20390; PDB 3M62 SEQADV
+3M63,keep,,Same substitutions as 3M62; S102L is 7.0 A from the other side.,,J Biol Chem 2010;285:20390; PDB 3M63 SEQADV
+3MZG,remove,rule 9,"The crystals are of the prolactin antagonist, a deletion mutant carrying G129R; the SPR used full-length wild-type hPRL. The affinity is also strongly pH dependent and the recorded value carries no pH.","we determined the structures of the hPRLrECD complexed with an analogous hPRL variant (Delta1-14, G129R-hPRL), hereby referred to as the ""WT antagonist.""","J Biol Chem 2010;285:38524, X-ray Crystallographic Structural Analysis"
+3MZW,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+3N06,remove,rule 9,Same paper and same reason as 3MZG.,"we determined the structures of the hPRLrECD complexed with an analogous hPRL variant (Delta1-14, G129R-hPRL), hereby referred to as the ""WT antagonist.""","J Biol Chem 2010;285:38524, X-ray Crystallographic Structural Analysis"
+3N0P,remove,rule 9,Same paper and same reason as 3MZG.,"we determined the structures of the hPRLrECD complexed with an analogous hPRL variant (Delta1-14, G129R-hPRL), hereby referred to as the ""WT antagonist.""","J Biol Chem 2010;285:38524, X-ray Crystallographic Structural Analysis"
+3NCB,remove,rule 9,Same paper and same reason as 3MZG.,"we determined the structures of the hPRLrECD complexed with an analogous hPRL variant (Delta1-14, G129R-hPRL), hereby referred to as the ""WT antagonist.""","J Biol Chem 2010;285:38524, X-ray Crystallographic Structural Analysis"
+3NCC,remove,rule 9,Same paper and same reason as 3MZG.,"we determined the structures of the hPRLrECD complexed with an analogous hPRL variant (Delta1-14, G129R-hPRL), hereby referred to as the ""WT antagonist.""","J Biol Chem 2010;285:38524, X-ray Crystallographic Structural Analysis"
+3NVN,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+3NVQ,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+3Q3J,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+3R9A,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+3S9D,keep,,"The method is label-free heterogeneous phase detection, a reflectometric interference measurement, recorded as spectroscopy. The crystallized IFN-alpha2 carries H57A, E58A and Q61A, the binding site for the other receptor ifnar1, 16-17 A from ifnar2.",All rate constants were measured by heterogeneous phase detection with immobilized wild-type ifnar2-EC.,"J Mol Biol 1999;294:223, Table 1 footnote a"
+3SEK,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+3SF4,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+3TGK,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+3VR6,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+3WWN,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+4B0M,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+4CVW,keep,,"The crystallized limit dextrinase carries K82R, V485R and T486A, which the paper does not explain. All three are 19-31 A from the other side.",,J Biol Chem 2015;290:12498; PDB 4CVW SEQADV
+4E6K,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+4G0N,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+4HFK,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+4HRN,remove,rule 9 with the 5.5 A threshold,"The crystallized HER2 domain IV carries two engineered mutations, N530D and N571D in UniProt numbering (SEQADV: chains C and D, residues 8 and 49). N571D lies 3.1 A from the DARPin, inside PRODIGY's contact cut-off. The SPR measured HER2 residues 1-623 without them.","HER2-623, encoding the natural signal peptide and residues 1-623 of the extracellular domain of HER2, and incorporating a C-terminal Flag tag, was used as a template for site-directed mutagenesis.","PLoS One 2013;8:e73851, Methods; PDB 4HRN SEQADV"
+4JGH,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+4N8V,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+4UYP,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+4UYQ,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+5K39,remove,rule 9,"The paper says the affinity of this pair could not be determined; Table 1 leaves its Ka as indeterminate. The recorded 1.66e-8 reproduces the table's dG of -11.32 kcal/mol at 318.15 K, a value the paper itself does not support.","Using ScaC2 or ScaF Cohs as CipB XDoc binding partners, the interaction was found to exceed the limit for accurate determination of the affinity constant, suggesting an association constant (Ka) > 10(9) M-1","Sci Rep 2016;6:38292, Results; Table 1"
+5M2O,keep,,First pass: the cited paper's method and the pair it measured match the record. No verbatim quote was kept.,,
+5UFE,remove,DECISION 1 method list,"Recorded as spectroscopy. The paper's dissociation constants come from yeast surface display titrations read by flow cytometry, with bio-layer interferometry alongside. Neither is on the method list.",Dissociation constants (Kd) obtained from yeast surface display (YSD) titrations detected using flow cytometry are given on the right.,"Sci Rep 2017;7:5831, Figure 1 legend; Methods"
+5UFQ,remove,DECISION 1 method list,Same paper and same measurement as 5UFE.,Dissociation constants (Kd) obtained from yeast surface display (YSD) titrations detected using flow cytometry are given on the right.,"Sci Rep 2017;7:5831, Figure 1 legend; Methods"
