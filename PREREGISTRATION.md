@@ -3,11 +3,11 @@
 **Project:** binding-energy-audit — auditing PRODIGY outside its training set.
 **Author:** Anna Mikhailova.
 **Drafted:** 2026-11-26.
-**Status:** DRAFT. All nineteen decisions are settled — `DECISION 1`, `DECISION 1a`,
+**Status:** DRAFT. All twenty decisions are settled — `DECISION 1`, `DECISION 1a`,
 `DECISION 1b`, `DECISION 1c`, `DECISION 2`, `DECISION 3`, `DECISION 4`, `DECISION 5`,
 `DECISION 6`, `DECISION 7`, `DECISION 8`, `DECISION 9`, `DECISION 10`, `DECISION 11`,
-`DECISION 11a`, `DECISION 12`, `DECISION 12a`, `DECISION 13`, `DECISION 14` — and none
-remain open.
+`DECISION 11a`, `DECISION 12`, `DECISION 12a`, `DECISION 13`, `DECISION 14`,
+`DECISION 15` — and none remain open.
 The hold-out is assembled and split by complex type (`DECISION 11a`): 297 antibody-antigen,
 54 TCR-pMHC, 78 primary, after `DECISION 1c` removed 12 primary complexes whose papers did
 not support the recorded affinity. `DECISION 14` removes 50 near-copies of benchmark
@@ -97,11 +97,13 @@ reference point that is known in advance — which is unusual and worth exploiti
 
 | Quantity | Value |
 |---|---|
-| Pearson R, published predictions vs measured | 0.737 (RMSE 1.88) |
+| Pearson R, published predictions vs measured | 0.737 (MAE 1.41, RMSE 1.88) |
 | Pearson R, same six terms refit, in-sample | 0.736 (RMSE 1.88) |
-| Pearson R, leave-one-out | 0.654 (RMSE 2.12) |
-| Pearson R, 4-fold repeated 10x | 0.636 (range over repeats 0.584–0.683) |
+| Pearson R, leave-one-out | 0.654 (MAE 1.56, RMSE 2.12) |
+| Pearson R, 4-fold repeated 10x | 0.636 (MAE 1.60, range over repeats 0.584–0.683) |
 | Optimism, in-sample minus honest resampling | 0.08 (LOO) to 0.10 (4-fold) |
+| **Part A's comparator: leave-one-out on the 69 non-antibody complexes** | **0.642 (MAE 1.63, RMSE 2.21)** |
+| 4-fold repeated 10x on those same 69 | 0.622 (MAE 1.67, range over repeats 0.566–0.681) |
 | Spearman(i_rmsd, abs error), 79-complex subset | 0.034, 95% CI [-0.187, +0.253] (predictions from eLife supplementary file 4; with the Model 6 predictions of the 81-complex table, 0.011, CI [-0.206, +0.225]) |
 | Non-cognate complexes predicted stronger than measured | 8 of 8 |
 | Mean signed error, non-cognate minus rest | +1.97 kcal/mol, 95% CI [+0.93, +3.17] |
@@ -870,9 +872,62 @@ malformed structures. This is a deliberate trade and is recorded as such.
 
 ### 3.4 Metrics
 
-Pearson R, Spearman rho, MAE and RMSE, each with a bootstrap 95% confidence interval.
-Headline sentence form: "on an independent set of N complexes the contact model gives
-R = X [CI], against Y under honest resampling on its own training set."
+Pearson R, Spearman rho, MAE and RMSE, each with a bootstrap 95% confidence interval,
+resampled by cluster as `DECISION 14` requires.
+
+> **DECISION 15 — the comparator and metric of Part A's primary test.**
+> **Settled 2026-12-02.**
+>
+> `DECISION 10` made Part A's performance against its published figure the first of four
+> primary tests, but this section did not say which figure. Section 1.5 offers two honest
+> resampling estimates that differ, 0.654 under leave-one-out and 0.636 under 4-fold, and
+> each can be measured on all 81 training complexes or on the 69 that are not
+> antibody-antigen. Leaving the choice open until the hold-out result existed would have
+> let it be made to suit that result.
+>
+> **Comparator: leave-one-out, measured on the 69 non-antibody training complexes.**
+> R = 0.642, MAE = 1.63, RMSE = 2.21. That is the headline figure the hold-out is compared
+> against.
+>
+> **Any verdict of degradation must also hold against the 4-fold figure on the same 69**,
+> R = 0.622 and MAE = 1.67, which is printed beside it. Because 4-fold is the lower
+> number, a claim of degradation against it is strictly the harder claim; requiring both
+> means the verdict cannot rest on which resampling scheme was picked. The figures on all
+> 81 complexes (LOO R = 0.654, MAE = 1.56) are reported too, since the published 0.737 is
+> on all 81 and a reader will want the chain back to it.
+>
+> **Primary metric: Pearson R, with MAE always beside it.** R is the quantity the
+> published figure is in, and the premise this whole project examines is a claim about R.
+> But section 3.5 shows R falls when the target varies less, however accurate the
+> predictions are: on this hold-out that is a real risk, because the groups differ in the
+> spread of their measured affinities. MAE does not have that property. Hence the reading
+> rule, fixed here: **a fall in R with no rise in MAE is reported as an effect of spread,
+> not as degradation**, and the README says so in those terms.
+>
+> **Why leave-one-out for the headline.** It fits on 80 of the 81 complexes, so it
+> estimates the out-of-sample behaviour of the model that was actually published and that
+> the hold-out tests. 4-fold fits on about 61, which is a smaller model, so its figure is
+> low by construction rather than by any property of PRODIGY.
+>
+> **Why the 69 rather than all 81.** The primary hold-out group contains no antibody and
+> no TCR-pMHC complex, and the training set contains no TCR-pMHC complex at all, so the 69
+> non-antibody training complexes are the closest match in composition that exists.
+> Comparing a group with no antibodies against a training figure that is 15% antibody
+> would fold a difference in composition into a claim about distribution shift, which is
+> the one thing Part A is supposed to isolate.
+>
+> **Recorded in advance: the choice barely matters.** The four candidate comparators span
+> R = 0.622 to 0.654, a range of 0.032. Any degradation worth reporting will be far larger
+> than that, so the verdict is unlikely to turn on this decision. It is settled anyway,
+> before the hold-out is scored, so that nobody has to take that on trust.
+>
+> **What was seen.** Training-set figures only, all of them already in section 1.5 or
+> computed by `scripts/resample_training_fit.py`, which now prints all four comparators.
+> No hold-out prediction and no hold-out metric was looked at.
+
+Headline sentence form: "on an independent set of N primary complexes the contact model
+gives R = X [CI] and MAE = Y [CI], against R = 0.642 and MAE = 1.63 under leave-one-out
+resampling on the 69 non-antibody complexes of its own training set.
 
 ### 3.5 Hold-out composition
 
@@ -1626,7 +1681,7 @@ sample size, not "no pattern was found".
 >
 > | # | Primary test | Where |
 > |---|---|---|
-> | 1 | PRODIGY's performance on the primary hold-out group, against its published figure | Part A, section 3 |
+> | 1 | PRODIGY's performance on the primary hold-out group, against the comparator of `DECISION 15` | Part A, section 3.4 |
 > | 2 | Head-to-head: does any model beat PRODIGY in MAE by at least 0.25 kcal/mol | Part B, `DECISION 4`, `DECISION 5` |
 > | 3 | Cross-validated Spearman of predicted against actual absolute error | Part C, `DECISION 6` |
 > | 4 | Sign test on the non-cognate complexes | section 6.1, `DECISION 8` |
@@ -1722,3 +1777,4 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-12-02 | Settled `DECISION 8`: one-sided sign test, minimum of five, non-cognate labelled by a written rule | The author chose a one-sided sign test on how many non-cognate complexes are predicted stronger than measured, with the difference in mean signed error reported beside it as a descriptive figure comparable with the in-sample +1.97. The minimum is five, the smallest n at which a one-sided sign test can reach p < 0.05 at all (0.5^4 = 0.0625, 0.5^5 = 0.031). Labelling is by a written rule fixed before any label is assigned: an engineered or designed partner, or two partners from different species with no natural complex recorded, applied from RCSB entries and the source databases and written to a table with the sentence it rests on. An antibody raised against its antigen is cognate. Recorded in advance: `DECISION 1c` removed 4HRN, 5UFE and 5UFQ, so of the five known candidates only 1SBB and 3MZW remain and this test will most likely not run — a stopping rule firing, not a result. No affinity or prediction was looked at. |
 | 2026-12-02 | Settled `DECISION 9`: three strata, split by rank, computed on the whole analysis set; the floor is read in clusters | The author chose complex type, interface size and measured affinity, each split by rank into tertiles rather than by a threshold on the value, so that no boundary has to be chosen after seeing a distribution; the distribution of dG_exp in the hold-out has not been examined. The strata are computed on all 379 complexes in 300 clusters, because inside the primary group of 48 any split leaves at most 24 a side, where only a difference of 0.72 in R could be seen; the primary group is a level of the first stratum instead. The 15-complex floor is read in clusters, which is stricter than the wording in `CLAUDE.md` and never admits a stratum that wording would exclude. Measurement method and whether the temperature was reported were available and clear the floor, but are left out to hold the number of tests down and may only be run as exploratory. The review's figure of dR >= 0.33 at n = 90 does not reproduce and is replaced by a computed table in section 7; it was recorded as unverified. The affinity stratum carries a caution repeated wherever it is reported: dG_exp enters the target directly, so a larger error in the outer tertiles is partly mechanical. |
 | 2026-12-02 | Settled `DECISION 10`: four primary tests, Holm within families and none across them | The author fixed four primary tests, one per question the project asks: Part A's performance against the published figure, Part B's head-to-head in MAE, Part C's cross-validated Spearman, and the non-cognate sign test. No correction is applied across the four, because they are four different hypotheses and correcting across unrelated questions would cost power that does not exist — at a Holm-adjusted 0.0125 Part C's endpoint would need rho 0.26 instead of 0.20. Holm applies inside the two families where one hypothesis is tested several times: the three model comparisons of Part B, and the levels within each stratum. Everything else is named and labelled exploratory, including the 3.0 A subset, the ten-feature set, the loop-fraction check, R^2, the mean signed error, Part C's primary-group subset, the PRODIGY-CRYSTAL analysis of `DECISION 12` and anything added later. The decision's real work is fixing the count at four before any of them runs. |
+| 2026-12-02 | Settled `DECISION 15`: Part A compares against leave-one-out on the 69 non-antibody training complexes, in R with MAE beside it | `DECISION 10` had made Part A's performance against its published figure a primary test while section 3.4 still did not say which figure, and section 1.5 offers four candidates. The author chose leave-one-out on the 69 training complexes that are not antibody-antigen (R 0.642, MAE 1.63, RMSE 2.21) as the headline, with the requirement that any verdict of degradation hold against the 4-fold figure on the same 69 as well (R 0.622, MAE 1.67), which is the stricter claim; the all-81 figures are reported for the chain back to the published 0.737. Leave-one-out for the headline because it fits on 80 of 81 and so estimates the model that was published, where 4-fold fits on about 61 and is low by construction; the 69 rather than all 81 because the primary hold-out group holds no antibody and no TCR-pMHC complex and the training set holds no TCR-pMHC complex at all, so comparing against a figure that is 15% antibody would fold composition into a claim about distribution shift. Pearson R is the primary metric, since the published figure and the project's premise are in R, with MAE always beside it and a reading rule fixed here: a fall in R with no rise in MAE is an effect of spread, not degradation. The four candidates span only 0.032 in R, which is recorded so that the smallness of the choice cannot be claimed afterwards. `scripts/resample_training_fit.py` now prints MAE and all four comparators. Training set only; no hold-out prediction or metric was looked at. |

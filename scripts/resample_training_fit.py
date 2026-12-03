@@ -93,6 +93,23 @@ def rmse(a: list[float], b: list[float]) -> float:
     return math.sqrt(sum((x - y) ** 2 for x, y in zip(a, b)) / len(a))
 
 
+def mae(a: list[float], b: list[float]) -> float:
+    return sum(abs(x - y) for x, y in zip(a, b)) / len(a)
+
+
+def scored_on(keep: list[int], predicted: list[float], measured: list[float]):
+    """R, MAE and RMSE computed on a subset of the complexes.
+
+    The fit is not changed by this; only the complexes the metric is computed on.
+    Section 3.4 needs the figures on the 69 training complexes that are not
+    antibody-antigen, because the primary hold-out group contains no antibody and
+    no TCR-pMHC complex either.
+    """
+    p = [predicted[i] for i in keep]
+    m = [measured[i] for i in keep]
+    return pearson(p, m), mae(p, m), rmse(p, m)
+
+
 def exact_two_sided_sign_test(successes: int, trials: int) -> float:
     """Sum the probabilities of every outcome no more likely than the observed one."""
     def pmf(k: int) -> float:
@@ -135,6 +152,7 @@ def main() -> int:
 
     rng = random.Random(SEED)
     fold_scores = []
+    cv_predictions = []
     for _ in range(CV_REPEATS):
         order = list(range(n))
         rng.shuffle(order)
@@ -146,6 +164,7 @@ def main() -> int:
             for j in test:
                 out_of_fold[j] = apply(w, b, design[j])
         fold_scores.append(pearson(out_of_fold, measured))
+        cv_predictions.append(list(out_of_fold))
     r_cv = sum(fold_scores) / len(fold_scores)
     print(f"  {CV_FOLDS}-fold, repeated {CV_REPEATS}x          R = {r_cv:.3f}   "
           f"(repeats span {min(fold_scores):.3f} to {max(fold_scores):.3f})")
@@ -154,6 +173,34 @@ def main() -> int:
     print("  Note the published fit also selected its features on these same 81")
     print("  complexes by AIC stepwise regression, which this refit does not redo,")
     print("  so the optimism above is a lower bound.")
+
+    # ---- the Part A comparator of section 3.4 ----------------------------------
+    # Section 3.4 compares the hold-out against the leave-one-out figure measured
+    # on the 69 training complexes that are not antibody-antigen, and requires any
+    # verdict of degradation to hold against the 4-fold figure too. All four
+    # columns are printed so that neither choice can be made after the fact.
+    antibody = {"A", "AB"}
+    subsets = {"all 81": list(range(n)),
+               "69 non-antibody": [i for i in range(n) if klass[i] not in antibody]}
+
+    print("\n--- Part A comparator (section 3.4) ---")
+    print("                                      R      MAE     RMSE")
+    for label, keep in subsets.items():
+        print(f"  on {label} ({len(keep)} complexes):")
+        for name, predicted in (("published, in-sample", published),
+                                ("leave-one-out", loo)):
+            r, a, s = scored_on(keep, predicted, measured)
+            print(f"    {name:34s} {r:.3f}  {a:.3f}   {s:.3f}")
+        # The 4-fold figure is the mean over repeats of the metric of each repeat,
+        # not the metric of the pooled predictions, which is how r_cv above is
+        # formed as well.
+        per_repeat = [scored_on(keep, p, measured) for p in cv_predictions]
+        r = sum(x[0] for x in per_repeat) / len(per_repeat)
+        a = sum(x[1] for x in per_repeat) / len(per_repeat)
+        s = sum(x[2] for x in per_repeat) / len(per_repeat)
+        span = (min(x[0] for x in per_repeat), max(x[0] for x in per_repeat))
+        print(f"    {f'{CV_FOLDS}-fold, repeated {CV_REPEATS}x':34s} {r:.3f}  {a:.3f}"
+              f"   {s:.3f}   (R over repeats {span[0]:.3f} to {span[1]:.3f})")
 
     # Positive signed error means the model predicts a stronger complex than measured.
     signed = [p - m for p, m in zip(published, measured)]
