@@ -46,14 +46,24 @@ BOOTSTRAP_REPEATS = 10_000
 # DECISION 15 fixes the comparator. These numbers are not recomputed here: a
 # preregistered value is fixed, and recomputing it would let it drift. They are
 # printed by scripts/resample_training_fit.py and recorded in section 1.5, both
-# measured on the 69 training complexes that are not antibody-antigen.
+# measured on the 69 training complexes outside functional classes A and AB.
 COMPARATOR = {
     "leave-one-out (DECISION 15 headline)": {"R": 0.642, "MAE": 1.631},
     "4-fold, repeated 10x (must also hold)": {"R": 0.622, "MAE": 1.668},
 }
 
-# Section 3.5, training set, the 69 complexes that are not antibody-antigen.
-# Needed to apply DECISION 15's reading rule, which turns on whether the
+# DECISION 15 called the 69 "non-antibody". Two of them are not: 1MLC and 2VIS,
+# filed as NC, are antibody-antigen complexes by their RCSB titles. Without them
+# the comparator is the one below, and it changes the verdict. The author kept
+# the preregistered 69; this is printed as a disclosed check and never as the
+# verdict. resample_training_fit.py prints these numbers too.
+DISCLOSED_CHECK = {
+    "leave-one-out on the 67": {"R": 0.656, "MAE": 1.611},
+    "4-fold, repeated 10x on the 67": {"R": 0.637, "MAE": 1.646},
+}
+
+# Section 3.5, training set, the 69 complexes outside classes A and AB.
+# Needed to read verdict 2 of DECISION 15a, which turns on whether the
 # hold-out's affinities vary as much as the training set's.
 TRAINING_SPREAD_SD = 2.87
 
@@ -144,8 +154,8 @@ def describe(frame: pd.DataFrame, label: str, rows: list[dict]) -> dict:
     return computed
 
 
-def verdict(computed: dict) -> str:
-    """Compare against both comparators and apply DECISION 15a's three verdicts.
+def verdict(computed: dict, comparators: dict, heading: str) -> str:
+    """Compare against two comparators and apply DECISION 15a's three verdicts.
 
     DECISION 15 fixes the comparators and makes R primary with MAE beside it.
     DECISION 15a says how the pair is read:
@@ -156,18 +166,20 @@ def verdict(computed: dict) -> str:
       mixed             everything else, written up neither as degradation nor
                         as its absence.
 
-    The interval used is the hold-out's own. The comparator is a fixed
-    preregistered number and its own resampling spread is not folded in, which
-    is the generous direction and is stated in DECISION 15.
+    The interval used is the hold-out's own. The comparator is a fixed number
+    and its own resampling spread is not folded in, which is the generous
+    direction and is stated in DECISION 15.
+
+    The same function reads the disclosed check, so that the two cannot be
+    computed by different rules.
     """
-    print("\n  against the comparator of DECISION 15"
-          " (training set, 69 non-antibody complexes):")
+    print(f"\n  {heading}")
 
     r_value, _, r_high = computed["R"]
     mae_value, mae_low, _ = computed["MAE"]
 
     r_clears_all, mae_clears_all = True, True
-    for name, reference in COMPARATOR.items():
+    for name, reference in comparators.items():
         r_clears = r_high < reference["R"]
         mae_clears = mae_low > reference["MAE"]
         r_clears_all = r_clears_all and r_clears
@@ -180,29 +192,41 @@ def verdict(computed: dict) -> str:
               f"   rise {mae_value - reference['MAE']:+.3f}"
               f"   {'interval excludes it' if mae_clears else 'interval includes it'}")
 
-    print("\n  verdict under DECISION 15a:")
     if r_clears_all and mae_clears_all:
         label = "degradation"
-        print("    DEGRADATION. Both intervals clear both comparators: the")
-        print("    correlation falls and the error rises, and both are certain.")
+        text = ["DEGRADATION. Both intervals clear both comparators: the",
+                "correlation falls and the error rises, and both are certain."]
     elif r_clears_all:
         label = "effect of spread"
-        print("    EFFECT OF SPREAD, not degradation. R clears both comparators")
-        print("    while MAE does not, so the correlation fell because the target")
-        print("    varies less, not because the predictions got worse.")
+        text = ["EFFECT OF SPREAD, not degradation. R clears both comparators",
+                "while MAE does not, so the correlation fell because the target",
+                "varies less, not because the predictions got worse."]
     else:
         label = "mixed"
-        print("    MIXED. The two metrics do not agree in certainty, so this is")
-        print("    written up neither as degradation nor as its absence. Both")
-        print("    intervals and both comparators are printed above. No")
-        print("    equivalence threshold exists in this design, so it cannot be")
-        print("    concluded that PRODIGY holds up either.")
-    print(f"    For the reading: the hold-out's SD of measured dG, printed above,"
-          f" against the")
-    print(f"    training set's {TRAINING_SPREAD_SD:.2f} on its 69 non-antibody"
-          f" complexes. A narrower spread")
-    print("    lowers R on its own, which is what verdict 2 exists to catch.")
+        text = ["MIXED. The two metrics do not agree in certainty, so this is",
+                "written up neither as degradation nor as its absence. No",
+                "equivalence threshold exists in this design, so it cannot be",
+                "concluded that PRODIGY holds up either."]
+    print("    -> " + "\n       ".join(text))
     return label
+
+
+def spread_alone(r_reference: float, sd_holdout: float, sd_reference: float) -> float:
+    """The R expected if the only change were a narrower spread of the target.
+
+    This is the standard correction for restriction of range (Thorndike's case
+    2): if a correlation r holds over a population whose target has SD s, and
+    the target is restricted to SD u * s, the correlation becomes
+
+        r * u / sqrt(1 - r^2 + r^2 * u^2).
+
+    It is printed so that the claim "the fall in R is (or is not) an effect of
+    spread" can be checked by number rather than asserted. It is not part of
+    any preregistered test: DECISION 10 labels everything added after the
+    preregistration exploratory, and so is this.
+    """
+    u = sd_holdout / sd_reference
+    return r_reference * u / np.sqrt(1 - r_reference ** 2 + r_reference ** 2 * u ** 2)
 
 
 def main() -> int:
@@ -226,12 +250,49 @@ def main() -> int:
         part = table[table.complex_type == group].reset_index(drop=True)
         computed[group] = describe(part, group, rows)
 
+    primary = table[table.complex_type == "primary"]
+    n_primary, k_primary = len(primary), int(primary.cluster.nunique())
+
     print("\n=== the headline: the primary group ===")
-    label = verdict(computed["primary"])
-    rows.append({"subset": "primary", "n": len(table[table.complex_type == "primary"]),
-                 "clusters": table[table.complex_type == "primary"].cluster.nunique(),
+    label = verdict(computed["primary"], COMPARATOR,
+                    "VERDICT under DECISION 15a, against the preregistered comparator"
+                    " (69 training complexes outside classes A and AB):")
+    rows.append({"subset": "primary", "n": n_primary, "clusters": k_primary,
                  "metric": "verdict (DECISION 15a)", "value": label,
                  "ci_low": "", "ci_high": "", "undefined_resamples": ""})
+
+    # Disclosed, not decided: the same rule against the comparator DECISION 15
+    # meant to describe. Printed because it gives a different verdict.
+    check = verdict(computed["primary"], DISCLOSED_CHECK,
+                    "DISCLOSED CHECK, not the verdict: the same rule against the 67"
+                    " left when 1MLC and 2VIS, antibody-antigen complexes filed"
+                    " as NC, are taken out:")
+    if check != label:
+        print(f"    This differs from the verdict above ({label} -> {check}).")
+        print("    The author kept the preregistered comparator; see DECISION 15.")
+    rows.append({"subset": "primary", "n": n_primary, "clusters": k_primary,
+                 "metric": "disclosed check, comparator on 67 (not the verdict)",
+                 "value": check, "ci_low": "", "ci_high": "",
+                 "undefined_resamples": ""})
+
+    # Exploratory: how much of each group's fall in R a narrower target alone
+    # would produce. This replaces an assertion made without the number.
+    print("\n=== exploratory: R expected from a narrower spread alone ===")
+    print(f"Reference: R {COMPARATOR['leave-one-out (DECISION 15 headline)']['R']:.3f}"
+          f" with SD {TRAINING_SPREAD_SD:.2f} (69 training complexes outside A and AB).")
+    reference_r = COMPARATOR["leave-one-out (DECISION 15 headline)"]["R"]
+    for group in GROUPS:
+        part = table[table.complex_type == group]
+        sd = float(part.dg_exp.std(ddof=1))
+        expected = spread_alone(reference_r, sd, TRAINING_SPREAD_SD)
+        observed = computed[group]["R"][0]
+        print(f"  {group:9s} SD {sd:.2f}   expected from spread alone {expected:.3f}"
+              f"   observed {observed:.3f}")
+        rows.append({"subset": group, "n": len(part),
+                     "clusters": int(part.cluster.nunique()),
+                     "metric": "R expected from spread alone (exploratory)",
+                     "value": round(expected, 4), "ci_low": "", "ci_high": "",
+                     "undefined_resamples": ""})
 
     # DECISION 12: PRODIGY-CRYSTAL is recorded, not applied as a filter, and the
     # primary analysis is repeated on the subset it calls biological. DECISION 10

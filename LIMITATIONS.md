@@ -178,6 +178,24 @@ predictions toward the middle of its range, so a larger error in the outer terti
 expected for a partly mechanical reason. The stratum cannot separate that from a genuine
 failure on tight binders, and it is reported with that sentence attached.
 
+### Part A's comparator includes two antibody complexes, and correcting that changes the verdict
+
+**measured; disclosed, not corrected.** `DECISION 15` compares the primary hold-out group
+with leave-one-out on the 69 training complexes outside functional classes A and AB, and
+described them as non-antibody. Two are not: 1MLC and 2VIS, filed as NC, are
+antibody-antigen complexes by their RCSB titles. Without them the 4-fold comparator rises
+from R = 0.622 to 0.637, the hold-out's R interval [0.304, 0.628] clears it, and the
+verdict under `DECISION 15a` becomes degradation instead of mixed.
+
+This was found after the verdict was known, and the correction would move the headline in
+the direction the project expected, so the author kept the preregistered comparator. Both
+verdicts are printed by `scripts/part_a_holdout.py`, and the README gives them together.
+
+A second bias runs the other way. The published model chose its six terms by AIC on all
+81 training complexes, and neither resampling scheme redoes that inside its folds, so both
+comparators are somewhat too high in R, which makes a fall on the hold-out look larger.
+The two errors push in opposite directions and are not known to cancel.
+
 ### Part C's primary result is mostly about antibody-antigen complexes
 
 **measured; recorded, not fixed.** `DECISION 6` fits the error model on all three complex
@@ -244,6 +262,11 @@ predicted to bind more strongly than measured, with a mean signed error +1.97 kc
 above the rest, bootstrap 95% CI [+0.93, +3.17]. The exact two-sided sign test gives
 p = 0.0078.
 
+Two of the 8 are antibody-antigen complexes (1MLC, 2VIS), and others pair a protein with
+a relative of its natural partner rather than with something engineered (BPTI with
+chymotrypsin in 1CBW, the immunity protein Im2 with colicin E9 in 2WPT). The benchmark's
+non-cognate class is not defined by a rule that can be read off a structure's title.
+
 This was found by inspecting nine functional classes, not predicted in advance. With nine
 classes on the table a conservative Bonferroni bound is about 0.07. It is treated as a
 hypothesis to be tested on the hold-out, never as an established finding, and it is
@@ -251,8 +274,9 @@ in-sample: it says nothing yet about behaviour outside the training distribution
 
 ### The antibody subgroup in the training set
 
-**measured.** That subgroup is 12 complexes, below the 15-complex floor this project
-applies to strata. Its correlation is 0.360 with a bootstrap CI of [-0.33, 0.77], which
+**measured.** That subgroup is 12 complexes by functional class (A and AB), below the
+15-complex floor this project applies to strata. By RCSB titles there are 14: 1MLC and 2VIS,
+filed as NC, are antibody-antigen complexes as well. Its correlation is 0.360 with a bootstrap CI of [-0.33, 0.77], which
 supports no claim at all and is used nowhere. Only the statement about spread is used,
 because spread is estimated far more stably at that sample size than association is.
 

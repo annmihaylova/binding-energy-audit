@@ -102,7 +102,7 @@ reference point that is known in advance — which is unusual and worth exploiti
 | Pearson R, leave-one-out | 0.654 (MAE 1.56, RMSE 2.12) |
 | Pearson R, 4-fold repeated 10x | 0.636 (MAE 1.60, range over repeats 0.584–0.683) |
 | Optimism, in-sample minus honest resampling | 0.08 (LOO) to 0.10 (4-fold) |
-| **Part A's comparator: leave-one-out on the 69 non-antibody complexes** | **0.642 (MAE 1.63, RMSE 2.21)** |
+| **Part A's comparator: leave-one-out on the 69 complexes outside classes A and AB** | **0.642 (MAE 1.63, RMSE 2.21)** |
 | 4-fold repeated 10x on those same 69 | 0.622 (MAE 1.67, range over repeats 0.566–0.681) |
 | Spearman(i_rmsd, abs error), 79-complex subset | 0.034, 95% CI [-0.187, +0.253] (predictions from eLife supplementary file 4; with the Model 6 predictions of the 81-complex table, 0.011, CI [-0.206, +0.225]) |
 | Non-cognate complexes predicted stronger than measured | 8 of 8 |
@@ -881,11 +881,12 @@ resampled by cluster as `DECISION 14` requires.
 > `DECISION 10` made Part A's performance against its published figure the first of four
 > primary tests, but this section did not say which figure. Section 1.5 offers two honest
 > resampling estimates that differ, 0.654 under leave-one-out and 0.636 under 4-fold, and
-> each can be measured on all 81 training complexes or on the 69 that are not
-> antibody-antigen. Leaving the choice open until the hold-out result existed would have
+> each can be measured on all 81 training complexes or on the 69 outside functional
+> classes A and AB. Leaving the choice open until the hold-out result existed would have
 > let it be made to suit that result.
 >
-> **Comparator: leave-one-out, measured on the 69 non-antibody training complexes.**
+> **Comparator: leave-one-out, measured on the 69 training complexes outside classes A
+> and AB.**
 > R = 0.642, MAE = 1.63, RMSE = 2.21. That is the headline figure the hold-out is compared
 > against.
 >
@@ -924,6 +925,43 @@ resampled by cluster as `DECISION 14` requires.
 > **What was seen.** Training-set figures only, all of them already in section 1.5 or
 > computed by `scripts/resample_training_fit.py`, which now prints all four comparators.
 > No hold-out prediction and no hold-out metric was looked at.
+>
+> ***Correction, 2026-12-03, after Part A had run.*** **The 69 are not all
+> non-antibody.** They are the training complexes outside functional classes A and AB.
+> By their RCSB titles two of them are antibody-antigen complexes filed as NC: 1MLC
+> ("monoclonal antibody Fab D44.1 raised against chicken egg-white lysozyme complexed
+> with lysozyme") and 2VIS ("influenza virus hemagglutinin, (escape) mutant ... complexed
+> with a neutralizing antibody"). A third, 1E4K in class OR, is an IgG1 Fc fragment with
+> an Fc receptor: it contains an antibody fragment but not an antigen-binding interface.
+> The training set therefore holds 14 antibody-antigen complexes, not 12. The two labels
+> above that called the 69 "non-antibody" have been replaced by the accurate description.
+> The reasoning, including its description of the 69 as non-antibody, is left as it was
+> written, because it is the reason the author gave at the time.
+>
+> Without 1MLC and 2VIS the comparator would be leave-one-out R = 0.656, MAE = 1.611, and
+> 4-fold R = 0.637, MAE = 1.646. **Against those figures the primary group's verdict under
+> `DECISION 15a` would be degradation instead of mixed**: the upper end of the hold-out's R
+> interval, 0.628, lies below 0.637 but not below 0.622.
+>
+> The error was found after the verdict was known, and correcting it would move the
+> headline in the direction the project expected. **The author kept the preregistered 69
+> as the comparator.** The 67-complex figures are a disclosed check: they are printed by
+> `scripts/resample_training_fit.py` and `scripts/part_a_holdout.py`, and they appear
+> beside the verdict wherever the verdict is reported, never in its place.
+>
+> Two other statements in this decision were wrong, and are recorded here rather than
+> rewritten:
+>
+> - "**The choice barely matters**" was wrong. The verdict turned on 0.006 in R against the
+>   4-fold comparator, and on whether two complexes count as antibodies.
+> - The reasoning names the bias of 4-fold (it fits on fewer complexes, so its figure is
+>   low) but not the bias of both resampling figures in the other direction. The published
+>   model chose its six terms by AIC on all 81 complexes, and neither resampling scheme
+>   redoes that choice inside its folds, so both comparators are somewhat too high in R
+>   (section 1.5 already calls the optimism figure a lower bound). A comparator that is too
+>   high makes a fall on the hold-out look larger. The two errors in this decision — two
+>   antibodies inside the 69, and no re-selection of terms — push the comparator in
+>   opposite directions, and their sizes are not known to cancel.
 
 > **DECISION 15a — the verdict when R and MAE disagree in strength.**
 > **Settled 2026-12-02, after the Part A numbers were known. This is stated first,
@@ -942,13 +980,17 @@ resampled by cluster as `DECISION 14` requires.
 > figures in hand: primary group R = 0.463 [0.304, 0.628] and MAE = 2.258 [1.775, 2.803],
 > against comparators of 0.642 and 1.631 under leave-one-out and 0.622 and 1.668 under
 > 4-fold. Knowing a result before writing the rule that reads it is the move this project
-> exists to criticize. Three things limit the damage, and none of them removes it:
-> every verdict below is defined, not only the one that applies; the requirement that a
+> exists to criticize. Two things limit the damage, and neither removes it: every
+> verdict below is defined, not only the one that applies; and the requirement that a
 > verdict hold against the 4-fold comparator is left untouched, although weakening it
-> would have delivered a cleaner headline; and the gap could not have been found before a
-> run, because it is about a pattern in the numbers. A reader who discounts this decision
-> for being post-hoc is entitled to, and section 3.4 carries this paragraph so that they
-> can.
+> would have delivered a cleaner headline. A reader who discounts this decision for being
+> post-hoc is entitled to, and section 3.4 carries this paragraph so that they can.
+>
+> *Corrected 2026-12-03.* This paragraph first gave a third mitigation: that the gap
+> "could not have been found before a run, because it is about a pattern in the numbers".
+> That was false. Two metrics read against two comparators give a small, finite set of
+> outcomes; `DECISION 15` named only some of them, and listing the rest would have found
+> the gap before any number existed. It was missed when `DECISION 15` was drafted.
 >
 > **Three verdicts, the same shape `DECISION 5` uses for Part B.** Let the hold-out's
 > bootstrap intervals be compared with both comparators of `DECISION 15`:
@@ -977,7 +1019,8 @@ resampled by cluster as `DECISION 14` requires.
 
 Headline sentence form: "on an independent set of N primary complexes the contact model
 gives R = X [CI] and MAE = Y [CI], against R = 0.642 and MAE = 1.63 under leave-one-out
-resampling on the 69 non-antibody complexes of its own training set; the verdict under
+resampling on the 69 complexes of its own training set outside classes A and AB; the
+verdict under
 `DECISION 15a` is V."
 
 
@@ -986,8 +1029,10 @@ resampling on the 69 non-antibody complexes of its own training set; the verdict
 The candidate pool is dominated by antibody-antigen complexes: 369 of the 584 that pass
 the method filter come from SAbDab, 63%. (One of the 584 carries no recorded resolution and
 is left out of that split.) That is a lower bound on the antibody share, since SKEMPI
-contributes antibody complexes of its own. The training set is 15% antibody (classes A
-and AB, 12 of 81). Pooling a hold-out of that composition into one number would not be comparable
+contributes antibody complexes of its own. The training set is 15% antibody by
+functional class (classes A and AB, 12 of 81). *Corrected 2026-12-03:* by RCSB titles it
+is 17%, 14 of 81, because 1MLC and 2VIS, filed as NC, are antibody-antigen complexes too;
+the spread table below is by functional class and is labelled so. Pooling a hold-out of that composition into one number would not be comparable
 to the published figure, for a reason that is about the metric rather than the model.
 
 **The measured affinities of antibody complexes span a much narrower range.** Within the
@@ -995,8 +1040,8 @@ training set:
 
 | Group | n | mean \|dG\| | SD | range |
 |---|---|---|---|---|
-| antibody (A, AB) | 12 | 12.04 | 1.07 | 10.3 – 13.6 |
-| everything else | 69 | 9.77 | 2.87 | 4.3 – 18.6 |
+| antibody by class (A, AB) | 12 | 12.04 | 1.07 | 10.3 – 13.6 |
+| every other class | 69 | 9.77 | 2.87 | 4.3 – 18.6 |
 
 The ratio of spreads is 2.68, bootstrap 95% CI [1.99, 4.46]; no resample out of 10000 put
 it below 1. Pearson R measures how well a prediction tracks variation in the target, so it
@@ -1334,7 +1379,7 @@ be trusted. Signed error is a single secondary figure, not a second branch of an
 > in 138, 35 primary in 30, 24 TCR-pMHC in 10. Fitting on the 35 primary alone is the
 > cleaner question but has no power (see 5.7). Pooling without complex type as a feature is
 > excluded, because 73% of the subset is antibody-antigen and the training set shows that
-> group has a 2.7x narrower range of affinities and a *lower* mean absolute error (1.09
+> group has a 2.7x smaller spread (SD) of affinities and a *lower* mean absolute error (1.09
 > against 1.46, section 3.5): a correlation on the pooled set could be a difference between
 > groups reported as a relationship within them. Complex type as a feature holds that
 > difference, so the other features answer what is left. `DECISION 11` forbids pooling the
@@ -1343,7 +1388,9 @@ be trusted. Signed error is a single secondary figure, not a second branch of an
 > does not reach it.
 >
 > **The 35 primary complexes are reported every time**, as a pre-specified secondary
-> result with their own interval and their own power, whatever they show. If the pooled
+> result with their own interval and their own power, whatever they show. (Secondary
+> here means exploratory in the sense of `DECISION 10`, which allows four primary tests
+> and no more.) If the pooled
 > result is positive and the primary subset's interval does not exclude zero, that is the
 > finding, stated in those words: the relationship is visible on the pooled subset, and
 > 30 clusters cannot resolve it on the primary group.
@@ -1464,11 +1511,16 @@ contact features (cluster count, contact density).
 > 3. **Resolution**, in angstroms. Section 5.4 explains why it cannot be left out: feature
 >    2 is confounded with crystal quality, and without resolution beside it a test of the
 >    hypothesis is partly a test of refinement.
-> 4. **Number of interface contacts** (`ics_total`) — PRODIGY's own leading quantity.
+> 4. **Number of interface contacts** (`ics_total`) — the sum of the six contact classes.
+>    Model 6 does not use the total itself; it uses four of the six classes.
 > 5. **Fraction of apolar-apolar contacts** — `ics_apolar_apolar / ics_total`, the
->    largest of the six classes.
+>    largest of the six classes and one of the two Model 6 leaves out.
 > 6. **Fraction of charged-charged contacts** — `ics_charged_charged / ics_total`.
->    Electrostatics, which counting contacts does not distinguish.
+>    Model 6 already counts these contacts, so the feature asks something else: whether an
+>    interface whose contacts are largely electrostatic is predicted worse, which a linear
+>    term in the count does not express. *Corrected 2026-12-03:* this line first said
+>    counting contacts does not distinguish electrostatics, which is wrong for a model with
+>    a charged-charged term.
 > 7. **NIS apolar** — apolar percentage of the non-interacting surface.
 > 8. **NIS charged** — charged percentage of the non-interacting surface.
 >
@@ -1831,3 +1883,4 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-12-02 | Settled `DECISION 10`: four primary tests, Holm within families and none across them | The author fixed four primary tests, one per question the project asks: Part A's performance against the published figure, Part B's head-to-head in MAE, Part C's cross-validated Spearman, and the non-cognate sign test. No correction is applied across the four, because they are four different hypotheses and correcting across unrelated questions would cost power that does not exist — at a Holm-adjusted 0.0125 Part C's endpoint would need rho 0.26 instead of 0.20. Holm applies inside the two families where one hypothesis is tested several times: the three model comparisons of Part B, and the levels within each stratum. Everything else is named and labelled exploratory, including the 3.0 A subset, the ten-feature set, the loop-fraction check, R^2, the mean signed error, Part C's primary-group subset, the PRODIGY-CRYSTAL analysis of `DECISION 12` and anything added later. The decision's real work is fixing the count at four before any of them runs. |
 | 2026-12-02 | Settled `DECISION 15`: Part A compares against leave-one-out on the 69 non-antibody training complexes, in R with MAE beside it | `DECISION 10` had made Part A's performance against its published figure a primary test while section 3.4 still did not say which figure, and section 1.5 offers four candidates. The author chose leave-one-out on the 69 training complexes that are not antibody-antigen (R 0.642, MAE 1.63, RMSE 2.21) as the headline, with the requirement that any verdict of degradation hold against the 4-fold figure on the same 69 as well (R 0.622, MAE 1.67), which is the stricter claim; the all-81 figures are reported for the chain back to the published 0.737. Leave-one-out for the headline because it fits on 80 of 81 and so estimates the model that was published, where 4-fold fits on about 61 and is low by construction; the 69 rather than all 81 because the primary hold-out group holds no antibody and no TCR-pMHC complex and the training set holds no TCR-pMHC complex at all, so comparing against a figure that is 15% antibody would fold composition into a claim about distribution shift. Pearson R is the primary metric, since the published figure and the project's premise are in R, with MAE always beside it and a reading rule fixed here: a fall in R with no rise in MAE is an effect of spread, not degradation. The four candidates span only 0.032 in R, which is recorded so that the smallness of the choice cannot be claimed afterwards. `scripts/resample_training_fit.py` now prints MAE and all four comparators. Training set only; no hold-out prediction or metric was looked at. |
 | 2026-12-02 | Added `DECISION 15a`: three verdicts for Part A, written after the numbers were known | The first run of Part A produced a pattern `DECISION 15` did not cover: on the primary group the MAE interval excluded both comparators while the upper end of the R interval sat 0.006 above the 4-fold comparator, so the requirement that a verdict hold against both comparators was met by MAE and not by R. `scripts/part_a_holdout.py` had resolved that by implementation, which is not a preregistered rule. The author chose three verdicts, the shape `DECISION 5` already uses for Part B: degradation when both intervals clear both comparators; effect of spread when R clears them and MAE does not, which is `DECISION 15`'s original sentence; mixed for everything else, reported with both intervals and the detectable difference and written up neither as degradation nor as its absence, since no equivalence threshold exists. Letting R alone decide would discard the more certain signal; letting either metric decide alone would be two chances at one claim. This clarification was written with the Part A figures in hand (R 0.463 [0.304, 0.628], MAE 2.258 [1.775, 2.803]), which is recorded in section 3.4 itself so that a reader can discount it; the 4-fold requirement was deliberately left in place although removing it would have given a cleaner headline. No filter, comparator, metric or interval changed, and Parts B and C are untouched. |
+| 2026-12-03 | Corrections found on rechecking; the Part A comparator is disclosed as mislabelled and kept | `DECISION 15` described its comparator as the 69 non-antibody training complexes; they are the 69 outside functional classes A and AB, and two of them, 1MLC and 2VIS (filed as NC), are antibody-antigen complexes by their RCSB titles, so the training set holds 14 such complexes rather than 12. Without them the 4-fold comparator is R 0.637 instead of 0.622, and the primary group's verdict under `DECISION 15a` would be degradation instead of mixed. Found after the verdict was known; the author kept the preregistered 69 and the 67-complex figures are reported beside the verdict as a disclosed check. Also recorded in `DECISION 15`: its statement that the choice of comparator barely matters was wrong, and its reasoning omitted that both comparators are optimistic in R because neither resampling redoes the AIC selection of terms. `DECISION 15a`'s claim that its gap could not have been found before a run was false and is withdrawn. Wording corrected with no decision changed: `DECISION 6` gave a ratio of SDs as a ratio of ranges; `DECISION 7` described `ics_total` as Model 6's leading quantity, which Model 6 does not use, and said counting contacts does not distinguish electrostatics, which is wrong for a model with a charged-charged term; `DECISION 6` and `DECISION 10` called the same Part C result secondary and exploratory, now reconciled. The commit that added Part A said the fall in R is not explained by a narrower target range; the range-restriction correction puts the R expected from spread alone at 0.598, so spread explains about a quarter of the fall from 0.642 to 0.463, and `scripts/part_a_holdout.py` now prints that figure for every group as an exploratory check. |

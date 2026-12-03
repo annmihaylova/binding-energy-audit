@@ -175,13 +175,25 @@ def main() -> int:
     print("  so the optimism above is a lower bound.")
 
     # ---- the Part A comparator of section 3.4 ----------------------------------
-    # Section 3.4 compares the hold-out against the leave-one-out figure measured
-    # on the 69 training complexes that are not antibody-antigen, and requires any
-    # verdict of degradation to hold against the 4-fold figure too. All four
-    # columns are printed so that neither choice can be made after the fact.
-    antibody = {"A", "AB"}
-    subsets = {"all 81": list(range(n)),
-               "69 non-antibody": [i for i in range(n) if klass[i] not in antibody]}
+    # DECISION 15 compares the hold-out against the leave-one-out figure measured
+    # on the 69 training complexes outside functional classes A and AB, and
+    # requires any verdict of degradation to hold against the 4-fold figure too.
+    #
+    # DECISION 15 called those 69 "non-antibody", which is not accurate: their
+    # RCSB titles show that 1MLC and 2VIS, both filed as NC, are antibody-antigen
+    # complexes. The preregistered comparator stays the 69. The 67 without those
+    # two are printed as a disclosed check, because they would change Part A's
+    # verdict, and a reader is entitled to see that.
+    antibody_classes = {"A", "AB"}
+    antibody_filed_as_nc = {"1MLC", "2VIS"}
+    codes = [r["PDB"].replace(".pdb", "") for r in rows]
+    outside_a_ab = [i for i in range(n) if klass[i] not in antibody_classes]
+    subsets = {
+        "all 81": list(range(n)),
+        "69 outside classes A and AB (preregistered)": outside_a_ab,
+        "67, also without 1MLC and 2VIS (disclosed check)":
+            [i for i in outside_a_ab if codes[i] not in antibody_filed_as_nc],
+    }
 
     print("\n--- Part A comparator (section 3.4) ---")
     print("                                      R      MAE     RMSE")

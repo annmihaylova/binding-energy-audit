@@ -12,6 +12,10 @@ tcr_pmhc,54,20,rho,0.0702,-0.3781,0.338,0
 tcr_pmhc,54,20,MAE,4.64,3.8771,5.3436,0
 tcr_pmhc,54,20,RMSE,5.0656,4.3065,5.6457,0
 primary,48,42,verdict (DECISION 15a),mixed,,,
+primary,48,42,"disclosed check, comparator on 67 (not the verdict)",degradation,,,
+primary,48,42,R expected from spread alone (exploratory),0.5977,,,
+antibody,277,238,R expected from spread alone (exploratory),0.4832,,,
+tcr_pmhc,54,20,R expected from spread alone (exploratory),0.4667,,,
 "primary, BIO only",26,21,R,0.4425,0.2059,0.6977,0
 "primary, BIO only",26,21,rho,0.3999,0.0209,0.6577,0
 "primary, BIO only",26,21,MAE,2.5734,1.7922,3.4424,0
