@@ -3,11 +3,11 @@
 **Project:** binding-energy-audit — auditing PRODIGY outside its training set.
 **Author:** Anna Mikhailova.
 **Drafted:** 2026-11-26.
-**Status:** DRAFT. All twenty decisions are settled — `DECISION 1`, `DECISION 1a`,
+**Status:** DRAFT. All twenty-one decisions are settled — `DECISION 1`, `DECISION 1a`,
 `DECISION 1b`, `DECISION 1c`, `DECISION 2`, `DECISION 3`, `DECISION 4`, `DECISION 5`,
 `DECISION 6`, `DECISION 7`, `DECISION 8`, `DECISION 9`, `DECISION 10`, `DECISION 11`,
 `DECISION 11a`, `DECISION 12`, `DECISION 12a`, `DECISION 13`, `DECISION 14`,
-`DECISION 15` — and none remain open.
+`DECISION 15`, `DECISION 15a` — and none remain open.
 The hold-out is assembled and split by complex type (`DECISION 11a`): 297 antibody-antigen,
 54 TCR-pMHC, 78 primary, after `DECISION 1c` removed 12 primary complexes whose papers did
 not support the recorded affinity. `DECISION 14` removes 50 near-copies of benchmark
@@ -925,9 +925,61 @@ resampled by cluster as `DECISION 14` requires.
 > computed by `scripts/resample_training_fit.py`, which now prints all four comparators.
 > No hold-out prediction and no hold-out metric was looked at.
 
+> **DECISION 15a — the verdict when R and MAE disagree in strength.**
+> **Settled 2026-12-02, after the Part A numbers were known. This is stated first,
+> because it is the thing a reader has to weigh.**
+>
+> `DECISION 15` says R is primary, that MAE is reported beside it, that a fall in R with
+> no rise in MAE is an effect of spread, and that any verdict of degradation must hold
+> against the 4-fold comparator as well. It does not say what the verdict is when the two
+> metrics move in the same direction but with different certainty. The first run of Part A
+> landed in exactly that case: the MAE interval excluded both comparators while the upper
+> end of the R interval sat 0.006 above the 4-fold comparator. `scripts/part_a_holdout.py`
+> had to resolve the ambiguity to print anything, and it resolved it by implementation
+> rather than by decision, which is not a preregistered rule.
+>
+> **The honest exposure, recorded plainly.** This clarification is written with the Part A
+> figures in hand: primary group R = 0.463 [0.304, 0.628] and MAE = 2.258 [1.775, 2.803],
+> against comparators of 0.642 and 1.631 under leave-one-out and 0.622 and 1.668 under
+> 4-fold. Knowing a result before writing the rule that reads it is the move this project
+> exists to criticize. Three things limit the damage, and none of them removes it:
+> every verdict below is defined, not only the one that applies; the requirement that a
+> verdict hold against the 4-fold comparator is left untouched, although weakening it
+> would have delivered a cleaner headline; and the gap could not have been found before a
+> run, because it is about a pattern in the numbers. A reader who discounts this decision
+> for being post-hoc is entitled to, and section 3.4 carries this paragraph so that they
+> can.
+>
+> **Three verdicts, the same shape `DECISION 5` uses for Part B.** Let the hold-out's
+> bootstrap intervals be compared with both comparators of `DECISION 15`:
+>
+> 1. **Degradation.** The whole R interval lies below both comparator values **and** the
+>    whole MAE interval lies above both. Both signals agree and both are certain.
+> 2. **Effect of spread.** The whole R interval lies below both comparator values and the
+>    MAE interval does **not** lie entirely above them. This is `DECISION 15`'s original
+>    sentence, unchanged: the correlation fell because the target varies less, not because
+>    the predictions got worse.
+> 3. **Mixed.** Everything else. It covers the case that occurred — MAE established, R
+>    short of the stricter comparator — and it also covers nothing moving at all. A mixed
+>    verdict is reported with both intervals, both comparators and the difference the
+>    sample size could have detected. **It is never written up as degradation, and never
+>    as the absence of degradation.** Calling a mixed result "no degradation" would be the
+>    same error in the other direction: `DECISION 15` set no equivalence threshold, so
+>    this design cannot establish that PRODIGY holds up.
+>
+> **Why not the two alternatives.** Letting R alone decide would discard the more certain
+> of the two signals and report nothing where MAE says something definite. Letting either
+> metric establish degradation on its own would be two chances at one claim, which is the
+> multiplicity `DECISION 10` exists to prevent.
+>
+> **Scope.** This fixes how Part A's primary test is read. It changes no filter, no
+> comparator, no metric and no interval, and it does not touch Parts B or C.
+
 Headline sentence form: "on an independent set of N primary complexes the contact model
 gives R = X [CI] and MAE = Y [CI], against R = 0.642 and MAE = 1.63 under leave-one-out
-resampling on the 69 non-antibody complexes of its own training set.
+resampling on the 69 non-antibody complexes of its own training set; the verdict under
+`DECISION 15a` is V."
+
 
 ### 3.5 Hold-out composition
 
@@ -1778,3 +1830,4 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-12-02 | Settled `DECISION 9`: three strata, split by rank, computed on the whole analysis set; the floor is read in clusters | The author chose complex type, interface size and measured affinity, each split by rank into tertiles rather than by a threshold on the value, so that no boundary has to be chosen after seeing a distribution; the distribution of dG_exp in the hold-out has not been examined. The strata are computed on all 379 complexes in 300 clusters, because inside the primary group of 48 any split leaves at most 24 a side, where only a difference of 0.72 in R could be seen; the primary group is a level of the first stratum instead. The 15-complex floor is read in clusters, which is stricter than the wording in `CLAUDE.md` and never admits a stratum that wording would exclude. Measurement method and whether the temperature was reported were available and clear the floor, but are left out to hold the number of tests down and may only be run as exploratory. The review's figure of dR >= 0.33 at n = 90 does not reproduce and is replaced by a computed table in section 7; it was recorded as unverified. The affinity stratum carries a caution repeated wherever it is reported: dG_exp enters the target directly, so a larger error in the outer tertiles is partly mechanical. |
 | 2026-12-02 | Settled `DECISION 10`: four primary tests, Holm within families and none across them | The author fixed four primary tests, one per question the project asks: Part A's performance against the published figure, Part B's head-to-head in MAE, Part C's cross-validated Spearman, and the non-cognate sign test. No correction is applied across the four, because they are four different hypotheses and correcting across unrelated questions would cost power that does not exist — at a Holm-adjusted 0.0125 Part C's endpoint would need rho 0.26 instead of 0.20. Holm applies inside the two families where one hypothesis is tested several times: the three model comparisons of Part B, and the levels within each stratum. Everything else is named and labelled exploratory, including the 3.0 A subset, the ten-feature set, the loop-fraction check, R^2, the mean signed error, Part C's primary-group subset, the PRODIGY-CRYSTAL analysis of `DECISION 12` and anything added later. The decision's real work is fixing the count at four before any of them runs. |
 | 2026-12-02 | Settled `DECISION 15`: Part A compares against leave-one-out on the 69 non-antibody training complexes, in R with MAE beside it | `DECISION 10` had made Part A's performance against its published figure a primary test while section 3.4 still did not say which figure, and section 1.5 offers four candidates. The author chose leave-one-out on the 69 training complexes that are not antibody-antigen (R 0.642, MAE 1.63, RMSE 2.21) as the headline, with the requirement that any verdict of degradation hold against the 4-fold figure on the same 69 as well (R 0.622, MAE 1.67), which is the stricter claim; the all-81 figures are reported for the chain back to the published 0.737. Leave-one-out for the headline because it fits on 80 of 81 and so estimates the model that was published, where 4-fold fits on about 61 and is low by construction; the 69 rather than all 81 because the primary hold-out group holds no antibody and no TCR-pMHC complex and the training set holds no TCR-pMHC complex at all, so comparing against a figure that is 15% antibody would fold composition into a claim about distribution shift. Pearson R is the primary metric, since the published figure and the project's premise are in R, with MAE always beside it and a reading rule fixed here: a fall in R with no rise in MAE is an effect of spread, not degradation. The four candidates span only 0.032 in R, which is recorded so that the smallness of the choice cannot be claimed afterwards. `scripts/resample_training_fit.py` now prints MAE and all four comparators. Training set only; no hold-out prediction or metric was looked at. |
+| 2026-12-02 | Added `DECISION 15a`: three verdicts for Part A, written after the numbers were known | The first run of Part A produced a pattern `DECISION 15` did not cover: on the primary group the MAE interval excluded both comparators while the upper end of the R interval sat 0.006 above the 4-fold comparator, so the requirement that a verdict hold against both comparators was met by MAE and not by R. `scripts/part_a_holdout.py` had resolved that by implementation, which is not a preregistered rule. The author chose three verdicts, the shape `DECISION 5` already uses for Part B: degradation when both intervals clear both comparators; effect of spread when R clears them and MAE does not, which is `DECISION 15`'s original sentence; mixed for everything else, reported with both intervals and the detectable difference and written up neither as degradation nor as its absence, since no equivalence threshold exists. Letting R alone decide would discard the more certain signal; letting either metric decide alone would be two chances at one claim. This clarification was written with the Part A figures in hand (R 0.463 [0.304, 0.628], MAE 2.258 [1.775, 2.803]), which is recorded in section 3.4 itself so that a reader can discount it; the 4-fold requirement was deliberately left in place although removing it would have given a cleaner headline. No filter, comparator, metric or interval changed, and Parts B and C are untouched. |
