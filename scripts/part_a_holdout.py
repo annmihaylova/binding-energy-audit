@@ -294,6 +294,36 @@ def main() -> int:
                      "value": round(expected, 4), "ci_low": "", "ci_high": "",
                      "undefined_resamples": ""})
 
+    # Exploratory: the direction of the error. MAE says how large the errors are
+    # but not whether PRODIGY over- or underestimates. The sign follows
+    # scripts/resample_training_fit.py: positive means PRODIGY predicts a
+    # stronger complex than was measured. Here dG is negative, so "stronger" is
+    # a more negative prediction, and the signed error is dg_exp - dg_pred,
+    # which equals |dg_pred| - |dg_exp| when both are negative.
+    print("\n=== exploratory: direction of the error ===")
+    print("Positive signed error: predicted to bind more strongly than measured.")
+    for group in GROUPS:
+        part = table[table.complex_type == group].reset_index(drop=True)
+        signed = part.dg_exp - part.dg_pred
+        stronger = int((signed > 0).sum())
+        value = float(signed.mean())
+        low, high, _ = cluster_bootstrap(
+            part, lambda predicted, measured: float(np.mean(measured - predicted)),
+            BOOTSTRAP_REPEATS, SEED)
+        print(f"  {group:9s} mean signed error {value:+.2f} kcal/mol"
+              f"   95% CI [{low:+.2f}, {high:+.2f}]"
+              f"   predicted stronger: {stronger} of {len(part)}")
+        rows.append({"subset": group, "n": len(part),
+                     "clusters": int(part.cluster.nunique()),
+                     "metric": "mean signed error (exploratory)",
+                     "value": round(value, 4), "ci_low": round(low, 4),
+                     "ci_high": round(high, 4), "undefined_resamples": 0})
+        rows.append({"subset": group, "n": len(part),
+                     "clusters": int(part.cluster.nunique()),
+                     "metric": "complexes predicted stronger (exploratory)",
+                     "value": stronger, "ci_low": "", "ci_high": "",
+                     "undefined_resamples": ""})
+
     # DECISION 12: PRODIGY-CRYSTAL is recorded, not applied as a filter, and the
     # primary analysis is repeated on the subset it calls biological. DECISION 10
     # labels this exploratory.

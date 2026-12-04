@@ -16,6 +16,12 @@ primary,48,42,"disclosed check, comparator on 67 (not the verdict)",degradation,
 primary,48,42,R expected from spread alone (exploratory),0.5977,,,
 antibody,277,238,R expected from spread alone (exploratory),0.4832,,,
 tcr_pmhc,54,20,R expected from spread alone (exploratory),0.4667,,,
+primary,48,42,mean signed error (exploratory),0.0866,-0.8049,0.9699,0
+primary,48,42,complexes predicted stronger (exploratory),23,,,
+antibody,277,238,mean signed error (exploratory),-0.8257,-1.1872,-0.4739,0
+antibody,277,238,complexes predicted stronger (exploratory),104,,,
+tcr_pmhc,54,20,mean signed error (exploratory),4.5925,3.8682,5.3354,0
+tcr_pmhc,54,20,complexes predicted stronger (exploratory),53,,,
 "primary, BIO only",26,21,R,0.4425,0.2059,0.6977,0
 "primary, BIO only",26,21,rho,0.3999,0.0209,0.6577,0
 "primary, BIO only",26,21,MAE,2.5734,1.7922,3.4424,0
