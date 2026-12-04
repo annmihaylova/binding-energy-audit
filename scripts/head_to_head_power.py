@@ -24,6 +24,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scipy.stats import norm
 from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
 from sklearn.linear_model import LinearRegression, RidgeCV
 from sklearn.model_selection import KFold
@@ -102,6 +103,28 @@ def main() -> int:
             high = max(sds) / math.sqrt(effective)
             print(f"  {name:<18} {1.96 * low:>7.2f} - {1.96 * high:.2f} "
                   f"{2.80 * low:>8.2f} - {2.80 * high:.2f}")
+
+    # DECISION 5a: the three FS1 comparisons are read off Bonferroni intervals,
+    # 1 - 0.05/3 = 98.3% instead of 95%, so that the chance of any false verdict
+    # among the three stays at 5%. The same spreads, a wider multiplier. Only the
+    # primary group is shown, because only it carries test 2.
+    comparisons = 3
+    z_interval = float(norm.ppf(1 - 0.05 / (2 * comparisons)))
+    z_power = float(norm.ppf(0.80))
+    level = 100 * (1 - 0.05 / comparisons)
+    primary = holdout[holdout.complex_type == "primary"]
+    n = len(primary)
+    sizes = primary.groupby("cluster").size().to_numpy()
+    effective = n * n / (sizes ** 2).sum()
+    print(f"\nDECISION 5a, primary group, Bonferroni over {comparisons} comparisons:"
+          f" {level:.1f}% intervals, z = {z_interval:.3f}")
+    print(f"  {'against PRODIGY':<18} {f'{level:.1f}% half-width':>15} {'80% power at':>15}")
+    for name, sds in spreads.items():
+        low = min(sds) / math.sqrt(n)
+        high = max(sds) / math.sqrt(effective)
+        detect = z_interval + z_power
+        print(f"  {name:<18} {z_interval * low:>7.2f} - {z_interval * high:.2f} "
+              f"{detect * low:>8.2f} - {detect * high:.2f}")
     return 0
 
 

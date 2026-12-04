@@ -3,9 +3,9 @@
 **Project:** binding-energy-audit — auditing PRODIGY outside its training set.
 **Author:** Anna Mikhailova.
 **Drafted:** 2026-11-26.
-**Status:** DRAFT. All twenty-one decisions are settled — `DECISION 1`, `DECISION 1a`,
+**Status:** DRAFT. All twenty-two decisions are settled — `DECISION 1`, `DECISION 1a`,
 `DECISION 1b`, `DECISION 1c`, `DECISION 2`, `DECISION 3`, `DECISION 4`, `DECISION 5`,
-`DECISION 6`, `DECISION 7`, `DECISION 8`, `DECISION 9`, `DECISION 10`, `DECISION 11`,
+`DECISION 5a`, `DECISION 6`, `DECISION 7`, `DECISION 8`, `DECISION 9`, `DECISION 10`, `DECISION 11`,
 `DECISION 11a`, `DECISION 12`, `DECISION 12a`, `DECISION 13`, `DECISION 14`,
 `DECISION 15`, `DECISION 15a` — and none remain open.
 The hold-out is assembled and split by complex type (`DECISION 11a`): 297 antibody-antigen,
@@ -1325,6 +1325,52 @@ anything else turns out.
 > assume the near-copies behave as one complex, are the same, because the smaller sample
 > happens to carry the same effective size.*
 
+> **DECISION 5a — how test 2 is corrected for multiplicity, and what it contains.**
+> **Settled 2026-12-03, before any Part B model was trained or scored.** Part A's result
+> was known by then; no Part B prediction, difference or metric was.
+>
+> **The gap.** `DECISION 10` applies Holm's procedure to the comparisons of test 2. Holm
+> works on p-values: it sorts them and compares each with 0.05/3, 0.05/2 and 0.05. The
+> verdicts of `DECISION 5` are read off an interval, not a p-value, and nothing said how
+> one meets the other. Left open, the script would have settled it, which is what
+> happened in Part A and led to `DECISION 15a`. A second gap: Part B has three model
+> classes and two feature sets, so six comparisons with PRODIGY, while `DECISION 10`
+> speaks of three without saying which.
+>
+> **Correction: Bonferroni intervals.** Each of the three comparisons is read off a
+> **98.3% interval** (1 – 0.05/3) on the difference in MAE instead of a 95% one. The
+> three verdicts of `DECISION 5` and the threshold of 0.25 kcal/mol are unchanged; only
+> the width of the interval they are read from changes. The three intervals hold together
+> with 95% confidence, so the chance of any false verdict among them is at most 5%, for
+> "meaningfully better or worse" and for "practically the same" alike.
+>
+> This replaces Holm with Bonferroni inside this one family. With three comparisons the
+> two differ little, and Holm has no simple interval form: its step-down order would make
+> each comparison's interval depend on the others' p-values, and leave unsaid what verdict
+> a comparison gets after the procedure stops.
+>
+> **Test 2 holds the three comparisons on FS1:** ridge, random forest and gradient
+> boosting, each trained on PRODIGY's own features, against PRODIGY. That is the question
+> of section 4.2, form or features, and it is the head-to-head the project may never cut.
+> The three comparisons on FS2 form a separate family, read off 98.3% intervals in the
+> same way, and are **exploratory** under `DECISION 10`: FS2 is the second item on the list
+> of things to cut, and a primary test cannot rest on it.
+>
+> **What this costs, stated in advance** (`scripts/head_to_head_power.py`, same spreads as
+> the table above, primary group only):
+>
+> | Against PRODIGY | 98.3% half-width | Detected with 80% power |
+> |---|---|---|
+> | ridge | 0.17 – 0.23 | 0.23 – 0.31 |
+> | random forest | 0.36 – 0.43 | 0.49 – 0.58 |
+> | gradient boosting | 0.43 – 0.51 | 0.58 – 0.70 |
+>
+> Intervals widen by a factor of about 1.22. For the forest and boosting a true
+> difference of 0.25 was already likely to come out as unclear and now is more so;
+> "practically the same" stays within reach for ridge only, and only if its observed
+> difference is small. The threshold is not moved to make up for this, because it was
+> chosen from what matters in practice and not from what the sample can detect.
+
 ---
 
 ## 5. Part C — the error model
@@ -1786,7 +1832,7 @@ sample size, not "no pattern was found".
 > | # | Primary test | Where |
 > |---|---|---|
 > | 1 | PRODIGY's performance on the primary hold-out group, against the comparator of `DECISION 15` | Part A, section 3.4 |
-> | 2 | Head-to-head: does any model beat PRODIGY in MAE by at least 0.25 kcal/mol | Part B, `DECISION 4`, `DECISION 5` |
+> | 2 | Head-to-head on FS1: does any model beat PRODIGY in MAE by at least 0.25 kcal/mol | Part B, `DECISION 4`, `DECISION 5`, `DECISION 5a` |
 > | 3 | Cross-validated Spearman of predicted against actual absolute error | Part C, `DECISION 6` |
 > | 4 | Sign test on the non-cognate complexes | section 6.1, `DECISION 8` |
 >
@@ -1800,6 +1846,9 @@ sample size, not "no pattern was found".
 >
 > - **Test 2**, where one hypothesis — a model beats PRODIGY — is tested three times,
 >   against ridge, random forest and gradient boosting. Holm across the three.
+>   *Amended by `DECISION 5a` (2026-12-03): Bonferroni intervals at 98.3% instead of Holm,
+>   because the verdicts are read off intervals; test 2 is the three comparisons on FS1, and
+>   the three on FS2 are a separate, exploratory family corrected the same way.*
 > - **The strata of `DECISION 9`**, where three strata are examined for a difference. Holm
 >   across the levels within each stratum, and the strata are not primary in any case.
 >
@@ -1884,3 +1933,4 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-12-02 | Settled `DECISION 15`: Part A compares against leave-one-out on the 69 non-antibody training complexes, in R with MAE beside it | `DECISION 10` had made Part A's performance against its published figure a primary test while section 3.4 still did not say which figure, and section 1.5 offers four candidates. The author chose leave-one-out on the 69 training complexes that are not antibody-antigen (R 0.642, MAE 1.63, RMSE 2.21) as the headline, with the requirement that any verdict of degradation hold against the 4-fold figure on the same 69 as well (R 0.622, MAE 1.67), which is the stricter claim; the all-81 figures are reported for the chain back to the published 0.737. Leave-one-out for the headline because it fits on 80 of 81 and so estimates the model that was published, where 4-fold fits on about 61 and is low by construction; the 69 rather than all 81 because the primary hold-out group holds no antibody and no TCR-pMHC complex and the training set holds no TCR-pMHC complex at all, so comparing against a figure that is 15% antibody would fold composition into a claim about distribution shift. Pearson R is the primary metric, since the published figure and the project's premise are in R, with MAE always beside it and a reading rule fixed here: a fall in R with no rise in MAE is an effect of spread, not degradation. The four candidates span only 0.032 in R, which is recorded so that the smallness of the choice cannot be claimed afterwards. `scripts/resample_training_fit.py` now prints MAE and all four comparators. Training set only; no hold-out prediction or metric was looked at. |
 | 2026-12-02 | Added `DECISION 15a`: three verdicts for Part A, written after the numbers were known | The first run of Part A produced a pattern `DECISION 15` did not cover: on the primary group the MAE interval excluded both comparators while the upper end of the R interval sat 0.006 above the 4-fold comparator, so the requirement that a verdict hold against both comparators was met by MAE and not by R. `scripts/part_a_holdout.py` had resolved that by implementation, which is not a preregistered rule. The author chose three verdicts, the shape `DECISION 5` already uses for Part B: degradation when both intervals clear both comparators; effect of spread when R clears them and MAE does not, which is `DECISION 15`'s original sentence; mixed for everything else, reported with both intervals and the detectable difference and written up neither as degradation nor as its absence, since no equivalence threshold exists. Letting R alone decide would discard the more certain signal; letting either metric decide alone would be two chances at one claim. This clarification was written with the Part A figures in hand (R 0.463 [0.304, 0.628], MAE 2.258 [1.775, 2.803]), which is recorded in section 3.4 itself so that a reader can discount it; the 4-fold requirement was deliberately left in place although removing it would have given a cleaner headline. No filter, comparator, metric or interval changed, and Parts B and C are untouched. |
 | 2026-12-03 | Corrections found on rechecking; the Part A comparator is disclosed as mislabelled and kept | `DECISION 15` described its comparator as the 69 non-antibody training complexes; they are the 69 outside functional classes A and AB, and two of them, 1MLC and 2VIS (filed as NC), are antibody-antigen complexes by their RCSB titles, so the training set holds 14 such complexes rather than 12. Without them the 4-fold comparator is R 0.637 instead of 0.622, and the primary group's verdict under `DECISION 15a` would be degradation instead of mixed. Found after the verdict was known; the author kept the preregistered 69 and the 67-complex figures are reported beside the verdict as a disclosed check. Also recorded in `DECISION 15`: its statement that the choice of comparator barely matters was wrong, and its reasoning omitted that both comparators are optimistic in R because neither resampling redoes the AIC selection of terms. `DECISION 15a`'s claim that its gap could not have been found before a run was false and is withdrawn. Wording corrected with no decision changed: `DECISION 6` gave a ratio of SDs as a ratio of ranges; `DECISION 7` described `ics_total` as Model 6's leading quantity, which Model 6 does not use, and said counting contacts does not distinguish electrostatics, which is wrong for a model with a charged-charged term; `DECISION 6` and `DECISION 10` called the same Part C result secondary and exploratory, now reconciled. The commit that added Part A said the fall in R is not explained by a narrower target range; the range-restriction correction puts the R expected from spread alone at 0.598, so spread explains about a quarter of the fall from 0.642 to 0.463, and `scripts/part_a_holdout.py` now prints that figure for every group as an exploratory check. |
+| 2026-12-03 | Added `DECISION 5a`: test 2 is read off 98.3% Bonferroni intervals and holds the three comparisons on FS1 | `DECISION 10` applied Holm to Part B's comparisons, but Holm works on p-values and the verdicts of `DECISION 5` are read off an interval, and nothing said how the two meet; it also spoke of three comparisons where two feature sets give six. Found while reviewing the open items after Part A, before any Part B model was trained or scored. The author chose Bonferroni intervals, 1 - 0.05/3 = 98.3%, for all three verdicts, which keeps the chance of any false verdict among the three at 5% and changes neither the verdicts nor the 0.25 kcal/mol threshold; Holm has no simple interval form and differs little at three comparisons. Test 2 is ridge, random forest and gradient boosting on FS1 against PRODIGY; the three on FS2 are a separate family, corrected the same way and exploratory, because FS2 is second on the list of things to cut. `scripts/head_to_head_power.py` now prints the cost: on the primary group the half-widths become 0.17-0.23 (ridge), 0.36-0.43 (random forest) and 0.43-0.51 (gradient boosting). The threshold was not moved to compensate. |
