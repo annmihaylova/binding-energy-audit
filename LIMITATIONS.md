@@ -172,11 +172,15 @@ The consequence for how results are written: when no stratum differs, that is no
 that PRODIGY behaves the same across the groups. The README states the difference that
 could have been seen at the sizes involved, as section 7 of the preregistration requires.
 
-The affinity stratum carries a second limit of its own. The quantity being stratified,
-dG_exp, enters the target |dG_pred - dG_exp| directly, and any fitted model pulls its
-predictions toward the middle of its range, so a larger error in the outer tertiles is
-expected for a partly mechanical reason. The stratum cannot separate that from a genuine
-failure on tight binders, and it is reported with that sentence attached.
+*Updated 2026-12-05 by `DECISION 9a`.* Strata are now compared in MAE, because R falls
+whenever a stratum narrows a spread, and that is what stratifying does. The contrast
+between the top and bottom tertile can see a difference in MAE of 0.44 to 0.75 kcal/mol
+(`scripts/part_c_power.py`), two to three times the 0.25 that `DECISION 5` calls
+meaningful. The affinity stratum, which as first written split by measured dG and so had an
+answer fixed in advance by regression to the mean, now splits by predicted dG. Tertiles are
+drawn within each complex type, so that a difference between tertiles cannot be a
+difference between types. Near-copies of one cluster can still straddle a tertile boundary,
+which makes neighbouring tertiles slightly dependent.
 
 ### Part A's comparator includes two antibody complexes, and correcting that changes the verdict
 

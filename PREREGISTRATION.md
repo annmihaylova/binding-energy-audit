@@ -3,9 +3,9 @@
 **Project:** binding-energy-audit — auditing PRODIGY outside its training set.
 **Author:** Anna Mikhailova.
 **Drafted:** 2026-11-26.
-**Status:** DRAFT. All twenty-three decisions are settled — `DECISION 1`, `DECISION 1a`,
+**Status:** DRAFT. All twenty-four decisions are settled — `DECISION 1`, `DECISION 1a`,
 `DECISION 1b`, `DECISION 1c`, `DECISION 2`, `DECISION 3`, `DECISION 4`, `DECISION 5`,
-`DECISION 5a`, `DECISION 6`, `DECISION 6a`, `DECISION 7`, `DECISION 8`, `DECISION 9`, `DECISION 10`, `DECISION 11`,
+`DECISION 5a`, `DECISION 6`, `DECISION 6a`, `DECISION 7`, `DECISION 8`, `DECISION 9`, `DECISION 9a`, `DECISION 10`, `DECISION 11`,
 `DECISION 11a`, `DECISION 12`, `DECISION 12a`, `DECISION 13`, `DECISION 14`,
 `DECISION 15`, `DECISION 15a` — and none remain open.
 The hold-out is assembled and split by complex type (`DECISION 11a`): 297 antibody-antigen,
@@ -1835,6 +1835,10 @@ resolution.
 If no stratum shows a difference, the README states the detectable difference given the
 sample size, not "no pattern was found".
 
+*Amended 2026-12-05 by `DECISION 9a`:* strata are compared in MAE, not R, and the
+detectable difference in MAE is given there. The table above is kept because it shows why
+R was the wrong quantity to stratify.
+
 > **DECISION 9 — stratum list and split thresholds.** **Settled 2026-12-02.**
 >
 > An earlier review suggested 3–4 groups of roughly equal size rather than nine narrow
@@ -1885,6 +1889,71 @@ sample size, not "no pattern was found".
 > **Reported whatever they show.** If no stratum differs, the README states the detectable
 > difference at the sizes above, as section 7 requires, and not "no pattern was found".
 
+> **DECISION 9a — what the strata compare, the affinity stratum, and how tertiles are
+> drawn.** **Settled 2026-12-05. No tertile had been assigned and no stratum metric
+> computed.** Part A had been scored, and its README reports R and MAE for each complex
+> type, so the result of stratum 1 is already known; that is recorded where stratum 1 is
+> reported. The power figures below use only the group MAE and RMSE Part A had published.
+>
+> **1. Strata are compared in MAE, not R.** Section 7 and `DECISION 9` compared strata in
+> R. R falls whenever a stratum narrows the spread of what it correlates, which is what
+> stratifying does: tertiles of the predicted affinity narrow the spread of the predictions,
+> tertiles of interface size narrow the spread of PRODIGY's leading input, and Part A has
+> already shown that complex types differ in spread. A difference in R between strata would
+> mix the model's quality with the width of the stratum. MAE does not have that property,
+> which is why `DECISION 4` and `DECISION 15` lean on it too. The comparison is in MAE, with
+> the mean signed error beside it; R is printed for every level and compared with nothing.
+>
+> **2. The affinity stratum uses the predicted dG, not the measured one.** Tertiles of
+> dG_exp give an answer known in advance. Any model with R below 1 pulls its predictions
+> toward the middle, so the tightest measured binders are underestimated and the weakest
+> overestimated, whatever PRODIGY does; `DECISION 9`'s caution said so, but a stratum whose
+> result is fixed by arithmetic measures nothing. Stratum 3 is therefore **tertiles of
+> dG_pred**, and asks a question that can come out either way: when PRODIGY predicts tight
+> binding, is it right? The prediction does not contain the measured value, so this split
+> carries no mechanical bias. The caution in `DECISION 9` no longer applies to any stratum
+> and is kept only as the reason for this change.
+>
+> **3. Tertiles are drawn within each complex type, then pooled.** Over all 379 complexes,
+> 73% of them antibody-antigen, a tertile could be filled mostly by one type, and with
+> TCR-pMHC's mean error at 4.6 kcal/mol a difference between tertiles could be a difference
+> between types. So each type is split into its own tertiles and the three low tertiles form
+> the low tertile of the stratum, and so on. Every tertile then holds about a third of each
+> type, and the types cannot enter a comparison between tertiles. Within a type of n
+> complexes, they are sorted by the stratifying value, **ties broken by PDB code in
+> alphabetical order**, and the complex at position i (counting from 0) goes to tertile
+> floor(3i / n). That fixes every assignment with no look at the data, and gives tertiles of
+> 126 or 127 complexes. "Top" is the most interface contacts for stratum 2 and the strongest
+> predicted binding, the most negative dG_pred, for stratum 3.
+>
+> Near-copies of one cluster can fall into different tertiles. The bootstrap resamples the
+> clusters present in each tertile, so where a cluster straddles a boundary the two tertiles
+> are not quite independent. This is recorded, not corrected: the strata are exploratory.
+>
+> **4. How levels are compared.**
+>
+> - **Interface size and predicted affinity:** one contrast each, fixed here: MAE of the top
+>   tertile minus MAE of the bottom tertile, with a 95% cluster-bootstrap interval,
+>   two-sided because no direction is predicted. One test per stratum, so no correction is
+>   needed. The middle tertile is reported beside it and tested against nothing.
+> - **Complex type**, which has no order: the three pairwise differences in MAE, read off
+>   98.3% intervals, Bonferroni over three, as `DECISION 5a` does for test 2.
+>
+> This replaces Holm within strata in `DECISION 10`, for the reason `DECISION 5a` gives: the
+> comparisons are read off intervals. Every stratum stays exploratory.
+>
+> **What the contrast can resolve** (`scripts/part_c_power.py`; two-sided 0.05, 80% power,
+> tertiles of 126 complexes or about 100 clusters):
+>
+> | SD of absolute error taken from | SD | detectable difference in MAE |
+> |---|---|---|
+> | training set, which understates it | 1.26 | 0.44 – 0.50 kcal/mol |
+> | Part A's reported MAE and RMSE, mixed as in a tertile | 1.90 | 0.67 – 0.75 kcal/mol |
+>
+> Against the 0.25 kcal/mol that `DECISION 5` calls meaningful, the strata can see only
+> differences two to three times that size. When none is seen, the README gives these
+> figures and not "no pattern was found".
+
 ---
 
 ## 8. Multiplicity
@@ -1921,6 +1990,8 @@ sample size, not "no pattern was found".
 >   the three on FS2 are a separate, exploratory family corrected the same way.*
 > - **The strata of `DECISION 9`**, where three strata are examined for a difference. Holm
 >   across the levels within each stratum, and the strata are not primary in any case.
+>   *Amended by `DECISION 9a` (2026-12-05): one top-against-bottom contrast for each ordered
+>   stratum, and 98.3% Bonferroni intervals for the three pairs of complex types.*
 >
 > **Everything else is exploratory and labelled so in the README.** By name: the 3.0 A
 > sensitivity subset of `DECISION 3`; the ten-feature sensitivity set of `DECISION 7`; the
@@ -2005,3 +2076,4 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-12-03 | Corrections found on rechecking; the Part A comparator is disclosed as mislabelled and kept | `DECISION 15` described its comparator as the 69 non-antibody training complexes; they are the 69 outside functional classes A and AB, and two of them, 1MLC and 2VIS (filed as NC), are antibody-antigen complexes by their RCSB titles, so the training set holds 14 such complexes rather than 12. Without them the 4-fold comparator is R 0.637 instead of 0.622, and the primary group's verdict under `DECISION 15a` would be degradation instead of mixed. Found after the verdict was known; the author kept the preregistered 69 and the 67-complex figures are reported beside the verdict as a disclosed check. Also recorded in `DECISION 15`: its statement that the choice of comparator barely matters was wrong, and its reasoning omitted that both comparators are optimistic in R because neither resampling redoes the AIC selection of terms. `DECISION 15a`'s claim that its gap could not have been found before a run was false and is withdrawn. Wording corrected with no decision changed: `DECISION 6` gave a ratio of SDs as a ratio of ranges; `DECISION 7` described `ics_total` as Model 6's leading quantity, which Model 6 does not use, and said counting contacts does not distinguish electrostatics, which is wrong for a model with a charged-charged term; `DECISION 6` and `DECISION 10` called the same Part C result secondary and exploratory, now reconciled. The commit that added Part A said the fall in R is not explained by a narrower target range; the range-restriction correction puts the R expected from spread alone at 0.598, so spread explains about a quarter of the fall from 0.642 to 0.463, and `scripts/part_a_holdout.py` now prints that figure for every group as an exploratory check. |
 | 2026-12-03 | Added `DECISION 5a`: test 2 is read off 98.3% Bonferroni intervals and holds the three comparisons on FS1 | `DECISION 10` applied Holm to Part B's comparisons, but Holm works on p-values and the verdicts of `DECISION 5` are read off an interval, and nothing said how the two meet; it also spoke of three comparisons where two feature sets give six. Found while reviewing the open items after Part A, before any Part B model was trained or scored. The author chose Bonferroni intervals, 1 - 0.05/3 = 98.3%, for all three verdicts, which keeps the chance of any false verdict among the three at 5% and changes neither the verdicts nor the 0.25 kcal/mol threshold; Holm has no simple interval form and differs little at three comparisons. Test 2 is ridge, random forest and gradient boosting on FS1 against PRODIGY; the three on FS2 are a separate family, corrected the same way and exploratory, because FS2 is second on the list of things to cut. `scripts/head_to_head_power.py` now prints the cost: on the primary group the half-widths become 0.17-0.23 (ridge), 0.36-0.43 (random forest) and 0.43-0.51 (gradient boosting). The threshold was not moved to compensate. |
 | 2026-12-05 | Added `DECISION 6a`: Part C's endpoint ranked within complex type, read one-sided off the 5th bootstrap percentile, with a nine-point inner grid | Three gaps in `DECISION 6`, found while going through the open items after Part A. First, its pooled Spearman correlation credited the model with the difference in error between complex types, which a model knowing only the type would score, while the question is about interface properties; the author chose a within-type rank correlation, in which every group's ranks span the same range, with complex type kept as a feature and the secondary R^2 measured against per-type mean error. This was written after Part A had reported PRODIGY's mean error by complex type (2.26, 2.03, 4.64 kcal/mol), which is the group mean of Part C's target on a superset of its subset, and that is recorded in the decision; the flaw was visible from the training set alone, and the change makes a positive result harder. Second, a one-sided test had been given a 95% interval, which is one-sided 0.025 and not the 0.05 of section 5.7; the rule is now that the 5th percentile of the cluster bootstrap lies above zero, with the two-sided interval reported for reading, the endpoint averaged over the five repeats, and the bootstrap's treatment of out-of-fold predictions as fixed recorded in `LIMITATIONS.md`. Third, the forest's hyperparameters were fixed while the cross-validation was called nested; the inner loop now chooses `min_samples_leaf` in {1, 5, 10} and `max_features` in {0.33, 0.67, 1.0} by mean squared error, 500 trees, 5x5 split by cluster with seeds 0 to 4. No Part C feature had been computed and no error model fitted. |
+| 2026-12-05 | Added `DECISION 9a`: strata compared in MAE, the affinity stratum split by predicted dG, tertiles drawn within complex type | Found while going through the open items after Part A; no tertile had been assigned and no stratum metric computed. Stratifying narrows a spread, and R falls whenever its spread narrows, so a difference in R between strata would mix model quality with stratum width; the author chose MAE, with mean signed error beside it and R printed but not compared. Tertiles of measured dG had an answer fixed in advance by regression to the mean, so the affinity stratum now uses predicted dG and asks whether PRODIGY is right when it predicts tight binding. Tertiles are drawn within each complex type and pooled, so no tertile is dominated by one type; ties are broken by PDB code and the complex at position i of n goes to tertile floor(3i/n). Ordered strata are compared by one contrast, top minus bottom tertile, with a 95% cluster-bootstrap interval; complex type by three pairwise 98.3% intervals, as in `DECISION 5a`, which replaces Holm within strata. Stratum 1's answer is already known from Part A, which is recorded. `scripts/part_c_power.py` now prints the detectable difference in MAE, 0.44 to 0.75 kcal/mol, from the training set and from the MAE and RMSE Part A had published. All strata stay exploratory. |

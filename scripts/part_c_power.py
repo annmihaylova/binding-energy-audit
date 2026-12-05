@@ -28,6 +28,10 @@ From the hold-out this reads only code, resolution and structure method, and the
 complex type and cluster from the analysis set. No affinity, no prediction and
 no feature value is read, so this can be run before Part C exists.
 
+The MAE table for the strata (DECISION 9a) also reads PRODIGY's training set and
+uses the per-group MAE and RMSE that Part A had already reported, written in
+below as constants. It reads nothing from the hold-out that was not published.
+
 Usage:
     .venv/Scripts/python scripts/part_c_power.py
 """
@@ -110,6 +114,62 @@ def report_strata() -> None:
         print(f"  {n:>14d}   {stratum_difference(n):.2f}")
 
 
+# DECISION 9a compares strata in MAE rather than R. The power of a difference in
+# MAE depends on how much the absolute error varies, which R's power does not.
+# Two estimates of that spread are used, and both are printed:
+#
+#   - the training set: PRODIGY's published predictions on its 81 complexes,
+#     which reads no hold-out value at all, but understates the spread, since
+#     PRODIGY's error on the hold-out is larger;
+#   - Part A: the SD of the absolute error follows from the MAE and RMSE that
+#     Part A already reported, since RMSE^2 = MAE^2 + SD^2 (with SD taken over
+#     n rather than n - 1). No hold-out quantity is read here that Part A had not
+#     already published.
+#
+# Tertiles are assigned within each complex type (DECISION 9a), so every tertile
+# holds about a third of each group. Its spread is that of a mixture of the
+# three groups, which is larger than any one group's.
+TRAIN = ROOT / "data" / "raw" / "PRODIGY_dataset.csv"
+PART_A = {  # complex type: (complexes, MAE, RMSE), as scripts/part_a_holdout.py reports
+    "primary": (48, 2.2578, 2.7856),
+    "antibody": (277, 2.0268, 2.5776),
+    "tcr_pmhc": (54, 4.6400, 5.0656),
+}
+
+
+def mixture_sd(groups: dict) -> float:
+    """SD of the absolute error in a tertile holding a third of every group."""
+    weights = np.array([n for n, _, _ in groups.values()], dtype=float)
+    weights /= weights.sum()
+    means = np.array([mae for _, mae, _ in groups.values()])
+    sds = np.sqrt(np.array([rmse ** 2 - mae ** 2 for _, mae, rmse in groups.values()]))
+    second_moment = float(np.sum(weights * (sds ** 2 + means ** 2)))
+    return float(np.sqrt(second_moment - np.sum(weights * means) ** 2))
+
+
+def mae_difference(n: int, sd: float, target: float = TARGET_POWER) -> float:
+    """Smallest difference in MAE between two strata of n each, two-sided 0.05."""
+    se = sd * np.sqrt(2 / n)
+    return float(se * (stats.norm.ppf(1 - 0.05 / 2) + stats.norm.ppf(target)))
+
+
+def report_strata_mae(total_complexes: int, total_clusters: int) -> None:
+    """The MAE version of section 7's table, for DECISION 9a."""
+    train = pd.read_csv(TRAIN).dropna(subset=["PDB"])
+    training_sd = float(np.abs(train.DG_pred - train.DG).std(ddof=1))
+    part_a_sd = mixture_sd(PART_A)
+    per_tertile = (total_complexes // 3, total_clusters // 3)
+
+    print("\nDECISION 9a: difference in MAE between the top and bottom tertile")
+    print("  (two-sided, alpha 0.05, 80% power; tertiles of the analysis set,")
+    print(f"  {per_tertile[0]} complexes or about {per_tertile[1]} clusters each)")
+    print(f"  {'SD of |error| from':28s} {'SD':>5s}   {'complexes':>9s}   {'clusters':>8s}")
+    for label, sd in (("training set (understates)", training_sd),
+                      ("Part A, mixed tertile", part_a_sd)):
+        print(f"  {label:28s} {sd:5.2f}   {mae_difference(per_tertile[0], sd):9.2f}"
+              f"   {mae_difference(per_tertile[1], sd):8.2f}")
+
+
 def load() -> pd.DataFrame:
     """The analysis set with the three metadata columns Part C's subset needs."""
     holdout = pd.read_csv(HOLDOUT,
@@ -190,8 +250,10 @@ def main() -> int:
               f" {powers}   80% power at rho {detectable(n - 3):.2f}")
 
     report_strata()
+    report_strata_mae(len(table), int(table.cluster.nunique()))
 
-    print("\nNo affinity, no prediction and no feature value was read.")
+    print("\nNo hold-out affinity, prediction or feature value was read; the MAE")
+    print("table uses only the group MAE and RMSE that Part A had already reported.")
     return 0
 
 
