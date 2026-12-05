@@ -196,7 +196,11 @@ takes out one antibody complex, 2B2X, a group of its own, so 391 are left rather
 and the antibody groups are 238. *Counts updated 2026-12-02.* `DECISION 1c` then removed
 12 primary complexes, none of them a near-copy, so the hold-out before `DECISION 14` is 429
 (78 primary), the filter still removes 50, and 379 are left: 277 antibody-antigen, 54
-TCR-pMHC and 48 primary, in 238, 20 and 42 groups.
+TCR-pMHC and 48 primary, in 238, 20 and 42 groups. *Counts updated 2026-12-05.* The
+grouping had tested each pair of hold-out complexes in one direction only, although
+identity is measured over the query's length and so is not symmetric; four antibody
+pairs that match at 95% or more the other way round were left apart. Tested both ways, the
+groups are 235, 20 and 42, and 297 in all.
 
 **Why it matters.** Part A asks how the model does on complexes it has not seen, and
 `CLAUDE.md` requires all train/hold-out overlap to be removed. A point mutant of a
@@ -262,7 +266,8 @@ and no affinity or prediction was looked at.
 > draws whole clusters, and cross-validation in Parts B and C never puts members of one
 > cluster in both the training and the test fold. No complex is dropped for being in a
 > cluster. Counted on the 379 left after the extended exclusion, from sequence alone: 48
-> primary in 42 clusters (largest 4, around 1REW), 277 antibody in 238 (largest 9), 54
+> primary in 42 clusters (largest 4, around 1REW), 277 antibody in 235 (largest 9; 238
+> before the correction of 2026-12-05 in section 3.1, which tests each pair both ways), 54
 > TCR-pMHC in 20 (largest 23, around 1AO7). The check leaves out chains under 10 residues, so it cannot
 > see the peptide of a pMHC, and TCRs often share constant domains; the TCR-pMHC clusters
 > are therefore probably larger than the true groups of variants. That errs towards wider
@@ -1983,7 +1988,8 @@ R was the wrong quantity to stratify.
 > 0.56 (corrected 2026-12-05 for the Fieller factor, see section 5.7; they read 0.42 and 0.57). The table in section 7 holds the figures this
 > project uses.
 >
-> **Computed on the whole analysis set, 379 complexes in 300 clusters.** Not on the
+> **Computed on the whole analysis set, 379 complexes in 297 clusters** (300 before the
+> grouping correction of 2026-12-05, section 3.1). Not on the
 > primary group alone: inside 48 complexes any split leaves at most 24 a side, where only
 > a difference of 0.71 in R could be seen (0.72 before the correction in section 5.7), and differences that large do not occur. The
 > primary group is not lost by this — it is itself a level of the first stratum, with its
@@ -1992,7 +1998,7 @@ R was the wrong quantity to stratify.
 > **Three strata chosen.** Each is split **by rank**, into tertiles of equal size, and not
 > by a threshold on the value:
 >
-> 1. **Complex type** — antibody-antigen (277 complexes, 238 clusters), TCR-pMHC (54, 20),
+> 1. **Complex type** — antibody-antigen (277 complexes, 235 clusters), TCR-pMHC (54, 20),
 >    primary (48, 42). Three levels given by `DECISION 11a`, not by rank. This is the
 >    stratum that answers Part A's own question, and all three levels clear the floor.
 > 2. **Interface size** — tertiles of the total number of interface contacts. PRODIGY's
@@ -2078,12 +2084,13 @@ R was the wrong quantity to stratify.
 > comparisons are read off intervals. Every stratum stays exploratory.
 >
 > **What the contrast can resolve** (`scripts/part_c_power.py`; two-sided 0.05, 80% power,
-> tertiles of 126 complexes or about 100 clusters):
+> tertiles of 126 complexes or about 99 clusters; recomputed 2026-12-05 after the grouping
+> correction of section 3.1, which moved the upper figure in the second row from 0.75):
 >
 > | SD of absolute error taken from | SD | detectable difference in MAE |
 > |---|---|---|
 > | training set, which understates it | 1.26 | 0.44 – 0.50 kcal/mol |
-> | Part A's reported MAE and RMSE, mixed as in a tertile | 1.90 | 0.67 – 0.75 kcal/mol |
+> | Part A's reported MAE and RMSE, mixed as in a tertile | 1.90 | 0.67 – 0.76 kcal/mol |
 >
 > Against the 0.25 kcal/mol that `DECISION 5` calls meaningful, the strata can see only
 > differences two to three times that size. When none is seen, the README gives these
@@ -2222,3 +2229,4 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-12-05 | `DECISION 1c`: 4HRN's citation corrected and its reason completed; no verdict changed | The recorded quote did not support the recorded verdict, so the row was rechecked. The citation was wrong: it named PLoS One 2013;8:e73851, a study of *Streptococcus pyogenes* diversity, where the affinity comes from Epa VC et al., PLoS One 2013;8(3):e59163 (PMID 23527120), the paper SKEMPI cites; the quote was verbatim from the correct paper. Reading it strengthened the removal. The authors disclaim their own absolute value, reporting KD 3.3 nM while stating the DARPin's known KD is 90-100 pM and that random amine coupling cost about 30-fold, the figure serving only to rank HER2 mutants; that is a gap of 2.10 kcal/mol in dG. The substitution argument was re-established from 4HRN's SEQADV and DBREF records rather than from the quote, and the paper's own interface list names the mutated position. 4HRN was already out of the hold-out, so no filter, count, metric or interval moved. The recheck also raised 1N8Z, which draws its affinity from the same paper and is in the analysis set; the author kept it, because `DECISION 1c` covers the primary group only and this paper was read by the accident of a shared citation, so removing one antibody complex of 277 after Part A had run would apply the rule selectively. Recorded in `LIMITATIONS.md`. |
 | 2026-12-05 | `DECISION 13`'s residual re-measured after a conversion bug | `scripts/measure_modified_residue_bias.py` replaced pyroglutamate by its parent but dropped its side-chain oxygen, named OE in the PDB, because neither glutamine nor glutamate has an atom of that name; it is the oxygen both call OE1, and it is now renamed. The residual moves from 0.014-0.020 kcal/mol on average and 0.039 at most to 0.014-0.022 and 0.049. No contact count changed, no complex changes status, and the decision is unaffected. Found in a review of the code. |
 | 2026-12-05 | Part C power figures corrected for the Fieller factor; `DECISION 10`'s Holm figure corrected to one-sided | `scripts/part_c_power.py` multiplied the standard error of Fisher's z by 1.06, but Fieller, Hartley and Pearson's 1.06 is a factor on the variance, so the standard error is sqrt(1.06 / (n - 3)). Every Spearman power figure was about 3% too conservative: section 5.7's table, section 7's table, and the figures quoted in `DECISION 6`, `DECISION 6a`, `DECISION 9` and `DECISION 10`, each corrected in place with the old value beside it. Separately, `DECISION 10` gave the rho Part C would need under Holm as 0.26 instead of 0.20; 0.26 was the two-sided figure for a one-sided test, and the corrected pair is 0.24 and 0.19. The figures move by 0.01 to 0.03, all in the direction of more power, and no decision rested on them. Found in a review of the code. |
+| 2026-12-05 | Near-copy grouping (`DECISION 14`) corrected to test each pair both ways; antibody clusters 238 to 235 | Identity is divided by the query chain's length, so it is not symmetric, and `scripts/check_sequence_overlap.py` tested each pair of hold-out complexes with the alphabetically earlier one as the query only. Four antibody pairs (3L5X-3L5Y, 3L5X-4PS4, 3L5Y-4PS4, 5JHL-5KVG) match at 95% or more in the untested direction and were left in separate clusters. A pair is now grouped if either direction reaches 90%. This is a correction of the implementation, not of the rule, made after Part A was reported: the antibody group goes from 238 to 235 clusters and the analysis set from 300 to 297, no point estimate moves, the antibody intervals widen by 0.01 to 0.02, and the primary and TCR-pMHC groups, and so the verdict, are unchanged. The removal of near-copies of the benchmark was not affected. Found in a review of the code. |

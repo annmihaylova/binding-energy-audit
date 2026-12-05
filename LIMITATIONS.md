@@ -198,7 +198,7 @@ could have been seen at the sizes involved, as section 7 of the preregistration 
 
 *Updated 2026-12-05 by `DECISION 9a`.* Strata are now compared in MAE, because R falls
 whenever a stratum narrows a spread, and that is what stratifying does. The contrast
-between the top and bottom tertile can see a difference in MAE of 0.44 to 0.75 kcal/mol
+between the top and bottom tertile can see a difference in MAE of 0.44 to 0.76 kcal/mol
 (`scripts/part_c_power.py`), two to three times the 0.25 that `DECISION 5` calls
 meaningful. The affinity stratum, which as first written split by measured dG and so had an
 answer fixed in advance by regression to the mean, now splits by predicted dG. Tertiles are
@@ -281,6 +281,14 @@ What remains after that filter:
   residues) and treats shared TCR constant domains as identity, so the 23-member TCR-pMHC
   cluster around 1AO7 probably merges different TCRs or peptides. That makes intervals
   wider than necessary, not narrower.
+- The grouping was wrong in one direction until 2026-12-05, after Part A had been reported.
+  Identity is divided by the length of the query chain, so a short chain can sit wholly
+  inside a longer one and score 95% one way and 75% the other; the script tested each pair
+  one way only. Four antibody pairs (3L5X with 3L5Y, 3L5X with 4PS4, 3L5Y with 4PS4, 5JHL
+  with 5KVG) were left in separate clusters. Tested both ways, the antibody group has 235
+  clusters instead of 238. Part A was rerun: no point estimate moved, and the antibody
+  intervals widened by 0.01 to 0.02. The primary and TCR-pMHC groups did not change, so
+  neither did the verdict. The README gives the rerun figures.
 
 ### Curation errors in an upstream source
 

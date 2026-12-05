@@ -22,6 +22,11 @@ It then applies DECISION 14 as the author settled it:
   against hold-out, with single linkage (a complex joins a group if it
   matches any member). Every bootstrap and cross-validation split later draws
   whole groups, so near-copies are not counted as independent complexes.
+  Identity is divided by the query chain's length, so it is not symmetric:
+  a short chain can sit wholly inside a longer one. Two hold-out complexes are
+  therefore compared in both directions and grouped if either reaches the
+  threshold. (Until 2026-12-05 only one direction was tested, which left four
+  antibody pairs that match at 95% or more in separate groups.)
 
 It runs after classify_complex_type.py, because the tables are split by complex
 type. It uses no affinity and no prediction.
@@ -220,8 +225,11 @@ def complex_identity(lig: list[str], rec: list[str], sides) -> float:
 def group_near_copies(sides: dict[str, tuple[list[str], list[str]]]) -> dict[str, str]:
     """Code -> its group, by single linkage at CLUSTER_AT on both sides.
 
-    A group is named after its alphabetically first member. Pairs already in the
-    same group are not aligned again, which keeps this to a few minutes.
+    Each pair is tested both ways round, a against b and b against a, because
+    identity is measured over the query's length; the pair is linked if either
+    reaches CLUSTER_AT. A group is named after its alphabetically first member.
+    Pairs already in the same group are not aligned again, which keeps this to
+    a few minutes.
     """
     parent = {code: code for code in sides}
 
@@ -236,7 +244,9 @@ def group_near_copies(sides: dict[str, tuple[list[str], list[str]]]) -> dict[str
         for b in codes[i + 1:]:
             if root(a) == root(b):
                 continue
-            if complex_identity(sides[a][0], sides[a][1], as_targets[b]) >= CLUSTER_AT:
+            a_in_b = complex_identity(sides[a][0], sides[a][1], as_targets[b])
+            b_in_a = complex_identity(sides[b][0], sides[b][1], as_targets[a])
+            if max(a_in_b, b_in_a) >= CLUSTER_AT:
                 ra, rb = root(a), root(b)
                 parent[max(ra, rb)] = min(ra, rb)     # the first code names the group
     return {code: root(code) for code in codes}

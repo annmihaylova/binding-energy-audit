@@ -120,9 +120,9 @@ code,complex_type,cluster,cluster_size
 3IU3,antibody,3IU3,1
 3K2U,antibody,2R0L,4
 3KR3,antibody,3KR3,1
-3L5W,antibody,3L5W,2
-3L5X,antibody,3L5W,2
-3L5Y,antibody,3L5Y,1
+3L5W,antibody,3L5W,4
+3L5X,antibody,3L5W,4
+3L5Y,antibody,3L5W,4
 3L95,antibody,3L95,1
 3LEV,antibody,3LEV,1
 3LH2,antibody,3LH2,1
@@ -237,7 +237,7 @@ code,complex_type,cluster,cluster_size
 4PGJ,antibody,4PGJ,1
 4POU,antibody,3QSK,2
 4PRI,tcr_pmhc,4PRI,1
-4PS4,antibody,4PS4,1
+4PS4,antibody,3L5W,4
 4PY8,antibody,4PY8,1
 4QCI,antibody,4QCI,1
 4QOK,tcr_pmhc,1AO7,23
@@ -298,13 +298,13 @@ code,complex_type,cluster,cluster_size
 5J56,antibody,5J56,2
 5J57,antibody,5J57,1
 5JDS,antibody,5JDS,1
-5JHL,antibody,5JHL,1
+5JHL,antibody,5JHL,2
 5JQ6,antibody,5JQ6,1
 5JYL,antibody,5JYL,1
 5K59,antibody,5K59,1
 5KVE,antibody,5KVE,1
 5KVF,antibody,5KVF,1
-5KVG,antibody,5KVG,1
+5KVG,antibody,5JHL,2
 5L6Y,antibody,5L6Y,1
 5LHN,antibody,5LHN,1
 5M2I,antibody,5M2I,1

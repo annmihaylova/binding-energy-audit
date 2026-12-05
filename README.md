@@ -104,7 +104,7 @@ positive value means PRODIGY predicts stronger binding than was measured.
 
 | Group | Complexes (clusters) | R | MAE, kcal/mol | Mean signed error |
 |---|---|---|---|---|
-| Antibody-antigen | 277 (238) | 0.03 [−0.13, 0.19] | 2.03 [1.79, 2.27] | −0.83 [−1.19, −0.47] |
+| Antibody-antigen | 277 (235) | 0.03 [−0.13, 0.18] | 2.03 [1.79, 2.29] | −0.83 [−1.20, −0.45] |
 | TCR-pMHC | 54 (20) | 0.08 [−0.40, 0.29] | 4.64 [3.88, 5.34] | +4.59 [+3.87, +5.34] |
 
 In both groups PRODIGY's predictions carry essentially no information about which complex
