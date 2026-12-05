@@ -280,15 +280,24 @@ predicted to bind more strongly than measured, with a mean signed error +1.97 kc
 above the rest, bootstrap 95% CI [+0.93, +3.17]. The exact two-sided sign test gives
 p = 0.0078.
 
-Two of the 8 are antibody-antigen complexes (1MLC, 2VIS), and others pair a protein with
-a relative of its natural partner rather than with something engineered (BPTI with
-chymotrypsin in 1CBW, the immunity protein Im2 with colicin E9 in 2WPT). The benchmark's
-non-cognate class is not defined by a rule that can be read off a structure's title.
+*Rewritten 2026-12-05 (`DECISION 8a`).* The class is defined in its source. Kastritis et
+al. 2011, Table II, lists nine pairs of closely related complexes and labels the more
+affine member of each pair cognate; NC is the less affine member. All eight NC complexes
+in the training set are such members, and for six of them the stronger partner is in the
+training set too. The members of a pair form complexes of similar geometry, so PRODIGY
+predicts similar values for both, and the weaker member is overpredicted while the stronger
+is underpredicted: 1EMV, for instance, is measured at 18.6 kcal/mol and predicted at 11.0,
+its noncognate partner 2WPT at 10.7 and 11.9 (`scripts/resample_training_fit.py`).
 
-This was found by inspecting nine functional classes, not predicted in advance. With nine
-classes on the table a conservative Bonferroni bound is about 0.07. It is treated as a
-hypothesis to be tested on the hold-out, never as an established finding, and it is
-in-sample: it says nothing yet about behaviour outside the training distribution.
+So the finding is largely a consequence of how the class is chosen, and says little about
+non-natural partners as such. It was first recorded as a hypothesis for the hold-out. That
+test is withdrawn: no rule that ignores the measured affinity reproduces the class, and one
+that uses it would guarantee the result. An earlier version of this section said the
+class could not be read off a structure's title; that was true, and the reason is that it
+is defined by affinity, which had not been checked in the source.
+
+The table was read from the paper's text on PubMed Central (PMC3064828), not from the
+typeset PDF.
 
 ### The antibody subgroup in the training set
 

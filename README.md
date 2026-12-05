@@ -147,11 +147,14 @@ higher. In the candidate pool for the hold-out, 63% of complexes come from SAbDa
 against 15% antibody in the training set, so one pooled correlation would mix a model
 effect with a composition effect. The hold-out is split by complex type for that reason.
 
-**A hypothesis for the hold-out.** All 8 non-cognate complexes in the training set are
-predicted to bind more strongly than measured: mean signed error +1.97 kcal/mol above the
-rest, bootstrap 95% CI [+0.93, +3.17], exact two-sided sign test p = 0.0078. This came
-from inspecting nine functional classes rather than from a prediction, so a conservative
-Bonferroni bound is 0.070. It is recorded as something to test on the hold-out.
+**A finding that turned out to be built in.** All 8 complexes the training set files as
+non-cognate (NC) are predicted to bind more strongly than measured: mean signed error +1.97
+kcal/mol above the rest, bootstrap 95% CI [+0.93, +3.17]. It was first recorded as a
+hypothesis for the hold-out. Checking the source showed what the class is: Kastritis et al.
+2011 pair closely related complexes and label the weaker binder of each pair noncognate.
+The two members of a pair look alike to a contact model, so the weaker one is overpredicted
+and the stronger one underpredicted, whatever else is true. The finding follows largely from
+that definition, and the hold-out test was withdrawn before it ran (`DECISION 8a`).
 
 ### Two things to get right about the published model
 

@@ -3,9 +3,9 @@
 **Project:** binding-energy-audit — auditing PRODIGY outside its training set.
 **Author:** Anna Mikhailova.
 **Drafted:** 2026-11-26.
-**Status:** DRAFT. All twenty-four decisions are settled — `DECISION 1`, `DECISION 1a`,
+**Status:** DRAFT. All twenty-five decisions are settled — `DECISION 1`, `DECISION 1a`,
 `DECISION 1b`, `DECISION 1c`, `DECISION 2`, `DECISION 3`, `DECISION 4`, `DECISION 5`,
-`DECISION 5a`, `DECISION 6`, `DECISION 6a`, `DECISION 7`, `DECISION 8`, `DECISION 9`, `DECISION 9a`, `DECISION 10`, `DECISION 11`,
+`DECISION 5a`, `DECISION 6`, `DECISION 6a`, `DECISION 7`, `DECISION 8`, `DECISION 8a`, `DECISION 9`, `DECISION 9a`, `DECISION 10`, `DECISION 11`,
 `DECISION 11a`, `DECISION 12`, `DECISION 12a`, `DECISION 13`, `DECISION 14`,
 `DECISION 15`, `DECISION 15a` — and none remain open.
 The hold-out is assembled and split by complex type (`DECISION 11a`): 297 antibody-antigen,
@@ -124,6 +124,9 @@ Two consequences the design must respect:
   in advance. Its exact two-sided sign-test p is 0.0078; with nine classes on the table a
   conservative Bonferroni bound is approximately 0.07. It is therefore treated below as a
   **hypothesis to be tested on the hold-out**, never as an established finding.
+  *Amended 2026-12-05 by `DECISION 8a`:* the NC class is defined in Kastritis et al. 2011,
+  Table II, as the less affine member of a pair of closely related complexes. The result
+  is largely a consequence of that definition, and the hold-out test is withdrawn.
 
 ---
 
@@ -1719,6 +1722,11 @@ nine functional classes.
 **Prediction:** on the hold-out, non-cognate complexes are predicted stronger than
 measured more often than chance, in the same direction.
 
+*Withdrawn 2026-12-05 by `DECISION 8a`:* the NC class is the weaker member of a pair of
+closely related complexes, chosen by measured affinity, so the in-sample finding follows
+largely from how the class is defined, and no labelling rule can carry it to the hold-out
+without selecting on the outcome. This prediction is not tested.
+
 > **DECISION 8 — how this is tested.** **Settled 2026-12-02.**
 >
 > Needs: the test (sign test, or difference in mean signed error), one-sided or
@@ -1785,6 +1793,64 @@ measured more often than chance, in the same direction.
 > stopping rule firing, listed in section 9, and not a result. It is written here so that
 > the test's absence from the README can be checked against a decision made before anyone
 > looked.
+
+> **DECISION 8a — test 4 is withdrawn.** **Settled 2026-12-05. No hold-out complex had
+> been labelled, and the test had not run.**
+>
+> **What the NC class is.** Until now this document treated NC as a functional class whose
+> definition was unknown; `LIMITATIONS.md` said it could not be read off a structure's
+> title. It is defined in the source. Kastritis et al. 2011 (Protein Science 20:482–491),
+> Table II, "Cognate vs. Noncognate Complexes", lists nine pairs of closely related
+> complexes and labels the more affine member of each pair cognate. The NC class is the
+> less affine member. All eight NC complexes of the training set are noncognate members of
+> those pairs, and for six of them the cognate partner is in the training set too:
+>
+> | Cognate | measured / predicted \|dG\| | Noncognate | measured / predicted \|dG\| |
+> |---|---|---|---|
+> | 1EMV | 18.6 / 11.0 | 2WPT | 10.7 / 11.9 |
+> | 2PTC | not in the 81 | 1CBW | 10.7 / 11.3 |
+> | 2PTC | not in the 81 | 2TGP | 7.5 / 12.3 |
+> | 2PCC | 7.9 / 8.1 | 2PCB | 6.8 / 7.4 |
+> | 2VIR | 12.3 / 10.9 | 2VIS | 7.4 / 11.0 |
+> | 1P2C | 13.6 / 11.4 | 1MLC | 9.6 / 10.3 |
+> | 1EFN | 10.1 / 8.0 | 1AVZ | 6.5 / 8.4 |
+> | 3BZD | 9.6 / 9.4 | 2AQ3 | 6.7 / 7.4 |
+>
+> (`scripts/resample_training_fit.py` prints this table. The pairs were read from the
+> paper's Table II on PubMed Central, PMC3064828, as converted text; they were not checked
+> against the typeset PDF.)
+>
+> **What follows.** The class is selected on measured affinity, and the members of a pair
+> form complexes of similar geometry, so a contact model gives them similar predictions.
+> The weaker member is then expected to be overpredicted and the stronger one
+> underpredicted, whatever else is true of PRODIGY, and the table shows exactly that. The
+> in-sample finding of section 6.1 — all eight predicted stronger than measured, +1.97
+> kcal/mol above the rest — is therefore largely a consequence of how the class is
+> chosen. It stays in section 1.5 as a measured fact, with this reading attached.
+>
+> **Why the test cannot be repaired.** `DECISION 8`'s labelling rule (an engineered
+> partner, or partners from different species with no natural complex) describes a
+> different class: it would not label 1CBW, 2WPT, 1MLC or 2VIS, which are half of the
+> class the hypothesis came from, so a test under that rule would test a hypothesis with no
+> support in the training set. Reproducing the source's definition on the hold-out would
+> mean finding pairs of related complexes and labelling the weaker member, which is
+> selection on the outcome and guarantees the result; the quantity it compares, the
+> difference in affinity within a pair, is also a ddG, which `CLAUDE.md` excludes. A
+> labelling rule that does not look at affinity and still reproduces the class does not
+> exist.
+>
+> **Decision.** Test 4 is withdrawn. `DECISION 10` now has three primary tests. Section 6.1's
+> prediction is not tested, and the README says why rather than reporting the test as
+> "not run for lack of complexes". The one-sided sign test, the minimum of five and the
+> labelling rule of `DECISION 8` are kept in the text above as the record of what had been
+> decided, and none of them is applied.
+>
+> **A correction this exposes.** `DECISION 11a` gave 2AQ3's NC label as the reason 1SBB
+> might be non-cognate, describing 2AQ3's TCR as an engineered variant, and `DECISION 8`
+> then placed 1SBB in the class under its clause 2. Neither holds: 2AQ3 is NC because its
+> pair partner 3BZD, with an affinity-matured SEC3, binds more tightly. 1SBB has no such
+> partner. The question is moot now that the test is withdrawn, and it is recorded only so
+> that the earlier reasoning is not read as correct.
 
 ### 6.2 Interface mobility
 
@@ -1968,12 +2034,15 @@ R was the wrong quantity to stratify.
 > **Four primary tests, one for each question the project asks.** Nothing else is primary,
 > and no fifth can be added later without a change-log entry explaining why.
 >
+> *Amended 2026-12-05 by `DECISION 8a`:* test 4 is withdrawn, so three primary tests remain.
+> Its number is kept so that references to tests 1 to 3 stay valid.
+>
 > | # | Primary test | Where |
 > |---|---|---|
 > | 1 | PRODIGY's performance on the primary hold-out group, against the comparator of `DECISION 15` | Part A, section 3.4 |
 > | 2 | Head-to-head on FS1: does any model beat PRODIGY in MAE by at least 0.25 kcal/mol | Part B, `DECISION 4`, `DECISION 5`, `DECISION 5a` |
 > | 3 | Cross-validated rank correlation of predicted against actual absolute error, within complex type | Part C, `DECISION 6`, `DECISION 6a` |
-> | 4 | Sign test on the non-cognate complexes | section 6.1, `DECISION 8` |
+> | 4 | ~~Sign test on the non-cognate complexes~~ *withdrawn by `DECISION 8a`* | section 6.1, `DECISION 8` |
 >
 > **Correction: Holm within a family, none across families.** A family is a set of tests of
 > one hypothesis; the four primary tests are four different questions, and correcting
@@ -2017,7 +2086,7 @@ R was the wrong quantity to stratify.
   else. This is a bug, not a result.
 - A stratum falls below 15 complexes → it is not analysed.
 - The hold-out contains fewer non-cognate complexes than `DECISION 8`'s minimum → that
-  test is not run, and the README says so.
+  test is not run, and the README says so. *Moot since `DECISION 8a` withdrew the test.*
 - Any result without a confidence interval is not reported as a result.
 - No tuning to improve a number after seeing it.
 
@@ -2077,3 +2146,4 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-12-03 | Added `DECISION 5a`: test 2 is read off 98.3% Bonferroni intervals and holds the three comparisons on FS1 | `DECISION 10` applied Holm to Part B's comparisons, but Holm works on p-values and the verdicts of `DECISION 5` are read off an interval, and nothing said how the two meet; it also spoke of three comparisons where two feature sets give six. Found while reviewing the open items after Part A, before any Part B model was trained or scored. The author chose Bonferroni intervals, 1 - 0.05/3 = 98.3%, for all three verdicts, which keeps the chance of any false verdict among the three at 5% and changes neither the verdicts nor the 0.25 kcal/mol threshold; Holm has no simple interval form and differs little at three comparisons. Test 2 is ridge, random forest and gradient boosting on FS1 against PRODIGY; the three on FS2 are a separate family, corrected the same way and exploratory, because FS2 is second on the list of things to cut. `scripts/head_to_head_power.py` now prints the cost: on the primary group the half-widths become 0.17-0.23 (ridge), 0.36-0.43 (random forest) and 0.43-0.51 (gradient boosting). The threshold was not moved to compensate. |
 | 2026-12-05 | Added `DECISION 6a`: Part C's endpoint ranked within complex type, read one-sided off the 5th bootstrap percentile, with a nine-point inner grid | Three gaps in `DECISION 6`, found while going through the open items after Part A. First, its pooled Spearman correlation credited the model with the difference in error between complex types, which a model knowing only the type would score, while the question is about interface properties; the author chose a within-type rank correlation, in which every group's ranks span the same range, with complex type kept as a feature and the secondary R^2 measured against per-type mean error. This was written after Part A had reported PRODIGY's mean error by complex type (2.26, 2.03, 4.64 kcal/mol), which is the group mean of Part C's target on a superset of its subset, and that is recorded in the decision; the flaw was visible from the training set alone, and the change makes a positive result harder. Second, a one-sided test had been given a 95% interval, which is one-sided 0.025 and not the 0.05 of section 5.7; the rule is now that the 5th percentile of the cluster bootstrap lies above zero, with the two-sided interval reported for reading, the endpoint averaged over the five repeats, and the bootstrap's treatment of out-of-fold predictions as fixed recorded in `LIMITATIONS.md`. Third, the forest's hyperparameters were fixed while the cross-validation was called nested; the inner loop now chooses `min_samples_leaf` in {1, 5, 10} and `max_features` in {0.33, 0.67, 1.0} by mean squared error, 500 trees, 5x5 split by cluster with seeds 0 to 4. No Part C feature had been computed and no error model fitted. |
 | 2026-12-05 | Added `DECISION 9a`: strata compared in MAE, the affinity stratum split by predicted dG, tertiles drawn within complex type | Found while going through the open items after Part A; no tertile had been assigned and no stratum metric computed. Stratifying narrows a spread, and R falls whenever its spread narrows, so a difference in R between strata would mix model quality with stratum width; the author chose MAE, with mean signed error beside it and R printed but not compared. Tertiles of measured dG had an answer fixed in advance by regression to the mean, so the affinity stratum now uses predicted dG and asks whether PRODIGY is right when it predicts tight binding. Tertiles are drawn within each complex type and pooled, so no tertile is dominated by one type; ties are broken by PDB code and the complex at position i of n goes to tertile floor(3i/n). Ordered strata are compared by one contrast, top minus bottom tertile, with a 95% cluster-bootstrap interval; complex type by three pairwise 98.3% intervals, as in `DECISION 5a`, which replaces Holm within strata. Stratum 1's answer is already known from Part A, which is recorded. `scripts/part_c_power.py` now prints the detectable difference in MAE, 0.44 to 0.75 kcal/mol, from the training set and from the MAE and RMSE Part A had published. All strata stay exploratory. |
+| 2026-12-05 | Added `DECISION 8a`: primary test 4 withdrawn, because the NC class is selected on affinity | Found while going through the open items after Part A; no hold-out complex had been labelled and the test had not run. Kastritis et al. 2011, Table II, defines the NC class: nine pairs of closely related complexes, the more affine member of each labelled cognate and the less affine noncognate. All eight NC complexes of the training set are noncognate members of those pairs, and six of their cognate partners are in the training set as well; PRODIGY predicts similar values for both members, so the weaker one is overpredicted and the stronger one underpredicted, and the in-sample finding of section 6.1 is largely a consequence of the definition. `DECISION 8`'s labelling rule would miss half of that class, and reproducing the source's definition on the hold-out would select on the outcome and compare a ddG. The author withdrew test 4; three primary tests remain, the test's number is kept, and `DECISION 8`'s text stays as the record. `DECISION 11a`'s reading of 2AQ3 as NC because of an engineered TCR, and `DECISION 8`'s placing of 1SBB under its clause 2, are recorded as wrong. `scripts/resample_training_fit.py` now prints the pairs; `LIMITATIONS.md` and the README are updated. The pairs were read from the paper's text on PubMed Central, not from the typeset PDF. |

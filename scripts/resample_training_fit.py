@@ -6,8 +6,11 @@ LIMITATIONS.md that rest on them:
   - the published R of 0.737 is an in-sample fit, with feature selection done on
     the same data, so part of any drop on a hold-out is optimism rather than
     failure to generalize;
-  - non-cognate complexes are all predicted to bind more strongly than measured,
-    which is recorded as a hypothesis for the hold-out, not as a finding.
+  - non-cognate complexes are all predicted to bind more strongly than measured.
+    It was first recorded as a hypothesis for the hold-out. DECISION 8a withdrew
+    that: the NC class is the weaker member of a pair of closely related
+    complexes (Kastritis 2011, Table II), so the finding follows largely from
+    how the class is chosen. The pairs are printed at the end.
 
 Everything here is computed inside the training set. No hold-out is involved.
 
@@ -253,7 +256,40 @@ def main() -> int:
     print(f"\n  This was found by inspecting all {classes} functional classes rather than")
     print(f"  predicted in advance. A conservative Bonferroni bound is "
           f"{min(1.0, p_two * classes):.3f}.")
-    print("  It is in-sample and is treated as a hypothesis for the hold-out.")
+
+    # ---- what the NC class is (DECISION 8a) -----------------------------------
+    # Kastritis et al. 2011, Protein Science 20:482-491, Table II "Cognate vs.
+    # Noncognate Complexes", lists nine pairs of closely related complexes and
+    # labels the more affine member of each pair cognate. The NC class is the
+    # less affine member. The pairs below are copied from that table (read on
+    # PMC3064828). 1AY7, the ninth noncognate complex, is not among the 81.
+    kastritis_pairs = [  # (cognate, noncognate)
+        ("1EMV", "2WPT"), ("2PTC", "1CBW"), ("2PTC", "2TGP"), ("2PCC", "2PCB"),
+        ("2VIR", "2VIS"), ("1P2C", "1MLC"), ("1EFN", "1AVZ"), ("3BZD", "2AQ3"),
+    ]
+    index = {code: i for i, code in enumerate(codes)}
+    print("\n--- what the NC class is: the weaker member of a pair (DECISION 8a) ---")
+    print("  Kastritis 2011 Table II; |dG| in kcal/mol, measured / predicted")
+    print(f"  {'cognate':8s} {'measured':>9s} {'predicted':>9s}   "
+          f"{'noncognate':10s} {'measured':>9s} {'predicted':>9s}")
+    both_in = 0
+    for cognate, noncognate in kastritis_pairs:
+        j = index[noncognate]
+        right = f"{noncognate:10s} {measured[j]:9.1f} {published[j]:9.1f}"
+        if cognate in index:
+            i = index[cognate]
+            both_in += 1
+            left = f"{cognate:8s} {measured[i]:9.1f} {published[i]:9.1f}"
+        else:
+            left = f"{cognate:8s} {'not in the 81':>19s}"
+        print(f"  {left}   {right}")
+    print(f"  Both members are in the training set for {both_in} of the "
+          f"{len(kastritis_pairs)} pairs.")
+    print("  The class is chosen by measured affinity, and the members of a pair form")
+    print("  complexes of similar geometry, so a contact model gives them similar")
+    print("  predictions: the weaker member is expected to be overpredicted, and the")
+    print("  stronger one underpredicted, whatever else is true. The in-sample finding")
+    print("  above is largely that, and DECISION 8a withdraws the hold-out test of it.")
     return 0
 
 
