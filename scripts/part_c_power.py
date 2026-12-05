@@ -178,6 +178,17 @@ def main() -> int:
             continue
         print(f"  {label:22s} {n:5d}  rho {difference_from_in_sample(n, 0.034, 79):.2f}")
 
+    # DECISION 6a ranks the complexes within each of the three complex types, which
+    # costs roughly one degree of freedom per group. The pooled rows of the table
+    # recomputed at n - 3, to show how little that moves.
+    print("\nDECISION 6a, within-type ranks: pooled rows at n - 3")
+    pooled = (("pooled, complexes", len(part_c)),
+              ("pooled, clusters", int(part_c.cluster.nunique())))
+    for label, n in pooled:
+        powers = "  ".join(f"{power(rho, n - 3):.2f}" for rho in (0.20, 0.25, 0.30, 0.40))
+        print(f"  {label:18s} n-3 = {n - 3:4d}   power at rho 0.20/0.25/0.30/0.40:"
+              f" {powers}   80% power at rho {detectable(n - 3):.2f}")
+
     report_strata()
 
     print("\nNo affinity, no prediction and no feature value was read.")

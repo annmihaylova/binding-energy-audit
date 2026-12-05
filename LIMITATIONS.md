@@ -201,10 +201,11 @@ The two errors push in opposite directions and are not known to cancel.
 **measured; recorded, not fixed.** `DECISION 6` fits the error model on all three complex
 types, because the primary group alone has 35 complexes in 30 clusters and cannot detect a
 correlation below rho = 0.43. The pooled subset has 219 complexes in 178 clusters, and 160
-of them — 73% — are antibody-antigen. Complex type is a feature of the model, which
-holds the difference between the groups, but it does not change where the information comes
-from: a positive pooled result is in the main a statement about antibodies, and the primary
-group is the part of the hold-out the project's question is really about.
+of them — 73% — are antibody-antigen. Since `DECISION 6a` the endpoint ranks complexes only
+against others of their own type, so the difference between the groups no longer counts
+in the model's favour; but each group still weighs in by its number of complexes, so a
+positive result is in the main a statement about antibodies, and the primary group is the
+part of the hold-out the project's question is really about.
 
 This is why the 35 primary complexes are reported every time as a pre-specified secondary
 result, with their interval and the detectable effect beside them. The honest reading of a
@@ -214,6 +215,19 @@ subset, not resolvable on 30 clusters", and that is how the README states it.
 The alternative was to fit on the primary group alone and accept a test with no power,
 which would have produced a null result that no reader could distinguish from an absent
 effect. Neither option is good; this one at least reports what it can and cannot see.
+
+### Part C's interval treats the error model's predictions as fixed
+
+**anticipated; recorded, not fixed.** `DECISION 6a` reads Part C's endpoint off a cluster
+bootstrap of the out-of-fold predictions. Those predictions come from forests fitted on the
+same data, and the bootstrap does not refit them, so the variability of fitting is left out
+and the interval is somewhat narrower than the truth. A permutation test that reran the
+whole nested cross-validation on shuffled errors would not have this flaw. It was not
+chosen because it takes hours to run and needs its own rule for shuffling clusters of
+near-copies, which would be one more decision made with the hold-out in view.
+
+The size of the effect is not known. A result that clears zero by a small margin should be
+read with that in mind, and the README says so if it happens.
 
 ### Excluding by PDB code leaves the same complexes in the hold-out
 

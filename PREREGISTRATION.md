@@ -3,9 +3,9 @@
 **Project:** binding-energy-audit — auditing PRODIGY outside its training set.
 **Author:** Anna Mikhailova.
 **Drafted:** 2026-11-26.
-**Status:** DRAFT. All twenty-two decisions are settled — `DECISION 1`, `DECISION 1a`,
+**Status:** DRAFT. All twenty-three decisions are settled — `DECISION 1`, `DECISION 1a`,
 `DECISION 1b`, `DECISION 1c`, `DECISION 2`, `DECISION 3`, `DECISION 4`, `DECISION 5`,
-`DECISION 5a`, `DECISION 6`, `DECISION 7`, `DECISION 8`, `DECISION 9`, `DECISION 10`, `DECISION 11`,
+`DECISION 5a`, `DECISION 6`, `DECISION 6a`, `DECISION 7`, `DECISION 8`, `DECISION 9`, `DECISION 10`, `DECISION 11`,
 `DECISION 11a`, `DECISION 12`, `DECISION 12a`, `DECISION 13`, `DECISION 14`,
 `DECISION 15`, `DECISION 15a` — and none remain open.
 The hold-out is assembled and split by complex type (`DECISION 11a`): 297 antibody-antigen,
@@ -1456,6 +1456,76 @@ be trusted. Signed error is a single secondary figure, not a second branch of an
 >    a result about mobility, not about whether error is predictable at all.
 > 3. It is the only option with power at the sample size that exists.
 
+> **DECISION 6a — what the endpoint of Part C measures, how it is read, and what the inner
+> loop tunes.** **Settled 2026-12-05, before any Part C feature was computed or any error
+> model was fitted.**
+>
+> **What was known when this was written, recorded first.** Part A had been scored. Its
+> README reports PRODIGY's mean absolute error by complex type on the analysis set: 2.26
+> kcal/mol on the primary group, 2.03 on antibody-antigen, 4.64 on TCR-pMHC. That is the
+> group mean of Part C's target, on a superset of Part C's subset. The first change below
+> was prompted by it. The flaw it corrects was visible without it: `DECISION 6` itself cites
+> the training set's difference in error between groups (1.09 against 1.46). And the change
+> goes against the convenient outcome: it takes away a correlation the pooled endpoint would
+> have produced for free, so it makes a positive result harder, not easier.
+>
+> **1. The endpoint is ranked within complex type.** `DECISION 6` made complex type a feature
+> so that "the other features answer what is left". The endpoint it fixed did not measure
+> what is left: a Spearman correlation over all 219 complexes credits the model with the
+> difference between the groups too. A model that knew nothing but complex type would rank
+> every TCR-pMHC complex above the rest and score a positive rho, without a single interface
+> property, and the question `CLAUDE.md` sets for Part C is about interface properties.
+>
+> The endpoint is therefore the **within-type rank correlation**. Inside each complex type,
+> the predicted error and the actual error are each converted to ranks (ties averaged) and
+> divided by the size of the group, so that every group is on the same 0-to-1 scale. The
+> Pearson correlation of these within-type ranks, over all complexes together, is the
+> endpoint. A difference between the groups cannot enter it, because every group's ranks
+> span the same range. What is left is whether the model puts the complexes of one type in
+> the right order. It weights each group by its number of complexes, so it remains mostly a
+> statement about antibody-antigen complexes, as `LIMITATIONS.md` says.
+>
+> Complex type stays a feature. It no longer earns the model anything in the score, but it
+> lets the forest learn a different relationship in each group.
+>
+> The secondary R^2 changes in the same way: it is measured against a model that predicts
+> each type's mean error, taken from the training folds, not against a single mean. On the
+> 35 primary complexes, a single type, the within-type rank correlation is the ordinary
+> Spearman correlation, so that secondary result is unchanged.
+>
+> **2. The one-sided test is read off the 5th percentile.** `DECISION 6` set a one-sided
+> test of rho > 0 but gave the interval as a 95% one, and a two-sided 95% interval that
+> excludes zero is a one-sided test at 0.025, not the 0.05 of the power table in 5.7. The
+> rule: **the endpoint is positive if the 5th percentile of its cluster bootstrap is above
+> zero**, a one-sided test at 0.05. The two-sided 95% interval is reported beside it for
+> reading and decides nothing.
+>
+> The bootstrap resamples whole clusters of the out-of-fold predictions, as `DECISION 14`
+> requires, and recomputes the within-type ranks in every resample. With five repeats of
+> the cross-validation, the endpoint is the mean of the five repeats' correlations, in the
+> point estimate and in every resample, which is how Part A's comparator was formed. The
+> bootstrap treats the out-of-fold predictions as fixed and does not refit the model, so
+> the interval is somewhat narrower than the truth; `LIMITATIONS.md` records this. A
+> permutation test of the whole pipeline would not have this flaw, but it takes hours and
+> needs its own rule for permuting clusters, and it is not run.
+>
+> **3. The inner loop tunes a small grid.** `DECISION 6` fixed the forest's hyperparameters
+> and called the cross-validation nested, which leaves the inner loop nothing to do;
+> `CLAUDE.md` requires nested cross-validation. The grid, fixed here:
+> `min_samples_leaf` in {1, 5, 10} and `max_features` in {0.33, 0.67, 1.0}, nine
+> combinations, with 500 trees. Outer loop: 5 folds split by cluster, repeated 5 times with
+> seeds 0 to 4. Inner loop: 5 folds split by cluster inside each outer training set, choosing
+> the combination with the lowest mean squared error on the absolute error. The grid is not
+> widened or changed after the first run.
+>
+> **Power.** The table in 5.7 describes a correlation over n complexes, and the within-type
+> correlation is one, so it applies approximately, with about three degrees of freedom
+> fewer for the three groups ranked apart. That changes one figure at two decimals: power
+> at rho = 0.20 on 219 complexes becomes 0.87 instead of 0.88 (`scripts/part_c_power.py`,
+> at n - 3). What it cannot say is how large the effect is once the
+> difference between groups is taken out; that effect is likely smaller than a pooled one
+> would have been, and that is the honest price of asking the right question.
+
 ### 5.3 Pre-specified robustness check
 
 The same test run with **loop fraction** substituted for B-factor. Agreement means the
@@ -1833,7 +1903,7 @@ sample size, not "no pattern was found".
 > |---|---|---|
 > | 1 | PRODIGY's performance on the primary hold-out group, against the comparator of `DECISION 15` | Part A, section 3.4 |
 > | 2 | Head-to-head on FS1: does any model beat PRODIGY in MAE by at least 0.25 kcal/mol | Part B, `DECISION 4`, `DECISION 5`, `DECISION 5a` |
-> | 3 | Cross-validated Spearman of predicted against actual absolute error | Part C, `DECISION 6` |
+> | 3 | Cross-validated rank correlation of predicted against actual absolute error, within complex type | Part C, `DECISION 6`, `DECISION 6a` |
 > | 4 | Sign test on the non-cognate complexes | section 6.1, `DECISION 8` |
 >
 > **Correction: Holm within a family, none across families.** A family is a set of tests of
@@ -1934,3 +2004,4 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-12-02 | Added `DECISION 15a`: three verdicts for Part A, written after the numbers were known | The first run of Part A produced a pattern `DECISION 15` did not cover: on the primary group the MAE interval excluded both comparators while the upper end of the R interval sat 0.006 above the 4-fold comparator, so the requirement that a verdict hold against both comparators was met by MAE and not by R. `scripts/part_a_holdout.py` had resolved that by implementation, which is not a preregistered rule. The author chose three verdicts, the shape `DECISION 5` already uses for Part B: degradation when both intervals clear both comparators; effect of spread when R clears them and MAE does not, which is `DECISION 15`'s original sentence; mixed for everything else, reported with both intervals and the detectable difference and written up neither as degradation nor as its absence, since no equivalence threshold exists. Letting R alone decide would discard the more certain signal; letting either metric decide alone would be two chances at one claim. This clarification was written with the Part A figures in hand (R 0.463 [0.304, 0.628], MAE 2.258 [1.775, 2.803]), which is recorded in section 3.4 itself so that a reader can discount it; the 4-fold requirement was deliberately left in place although removing it would have given a cleaner headline. No filter, comparator, metric or interval changed, and Parts B and C are untouched. |
 | 2026-12-03 | Corrections found on rechecking; the Part A comparator is disclosed as mislabelled and kept | `DECISION 15` described its comparator as the 69 non-antibody training complexes; they are the 69 outside functional classes A and AB, and two of them, 1MLC and 2VIS (filed as NC), are antibody-antigen complexes by their RCSB titles, so the training set holds 14 such complexes rather than 12. Without them the 4-fold comparator is R 0.637 instead of 0.622, and the primary group's verdict under `DECISION 15a` would be degradation instead of mixed. Found after the verdict was known; the author kept the preregistered 69 and the 67-complex figures are reported beside the verdict as a disclosed check. Also recorded in `DECISION 15`: its statement that the choice of comparator barely matters was wrong, and its reasoning omitted that both comparators are optimistic in R because neither resampling redoes the AIC selection of terms. `DECISION 15a`'s claim that its gap could not have been found before a run was false and is withdrawn. Wording corrected with no decision changed: `DECISION 6` gave a ratio of SDs as a ratio of ranges; `DECISION 7` described `ics_total` as Model 6's leading quantity, which Model 6 does not use, and said counting contacts does not distinguish electrostatics, which is wrong for a model with a charged-charged term; `DECISION 6` and `DECISION 10` called the same Part C result secondary and exploratory, now reconciled. The commit that added Part A said the fall in R is not explained by a narrower target range; the range-restriction correction puts the R expected from spread alone at 0.598, so spread explains about a quarter of the fall from 0.642 to 0.463, and `scripts/part_a_holdout.py` now prints that figure for every group as an exploratory check. |
 | 2026-12-03 | Added `DECISION 5a`: test 2 is read off 98.3% Bonferroni intervals and holds the three comparisons on FS1 | `DECISION 10` applied Holm to Part B's comparisons, but Holm works on p-values and the verdicts of `DECISION 5` are read off an interval, and nothing said how the two meet; it also spoke of three comparisons where two feature sets give six. Found while reviewing the open items after Part A, before any Part B model was trained or scored. The author chose Bonferroni intervals, 1 - 0.05/3 = 98.3%, for all three verdicts, which keeps the chance of any false verdict among the three at 5% and changes neither the verdicts nor the 0.25 kcal/mol threshold; Holm has no simple interval form and differs little at three comparisons. Test 2 is ridge, random forest and gradient boosting on FS1 against PRODIGY; the three on FS2 are a separate family, corrected the same way and exploratory, because FS2 is second on the list of things to cut. `scripts/head_to_head_power.py` now prints the cost: on the primary group the half-widths become 0.17-0.23 (ridge), 0.36-0.43 (random forest) and 0.43-0.51 (gradient boosting). The threshold was not moved to compensate. |
+| 2026-12-05 | Added `DECISION 6a`: Part C's endpoint ranked within complex type, read one-sided off the 5th bootstrap percentile, with a nine-point inner grid | Three gaps in `DECISION 6`, found while going through the open items after Part A. First, its pooled Spearman correlation credited the model with the difference in error between complex types, which a model knowing only the type would score, while the question is about interface properties; the author chose a within-type rank correlation, in which every group's ranks span the same range, with complex type kept as a feature and the secondary R^2 measured against per-type mean error. This was written after Part A had reported PRODIGY's mean error by complex type (2.26, 2.03, 4.64 kcal/mol), which is the group mean of Part C's target on a superset of its subset, and that is recorded in the decision; the flaw was visible from the training set alone, and the change makes a positive result harder. Second, a one-sided test had been given a 95% interval, which is one-sided 0.025 and not the 0.05 of section 5.7; the rule is now that the 5th percentile of the cluster bootstrap lies above zero, with the two-sided interval reported for reading, the endpoint averaged over the five repeats, and the bootstrap's treatment of out-of-fold predictions as fixed recorded in `LIMITATIONS.md`. Third, the forest's hyperparameters were fixed while the cross-validation was called nested; the inner loop now chooses `min_samples_leaf` in {1, 5, 10} and `max_features` in {0.33, 0.67, 1.0} by mean squared error, 500 trees, 5x5 split by cluster with seeds 0 to 4. No Part C feature had been computed and no error model fitted. |
