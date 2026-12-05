@@ -110,9 +110,16 @@ def standardize(text: str, chains: set[str], pca_parent: str) -> tuple[str, list
             parent = pca_parent if name == "PCA" else parents.get((name, chain, number))
             if parent:
                 atom = line[12:16].strip()
+                field = line[12:16]
+                # Pyroglutamate names its side-chain oxygen OE, a name neither
+                # parent has. It is the oxygen both parents call OE1, so it is
+                # renamed rather than dropped.
+                if name == "PCA" and atom == "OE":
+                    atom, field = "OE1", " OE1"
                 converted.add(f"{name}{chain}{number}>{parent}")
                 if atom in BACKBONE | SIDE_CHAIN[parent]:
-                    out.append("ATOM  " + line[6:17] + f"{parent:>3}" + line[20:])
+                    out.append("ATOM  " + line[6:12] + field + line[16]
+                               + f"{parent:>3}" + line[20:])
                 continue
             # A hetero group with no parent: a ligand, ion or water, left as it
             # is. A modified residue among them is reported in main.

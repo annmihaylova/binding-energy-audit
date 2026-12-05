@@ -12,7 +12,7 @@ code,modified_names,modified_residues,dg_pred_as_deposited,change_pca_as_gln,con
 5IKC,PCA,1,-11.599,-0.025,1,,0.011,1,,True
 5KVF,PCA,1,-12.692,-0.022,1,,0.013,1,,True
 5KVG,PCA,1,-11.668,-0.025,1,,0.009,1,,True
-5OTJ,PCA,1,-10.734,-0.026,1,,0.01,1,,True
+5OTJ,PCA,1,-10.734,-0.049,1,,-0.013,1,,True
 5UTZ,PCA,1,-10.943,-0.022,1,,0.011,1,,True
 6A0Z,PCA,1,-9.293,-0.017,1,,0.01,1,,True
 6BIT,PCA,1,-12.176,-0.025,1,,0.008,1,,True
