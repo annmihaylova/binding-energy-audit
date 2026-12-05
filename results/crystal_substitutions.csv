@@ -47,7 +47,6 @@ code,complex_type,chain,reference_residue,number,crystal_residue,comment,distanc
 1EO8,antibody,H,ARG,64,LYS,CONFLICT,17.1,False,measured
 1EO8,antibody,H,THR,187,PRO,CONFLICT,27.4,False,measured
 1EO8,antibody,H,TRP,188,ARG,CONFLICT,30.9,False,measured
-1F5R,primary,A,GLN,156,LYS,ENGINEERED MUTATION,12.1,False,measured
 1FO0,tcr_pmhc,A,ARG,27,GLN,CONFLICT,3.4,True,measured
 1FO0,tcr_pmhc,A,ASN,101,GLY,CONFLICT,7.3,False,measured
 1FO0,tcr_pmhc,A,GLU,102,ASN,CONFLICT,7.0,False,measured
@@ -208,7 +207,6 @@ code,complex_type,chain,reference_residue,number,crystal_residue,comment,distanc
 1SBB,primary,C,ASN,121,GLN,ENGINEERED MUTATION,,,chain is not part of the complex
 1SY6,antibody,,,,,,,,no substitution
 1W72,antibody,,,,,,,,no substitution
-1WQJ,primary,,,,,,,,no substitution
 1YCS,primary,,,,,,,,no substitution
 1YQV,antibody,,,,,,,,no substitution
 1YY9,antibody,A,SER,474,LYS,CONFLICT,5.3,True,measured
@@ -241,7 +239,6 @@ code,complex_type,chain,reference_residue,number,crystal_residue,comment,distanc
 2CMR,antibody,,,,,,,,no substitution
 2DD8,antibody,,,,,,,,no substitution
 2DSQ,primary,,,,,,,,no substitution
-2DVW,primary,,,,,,,,no substitution
 2E7L,tcr_pmhc,A,LEU,43,PRO,ENGINEERED MUTATION,16.5,False,measured
 2E7L,tcr_pmhc,A,TRP,82,ARG,ENGINEERED MUTATION,29.1,False,measured
 2E7L,tcr_pmhc,A,GLY,99,HIS,ENGINEERED MUTATION,6.2,False,measured
@@ -619,7 +616,6 @@ code,complex_type,chain,reference_residue,number,crystal_residue,comment,distanc
 3MJ9,antibody,A,LYS,124,ARG,ENGINEERED MUTATION,19.1,False,measured
 3MJ9,antibody,A,ARG,211,GLN,ENGINEERED MUTATION,22.5,False,measured
 3MXW,antibody,,,,,,,,no substitution
-3MZG,primary,A,GLY,129,ARG,ENGINEERED MUTATION,16.3,False,measured
 3MZW,primary,B,ALA,1,VAL,ENGINEERED MUTATION,,,residue not modelled
 3MZW,primary,B,GLN,9,MET,ENGINEERED MUTATION,4.2,True,measured
 3MZW,primary,B,GLN,10,ARG,ENGINEERED MUTATION,3.0,True,measured
@@ -634,14 +630,6 @@ code,complex_type,chain,reference_residue,number,crystal_residue,comment,distanc
 3MZW,primary,B,GLY,29,ALA,ENGINEERED MUTATION,6.9,False,measured
 3MZW,primary,B,GLN,32,ARG,ENGINEERED MUTATION,3.0,True,measured
 3MZW,primary,B,LYS,35,TYR,ENGINEERED MUTATION,2.7,True,measured
-3N06,primary,A,HIS,27,ALA,ENGINEERED MUTATION,3.8,True,measured
-3N06,primary,A,GLY,129,ARG,ENGINEERED MUTATION,16.1,False,measured
-3N0P,primary,A,HIS,30,ALA,ENGINEERED MUTATION,3.8,True,measured
-3N0P,primary,A,GLY,129,ARG,ENGINEERED MUTATION,16.3,False,measured
-3NCB,primary,A,GLY,129,ARG,ENGINEERED MUTATION,16.1,False,measured
-3NCB,primary,A,HIS,180,ALA,ENGINEERED MUTATION,3.7,True,measured
-3NCC,primary,A,GLY,129,ARG,ENGINEERED MUTATION,16.2,False,measured
-3NCC,primary,B,HIS,188,ALA,ENGINEERED MUTATION,3.9,True,measured
 3NFP,antibody,,,,,,,,no substitution
 3NGB,antibody,,,,,,,,no substitution
 3NH7,antibody,,,,,,,,no substitution
@@ -728,10 +716,6 @@ code,complex_type,chain,reference_residue,number,crystal_residue,comment,distanc
 4HFK,primary,,,,,,,,no substitution
 4HJ0,antibody,,,,,,,,no substitution
 4HKX,antibody,,,,,,,,no substitution
-4HRN,primary,C,ASN,8,ASP,ENGINEERED MUTATION,,,chain is not part of the complex
-4HRN,primary,C,ASN,49,ASP,ENGINEERED MUTATION,,,chain is not part of the complex
-4HRN,primary,D,ASN,8,ASP,ENGINEERED MUTATION,,,residue not modelled
-4HRN,primary,D,ASN,49,ASP,ENGINEERED MUTATION,3.1,True,measured
 4I3R,antibody,,,,,,,,no substitution
 4I77,antibody,,,,,,,,no substitution
 4J4P,antibody,A,ASN,265,GLN,ENGINEERED MUTATION,,,chain is not part of the complex
@@ -1027,7 +1011,6 @@ code,complex_type,chain,reference_residue,number,crystal_residue,comment,distanc
 5JQ6,antibody,A,ASP,327,CYS,ENGINEERED MUTATION,56.8,False,measured
 5JQ6,antibody,A,LYS,541,CYS,ENGINEERED MUTATION,59.3,False,measured
 5JYL,antibody,,,,,,,,no substitution
-5K39,primary,,,,,,,,no substitution
 5K59,antibody,,,,,,,,no substitution
 5KVE,antibody,,,,,,,,no substitution
 5KVF,antibody,,,,,,,,no substitution
@@ -1091,9 +1074,6 @@ code,complex_type,chain,reference_residue,number,crystal_residue,comment,distanc
 5TFW,antibody,,,,,,,,no substitution
 5TZ2,antibody,C,CYS,15,GLY,ENGINEERED MUTATION,28.5,False,measured
 5U4M,antibody,,,,,,,,no substitution
-5UFE,primary,,,,,,,,no substitution
-5UFQ,primary,A,GLY,12,ASP,ENGINEERED MUTATION,12.1,False,measured
-5UFQ,primary,B,GLY,12,ASP,ENGINEERED MUTATION,,,chain is not part of the complex
 5USH,antibody,,,,,,,,no substitution
 5USL,antibody,,,,,,,,no substitution
 5UTZ,antibody,,,,,,,,no substitution
