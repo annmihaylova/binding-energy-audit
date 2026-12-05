@@ -261,8 +261,9 @@ def main() -> int:
     # Kastritis et al. 2011, Protein Science 20:482-491, Table II "Cognate vs.
     # Noncognate Complexes", lists nine pairs of closely related complexes and
     # labels the more affine member of each pair cognate. The NC class is the
-    # less affine member. The pairs below are copied from that table (read on
-    # PMC3064828). 1AY7, the ninth noncognate complex, is not among the 81.
+    # less affine member. The pairs below are copied from that table (PMC3064828,
+    # checked against the typeset article, page 485). 1AY7, the ninth noncognate
+    # complex, is not among the 81.
     kastritis_pairs = [  # (cognate, noncognate)
         ("1EMV", "2WPT"), ("2PTC", "1CBW"), ("2PTC", "2TGP"), ("2PCC", "2PCB"),
         ("2VIR", "2VIS"), ("1P2C", "1MLC"), ("1EFN", "1AVZ"), ("3BZD", "2AQ3"),

@@ -296,8 +296,8 @@ that uses it would guarantee the result. An earlier version of this section said
 class could not be read off a structure's title; that was true, and the reason is that it
 is defined by affinity, which had not been checked in the source.
 
-The table was read from the paper's text on PubMed Central (PMC3064828), not from the
-typeset PDF.
+The table was read from the paper's text on PubMed Central (PMC3064828) and checked
+against the typeset article, where Table II is on page 485.
 
 ### The antibody subgroup in the training set
 
