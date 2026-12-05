@@ -17,7 +17,7 @@ properties of its interface.
 
 ## Status
 
-In progress. As of 3 December 2026 Part A has been scored on the hold-out; Parts B and C
+In progress. As of 5 December 2026 Part A has been scored on the hold-out; Parts B and C
 have not been run.
 
 Part A in one line: on 48 primary complexes PRODIGY has never seen, its mean absolute
@@ -29,12 +29,15 @@ figures. The details, and why the verdict turns on two complexes, are below.
 What is done: the pipeline reproduces the published model, the analysis is preregistered,
 the hold-out has been assembled and split by complex type, and Part A has been scored.
 Rechecking after Part A found problems in the preregistered rules for Parts B and C and for
-the stratified analysis. They will be fixed in `PREREGISTRATION.md`, each in its own commit
-with a reason, before those parts run.
+the stratified analysis. They have been fixed in `PREREGISTRATION.md`, each in its own
+commit with a reason (`DECISION 5a`, `6a`, `8a` and `9a`), before those parts run. Part B's
+specification still has gaps to close before it runs: hyperparameter grids, how the
+cross-validated models become predictions on the hold-out, and definitions of the FS2
+features.
 
 Excluding the benchmark by PDB code turned out not to be enough: 50 hold-out complexes are
-other structures of benchmark complexes, mostly point mutants, 30 of them among the 90
-primary. `DECISION 14` removes them by sequence, which leaves 277 antibody-antigen, 54
+other structures of benchmark complexes, mostly point mutants, 30 of them among the 78
+primary left after `DECISION 1c`. `DECISION 14` removes them by sequence, which leaves 277 antibody-antigen, 54
 TCR-pMHC and 48 primary, 379 in all, and groups the near-copies that remain inside the
 hold-out so that they are resampled together.
 

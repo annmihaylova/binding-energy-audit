@@ -85,8 +85,9 @@ them SAbDab rows. That is why temperature is not used as a stratum.
 is reported, which is the convention of the benchmark the training set comes from: 137 of
 its 141 point-Kd rows reproduce to rounding under it, against 99 under a uniform 25 C. So
 both sets put each complex at its own temperature: mostly 293 to 310 K, three hold-out
-complexes at 277 to 288 K, and a handful of proteins from thermophiles (cohesin-dockerin
-pairs, LysW with LysZ) measured at 318 to 338 K.
+complexes at 277 to 288 K, and three complexes of proteins from thermophiles measured at
+333 and 338 K (two cohesin-dockerin pairs, 1OHZ and 2CCL, at 338 K, and LysW with LysZ,
+3WWN, at 333 K).
 
 Converting every KD to a common temperature would need the binding enthalpy, which is not
 available for almost any complex here. The consequence is scatter in the target that no
@@ -355,11 +356,14 @@ finer.
 ### Power of the head-to-head
 
 **anticipated.** On the 48 primary complexes `DECISION 1c` leaves, worth 35 to 48
-independent ones, the 95% interval on the difference in MAE against PRODIGY is expected to
-be +/- 0.14 to 0.19 kcal/mol for ridge, 0.30 to 0.35 for the random forest and 0.35 to
-0.42 for gradient boosting (`scripts/head_to_head_power.py`). Against the 0.25 threshold of `DECISION 5`, the
-forest and boosting can be told from PRODIGY only if the difference is large, roughly 0.4 to
-0.6, and cannot be shown to be practically the same. The estimate takes the spread from the
+independent ones, the 98.3% interval that `DECISION 5a` reads test 2 from is expected to be
++/- 0.17 to 0.23 kcal/mol on the difference in MAE against PRODIGY for ridge, 0.36 to 0.43
+for the random forest and 0.43 to 0.51 for gradient boosting
+(`scripts/head_to_head_power.py`). Against the 0.25 threshold of `DECISION 5`, the forest
+and boosting can be told from PRODIGY only if the difference is large, roughly 0.5 to 0.7,
+and cannot be shown to be practically the same; ridge needs about 0.23 to 0.31. *Updated
+2026-12-05:* this paragraph had kept the 95% figures after `DECISION 5a` widened the
+intervals. The estimate takes the spread from the
 training set and from simple stand-in models, and new complexes may be noisier.
 
 ### Stopped-flow cannot be matched
