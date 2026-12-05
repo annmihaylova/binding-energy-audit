@@ -408,7 +408,7 @@ earlier version of this entry said criterion 5 did; at 0.10 against 0.5 it did n
 The criteria did their job, which was to be fixed in advance rather than fitted
 afterwards, but no claim is made that the tolerance levels were well predicted.
 
-### A recorded citation was wrong, and the recorded quotes are not all load-bearing
+### Three recorded citations were wrong, and the recorded quotes are not all load-bearing
 
 **measured.** `data/primary_paper_check.csv` holds the paper check behind `DECISION 1c`:
 60 primary complexes, each with a verdict, a reason, a quote and a citation. One row was
@@ -419,16 +419,34 @@ verbatim from the correct paper, so this was a mis-recorded article number and n
 invented source, but it pointed at a real and unrelated paper, which is the kind of error
 that reads as correct until someone opens it.
 
-Two things follow. The citations in that table have not been checked one by one against the
-papers, so others may be wrong in the same way; the 12 rows that removed a complex matter
-most, and only 4HRN's has been rechecked. And a quote that is verbatim can still fail to
-support the verdict it is filed under: 4HRN's did not, and the verdict survived only
-because other evidence, in the structure file and elsewhere in the same paper, did support
-it. The quotes were chosen to show which measurement a value came from, not to carry the
-whole reason, and they should not be read as doing so.
+The other eleven rows that removed a complex were then checked the same way: the paper
+each row cites was compared with the paper PPB-Affinity gives as the source of the affinity
+(by PubMed ID), and where the two differed, the correct paper was read. Nine rows matched.
+Two had the same fault as 4HRN. 1F5R cited Protein Sci 2001;10:1669, which is a study of
+angiogenin; its affinity comes from Protein Sci 2001;10:1331-1342 (PMC2374105). 2DVW cited
+Biochemistry 2014;53:6893, a study of a sulfotransferase; its affinity comes from
+Biochemistry 2014;53:6857-6859 (PMC4230329). In both, the recorded quote is verbatim from
+the correct paper and the recorded reason holds there: 1F5R's 65 uM is marked in that
+paper's Table 1 as measured by monitoring enzyme inhibition, not by calorimetry, and
+2DVW's 67.3 nM was measured against the grafted FtsH-S6 ATPase. So three of twelve
+citations were wrong, each by a page or article number that happened to point at a real
+paper, and none of the three verdicts changed.
 
-Nothing in the hold-out changed: 4HRN had already been removed, and the recheck strengthened
-that removal rather than reversing it.
+The 48 rows that kept a complex were not rechecked. 39 of them record no citation at all
+(the first pass found nothing to flag and kept no quote); 9 record one. A wrong citation
+there would not have removed anything, but it would mean the stated source of a kept value
+is not where the value came from.
+
+And a quote that is verbatim can still fail to support the verdict it is filed under:
+4HRN's did not, and the verdict survived only because other evidence, in the structure
+file and elsewhere in the same paper, did support it. 1F5R's original quote, about the
+correlation between Ki and kcat/Km, likewise says a Ki exists without saying how this
+complex's value was measured; the table note that does is now quoted beside it. The quotes
+were chosen to show which measurement a value came from, not to carry the whole reason,
+and they should not be read as doing so.
+
+Nothing in the hold-out changed: all three complexes had already been removed, and the
+rechecks confirmed or strengthened those removals rather than reversing them.
 
 ### The exclusion list was transcribed, not independently re-derived
 
