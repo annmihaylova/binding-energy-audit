@@ -1466,7 +1466,8 @@ be trusted. Signed error is a single secondary figure, not a second branch of an
 > recommendation was computed at n = 90. The subset Part C actually has is smaller, and at
 > its size (b) cannot work: comparing two correlations carries the error of both, so
 > detecting a difference from the in-sample 0.034 with 80% power would need a hold-out rho
-> of 0.53 to 0.55 on the primary complexes, or 0.37 to 0.38 on all three types pooled,
+> of 0.52 to 0.54 on the primary complexes, or 0.36 to 0.37 on all three types pooled
+> (corrected 2026-12-05 for the Fieller factor, see section 5.7),
 > against an in-sample interval that tolerates nothing above +0.253
 > (`scripts/part_c_power.py`). The recommendation is recorded here; it was not followed.
 >
@@ -1580,9 +1581,9 @@ be trusted. Signed error is a single secondary figure, not a second branch of an
 >
 > **Power.** The table in 5.7 describes a correlation over n complexes, and the within-type
 > correlation is one, so it applies approximately, with about three degrees of freedom
-> fewer for the three groups ranked apart. That changes one figure at two decimals: power
-> at rho = 0.20 on 219 complexes becomes 0.87 instead of 0.88 (`scripts/part_c_power.py`,
-> at n - 3). What it cannot say is how large the effect is once the
+> fewer for the three groups ranked apart. That changes no figure at two decimals: power
+> at rho = 0.20 on 219 complexes is 0.89 at n and at n - 3 (`scripts/part_c_power.py`;
+> corrected 2026-12-05 for the Fieller factor, see section 5.7; before the correction it read 0.88 and 0.87). What it cannot say is how large the effect is once the
 > difference between groups is taken out; that effect is likely smaller than a pooled one
 > would have been, and that is the honest price of asking the right question.
 
@@ -1747,18 +1748,27 @@ Power for the primary endpoint is recomputed on the final n and reported. The ea
 estimate assumed n = 90, which no longer exists: the 2.5 A X-ray subset of `DECISION 3`
 holds 219 complexes in 178 clusters, of which 35 in 30 clusters are primary.
 
-Recomputed (Fisher z with the Spearman efficiency correction 1.06, one-sided, alpha 0.05;
-the cluster count is the conservative n, since `DECISION 14` resamples whole clusters):
+Recomputed (Fisher z with the Spearman efficiency correction: variance 1.06 / (n - 3),
+one-sided, alpha 0.05; the cluster count is the conservative n, since `DECISION 14`
+resamples whole clusters):
 
 | n | rho = 0.20 | 0.25 | 0.30 | 0.40 | rho needed for 80% power |
 |---|---|---|---|---|---|
-| 219 (pooled, complexes) | 0.88 | 0.97 | 1.00 | 1.00 | 0.18 |
-| 178 (pooled, clusters) | 0.81 | 0.94 | 0.99 | 1.00 | 0.20 |
-| 35 (primary, complexes) | 0.29 | 0.39 | 0.50 | 0.73 | 0.43 |
-| 30 (primary, clusters) | 0.26 | 0.35 | 0.45 | 0.67 | 0.47 |
+| 219 (pooled, complexes) | 0.89 | 0.98 | 1.00 | 1.00 | 0.17 |
+| 178 (pooled, clusters) | 0.83 | 0.95 | 0.99 | 1.00 | 0.19 |
+| 35 (primary, complexes) | 0.30 | 0.40 | 0.52 | 0.75 | 0.42 |
+| 30 (primary, clusters) | 0.27 | 0.36 | 0.47 | 0.69 | 0.46 |
+
+*Corrected 2026-12-05.* Fieller, Hartley and Pearson's 1.06 is a factor on the variance of
+Fisher's z for a Spearman correlation, so the standard error is sqrt(1.06 / (n - 3)).
+`scripts/part_c_power.py` had multiplied the standard error by 1.06, which made every
+figure in this table, in section 7's table and in the text quoting them about 3% too
+conservative. The table above is the corrected one; the old one read 0.88, 0.81, 0.29 and
+0.26 at rho = 0.20 and 0.18, 0.20, 0.43 and 0.47 for 80% power. No decision rested on the
+difference.
 
 On the pooled subset a moderate effect is detectable and a weak one is borderline. On the
-primary group alone nothing below rho = 0.43 is detectable, which is why `DECISION 6`
+primary group alone nothing below rho = 0.42 is detectable, which is why `DECISION 6`
 fits on the pooled subset and reports the primary group as a secondary result with this
 table beside it. `scripts/part_c_power.py` reproduces the numbers.
 
@@ -1939,17 +1949,18 @@ of 20 complexes in 8 clusters holds 8 independent observations, not 20. The floo
 `CLAUDE.md` is written in complexes, and counting clusters never admits a stratum that
 reading would exclude — it only excludes more.
 
-**What a stratum can resolve** (Fisher z, Spearman efficiency factor 1.06, two strata
-compared, two-sided, alpha 0.05, 80% power; the table is printed by
-`scripts/part_c_power.py`):
+**What a stratum can resolve** (Fisher z, Spearman efficiency factor 1.06 on the variance,
+two strata compared, two-sided, alpha 0.05, 80% power; the table is printed by
+`scripts/part_c_power.py`; corrected 2026-12-05, see section 5.7, from 0.82, 0.72, 0.55,
+0.36 and 0.30):
 
 | n per stratum | detectable difference in R |
 |---|---|
-| 16 | 0.82 |
-| 24 | 0.72 |
-| 50 | 0.55 |
-| 126 (a tertile of 379) | 0.36 |
-| 190 (half of 379) | 0.30 |
+| 16 | 0.81 |
+| 24 | 0.71 |
+| 50 | 0.53 |
+| 126 (a tertile of 379) | 0.35 |
+| 190 (half of 379) | 0.29 |
 
 Candidate strata: interface size (contact count, BSA); complex type; contact composition
 by polarity; measured-affinity range; measurement method and temperature; structure
@@ -1968,12 +1979,13 @@ R was the wrong quantity to stratify.
 > bins, on the grounds that R values are then comparable across groups; it also computed
 > that at n = 90 only dR >= 0.33 is distinguishable. The first suggestion is followed. The
 > second figure **does not reproduce** and is not used: with 90 complexes in each of two
-> strata the detectable difference is 0.42, and with 90 split into two strata of 45 it is
-> 0.57. The table in section 7 holds the figures this project uses.
+> strata the detectable difference is 0.41, and with 90 split into two strata of 45 it is
+> 0.56 (corrected 2026-12-05 for the Fieller factor, see section 5.7; they read 0.42 and 0.57). The table in section 7 holds the figures this
+> project uses.
 >
 > **Computed on the whole analysis set, 379 complexes in 300 clusters.** Not on the
 > primary group alone: inside 48 complexes any split leaves at most 24 a side, where only
-> a difference of 0.72 in R could be seen, and differences that large do not occur. The
+> a difference of 0.71 in R could be seen (0.72 before the correction in section 5.7), and differences that large do not occur. The
 > primary group is not lost by this — it is itself a level of the first stratum, with its
 > own interval.
 >
@@ -2129,7 +2141,9 @@ R was the wrong quantity to stratify.
 >
 > **Reason.** Correcting across unrelated questions is not standard practice and would
 > cost what little power Part C has: at a Holm-adjusted 0.0125 its endpoint would need a
-> rho of about 0.26 instead of 0.20. Correcting within a family is standard and costs
+> rho of about 0.24 instead of 0.19. *(Corrected 2026-12-05. The figures read 0.26 and
+> 0.20: 0.26 was the two-sided value although the test is one-sided, and both carried the
+> Fieller error described in section 5.7. Both are on the 178 clusters.)* Correcting within a family is standard and costs
 > almost nothing, because the three model comparisons of test 2 are not expected to be
 > near the threshold together. The part of this decision that does the real work is not
 > the correction at all — it is fixing the number of primary tests at four, before any of
@@ -2207,3 +2221,4 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-12-05 | `DECISION 8a`'s source checked against the typeset article | The pairs had been read from Kastritis et al. 2011 as converted text on PubMed Central, and `DECISION 8a` said they had not been checked against the typeset PDF. The author obtained the article; its Table II, on page 485, lists the same nine pairs and states that the more affine member of each is labelled cognate. Nothing in the decision changed; only the caveat is replaced, here, in `LIMITATIONS.md` and in a comment of `scripts/resample_training_fit.py`. |
 | 2026-12-05 | `DECISION 1c`: 4HRN's citation corrected and its reason completed; no verdict changed | The recorded quote did not support the recorded verdict, so the row was rechecked. The citation was wrong: it named PLoS One 2013;8:e73851, a study of *Streptococcus pyogenes* diversity, where the affinity comes from Epa VC et al., PLoS One 2013;8(3):e59163 (PMID 23527120), the paper SKEMPI cites; the quote was verbatim from the correct paper. Reading it strengthened the removal. The authors disclaim their own absolute value, reporting KD 3.3 nM while stating the DARPin's known KD is 90-100 pM and that random amine coupling cost about 30-fold, the figure serving only to rank HER2 mutants; that is a gap of 2.10 kcal/mol in dG. The substitution argument was re-established from 4HRN's SEQADV and DBREF records rather than from the quote, and the paper's own interface list names the mutated position. 4HRN was already out of the hold-out, so no filter, count, metric or interval moved. The recheck also raised 1N8Z, which draws its affinity from the same paper and is in the analysis set; the author kept it, because `DECISION 1c` covers the primary group only and this paper was read by the accident of a shared citation, so removing one antibody complex of 277 after Part A had run would apply the rule selectively. Recorded in `LIMITATIONS.md`. |
 | 2026-12-05 | `DECISION 13`'s residual re-measured after a conversion bug | `scripts/measure_modified_residue_bias.py` replaced pyroglutamate by its parent but dropped its side-chain oxygen, named OE in the PDB, because neither glutamine nor glutamate has an atom of that name; it is the oxygen both call OE1, and it is now renamed. The residual moves from 0.014-0.020 kcal/mol on average and 0.039 at most to 0.014-0.022 and 0.049. No contact count changed, no complex changes status, and the decision is unaffected. Found in a review of the code. |
+| 2026-12-05 | Part C power figures corrected for the Fieller factor; `DECISION 10`'s Holm figure corrected to one-sided | `scripts/part_c_power.py` multiplied the standard error of Fisher's z by 1.06, but Fieller, Hartley and Pearson's 1.06 is a factor on the variance, so the standard error is sqrt(1.06 / (n - 3)). Every Spearman power figure was about 3% too conservative: section 5.7's table, section 7's table, and the figures quoted in `DECISION 6`, `DECISION 6a`, `DECISION 9` and `DECISION 10`, each corrected in place with the old value beside it. Separately, `DECISION 10` gave the rho Part C would need under Holm as 0.26 instead of 0.20; 0.26 was the two-sided figure for a one-sided test, and the corrected pair is 0.24 and 0.19. The figures move by 0.01 to 0.03, all in the direction of more power, and no decision rested on them. Found in a review of the code. |

@@ -187,8 +187,8 @@ the papers finds things, and that for 276 of them nobody has looked.
 
 **measured; recorded, not fixed.** `DECISION 9` splits the analysis set into three strata,
 each into tertiles by rank. A tertile of the 379 holds about 126 complexes, and two strata
-of that size can only resolve a difference in R of 0.36 or more. Inside the primary group
-of 48 complexes any split leaves at most 24 a side, where the figure is 0.72 — larger
+of that size can only resolve a difference in R of 0.35 or more. Inside the primary group
+of 48 complexes any split leaves at most 24 a side, where the figure is 0.71 — larger
 than any difference that plausibly exists. This is why the strata are computed on the whole
 analysis set and why none of them is a primary test under `DECISION 10`.
 
@@ -228,7 +228,7 @@ The two errors push in opposite directions and are not known to cancel.
 
 **measured; recorded, not fixed.** `DECISION 6` fits the error model on all three complex
 types, because the primary group alone has 35 complexes in 30 clusters and cannot detect a
-correlation below rho = 0.43. The pooled subset has 219 complexes in 178 clusters, and 160
+correlation below rho = 0.42. The pooled subset has 219 complexes in 178 clusters, and 160
 of them — 73% — are antibody-antigen. Since `DECISION 6a` the endpoint ranks complexes only
 against others of their own type, so the difference between the groups no longer counts
 in the model's favour; but each group still weighs in by its number of complexes, so a

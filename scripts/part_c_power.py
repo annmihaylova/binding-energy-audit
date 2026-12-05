@@ -6,9 +6,12 @@ correlation depends only on the sample size, so it can be computed before any
 model is fitted and before any error is looked at.
 
 The method is the usual one. Fisher's transformation z = arctanh(rho) is
-approximately normal with standard error 1 / sqrt(n - 3) for a Pearson
-correlation. A Spearman correlation is slightly less efficient, which is handled
-by the standard factor 1.06, so SE = 1.06 / sqrt(n - 3).
+approximately normal with variance 1 / (n - 3) for a Pearson correlation. A
+Spearman correlation is slightly less efficient: Fieller, Hartley and Pearson
+(1957) put the variance of its z at about 1.06 / (n - 3). The 1.06 multiplies
+the variance, not the standard error, so SE = sqrt(1.06 / (n - 3)), which is
+1.03 / sqrt(n - 3). Until 2026-12-05 this script multiplied the standard error
+by 1.06, which made every figure about 3% too conservative.
 
 Two sample sizes are reported for every group, because DECISION 14 resamples
 whole clusters of near-identical complexes rather than single complexes:
@@ -58,13 +61,14 @@ SIDES = 1
 TARGET_POWER = 0.80
 EFFECTS = (0.20, 0.25, 0.30, 0.40)
 
-# The Spearman efficiency factor in Fisher's transformation.
+# The Spearman efficiency factor in Fisher's transformation: a factor on the
+# variance of z (Fieller, Hartley and Pearson 1957).
 SPEARMAN_FACTOR = 1.06
 
 
 def standard_error(n: int) -> float:
     """Standard error of Fisher's z for a Spearman correlation on n points."""
-    return SPEARMAN_FACTOR / np.sqrt(n - 3)
+    return float(np.sqrt(SPEARMAN_FACTOR / (n - 3)))
 
 
 def power(rho: float, n: int) -> float:
