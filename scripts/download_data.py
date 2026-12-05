@@ -131,19 +131,28 @@ def main() -> int:
             continue
         print(f"    downloading from {url}")
         path.parent.mkdir(parents=True, exist_ok=True)
+        # The download goes to a temporary name and takes the real one only
+        # after the checksum passes. Later scripts check only that the file
+        # exists, so a download cut off halfway must never sit under the real
+        # name. An older file that failed the check is removed for the same
+        # reason before the new attempt.
+        partial = path.with_name(path.name + ".part")
+        path.unlink(missing_ok=True)
         try:
-            urllib.request.urlretrieve(url, path)
+            urllib.request.urlretrieve(url, partial)
         except Exception as exc:                      # noqa: BLE001
+            partial.unlink(missing_ok=True)
             print(f"    download failed: {exc}")
             problems.append(name)
             continue
-        if check(path, want_hash, want_size):
+        if check(partial, want_hash, want_size):
+            partial.replace(path)
             print("    downloaded and verified")
         else:
             # Moved aside so that no later script can read it by accident: they
             # find the file missing and stop, rather than run on other data.
             aside = path.with_name(path.name + ".mismatch")
-            path.replace(aside)
+            partial.replace(aside)
             print("    downloaded but does NOT match the recorded checksum.")
             print(f"    Moved to {aside.name}. The file upstream may have changed "
                   "(SAbDab2 is updated weekly); do not use it until this is understood.")
