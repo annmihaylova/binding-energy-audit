@@ -12,6 +12,15 @@ or is dropped for a reason this script can name.
 Nothing here touches the hold-out metrics. No model is fitted and no accuracy is
 reported.
 
+Corrected 2026-12-05. As first run, the pilot took TCR-pMHC chains as ATLAS
+labels them, which for 4Z7W and 5D2N are not the structure's own chains, and
+it never saw modified residues, because it skipped every hetero record and
+modified residues are stored as hetero records. It now uses the chains that
+scripts/resolve_tcr_chains.py resolved, as scripts/build_holdout.py does, and
+counts a modified residue as non-standard by the same test the build uses.
+Section 3.2 of PREREGISTRATION.md (DECISION 12) gives the figures before and
+after.
+
 Usage:
     .venv/Scripts/python scripts/pilot_holdout.py [N]
 """
@@ -35,6 +44,7 @@ from Bio.PDB.Polypeptide import is_aa
 ROOT = Path(__file__).resolve().parent.parent
 POOL = ROOT / "data" / "raw" / "PPB-Affinity.xlsx"
 EXCLUSION = ROOT / "data" / "kastritis2011_exclusion_set.txt"
+TCR_MAPPING = ROOT / "data" / "tcr_chain_mapping.csv"
 STRUCTURES = ROOT / "data" / "structures" / "holdout"
 RESULTS = ROOT / "results"
 
@@ -55,6 +65,24 @@ RCSB = "https://files.rcsb.org/download/{code}.pdb"
 def parse_chains(value: str) -> list[str]:
     """'A, B, C' -> ['A', 'B', 'C']. The column uses comma and space."""
     return [c.strip() for c in str(value).split(",") if c.strip()]
+
+
+def load_tcr_chains() -> dict[str, tuple[list[str], list[str]]]:
+    """Code -> (pMHC chains, TCR chains), as resolved from the structures.
+
+    ATLAS labels TCR-pMHC chains with its own scheme, which is not always the
+    structure's. scripts/build_holdout.py replaces them with these, and the
+    pilot does the same so that it runs on the complexes the build runs on.
+    """
+    with TCR_MAPPING.open(newline="", encoding="utf-8") as fh:
+        return {r["code"]: (parse_chains(r["pmhc"]), parse_chains(r["tcr"]))
+                for r in csv.DictReader(fh) if r["status"] == "resolved"}
+
+
+def is_modified_residue(residue) -> bool:
+    """A hetero group with a peptide backbone, the same test as the build's."""
+    return (residue.id[0].startswith("H_")
+            and all(atom in residue for atom in ("N", "CA", "C")))
 
 
 def selection_args(ligand: list[str], receptor: list[str]) -> list[str]:
@@ -115,14 +143,18 @@ def inspect(path: Path, ligand: list[str], receptor: list[str]) -> dict:
     for chain_id in wanted:
         if chain_id not in present:
             continue
-        standard = odd = 0
+        standard = 0
         for residue in model[chain_id]:
-            if residue.id[0] != " ":       # water and hetero groups
+            # A modified amino acid is a hetero record, so it has to be looked
+            # for among the hetero groups; water, ions and ligands are skipped.
+            if is_modified_residue(residue):
+                nonstandard.setdefault(chain_id, set()).add(residue.get_resname())
+                continue
+            if residue.id[0] != " ":
                 continue
             if is_aa(residue, standard=True):
                 standard += 1
             else:
-                odd += 1
                 nonstandard.setdefault(chain_id, set()).add(residue.get_resname())
         counts[chain_id] = standard
 
@@ -137,9 +169,13 @@ def inspect(path: Path, ligand: list[str], receptor: list[str]) -> dict:
 
 
 def run_tool(exe: Path, path: Path, ligand: list[str], receptor: list[str]) -> tuple[bool, str]:
+    # PRODIGY prints a degree sign; on Windows a pipe defaults to a code page
+    # that cannot encode it, so the tool is told to write UTF-8, as in
+    # scripts/build_holdout.py.
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
     proc = subprocess.run(
         [str(exe), str(path), *selection_args(ligand, receptor)],
-        capture_output=True, text=True, timeout=600,
+        capture_output=True, text=True, encoding="utf-8", timeout=600, env=env,
     )
     if proc.returncode != 0:
         return False, (proc.stderr.strip().splitlines() or ["unknown error"])[-1]
@@ -180,11 +216,14 @@ def main() -> int:
                                                min(sample_size, len(entries))))
     print(f"\nsampled {len(chosen)} complexes with seed {SEED}: {', '.join(chosen)}\n")
 
+    tcr_chains = load_tcr_chains()
     rows = []
     for i, code in enumerate(chosen, 1):
         entry = entries[entries["code"] == code].iloc[0]
         ligand = parse_chains(entry["Ligand Chains"])
         receptor = parse_chains(entry["Receptor Chains"])
+        if code in tcr_chains:
+            ligand, receptor = tcr_chains[code]
         record = {"code": code, "ligand": ",".join(ligand), "receptor": ",".join(receptor),
                   "resolution": entry["resolution"], "method": entry["Affinity Method"],
                   "source": entry["Source Data Set"], "outcome": "", "detail": "",

@@ -342,6 +342,19 @@ primary analysis on the subset it calls biological, and is reported whatever it 
 interfaces crystallographic, with a median P(BIO) of 0.25 and a minimum of 0.06. Applied
 as written, filter 3 would have deleted roughly two thirds of the hold-out.
 
+*Corrected 2026-12-05.* The pilot ran two TCR-pMHC complexes on the wrong chains and
+recorded both as finished. It took their chains as ATLAS labels them, which the build later
+replaced with the structures' own (`scripts/resolve_tcr_chains.py`): 4Z7W was run as A,B,C
+against D,E, which puts MHC chains on both sides, instead of C,D,I against E,F, and 5D2N
+as A,C against D,E instead of H,L,G against C,F. The run predicted -23.1 kcal/mol for
+4Z7W, 4.5 kcal/mol beyond the strongest measured complex in either set (1EMV, -18.6), and that went unremarked. On the correct
+chains both are called crystallographic, so the count is **38 of 54**, with a median P(BIO)
+among them of 0.26 and the same minimum; without the two it is 36 of 52. The pilot also
+missed modified residues, which it never looked for among hetero records; five of its
+complexes carry pyroglutamate, which changes no outcome. The decision does not move,
+since it rests on the filter's premise and not on its hit rate, but the figure it quoted
+was wrong. `scripts/pilot_holdout.py` and `results/pilot_holdout.csv` are corrected.
+
 Every one of those complexes carries a dissociation constant measured in solution. They
 demonstrably form, independently of any structure. The filter's premise — that some
 "complexes" in the PDB are lattice-packing artefacts — is sound when interfaces are drawn
@@ -2237,3 +2250,4 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-12-05 | Part C power figures corrected for the Fieller factor; `DECISION 10`'s Holm figure corrected to one-sided | `scripts/part_c_power.py` multiplied the standard error of Fisher's z by 1.06, but Fieller, Hartley and Pearson's 1.06 is a factor on the variance, so the standard error is sqrt(1.06 / (n - 3)). Every Spearman power figure was about 3% too conservative: section 5.7's table, section 7's table, and the figures quoted in `DECISION 6`, `DECISION 6a`, `DECISION 9` and `DECISION 10`, each corrected in place with the old value beside it. Separately, `DECISION 10` gave the rho Part C would need under Holm as 0.26 instead of 0.20; 0.26 was the two-sided figure for a one-sided test, and the corrected pair is 0.24 and 0.19. The figures move by 0.01 to 0.03, all in the direction of more power, and no decision rested on them. Found in a review of the code. |
 | 2026-12-05 | Near-copy grouping (`DECISION 14`) corrected to test each pair both ways; antibody clusters 238 to 235 | Identity is divided by the query chain's length, so it is not symmetric, and `scripts/check_sequence_overlap.py` tested each pair of hold-out complexes with the alphabetically earlier one as the query only. Four antibody pairs (3L5X-3L5Y, 3L5X-4PS4, 3L5Y-4PS4, 5JHL-5KVG) match at 95% or more in the untested direction and were left in separate clusters. A pair is now grouped if either direction reaches 90%. This is a correction of the implementation, not of the rule, made after Part A was reported: the antibody group goes from 238 to 235 clusters and the analysis set from 300 to 297, no point estimate moves, the antibody intervals widen by 0.01 to 0.02, and the primary and TCR-pMHC groups, and so the verdict, are unchanged. The removal of near-copies of the benchmark was not affected. Found in a review of the code. |
 | 2026-12-05 | `results/crystal_substitutions.csv` regenerated on the analysis set | The table had not been rerun after `DECISION 1c` and still held 391 codes, the 12 removed primary complexes among them. Rerun on the 379: 10 primary complexes have a substitution within 5.5 A instead of 15, and the antibody-antigen and TCR-pMHC counts (24 and 12) are unchanged. `DECISION 1c`'s figures for the 60 primary complexes it checked stay as written, with a note saying which run they come from. Nothing was removed or kept differently. Found in a review of the code. |
+| 2026-12-05 | `DECISION 12`'s pilot figure corrected: 38 of 54, not 37 | The pilot ran two TCR-pMHC complexes on ATLAS's chain labels instead of the structures' own: 4Z7W as A,B,C against D,E (MHC chains on both sides; the mapping gives C,D,I against E,F) and 5D2N as A,C against D,E (H,L,G against C,F), and recorded both as finished. On the correct chains both are called crystallographic, so PRODIGY-CRYSTAL calls 38 of 54, median P(BIO) 0.26 among them; without the two it is 36 of 52. The pilot also skipped every hetero record and so never saw a modified residue; five sampled complexes carry pyroglutamate, and no outcome changes. The pilot now uses the resolved TCR chains and the build's test for modified residues, and passes UTF-8 to PRODIGY as the build does. The decision stands. Found in a review of the code. |
