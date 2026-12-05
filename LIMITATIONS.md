@@ -159,6 +159,30 @@ STCRDab and SAbDab2 are also moving targets. SAbDab2 serves only its current wee
 summary, so the snapshot used here cannot be downloaded again; `download_data.py` sets a
 mismatching download aside rather than using it.
 
+### One antibody complex is known to rest on a value its paper qualifies, and it was kept
+
+**measured.** 1N8Z, trastuzumab with the HER2 extracellular domain, is in the analysis set
+and contributed to Part A's antibody-antigen group. Its affinity (KD 1.31 nM, dG -12.11)
+comes from Epa VC et al., PLoS One 2013;8(3):e59163, the same paper that supplies 4HRN. In
+that paper the trastuzumab measurement is qualified: "complete dissociation was not
+achievable in a practicable timeframe", which bears on the fitted off-rate and so on
+KD = k_d/k_a. The crystal also holds a Fab where the measurement used whole IgG, though
+that is true of most of the 277 antibody complexes rather than this one in particular. The
+constructs otherwise agree, and the entry carries no engineered substitutions.
+
+It was kept, and the reason is worth stating plainly because it is about procedure rather
+than chemistry. `DECISION 1c`'s paper check covers the primary group only; the
+antibody-antigen and TCR-pMHC papers were deliberately left unread, which is recorded in
+the preregistration's scope paragraph and below. This paper was read only because 4HRN
+cited it. Removing 1N8Z on that basis would apply a preregistered rule to one complex out
+of 277, selected by the accident of a shared citation, and after Part A's numbers were
+known.
+
+The asymmetry this leaves is the limitation: the antibody group now contains exactly one
+complex whose source paper has been read, and it is the one where a qualification was
+found. That is not evidence that it is the only such complex. It is evidence that reading
+the papers finds things, and that for 276 of them nobody has looked.
+
 ### Stratification can only see very large differences
 
 **measured; recorded, not fixed.** `DECISION 9` splits the analysis set into three strata,
@@ -383,6 +407,28 @@ earlier version of this entry said criterion 5 did; at 0.10 against 0.5 it did n
 
 The criteria did their job, which was to be fixed in advance rather than fitted
 afterwards, but no claim is made that the tolerance levels were well predicted.
+
+### A recorded citation was wrong, and the recorded quotes are not all load-bearing
+
+**measured.** `data/primary_paper_check.csv` holds the paper check behind `DECISION 1c`:
+60 primary complexes, each with a verdict, a reason, a quote and a citation. One row was
+rechecked in December 2026 because its quote did not support its verdict. The citation was
+wrong. It named PLoS One 2013;8:e73851, which is a study of *Streptococcus pyogenes*
+diversity; the affinity for 4HRN comes from PLoS One 2013;8(3):e59163. The quote itself was
+verbatim from the correct paper, so this was a mis-recorded article number and not an
+invented source, but it pointed at a real and unrelated paper, which is the kind of error
+that reads as correct until someone opens it.
+
+Two things follow. The citations in that table have not been checked one by one against the
+papers, so others may be wrong in the same way; the 12 rows that removed a complex matter
+most, and only 4HRN's has been rechecked. And a quote that is verbatim can still fail to
+support the verdict it is filed under: 4HRN's did not, and the verdict survived only
+because other evidence, in the structure file and elsewhere in the same paper, did support
+it. The quotes were chosen to show which measurement a value came from, not to carry the
+whole reason, and they should not be read as doing so.
+
+Nothing in the hold-out changed: 4HRN had already been removed, and the recheck strengthened
+that removal rather than reversing it.
 
 ### The exclusion list was transcribed, not independently re-derived
 

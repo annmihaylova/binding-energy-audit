@@ -758,7 +758,61 @@ therefore decides nothing; it only sharpens rule 9 where the paper is silent.
 | 5K39 | rule 9 | The paper states the affinity of this pair exceeded what ITC could determine and leaves its Ka indeterminate. |
 | 2DVW | rule 9 | The ITC measured gankyrin against a graft of the S6 ATPase domain onto E. coli FtsH; the crystal holds S6 ATPase. |
 | 3MZG, 3N06, 3N0P, 3NCB, 3NCC | rule 9 | The crystals are of the prolactin antagonist, a deletion mutant carrying G129R; the SPR used full-length wild-type hPRL. The affinity is also strongly pH dependent and the recorded value carries no pH. |
-| 4HRN | rule 9 with the threshold | The crystallized HER2 domain IV carries N530D and N571D, which the SPR construct does not; N571D is 3.1 A from the DARPin. |
+| 4HRN | rule 9, two ways | The paper disclaims its own absolute value: the recorded 3.3 nM is about 30-fold weaker than the DARPin's known 90-100 pM because the DARPin was randomly amine-coupled, and serves only to rank the HER2 mutants. Separately, the crystallized HER2 domain IV carries N530D and N571D, which the SPR construct does not; N571D is 3.1 A from the DARPin. *Reason corrected 2026-12-05; see the note below.* |
+
+> **Correction, 2026-12-05 — 4HRN's citation was wrong and its reason was incomplete.**
+> Rechecking this row found that `data/primary_paper_check.csv` cited the affinity to
+> "PLoS One 2013;8:e73851". That article is a study of *Streptococcus pyogenes* diversity
+> and has nothing to do with HER2. The affinity actually comes from Epa VC et al., PLoS
+> One 2013;8(3):e59163 (doi 10.1371/journal.pone.0059163, PMC3602593), which is the paper
+> SKEMPI cites for this value (PMID 23527120) and is open access. The quote recorded in
+> the row is verbatim from that paper; only the article number was wrong, and it was wrong
+> in a way that pointed at a real but unrelated paper. Note also that the affinity does not
+> come from 4HRN's own primary citation (Jost C et al., Structure 2013;21:1979-1991, PMID
+> 24095059), which is subscription-only and was not read.
+>
+> Reading the correct paper strengthened the verdict rather than changing it. The recorded
+> quote, about the HER2-623 expression vector, establishes which construct was measured but
+> says nothing about the substitutions, so on its own it did not support the reason given.
+> Two things in the paper do. First, the authors disclaim the absolute value: they report
+> KD = 3.3 nM for wild-type HER2 with the DARPin, state that random amine coupling of the
+> DARPin lowered its known KD of 90-100 pM about 30-fold, and say the figure is usable
+> because "only relative affinities of HER2 mutants were needed". Converted at 298 K, the
+> recorded 3.3 nM is dG = -11.57 kcal/mol against -13.64 to -13.70 for the authors' own
+> 90-100 pM, a gap of 2.10 kcal/mol. A value its own authors describe as an artefact of the
+> coupling chemistry cannot serve as an absolute dG, which is rule 9's concern. Second, the
+> substitution argument holds, from the structure file rather than from the quote: 4HRN's
+> SEQADV records give N530D and N571D against UniProt P04626, DBREF maps chain D residues
+> 7-103 to P04626 529-625, and `results/crystal_substitutions.csv` puts residue 49 (N571D)
+> 3.1 A from the DARPin. The paper's own interface list names "Asp 549", which under its
+> numbering (UniProt minus 22, confirmed on all fourteen residues it lists) is that
+> mutated position.
+>
+> 4HRN was already out of the hold-out, so no filter, count, metric or interval changes.
+> The row in `data/primary_paper_check.csv` now carries the correct citation, both reasons
+> and three quotes.
+>
+> **1N8Z, raised by this and settled: it stays.** 1N8Z takes its affinity from the same
+> paper (PMID 23527120, KD 1.31 nM, dG -12.11) and **is** in the analysis set, in the
+> antibody-antigen group, so it contributed to Part A. Three things were checked. The
+> amine-coupling disclaimer does not reach it: trastuzumab was captured on Protein G', not
+> amine-coupled, and the authors neither disclaim the trastuzumab figure nor offer another
+> in its place, which is what made 4HRN's case decisive. The constructs agree: 1N8Z's DBREF
+> maps chain C to P04626 residues 23-629, the whole extracellular domain, mature residues
+> 1-607, against the measured 1-623, and the entry carries no SEQADV substitutions. What
+> remains is that the paper reports that for the trastuzumab-HER2 complex "complete
+> dissociation was not achievable in a practicable timeframe", which bears on k_d and so on
+> K_D = k_d/k_a, and that the crystal holds a Fab where the measurement used whole IgG.
+>
+> **It stays, and the reason is about procedure.** `DECISION 1c`'s check covers the primary
+> group only; the antibody-antigen and TCR-pMHC papers were deliberately not read, as the
+> scope paragraph above says. This paper was read because 4HRN pointed at it, not because
+> 1N8Z's turn had come. Removing 1N8Z would apply a preregistered rule to one complex of
+> 277, chosen by the accident of which other complex shares its citation, and would do it
+> after Part A's numbers are known. That is a worse error than leaving a questionable value
+> in a group of 277 whose papers were all left unread by design. The Fab-against-IgG point
+> would in any case reach most of the group, not this complex alone. The fact is recorded
+> in `LIMITATIONS.md` instead, and the asymmetry it creates is recorded with it.
 
 **What it kept with a note.** 1REW, 3M62, 3M63, 4CVW, 3S9D, 2DSQ, 2NOJ, 2J1K and 2AW2
 raised a question that the rules do not remove them for; each is written out in the
@@ -2148,3 +2202,4 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-12-05 | Added `DECISION 9a`: strata compared in MAE, the affinity stratum split by predicted dG, tertiles drawn within complex type | Found while going through the open items after Part A; no tertile had been assigned and no stratum metric computed. Stratifying narrows a spread, and R falls whenever its spread narrows, so a difference in R between strata would mix model quality with stratum width; the author chose MAE, with mean signed error beside it and R printed but not compared. Tertiles of measured dG had an answer fixed in advance by regression to the mean, so the affinity stratum now uses predicted dG and asks whether PRODIGY is right when it predicts tight binding. Tertiles are drawn within each complex type and pooled, so no tertile is dominated by one type; ties are broken by PDB code and the complex at position i of n goes to tertile floor(3i/n). Ordered strata are compared by one contrast, top minus bottom tertile, with a 95% cluster-bootstrap interval; complex type by three pairwise 98.3% intervals, as in `DECISION 5a`, which replaces Holm within strata. Stratum 1's answer is already known from Part A, which is recorded. `scripts/part_c_power.py` now prints the detectable difference in MAE, 0.44 to 0.75 kcal/mol, from the training set and from the MAE and RMSE Part A had published. All strata stay exploratory. |
 | 2026-12-05 | Added `DECISION 8a`: primary test 4 withdrawn, because the NC class is selected on affinity | Found while going through the open items after Part A; no hold-out complex had been labelled and the test had not run. Kastritis et al. 2011, Table II, defines the NC class: nine pairs of closely related complexes, the more affine member of each labelled cognate and the less affine noncognate. All eight NC complexes of the training set are noncognate members of those pairs, and six of their cognate partners are in the training set as well; PRODIGY predicts similar values for both members, so the weaker one is overpredicted and the stronger one underpredicted, and the in-sample finding of section 6.1 is largely a consequence of the definition. `DECISION 8`'s labelling rule would miss half of that class, and reproducing the source's definition on the hold-out would select on the outcome and compare a ddG. The author withdrew test 4; three primary tests remain, the test's number is kept, and `DECISION 8`'s text stays as the record. `DECISION 11a`'s reading of 2AQ3 as NC because of an engineered TCR, and `DECISION 8`'s placing of 1SBB under its clause 2, are recorded as wrong. `scripts/resample_training_fit.py` now prints the pairs; `LIMITATIONS.md` and the README are updated. The pairs were read from the paper's text on PubMed Central, not from the typeset PDF. |
 | 2026-12-05 | `DECISION 8a`'s source checked against the typeset article | The pairs had been read from Kastritis et al. 2011 as converted text on PubMed Central, and `DECISION 8a` said they had not been checked against the typeset PDF. The author obtained the article; its Table II, on page 485, lists the same nine pairs and states that the more affine member of each is labelled cognate. Nothing in the decision changed; only the caveat is replaced, here, in `LIMITATIONS.md` and in a comment of `scripts/resample_training_fit.py`. |
+| 2026-12-05 | `DECISION 1c`: 4HRN's citation corrected and its reason completed; no verdict changed | The recorded quote did not support the recorded verdict, so the row was rechecked. The citation was wrong: it named PLoS One 2013;8:e73851, a study of *Streptococcus pyogenes* diversity, where the affinity comes from Epa VC et al., PLoS One 2013;8(3):e59163 (PMID 23527120), the paper SKEMPI cites; the quote was verbatim from the correct paper. Reading it strengthened the removal. The authors disclaim their own absolute value, reporting KD 3.3 nM while stating the DARPin's known KD is 90-100 pM and that random amine coupling cost about 30-fold, the figure serving only to rank HER2 mutants; that is a gap of 2.10 kcal/mol in dG. The substitution argument was re-established from 4HRN's SEQADV and DBREF records rather than from the quote, and the paper's own interface list names the mutated position. 4HRN was already out of the hold-out, so no filter, count, metric or interval moved. The recheck also raised 1N8Z, which draws its affinity from the same paper and is in the analysis set; the author kept it, because `DECISION 1c` covers the primary group only and this paper was read by the accident of a shared citation, so removing one antibody complex of 277 after Part A had run would apply the rule selectively. Recorded in `LIMITATIONS.md`. |
