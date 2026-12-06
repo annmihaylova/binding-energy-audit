@@ -366,6 +366,29 @@ and cannot be shown to be practically the same; ridge needs about 0.23 to 0.31. 
 intervals. The estimate takes the spread from the
 training set and from simple stand-in models, and new complexes may be noisier.
 
+### Part B rests on simplifications fixed in advance
+
+**anticipated.** `DECISION 16` fixed how Part B is run before any model was trained, and
+accepted these simplifications to keep it simple and explainable:
+
+- **The hold-out intervals hold each fitted model fixed.** The bootstrap resamples hold-out
+  clusters, not the training set, so a model that would have come out differently on
+  another draw of 81 complexes, or with another seed, is not reflected in the interval.
+  The nested cross-validation on the 81 shows how much the procedure varies there, but
+  only as context.
+- **Interface mobility is used at resolutions where B-factors say little.** FS2 uses the
+  B-factor ratio on every structure, up to 3.3 A in the training set and 3.0 A in the
+  hold-out, where `DECISION 3` trusts B only to 2.5 A. At poor resolution the ratio drifts
+  toward 1, which hides mobility rather than inventing it, and resolution sits beside it
+  in FS2; a null result for mobility in Part B is weaker evidence than one in Part C.
+- **Hydrogen bonds are counted by distance alone.** Any nitrogen or oxygen within 3.5 A of
+  one on the other side counts, with no angle, because crystal structures rarely carry
+  hydrogens. Some counted pairs, two backbone oxygens for instance, are not hydrogen bonds.
+- **Secondary structure comes from the PDB files' own HELIX and SHEET records.** They are
+  written by depositors and wwPDB annotation rather than by one program with one setting,
+  and whether they are assigned uniformly across entries of different ages has not been
+  checked (**unverified**).
+
 ### Stopped-flow cannot be matched
 
 **measured.** 8 of the 81 training complexes were measured by stopped-flow. SKEMPI codes

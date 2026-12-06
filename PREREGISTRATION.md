@@ -3,17 +3,19 @@
 **Project:** binding-energy-audit — auditing PRODIGY outside its training set.
 **Author:** Anna Mikhailova.
 **Drafted:** 2026-11-26.
-**Status:** DRAFT. All twenty-five decisions are settled — `DECISION 1`, `DECISION 1a`,
+**Status:** DRAFT. All twenty-six decisions are settled — `DECISION 1`, `DECISION 1a`,
 `DECISION 1b`, `DECISION 1c`, `DECISION 2`, `DECISION 3`, `DECISION 4`, `DECISION 5`,
 `DECISION 5a`, `DECISION 6`, `DECISION 6a`, `DECISION 7`, `DECISION 8`, `DECISION 8a`, `DECISION 9`, `DECISION 9a`, `DECISION 10`, `DECISION 11`,
 `DECISION 11a`, `DECISION 12`, `DECISION 12a`, `DECISION 13`, `DECISION 14`,
-`DECISION 15`, `DECISION 15a` — and none remain open.
+`DECISION 15`, `DECISION 15a`, `DECISION 16` — and none remain open.
 The hold-out is assembled and split by complex type (`DECISION 11a`): 297 antibody-antigen,
 54 TCR-pMHC, 78 primary, after `DECISION 1c` removed 12 primary complexes whose papers did
 not support the recorded affinity. `DECISION 14` removes 50 near-copies of benchmark
 complexes, which leaves 277, 54 and 48, 379 in all, and groups the rest for resampling.
-Nothing in the design of Parts A, B or C is left open; what remains is to write the code
-that runs them.
+The design of Parts A and B is complete (`DECISION 16`, 2026-12-05, closed what Part B had
+left unsaid). Part C still has three terms to define before it runs: how complex type is
+encoded as a feature and permuted (`DECISION 7`), what counts as agreement in section 5.3,
+and what counts as an importance above zero in section 6.2.
 
 ## How this document works
 
@@ -1334,13 +1336,18 @@ overfit, and that is shown with a number rather than hidden.
 ### 4.4 Validation
 
 **Settled by project rules:** repeated nested CV, 5x5, split by complex rather than by
-row. Every random seed fixed.
+row. Every random seed fixed. *How the cross-validation becomes a prediction on the
+hold-out, the grids and the seeds: `DECISION 16`.*
 
 ### 4.5 Learning curve
 
 R on the hold-out against training-set size at **20, 40, 60, 81**, for PRODIGY, FS1-ML
 and FS2-ML on the same axes, with spread across repeats shown. Drawn regardless of how
 anything else turns out.
+
+*Amended 2026-12-05 by `DECISION 16`:* the curve plots MAE, with R beside it, on the
+primary hold-out, and is exploratory. Points 1, 2 and 3 of `DECISION 16` also fix which
+model predicts the hold-out, the search grids and seeds, and the FS2 features.
 
 > **DECISION 4 — primary metric for the head-to-head.** **Settled 2026-11-30.**
 >
@@ -1454,6 +1461,91 @@ anything else turns out.
 > "practically the same" stays within reach for ridge only, and only if its observed
 > difference is small. The threshold is not moved to make up for this, because it was
 > chosen from what matters in practice and not from what the sample can detect.
+
+> **DECISION 16 — how Part B is run.** **Settled 2026-12-05, before any Part B model was
+> trained or scored and before any FS2 feature was computed.** Part A's result was known by
+> then; no Part B prediction, difference or metric was.
+>
+> **The gap.** Sections 4.1 to 4.5 named the models, the feature sets and "nested CV, 5x5",
+> but not which model predicts the hold-out, which settings are searched, how the FS2
+> features are measured, or what the learning curve plots. Left open, the script would
+> have settled each of these, which is what happened in Part A and led to `DECISION 15a`.
+>
+> **1. One model per class, fitted on all 81, predicts the hold-out.** For each model class
+> and feature set, the inner search of point 2 is run once on all 81 training complexes;
+> the chosen setting is refitted on all 81, and that one model predicts the hold-out. This
+> is the model compared with PRODIGY, which was also fitted on all 81. The nested 5x5
+> cross-validation is kept for what it measures, the performance of the whole procedure on
+> the training set: its MAE and R are reported beside PRODIGY's leave-one-out and 4-fold
+> figures of `DECISION 15`, as descriptive context, and decide nothing. Averaging the 25
+> outer-fold models was rejected: each saw about 65 complexes, and the average is an
+> ensemble that none of the three model classes is. The bootstrap on the hold-out resamples
+> clusters with the fitted model held fixed, so the variation from training is not in the
+> interval; `LIMITATIONS.md` records this, as it does for Part C.
+>
+> **2. Search grids, seeds and the selection criterion.** Every grid is fixed here and is
+> not widened after the first run.
+>
+> | Model | Searched | Fixed |
+> |---|---|---|
+> | ridge | `alpha`: 20 values evenly spaced on a log scale from 0.01 to 1000 | features standardized inside each fold, on its training part only |
+> | random forest | `min_samples_leaf` in {1, 5, 10} x `max_features` in {0.33, 0.67, 1.0} | 500 trees; the grid of `DECISION 6a` |
+> | gradient boosting | `max_depth` in {1, 2, 3} x `n_estimators` in {100, 200, 400} | `learning_rate` 0.05 |
+>
+> Anything not named is left at its scikit-learn 1.9.1 default. The inner search is 5-fold
+> cross-validation repeated 5 times, split by complex; it chooses the setting with the
+> lowest mean **MAE**, the metric of `DECISION 4`, so a setting is chosen by the quantity
+> it is judged on and not by a few large errors. A tie goes to the setting listed first.
+> Seeds: the five repeats of every cross-validation use seeds 0 to 4, and every model with
+> a random element uses `random_state = 0`.
+>
+> **3. The FS2 features.** "Interface" means the same in all of them: the residues with any
+> heavy atom within **5.5 A** of a heavy atom of the other partner, PRODIGY's own contact
+> cut-off. Each feature is computed the same way on the 81 training structures and on the
+> hold-out.
+>
+> - **Interface mobility** — the normalized interface B-factor of `DECISION 3`: the mean
+>   B over the heavy atoms of the interface residues, divided by the mean B over the heavy
+>   atoms of all amino-acid residues of both partners. It is computed on **every**
+>   structure Part B uses, the training set's up to 3.3 A and the hold-out's up to 3.0 A,
+>   not only on those at 2.5 A or better. Resolution is in FS2 beside it, which is what
+>   section 5.4 requires of any use of B. At poor resolution the ratio compresses toward 1
+>   and so hides mobility rather than inventing it; `LIMITATIONS.md` records this. The
+>   alternative, FS2 only on structures at 2.5 A or better, was rejected: it would train on
+>   about 50 complexes and test on 35 primary, so FS2 would be compared with PRODIGY on
+>   other complexes than FS1 and the question of section 4.2 would no longer be fair. This
+>   definition is also that of feature 2 of `DECISION 7`, whose interface was not defined
+>   either.
+> - **Loop fraction** — the fraction of interface residues, both partners together,
+>   that lie in no HELIX record (of any class) and no SHEET record of the PDB file from
+>   RCSB. The hold-out files carry these records; the authors' archive of the 81 does not,
+>   so the 81 are downloaded from RCSB, their chains matched to the archive's A and B
+>   through the labels of the Kastritis table, and the sequences checked against the
+>   archive's. If a training complex cannot be matched, the script stops and reports it; it
+>   does not guess. DSSP was not chosen because it is an external program outside Python,
+>   and its Python port requires PyTorch. This definition is also the one section 5.3 uses.
+> - **Hydrogen bonds** — the number of pairs of a nitrogen or oxygen atom of one partner
+>   and a nitrogen or oxygen atom of the other within **3.5 A**. Crystal structures rarely
+>   carry hydrogens, so no angle is tested, and some pairs counted, such as two backbone
+>   oxygens, are not hydrogen bonds; `LIMITATIONS.md` records this.
+> - **Salt bridges** — the number of pairs of residues, one from each partner, in which
+>   a carboxylate oxygen of Asp or Glu (OD1, OD2, OE1, OE2) lies within **4.0 A** of a
+>   side-chain nitrogen of Lys (NZ) or Arg (NE, NH1, NH2). Each pair of residues counts
+>   once. The 4.0 A criterion is that of Barlow and Thornton, J Mol Biol 1983;168:867-885
+>   (PMID 6887253), checked against its abstract. His is left out because its charge in
+>   the crystal is unknown.
+> - **Resolution** — in angstroms, from the structure's header, as in `DECISION 7`.
+>
+> **4. The learning curve.** Section 4.5 is replaced as follows. It plots **MAE**, with R in
+> a second panel beside it for comparison with the literature; MAE leads, for the reasons of
+> `DECISION 4` and `DECISION 9a`. It is computed on the **primary** hold-out, the group of
+> test 2. At training sizes 20, 40 and 60, 20 random subsets of the 81 are drawn without
+> replacement (seeds 0 to 19), and on each the whole procedure of points 1 and 2 is run;
+> at 81 there is one subset, so no spread, and the plot says so. Each subset is drawn as a
+> point and the median as a line. "PRODIGY" at a given size is its six-term equation
+> refitted on that subset; the published PRODIGY is drawn as a horizontal line. The curve
+> is **exploratory**, is added to `DECISION 10`'s list by name, and is drawn whatever it
+> shows.
 
 ---
 
@@ -2161,8 +2253,9 @@ R was the wrong quantity to stratify.
 > sensitivity subset of `DECISION 3`; the ten-feature sensitivity set of `DECISION 7`; the
 > loop-fraction robustness check of section 5.3; the R^2 reported beside test 3; the
 > difference in mean signed error reported beside test 4; the primary-group subset of
-> Part C; the PRODIGY-CRYSTAL sensitivity analysis of `DECISION 12`; the strata; and any
-> stratum or split added after this date. An exploratory result is never written up as a
+> Part C; the PRODIGY-CRYSTAL sensitivity analysis of `DECISION 12`; the strata; the
+> learning curve of section 4.5 (added 2026-12-05 by `DECISION 16`); and any stratum or
+> split added after this date. An exploratory result is never written up as a
 > finding, and never appears in the README's summary without the word.
 >
 > **Reason.** Correcting across unrelated questions is not standard practice and would
@@ -2251,3 +2344,4 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-12-05 | Near-copy grouping (`DECISION 14`) corrected to test each pair both ways; antibody clusters 238 to 235 | Identity is divided by the query chain's length, so it is not symmetric, and `scripts/check_sequence_overlap.py` tested each pair of hold-out complexes with the alphabetically earlier one as the query only. Four antibody pairs (3L5X-3L5Y, 3L5X-4PS4, 3L5Y-4PS4, 5JHL-5KVG) match at 95% or more in the untested direction and were left in separate clusters. A pair is now grouped if either direction reaches 90%. This is a correction of the implementation, not of the rule, made after Part A was reported: the antibody group goes from 238 to 235 clusters and the analysis set from 300 to 297, no point estimate moves, the antibody intervals widen by 0.01 to 0.02, and the primary and TCR-pMHC groups, and so the verdict, are unchanged. The removal of near-copies of the benchmark was not affected. Found in a review of the code. |
 | 2026-12-05 | `results/crystal_substitutions.csv` regenerated on the analysis set | The table had not been rerun after `DECISION 1c` and still held 391 codes, the 12 removed primary complexes among them. Rerun on the 379: 10 primary complexes have a substitution within 5.5 A instead of 15, and the antibody-antigen and TCR-pMHC counts (24 and 12) are unchanged. `DECISION 1c`'s figures for the 60 primary complexes it checked stay as written, with a note saying which run they come from. Nothing was removed or kept differently. Found in a review of the code. |
 | 2026-12-05 | `DECISION 12`'s pilot figure corrected: 38 of 54, not 37 | The pilot ran two TCR-pMHC complexes on ATLAS's chain labels instead of the structures' own: 4Z7W as A,B,C against D,E (MHC chains on both sides; the mapping gives C,D,I against E,F) and 5D2N as A,C against D,E (H,L,G against C,F), and recorded both as finished. On the correct chains both are called crystallographic, so PRODIGY-CRYSTAL calls 38 of 54, median P(BIO) 0.26 among them; without the two it is 36 of 52. The pilot also skipped every hetero record and so never saw a modified residue; five sampled complexes carry pyroglutamate, and no outcome changes. The pilot now uses the resolved TCR chains and the build's test for modified residues, and passes UTF-8 to PRODIGY as the build does. The decision stands. Found in a review of the code. |
+| 2026-12-05 | Added `DECISION 16`: how Part B is run | Found in a review of the preregistration; no Part B model had been trained and no FS2 feature computed. Sections 4.1 to 4.5 left open which model predicts the hold-out, the search grids and seeds, the definitions of the FS2 features, and the learning curve's metric, group and status. The author chose: one model per class, tuned and refitted on all 81, predicts the hold-out, with the nested 5x5 reported as training-set context; small fixed grids (ridge 20 alphas, the forest grid of `DECISION 6a`, boosting depth x trees), selection by MAE, seeds 0-4 and `random_state` 0; interface mobility as `DECISION 3`'s B ratio on every structure, resolution beside it; loop fraction from RCSB HELIX/SHEET records, the 81 downloaded and matched; hydrogen bonds as N/O pairs within 3.5 A and salt bridges as Asp/Glu-Lys/Arg pairs within 4.0 A (Barlow and Thornton 1983, PMID 6887253); and a learning curve in MAE with R beside it, on the primary group, 20 subsets per size, exploratory. The interface definition also fixes feature 2 of `DECISION 7` and the loop fraction of section 5.3. The header no longer says the design is complete: three terms of Part C remain to be defined. |
