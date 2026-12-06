@@ -1,0 +1,28 @@
+feature_set,model,quantity,value,low,high,interval
+FS1,ridge,"nested CV MAE, training set",1.5972,1.5444,1.6358,range over 5 repeats
+FS1,ridge,"nested CV R, training set",0.6373,0.6226,0.6575,range over 5 repeats
+FS1,random forest,"nested CV MAE, training set",1.8175,1.7426,1.9323,range over 5 repeats
+FS1,random forest,"nested CV R, training set",0.5418,0.4755,0.578,range over 5 repeats
+FS1,gradient boosting,"nested CV MAE, training set",1.8941,1.7916,2.0559,range over 5 repeats
+FS1,gradient boosting,"nested CV R, training set",0.4768,0.4011,0.5096,range over 5 repeats
+FS1,PRODIGY,"R, primary hold-out",0.4632,0.304,0.6283,95% cluster bootstrap
+FS1,PRODIGY,"rho, primary hold-out",0.5219,0.2864,0.6991,95% cluster bootstrap
+FS1,PRODIGY,"MAE, primary hold-out",2.2578,1.7753,2.8028,95% cluster bootstrap
+FS1,PRODIGY,"RMSE, primary hold-out",2.7856,2.1951,3.3775,95% cluster bootstrap
+FS1,ridge,"R, primary hold-out",0.463,0.3077,0.628,95% cluster bootstrap
+FS1,ridge,"rho, primary hold-out",0.5453,0.312,0.7082,95% cluster bootstrap
+FS1,ridge,"MAE, primary hold-out",2.2613,1.793,2.7935,95% cluster bootstrap
+FS1,ridge,"RMSE, primary hold-out",2.785,2.1801,3.3946,95% cluster bootstrap
+FS1,random forest,"R, primary hold-out",0.4969,0.2827,0.6807,95% cluster bootstrap
+FS1,random forest,"rho, primary hold-out",0.4866,0.2396,0.6839,95% cluster bootstrap
+FS1,random forest,"MAE, primary hold-out",1.9026,1.4909,2.3564,95% cluster bootstrap
+FS1,random forest,"RMSE, primary hold-out",2.2984,1.8333,2.7369,95% cluster bootstrap
+FS1,gradient boosting,"R, primary hold-out",0.4588,0.2519,0.6395,95% cluster bootstrap
+FS1,gradient boosting,"rho, primary hold-out",0.4443,0.1895,0.6566,95% cluster bootstrap
+FS1,gradient boosting,"MAE, primary hold-out",2.0585,1.6404,2.5159,95% cluster bootstrap
+FS1,gradient boosting,"RMSE, primary hold-out",2.4427,1.9927,2.8718,95% cluster bootstrap
+FS1,constant (training mean),"MAE, primary hold-out",2.2125,1.8077,2.6389,95% cluster bootstrap
+FS1,constant (training mean),"RMSE, primary hold-out",2.5797,2.1324,3.0139,95% cluster bootstrap
+FS1,ridge,"MAE difference vs PRODIGY, primary hold-out",0.0035,-0.1209,0.117,98.3% cluster bootstrap; test 2; practically the same
+FS1,random forest,"MAE difference vs PRODIGY, primary hold-out",-0.3551,-0.8982,0.1247,98.3% cluster bootstrap; test 2; unclear
+FS1,gradient boosting,"MAE difference vs PRODIGY, primary hold-out",-0.1993,-0.7394,0.2394,98.3% cluster bootstrap; test 2; unclear

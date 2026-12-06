@@ -17,14 +17,19 @@ properties of its interface.
 
 ## Status
 
-In progress. As of 5 December 2026 Part A has been scored on the hold-out; Parts B and C
-have not been run.
+In progress. As of 6 December 2026 Part A has been scored on the hold-out, and so has the
+FS1 head-to-head of Part B; FS2, the learning curve and Part C have not been run.
 
 Part A in one line: on 48 primary complexes PRODIGY has never seen, its mean absolute
 error rises from 1.63 to 2.26 kcal/mol and its correlation falls from 0.64 to 0.46, and
 under the rule fixed in the preregistration the verdict is **mixed**, not degradation,
 because the fall in correlation is not certain against the stricter of the two training
 figures. The details, and why the verdict turns on two complexes, are below.
+
+Part B's FS1 head-to-head in one line: given PRODIGY's own eight features and the same 81
+training complexes, none of ridge, random forest or gradient boosting is shown to beat
+PRODIGY on the 48 primary complexes. Ridge is shown to be practically the same; for the
+forest and boosting the data cannot tell.
 
 What is done: the pipeline reproduces the published model, the analysis is preregistered,
 the hold-out has been assembled and split by complex type, and Part A has been scored.
@@ -45,7 +50,7 @@ hold-out so that they are resampled together.
 | Part | Question | State |
 |---|---|---|
 | A | How far does the contact model fall on complexes it has never seen? | scored; verdict mixed |
-| B | Is the limitation the functional form or the features? PRODIGY against ridge, gradient boosting and random forest on identical training data, with two feature sets. | not run |
+| B | Is the limitation the functional form or the features? PRODIGY against ridge, gradient boosting and random forest on identical training data, with two feature sets. | FS1 scored; no model shown better. FS2 not run |
 | C | Can the model's absolute error be predicted from interface properties? | not run |
 
 Part B uses two feature sets. FS1 is PRODIGY's own — six contact classes by polarity plus
@@ -124,6 +129,87 @@ complexes that remain, R is 0.44 [0.21, 0.70] and MAE 2.57 [1.79, 3.44]: the sam
 with wider intervals. On the 106 antibody-antigen complexes R is 0.20 [−0.09, 0.42]. The
 TCR-pMHC subset has 8 clusters, below the floor of 15, and is not analysed.
 
+### Part B: the head-to-head on PRODIGY's own features (FS1)
+
+All figures in this section come from `scripts/part_b_head_to_head.py`, which writes them to
+`results/part_b.csv`. The script was committed before it was run on the hold-out. It scores
+the same 48 primary complexes with the same cluster resamples as Part A, so PRODIGY's row
+below repeats Part A's figures exactly.
+
+**What it asks.** PRODIGY is two things: a set of features (six contact classes and the two
+NIS fractions) and a linear equation that weighs them. If more flexible models given the
+same features did clearly better on new complexes, the equation would be what holds
+PRODIGY back. Random forest and gradient boosting can use non-linear effects and
+interactions between features; ridge has the same linear form as PRODIGY and acts as a
+control. FS2, not yet run, then asks whether adding features helps.
+
+**How it was run (`DECISION 16`).** Each model was tuned on all 81 training complexes by
+repeated 5-fold cross-validation over a small grid fixed in advance, chosen by MAE, refitted
+on all 81, and used once to predict the hold-out. The chosen settings: ridge alpha 2.34;
+forest `max_features` 0.67 and `min_samples_leaf` 5; boosting depth 2 with 100 trees, the
+lowest number in its grid (see `LIMITATIONS.md`). Nested 5x5 cross-validation on the
+training set, which is context only, gives MAE 1.60 for ridge, 1.82 for the forest and 1.89
+for boosting.
+
+**Test 2: does any model beat PRODIGY in MAE?** The table gives each model's MAE minus
+PRODIGY's, so a negative value means the model is closer to the measured dG. Under
+`DECISION 5` and `5a` a difference counts as meaningful if it is at least 0.25 kcal/mol and
+its 98.3% interval excludes zero, and as practically the same if the whole interval lies
+within +/- 0.25; anything else is unclear.
+
+| Model | MAE minus PRODIGY's, kcal/mol | 98.3% interval | Verdict |
+|---|---|---|---|
+| Ridge | +0.004 | [−0.121, +0.117] | practically the same |
+| Random forest | −0.355 | [−0.898, +0.125] | unclear |
+| Gradient boosting | −0.199 | [−0.739, +0.239] | unclear |
+
+No model is shown to beat PRODIGY. Ridge is shown to be practically the same, as expected
+of a linear model fitted to the same features. The forest and boosting lean in their own
+favour, but their intervals include zero, so they can be called neither better nor the
+same.
+
+**Power.** Before the run the 98.3% intervals were expected to be +/- 0.17 to 0.23 kcal/mol
+for ridge, 0.36 to 0.43 for the forest and 0.43 to 0.51 for boosting. They came out at
++/- 0.12, 0.51 and 0.49: narrower than expected for ridge, as expected for boosting, and
+wider than expected for the forest. Scaled from these widths, the differences the test
+would detect with 80% power are about 0.16 kcal/mol for ridge and 0.66 to 0.69 for the
+forest and boosting. So the forest's "unclear" means the data could not settle it, not that
+there is no difference. In short: on 48 complexes a more flexible model on the same
+features is not shown to help, and a gain of up to about 0.9 kcal/mol is not ruled out.
+
+**All metrics.** 95% intervals. The constant predicts the mean measured dG of the 81
+training complexes, −10.10 kcal/mol, for every complex (`DECISION 4`); it has no
+correlation.
+
+| | Pearson R | Spearman rho | MAE, kcal/mol | RMSE, kcal/mol |
+|---|---|---|---|---|
+| PRODIGY | 0.463 [0.304, 0.628] | 0.522 [0.286, 0.699] | 2.26 [1.78, 2.80] | 2.79 [2.20, 3.38] |
+| Ridge | 0.463 [0.308, 0.628] | 0.545 [0.312, 0.708] | 2.26 [1.79, 2.79] | 2.79 [2.18, 3.39] |
+| Random forest | 0.497 [0.283, 0.681] | 0.487 [0.240, 0.684] | 1.90 [1.49, 2.36] | 2.30 [1.83, 2.74] |
+| Gradient boosting | 0.459 [0.252, 0.640] | 0.444 [0.190, 0.657] | 2.06 [1.64, 2.52] | 2.44 [1.99, 2.87] |
+| Constant | | | 2.21 [1.81, 2.64] | 2.58 [2.13, 3.01] |
+
+**The constant is no worse than PRODIGY.** Predicting −10.10 kcal/mol for every complex
+gives an MAE of 2.21 and an RMSE of 2.58, both a little lower than PRODIGY's 2.26 and 2.79.
+PRODIGY partly gets the order of the complexes right (R 0.46), but its numbers are on
+average no closer to the measured dG than the training mean is. Part A found no consistent
+offset in this group (mean signed error +0.09 kcal/mol), so an offset is not the
+explanation; whether the predictions are spread too widely has not been checked. The
+constant is a reference under `DECISION 4`, not a test: no interval on its difference from
+PRODIGY was preregistered, and the MAE intervals overlap widely. Only the forest and
+boosting have a lower MAE than the constant.
+
+**The metrics order the models differently**, which `DECISION 4` requires this file to
+say. Best first:
+
+- R: random forest, PRODIGY, ridge, gradient boosting
+- rho: ridge, PRODIGY, random forest, gradient boosting
+- MAE: random forest, gradient boosting, PRODIGY, ridge
+- RMSE: random forest, gradient boosting, ridge, PRODIGY
+
+The differences behind these orders are mostly far smaller than their intervals. MAE is the
+primary metric and test 2 above is the result; the orders are reported, not tested.
+
 ### Inside the training set
 
 None of this involves the hold-out.
@@ -196,6 +282,7 @@ python -m venv .venv
 .venv/Scripts/python scripts/head_to_head_power.py       # DECISION 5: what difference in MAE can be detected
 .venv/Scripts/python scripts/part_c_power.py             # DECISION 6: what correlation Part C can detect
 .venv/Scripts/python scripts/part_a_holdout.py           # Part A: PRODIGY scored on the hold-out
+.venv/Scripts/python scripts/part_b_head_to_head.py      # Part B, FS1: about 2 hours, mostly the nested CV
 ```
 
 Two raw files cannot be fetched automatically, and `download_data.py` says so rather than
