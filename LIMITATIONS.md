@@ -389,6 +389,11 @@ accepted these simplifications to keep it simple and explainable:
   hold-out, where `DECISION 3` trusts B only to 2.5 A. At poor resolution the ratio drifts
   toward 1, which hides mobility rather than inventing it, and resolution sits beside it
   in FS2; a null result for mobility in Part B is weaker evidence than one in Part C.
+  Atoms with occupancy 0, placed in the model but not observed, are left out of the ratio
+  (`DECISION 16`, amended 2026-12-06). *Measured:* they occur in 15 of the 81 training
+  complexes and 24 of the 379 in the hold-out, and where a file gives them B = 0 they
+  matter: in 1FC2 counting them would move the ratio from 0.92 to 1.06. Atoms that were
+  observed but poorly are kept, and nothing corrects for them.
 - **Hydrogen bonds are counted by distance alone.** Any nitrogen or oxygen within 3.5 A of
   one on the other side counts, with no angle, because crystal structures rarely carry
   hydrogens. Some counted pairs, two backbone oxygens for instance, are not hydrogen bonds.
