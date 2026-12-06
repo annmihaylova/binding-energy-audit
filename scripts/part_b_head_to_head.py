@@ -6,13 +6,15 @@ in 42 clusters as Part A. Everything this script does was fixed in
 PREREGISTRATION.md before it was written:
 
   - the question and the feature sets (section 4.2): FS1 is PRODIGY's own
-    features, the six contact classes plus NIS apolar and NIS charged. FS2
-    is added later, once its features exist;
+    features, the six contact classes plus NIS apolar and NIS charged. FS2 is
+    FS1 plus the five features of DECISION 16, point 3, read from
+    results/fs2_features.csv (scripts/fs2_features.py);
   - the primary metric, MAE, with R, rho and RMSE beside it and a constant
     prediction as a floor (DECISION 4);
   - what difference counts, 0.25 kcal/mol, and the three verdicts (DECISION 5);
   - that test 2 holds the three FS1 comparisons and reads each off a 98.3%
-    interval, 1 - 0.05/3 (DECISION 5a);
+    interval, 1 - 0.05/3 (DECISION 5a). The three FS2 comparisons are read
+    the same way but form a separate family and are exploratory;
   - how the models are tuned and which one predicts the hold-out (DECISION 16):
     for each class the grid below is searched by 5-fold cross-validation
     repeated 5 times on all 81, chosen by MAE, refitted on all 81, and that
@@ -25,6 +27,9 @@ model's, as in Part A.
 
 Only the primary group is scored. DECISION 4 names the primary hold-out, and
 antibody-antigen and TCR-pMHC complexes are not part of test 2.
+
+Both feature sets run in one go, FS1 first. FS1 does not depend on FS2, so its
+rows come out exactly as they did when FS1 ran alone.
 
 Usage:
     .venv/Scripts/python scripts/part_b_head_to_head.py
@@ -57,6 +62,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TRAINING = ROOT / "results" / "reproduction_training_set.csv"
 HOLDOUT = ROOT / "results" / "holdout.csv"
 ANALYSIS = ROOT / "results" / "holdout_analysis_set.csv"
+FS2_FEATURES = ROOT / "results" / "fs2_features.csv"
 OUT = ROOT / "results" / "part_b.csv"
 
 # Same seed and number of resamples as Part A, so the resamples are the same
@@ -92,6 +98,14 @@ FEATURE_SETS = {
                     "ics_apolar_polar", "ics_apolar_apolar",
                     "nis_apolar", "nis_charged"],
     },
+}
+
+# FS2: FS1 plus the five features of DECISION 16, point 3. Both sets take them
+# from results/fs2_features.csv, where they were measured the same way on both.
+FS2_ADDED = ["b_ratio", "loop_fraction", "resolution", "hbonds", "salt_bridges"]
+FEATURE_SETS["FS2"] = {
+    "training": FEATURE_SETS["FS1"]["training"] + FS2_ADDED,
+    "holdout": FEATURE_SETS["FS1"]["holdout"] + FS2_ADDED,
 }
 
 
@@ -216,17 +230,31 @@ def verdict(difference: float, low: float, high: float) -> str:
 
 # ----------------------------------------------------------------------- data
 
+def fs2_table(dataset: str) -> pd.DataFrame:
+    """The FS2 features of one set, keyed by PDB code."""
+    table = pd.read_csv(FS2_FEATURES)
+    return table.loc[table.set == dataset, ["code"] + FS2_ADDED]
+
+
 def load_training(columns: list[str]) -> tuple[np.ndarray, np.ndarray]:
-    table = pd.read_csv(TRAINING)
+    # A left join keeps the reproduction table's order of the 81, so the folds
+    # of the cross-validation hold the same complexes for FS1 and FS2.
+    table = pd.read_csv(TRAINING).merge(fs2_table("training"), left_on="PDB",
+                                        right_on="code", how="left")
     if len(table) != 81 or table[columns + ["DG_exp"]].isna().any().any():
         sys.exit("the training table should hold 81 complexes with no missing value")
     return table[columns].to_numpy(dtype=float), table["DG_exp"].to_numpy(dtype=float)
 
 
 def load_primary(columns: list[str]) -> pd.DataFrame:
-    holdout = pd.read_csv(HOLDOUT)
+    # results/holdout.csv carries the resolution PPB-Affinity lists. FS2 uses
+    # the one in the structure's header (DECISION 16), which is in
+    # results/fs2_features.csv, so the table's own column is dropped to keep
+    # the two from being confused.
+    holdout = pd.read_csv(HOLDOUT).drop(columns="resolution")
     analysis = pd.read_csv(ANALYSIS)
-    table = analysis.merge(holdout, on="code", how="left")
+    table = (analysis.merge(holdout, on="code", how="left")
+             .merge(fs2_table("holdout"), on="code", how="left"))
     table = table[table.complex_type == "primary"].sort_values("code").reset_index(drop=True)
     if table[columns + ["dg_exp", "dg_pred"]].isna().any().any():
         sys.exit("a primary complex is missing a feature or a dG")
