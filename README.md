@@ -283,6 +283,7 @@ python -m venv .venv
 .venv/Scripts/python scripts/part_c_power.py             # DECISION 6: what correlation Part C can detect
 .venv/Scripts/python scripts/part_a_holdout.py           # Part A: PRODIGY scored on the hold-out
 .venv/Scripts/python scripts/part_b_head_to_head.py      # Part B, FS1: about 2 hours, mostly the nested CV
+.venv/Scripts/python scripts/fs2_features.py             # FS2 features of DECISION 16; fetches the 81 from RCSB
 ```
 
 Two raw files cannot be fetched automatically, and `download_data.py` says so rather than
