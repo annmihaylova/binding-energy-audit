@@ -366,6 +366,14 @@ and cannot be shown to be practically the same; ridge needs about 0.23 to 0.31. 
 intervals. The estimate takes the spread from the
 training set and from simple stand-in models, and new complexes may be noisier.
 
+*Measured 2026-12-06 (`scripts/part_b_head_to_head.py`):* the run's 98.3% intervals came
+out at +/- 0.12 kcal/mol for ridge, 0.51 for the random forest and 0.49 for gradient
+boosting. Ridge's is narrower than anticipated, boosting's is as anticipated, and the
+forest's is wider. Scaled from these widths, a difference would be detected with 80% power
+at about 0.16 kcal/mol for ridge and 0.66 to 0.69 for the forest and boosting. The forest's
+difference of −0.36 kcal/mol is below that, so its verdict of "unclear" reflects too little
+data rather than evidence that the forest and PRODIGY are equal.
+
 ### Part B rests on simplifications fixed in advance
 
 **anticipated.** `DECISION 16` fixed how Part B is run before any model was trained, and
@@ -388,6 +396,12 @@ accepted these simplifications to keep it simple and explainable:
   written by depositors and wwPDB annotation rather than by one program with one setting,
   and whether they are assigned uniformly across entries of different ages has not been
   checked (**unverified**).
+- **Gradient boosting was tuned to the edge of its grid.** *Measured 2026-12-06.* On FS1
+  it chose 100 trees, the smallest number in the grid of `DECISION 16`, so fewer trees
+  might have scored better in cross-validation. The grid was not widened after the fact,
+  because `DECISION 16` fixed it in advance and the hold-out has since been scored. The
+  boosting result is the result for this grid; a boosting model tuned beyond it might do
+  better or worse on the hold-out.
 
 ### Stopped-flow cannot be matched
 
