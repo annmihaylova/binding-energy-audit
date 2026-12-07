@@ -284,6 +284,7 @@ python -m venv .venv
 .venv/Scripts/python scripts/part_a_holdout.py           # Part A: PRODIGY scored on the hold-out
 .venv/Scripts/python scripts/part_b_head_to_head.py      # Part B, FS1: about 2 hours, mostly the nested CV
 .venv/Scripts/python scripts/fs2_features.py             # FS2 features of DECISION 16; fetches the 81 from RCSB
+.venv/Scripts/python scripts/part_b_learning_curve.py    # Part B learning curve, exploratory: several hours
 ```
 
 Two raw files cannot be fetched automatically, and `download_data.py` says so rather than
