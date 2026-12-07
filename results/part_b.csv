@@ -26,3 +26,30 @@ FS1,constant (training mean),"RMSE, primary hold-out",2.5797,2.1324,3.0139,95% c
 FS1,ridge,"MAE difference vs PRODIGY, primary hold-out",0.0035,-0.1209,0.117,98.3% cluster bootstrap; test 2; practically the same
 FS1,random forest,"MAE difference vs PRODIGY, primary hold-out",-0.3551,-0.8982,0.1247,98.3% cluster bootstrap; test 2; unclear
 FS1,gradient boosting,"MAE difference vs PRODIGY, primary hold-out",-0.1993,-0.7394,0.2394,98.3% cluster bootstrap; test 2; unclear
+FS2,ridge,"nested CV MAE, training set",1.6733,1.6344,1.7133,range over 5 repeats
+FS2,ridge,"nested CV R, training set",0.6065,0.5911,0.6294,range over 5 repeats
+FS2,random forest,"nested CV MAE, training set",1.8449,1.7739,1.9214,range over 5 repeats
+FS2,random forest,"nested CV R, training set",0.5333,0.4763,0.5869,range over 5 repeats
+FS2,gradient boosting,"nested CV MAE, training set",1.9292,1.8585,2.0334,range over 5 repeats
+FS2,gradient boosting,"nested CV R, training set",0.4814,0.4387,0.5136,range over 5 repeats
+FS2,PRODIGY,"R, primary hold-out",0.4632,0.304,0.6283,95% cluster bootstrap
+FS2,PRODIGY,"rho, primary hold-out",0.5219,0.2864,0.6991,95% cluster bootstrap
+FS2,PRODIGY,"MAE, primary hold-out",2.2578,1.7753,2.8028,95% cluster bootstrap
+FS2,PRODIGY,"RMSE, primary hold-out",2.7856,2.1951,3.3775,95% cluster bootstrap
+FS2,ridge,"R, primary hold-out",0.435,0.2692,0.611,95% cluster bootstrap
+FS2,ridge,"rho, primary hold-out",0.4942,0.2237,0.6939,95% cluster bootstrap
+FS2,ridge,"MAE, primary hold-out",2.2483,1.778,2.7802,95% cluster bootstrap
+FS2,ridge,"RMSE, primary hold-out",2.7543,2.1447,3.3673,95% cluster bootstrap
+FS2,random forest,"R, primary hold-out",0.4926,0.271,0.6818,95% cluster bootstrap
+FS2,random forest,"rho, primary hold-out",0.4427,0.176,0.6649,95% cluster bootstrap
+FS2,random forest,"MAE, primary hold-out",1.8615,1.4329,2.3309,95% cluster bootstrap
+FS2,random forest,"RMSE, primary hold-out",2.2767,1.8051,2.7197,95% cluster bootstrap
+FS2,gradient boosting,"R, primary hold-out",0.4623,0.2487,0.6456,95% cluster bootstrap
+FS2,gradient boosting,"rho, primary hold-out",0.4572,0.1904,0.6826,95% cluster bootstrap
+FS2,gradient boosting,"MAE, primary hold-out",1.9143,1.5102,2.3545,95% cluster bootstrap
+FS2,gradient boosting,"RMSE, primary hold-out",2.2996,1.8332,2.7417,95% cluster bootstrap
+FS2,constant (training mean),"MAE, primary hold-out",2.2125,1.8077,2.6389,95% cluster bootstrap
+FS2,constant (training mean),"RMSE, primary hold-out",2.5797,2.1324,3.0139,95% cluster bootstrap
+FS2,ridge,"MAE difference vs PRODIGY, primary hold-out",-0.0095,-0.1681,0.1417,98.3% cluster bootstrap; exploratory (DECISION 5a); practically the same
+FS2,random forest,"MAE difference vs PRODIGY, primary hold-out",-0.3963,-0.9749,0.1043,98.3% cluster bootstrap; exploratory (DECISION 5a); unclear
+FS2,gradient boosting,"MAE difference vs PRODIGY, primary hold-out",-0.3435,-0.9541,0.1451,98.3% cluster bootstrap; exploratory (DECISION 5a); unclear

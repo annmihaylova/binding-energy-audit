@@ -374,6 +374,11 @@ at about 0.16 kcal/mol for ridge and 0.66 to 0.69 for the forest and boosting. T
 difference of −0.36 kcal/mol is below that, so its verdict of "unclear" reflects too little
 data rather than evidence that the forest and PRODIGY are equal.
 
+*Measured 2026-12-06, FS2 (exploratory):* the 98.3% intervals came out at +/- 0.16 kcal/mol
+for ridge, 0.54 for the random forest and 0.55 for gradient boosting, about as wide as on
+FS1. The forest's −0.40 and boosting's −0.34 kcal/mol are again below what these widths
+could detect, so their "unclear" verdicts say the same thing.
+
 ### Part B rests on simplifications fixed in advance
 
 **anticipated.** `DECISION 16` fixed how Part B is run before any model was trained, and
@@ -402,8 +407,10 @@ accepted these simplifications to keep it simple and explainable:
   and whether they are assigned uniformly across entries of different ages has not been
   checked (**unverified**).
 - **Gradient boosting was tuned to the edge of its grid.** *Measured 2026-12-06.* On FS1
-  it chose 100 trees, the smallest number in the grid of `DECISION 16`, so fewer trees
-  might have scored better in cross-validation. The grid was not widened after the fact,
+  it chose 100 trees, the smallest number in the grid of `DECISION 16`, and on FS2 it chose
+  100 trees at depth 1, the lowest value of both settings. Fewer trees, or a smaller
+  learning rate, might have scored better in cross-validation; on FS2 a model simpler than
+  any in the grid might have. The grid was not widened after the fact,
   because `DECISION 16` fixed it in advance and the hold-out has since been scored. The
   boosting result is the result for this grid; a boosting model tuned beyond it might do
   better or worse on the hold-out.

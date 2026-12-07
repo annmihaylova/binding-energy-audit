@@ -18,7 +18,8 @@ properties of its interface.
 ## Status
 
 In progress. As of 6 December 2026 Part A has been scored on the hold-out, and so has the
-FS1 head-to-head of Part B; FS2, the learning curve and Part C have not been run.
+head-to-head of Part B on both feature sets; the learning curve and Part C have not been
+run.
 
 Part A in one line: on 48 primary complexes PRODIGY has never seen, its mean absolute
 error rises from 1.63 to 2.26 kcal/mol and its correlation falls from 0.64 to 0.46, and
@@ -29,7 +30,8 @@ figures. The details, and why the verdict turns on two complexes, are below.
 Part B's FS1 head-to-head in one line: given PRODIGY's own eight features and the same 81
 training complexes, none of ridge, random forest or gradient boosting is shown to beat
 PRODIGY on the 48 primary complexes. Ridge is shown to be practically the same; for the
-forest and boosting the data cannot tell.
+forest and boosting the data cannot tell. Adding five interface features (FS2, exploratory)
+leaves the same picture.
 
 What is done: the pipeline reproduces the published model, the analysis is preregistered,
 the hold-out has been assembled and split by complex type, and Part A has been scored.
@@ -50,7 +52,7 @@ hold-out so that they are resampled together.
 | Part | Question | State |
 |---|---|---|
 | A | How far does the contact model fall on complexes it has never seen? | scored; verdict mixed |
-| B | Is the limitation the functional form or the features? PRODIGY against ridge, gradient boosting and random forest on identical training data, with two feature sets. | FS1 scored; no model shown better. FS2 not run |
+| B | Is the limitation the functional form or the features? PRODIGY against ridge, gradient boosting and random forest on identical training data, with two feature sets. | FS1 and FS2 scored; no model shown better on either |
 | C | Can the model's absolute error be predicted from interface properties? | not run |
 
 Part B uses two feature sets. FS1 is PRODIGY's own — six contact classes by polarity plus
@@ -141,7 +143,7 @@ NIS fractions) and a linear equation that weighs them. If more flexible models g
 same features did clearly better on new complexes, the equation would be what holds
 PRODIGY back. Random forest and gradient boosting can use non-linear effects and
 interactions between features; ridge has the same linear form as PRODIGY and acts as a
-control. FS2, not yet run, then asks whether adding features helps.
+control. FS2, in the next section, then asks whether adding features helps.
 
 **How it was run (`DECISION 16`).** Each model was tuned on all 81 training complexes by
 repeated 5-fold cross-validation over a small grid fixed in advance, chosen by MAE, refitted
@@ -209,6 +211,66 @@ say. Best first:
 
 The differences behind these orders are mostly far smaller than their intervals. MAE is the
 primary metric and test 2 above is the result; the orders are reported, not tested.
+
+### Part B: adding features (FS2, exploratory)
+
+The same script and the same run produced these figures, also in `results/part_b.csv`; the
+script was committed before the run, and the FS1 figures above came out unchanged in it.
+
+**What it asks.** If the equation is not what holds PRODIGY back, the features might be.
+FS2 gives the three models FS1 plus five properties of the interface: mobility (the
+B-factor ratio), the fraction of interface residues in loops, resolution, hydrogen bonds
+and salt bridges (`DECISION 16`, point 3). Mobility and loops stand in, roughly, for the
+flexibility that a contact count ignores. Under `DECISION 5a` the three comparisons on FS2
+are a separate family and **exploratory**, because FS2 is the second thing the project
+would cut (`DECISION 10`); no primary claim rests on them.
+
+**How it was run.** Exactly as for FS1. The chosen settings: ridge alpha 4.28; forest
+`max_features` 0.67 and `min_samples_leaf` 5; boosting depth 1 with 100 trees, the lowest
+value in its grid on both counts (see `LIMITATIONS.md`). Nested 5x5 cross-validation on
+the training set gives MAE 1.67 for ridge, 1.84 for the forest and 1.93 for boosting, each a
+little worse than on FS1 (1.60, 1.82, 1.89). Inside the 81 training complexes, then, the
+five added features do not help; this is context, not a test.
+
+**Does any model beat PRODIGY in MAE?** Same reading as test 2, on 98.3% intervals.
+
+| Model | MAE minus PRODIGY's, kcal/mol | 98.3% interval | Verdict | On FS1 |
+|---|---|---|---|---|
+| Ridge | −0.010 | [−0.168, +0.142] | practically the same | +0.004 |
+| Random forest | −0.396 | [−0.975, +0.104] | unclear | −0.355 |
+| Gradient boosting | −0.344 | [−0.954, +0.145] | unclear | −0.199 |
+
+The picture is the one FS1 gave. No model is shown to beat PRODIGY; ridge is practically
+the same; the forest and boosting lean in their own favour, a little more than on FS1, but
+their intervals include zero. The intervals are about as wide as on FS1, +/- 0.16 kcal/mol
+for ridge and 0.54 to 0.55 for the forest and boosting, so a gain of up to about
+1 kcal/mol is not ruled out. No test of FS2 against FS1 was preregistered, so the shift
+from the last column to the second is described here, not tested.
+
+**All metrics.** 95% intervals. PRODIGY and the constant do not use the feature sets, so
+their rows repeat the FS1 table.
+
+| | Pearson R | Spearman rho | MAE, kcal/mol | RMSE, kcal/mol |
+|---|---|---|---|---|
+| PRODIGY | 0.463 [0.304, 0.628] | 0.522 [0.286, 0.699] | 2.26 [1.78, 2.80] | 2.79 [2.20, 3.38] |
+| Ridge | 0.435 [0.269, 0.611] | 0.494 [0.224, 0.694] | 2.25 [1.78, 2.78] | 2.75 [2.14, 3.37] |
+| Random forest | 0.493 [0.271, 0.682] | 0.443 [0.176, 0.665] | 1.86 [1.43, 2.33] | 2.28 [1.81, 2.72] |
+| Gradient boosting | 0.462 [0.249, 0.646] | 0.457 [0.190, 0.683] | 1.91 [1.51, 2.35] | 2.30 [1.83, 2.74] |
+| Constant | | | 2.21 [1.81, 2.64] | 2.58 [2.13, 3.01] |
+
+The metrics again order the models differently. Best first:
+
+- R: random forest, PRODIGY, gradient boosting, ridge
+- rho: PRODIGY, ridge, gradient boosting, random forest
+- MAE: random forest, gradient boosting, ridge, PRODIGY
+- RMSE: random forest, gradient boosting, ridge, PRODIGY
+
+**What Part B says so far.** On 48 primary complexes, neither a more flexible model on
+PRODIGY's own features nor the same models given five more interface features are shown
+to do better than PRODIGY, and the data allow a gain of up to about 1 kcal/mol in either
+case. The proxies for flexibility in FS2 produce no visible gain, but that is weak evidence
+about entropy: they are rough, mobility is unreliable at poor resolution (`LIMITATIONS.md`),
+and Part C is the direct test.
 
 ### Inside the training set
 
@@ -282,8 +344,8 @@ python -m venv .venv
 .venv/Scripts/python scripts/head_to_head_power.py       # DECISION 5: what difference in MAE can be detected
 .venv/Scripts/python scripts/part_c_power.py             # DECISION 6: what correlation Part C can detect
 .venv/Scripts/python scripts/part_a_holdout.py           # Part A: PRODIGY scored on the hold-out
-.venv/Scripts/python scripts/part_b_head_to_head.py      # Part B, FS1: about 2 hours, mostly the nested CV
 .venv/Scripts/python scripts/fs2_features.py             # FS2 features of DECISION 16; fetches the 81 from RCSB
+.venv/Scripts/python scripts/part_b_head_to_head.py      # Part B, FS1 and FS2: about 2 hours, mostly the nested CV
 .venv/Scripts/python scripts/part_b_learning_curve.py    # Part B learning curve, exploratory: several hours
 ```
 
