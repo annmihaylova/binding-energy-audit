@@ -415,6 +415,33 @@ accepted these simplifications to keep it simple and explainable:
   boosting result is the result for this grid; a boosting model tuned beyond it might do
   better or worse on the hold-out.
 
+### The learning curve shows less spread than it should, and stops at 81
+
+*Measured 2026-12-07 (`scripts/part_b_learning_curve.py`).* The curve is exploratory, and
+three things limit what it can show:
+
+- **Its subsets are not independent.** All of them are drawn from the same 81 complexes.
+  Two random subsets of 60 share about 44 complexes on average (60 x 60 / 81), and two of
+  40 share about 20, so the spread over subsets at 60, and to a lesser degree at 40,
+  understates how much models trained on truly new sets of that size would vary. The
+  flatness of the curve from 40 to 81 is partly built in: the larger the subsets, the more
+  alike they are.
+- **It has no interval over the hold-out.** As `DECISION 16`, point 4, fixed in advance,
+  the spread shown is over training subsets only; every point is scored on the same 48
+  complexes, whose own sampling error, about +/- 0.5 kcal/mol in MAE in the head-to-head,
+  is not drawn.
+- **It cannot extrapolate.** A flat curve up to 81 says that more of the same kind of data
+  does not help within this range. It does not say what several hundred complexes, or
+  complexes of other kinds, would do.
+
+In three of the 427 fits, all of them the random forest on 20 complexes (subset 7 on FS1
+and FS2, subset 2 on FS2), cross-validation chose `min_samples_leaf` 10. With 20 complexes
+no tree can then split, every tree has depth 0, and the forest predicts about the
+subset's mean for all 48 complexes, so R is undefined. Re-tuning these two subsets
+confirmed it. Their MAE is kept; their R is missing from `results/learning_curve.csv`,
+so the forest's median R at 20 is over 19 subsets on FS1 and 18 on FS2, and the figure
+omits these points. One further forest fit at 20 has R of about 0.
+
 ### Stopped-flow cannot be matched
 
 **measured.** 8 of the 81 training complexes were measured by stopped-flow. SKEMPI codes
