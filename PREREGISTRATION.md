@@ -3,9 +3,9 @@
 **Project:** binding-energy-audit — auditing PRODIGY outside its training set.
 **Author:** Anna Mikhailova.
 **Drafted:** 2026-11-26.
-**Status:** DRAFT. All twenty-six decisions are settled — `DECISION 1`, `DECISION 1a`,
+**Status:** DRAFT. All twenty-seven decisions are settled — `DECISION 1`, `DECISION 1a`,
 `DECISION 1b`, `DECISION 1c`, `DECISION 2`, `DECISION 3`, `DECISION 4`, `DECISION 5`,
-`DECISION 5a`, `DECISION 6`, `DECISION 6a`, `DECISION 7`, `DECISION 8`, `DECISION 8a`, `DECISION 9`, `DECISION 9a`, `DECISION 10`, `DECISION 11`,
+`DECISION 5a`, `DECISION 6`, `DECISION 6a`, `DECISION 6b`, `DECISION 7`, `DECISION 8`, `DECISION 8a`, `DECISION 9`, `DECISION 9a`, `DECISION 10`, `DECISION 11`,
 `DECISION 11a`, `DECISION 12`, `DECISION 12a`, `DECISION 13`, `DECISION 14`,
 `DECISION 15`, `DECISION 15a`, `DECISION 16` — and none remain open.
 The hold-out is assembled and split by complex type (`DECISION 11a`): 297 antibody-antigen,
@@ -13,9 +13,10 @@ The hold-out is assembled and split by complex type (`DECISION 11a`): 297 antibo
 not support the recorded affinity. `DECISION 14` removes 50 near-copies of benchmark
 complexes, which leaves 277, 54 and 48, 379 in all, and groups the rest for resampling.
 The design of Parts A and B is complete (`DECISION 16`, 2026-12-05, closed what Part B had
-left unsaid). Part C still has three terms to define before it runs: how complex type is
-encoded as a feature and permuted (`DECISION 7`), what counts as agreement in section 5.3,
-and what counts as an importance above zero in section 6.2.
+left unsaid). *Updated 2026-12-07:* the three terms Part C had left undefined — how
+complex type is encoded and permuted, what counts as agreement in section 5.3, and what
+counts as an importance above zero in section 6.2 — are fixed in `DECISION 6b`, together
+with a fourth found while writing them: how the direction of a feature is measured.
 
 ## How this document works
 
@@ -1715,10 +1716,92 @@ be trusted. Signed error is a single secondary figure, not a second branch of an
 > difference between groups is taken out; that effect is likely smaller than a pooled one
 > would have been, and that is the honest price of asking the right question.
 
+> **DECISION 6b — how complex type enters the model, how importance is measured and when
+> it is above zero, what the direction of a feature is, and what counts as agreement.**
+> **Settled 2026-12-07, before any Part C feature was computed for Part C or any error
+> model was fitted.**
+>
+> **What was known when this was written, recorded first.** Part A, the head-to-head of
+> Part B on FS1 and FS2, its learning curve and the strata of `DECISION 9a` had all been
+> scored, and their results are in the README. Two of them touch Part C. The strata showed
+> that PRODIGY's MAE does not differ detectably between thirds of interface contacts
+> (`ics_total`, feature 4 of `DECISION 7`), while its mean signed error does: complexes
+> with few contacts are predicted too weak and those with many too strong. And
+> `scripts/fs2_features.py` had computed the B-factor ratio and the loop fraction on the
+> hold-out for Part B; their medians by complex type had been seen (B-factor ratio 0.92
+> primary, 0.85 antibody-antigen, 0.76 TCR-pMHC; loop fraction 0.42, 0.55, 0.51). Neither
+> had been set against PRODIGY's error, and nothing below depends on either.
+>
+> The cover of this document listed three terms Part C left undefined. Writing them down
+> found a fourth: section 6.2 asks for the "partial direction" of the B-factor ratio to be
+> positive and does not say how it is measured. All four are fixed here. The author chose
+> each from the options put to her.
+>
+> **1. Complex type is three 0/1 columns, permuted as one feature; every other feature is
+> permuted within its type.** Each complex has a 1 in the column of its type (antibody-
+> antigen, TCR-pMHC, primary) and 0 in the other two. A single column coded 0, 1, 2 was
+> rejected: the order of the codes is arbitrary, and a tree could not split the middle code
+> from the other two in one step. For importance, the type of each test complex is shuffled
+> among the test complexes and the three columns are rewritten from the shuffled type, so
+> complex type gets one importance, not three. Every other feature is shuffled only among
+> test complexes of the same type. The endpoint of `DECISION 6a` ranks errors within type,
+> and importance should measure the same thing; shuffling across types would give an
+> antibody-antigen complex the contact count of a TCR-pMHC one, a combination that does not
+> occur, and would let importance credit the difference between types that `DECISION 6a`
+> took out of the score. Where a type has a single complex in a test fold, shuffling it
+> changes nothing and its contribution is zero.
+>
+> **2. Importance is the rise in squared error, and it is above zero when the 5th
+> percentile of its cluster bootstrap is.** Each outer fold of each of the five repeats has
+> a fitted model and its test complexes. For each feature the test complexes' values are
+> shuffled 10 times, with seeds fixed in the script; for each complex, the rise is the mean
+> over the 10 shuffles of its squared error with the feature shuffled, minus its squared
+> error without. A fold's importance is the mean rise over its complexes, and the 25 fold
+> importances are reported with their mean and spread (minimum, quartiles, maximum), as
+> section 5.6 requires. Squared error is what the inner loop tunes on (`DECISION 6a`, point
+> 3); the drop in the endpoint itself was rejected, because on a fold of about 44
+> complexes, five of them TCR-pMHC, a within-type rank correlation is too noisy to compare
+> twice. The test: every complex's rise is averaged over the five repeats, whole clusters
+> are resampled 10 000 times with seed 0 as everywhere else, and the importance is **above
+> zero if the 5th percentile of the resampled mean rise is above zero**, a one-sided test
+> at 0.05, read the same way as the endpoint. The two-sided 95% interval is reported beside
+> it and decides nothing. Like the endpoint's, this bootstrap holds the fitted models
+> fixed, which makes it somewhat narrower than the truth. Importance is computed and
+> reported for all eight features; only the B-factor ratio's is a named test (section
+> 6.2), and the others are descriptive.
+>
+> **3. The direction of a feature is read off partial dependence.** For each of the 25
+> fold models, the feature is set to the 75th percentile of its values in that fold's
+> training complexes for every test complex, and the mean predicted error is taken; then
+> the same at the 25th percentile. The fold's direction is the first minus the second.
+> The direction is **positive if the mean of the 25 is above zero**, and the 25 are
+> reported with their spread. The rank correlation between the feature and the predicted
+> error was rejected: it mixes the feature's own effect with that of features correlated
+> with it, resolution above all. The direction is a sign and not a second test. It is read
+> only when importance is above zero: section 6.2's prediction is **supported** if the
+> B-factor ratio's importance is above zero and its direction is positive, and not
+> supported otherwise. Importance above zero with a negative direction is reported as a
+> relationship opposite to the prediction, as section 6.2 already says, and never counted
+> as support.
+>
+> **4. Agreement in section 5.3 is the same verdict on section 6.2.** The robustness check
+> runs everything again with the loop fraction in place of the B-factor ratio, predicting
+> the same direction: more loop at the interface, larger error. The two runs **agree** if
+> both give section 6.2's prediction the same verdict, supported or not supported, by the
+> rules of points 2 and 3. If they disagree, that is the finding and the README states
+> which proxy carries the result. The endpoint of both runs is reported side by side and
+> does not decide agreement: a single feature of eight barely moves it, and the check is
+> about the proxy for mobility.
+>
+> **These rules hold in every Part C run:** the primary run, the loop-fraction check of
+> section 5.3, the 3.0 A subset of `DECISION 3` and the ten-feature set of `DECISION 7`.
+
 ### 5.3 Pre-specified robustness check
 
 The same test run with **loop fraction** substituted for B-factor. Agreement means the
 conclusion is robust; disagreement shows which proxy is producing an artefact.
+*Defined 2026-12-07 by `DECISION 6b`, point 4:* agreement is the same verdict on section
+6.2's prediction in both runs.
 
 ### 5.4 B-factor handling
 
@@ -1810,7 +1893,8 @@ contact features (cluster count, contact density).
 >
 > 1. **Complex type** — antibody-antigen, TCR-pMHC or primary, as `DECISION 11a` assigns
 >    it. Required by `DECISION 6`: it holds the difference between the groups, so that the
->    other seven answer what is left inside them.
+>    other seven answer what is left inside them. *Encoded as three 0/1 columns and
+>    permuted as one feature: `DECISION 6b`, point 1 (2026-12-07).*
 > 2. **Normalized interface B-factor** — the ratio of mean interface B to mean chain B,
 >    as `DECISION 3` fixes it. This feature is the entropy hypothesis.
 > 3. **Resolution**, in angstroms. Section 5.4 explains why it cannot be left out: feature
@@ -1868,7 +1952,8 @@ contact features (cluster count, contact density).
 Permutation importance, never gradient boosting's built-in importance, which misreports
 on correlated features — and contacts correlate strongly with BSA. Importances are
 averaged over folds and reported **with the spread between folds shown**, not as a single
-number.
+number. *How it is computed, and when it is above zero, is fixed in `DECISION 6b`, points 1
+and 2 (2026-12-07).*
 
 ### 5.7 Power
 
@@ -2062,6 +2147,12 @@ B-factor.
 This is a named secondary result, not the primary endpoint. `DECISION 6` explains why: the
 direct proxy gave zero in-sample, so a zero here would not distinguish a wrong hypothesis
 from a poor proxy, and the project will not put its headline on that.
+
+*Defined 2026-12-07 by `DECISION 6b`, points 2 and 3:* importance is the rise in squared
+error when the feature is shuffled within type, above zero if the 5th percentile of its
+cluster bootstrap is above zero; the direction is the partial dependence from the 25th to
+the 75th percentile, positive if its mean over the 25 folds is. The prediction is
+supported only if both hold.
 
 ---
 
@@ -2359,3 +2450,4 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-12-05 | Added `DECISION 16`: how Part B is run | Found in a review of the preregistration; no Part B model had been trained and no FS2 feature computed. Sections 4.1 to 4.5 left open which model predicts the hold-out, the search grids and seeds, the definitions of the FS2 features, and the learning curve's metric, group and status. The author chose: one model per class, tuned and refitted on all 81, predicts the hold-out, with the nested 5x5 reported as training-set context; small fixed grids (ridge 20 alphas, the forest grid of `DECISION 6a`, boosting depth x trees), selection by MAE, seeds 0-4 and `random_state` 0; interface mobility as `DECISION 3`'s B ratio on every structure, resolution beside it; loop fraction from RCSB HELIX/SHEET records, the 81 downloaded and matched; hydrogen bonds as N/O pairs within 3.5 A and salt bridges as Asp/Glu-Lys/Arg pairs within 4.0 A (Barlow and Thornton 1983, PMID 6887253); and a learning curve in MAE with R beside it, on the primary group, 20 subsets per size, exploratory. The interface definition also fixes feature 2 of `DECISION 7` and the loop fraction of section 5.3. The header no longer says the design is complete: three terms of Part C remain to be defined. |
 | 2026-12-06 | `DECISION 16`: atoms with occupancy 0 left out of the interface mobility ratio | Found while writing `scripts/fs2_features.py`: some structures carry heavy atoms with occupancy 0, placed in the model but not observed. They occur in 15 of the 81 training complexes and 24 of the 379 in the hold-out analysis set, and in 4 training complexes they also have B = 0, up to 15% of the atoms in 1FC2, which would make an interface look rigid for no physical reason. The author chose to leave them out of both means of the B ratio and to keep them everywhere else. The counts of such atoms were the only thing looked at; at the time no model had been fitted and no FS2 feature had been computed on the hold-out beyond the first five complexes while testing the script. The ratio is also feature 2 of `DECISION 7`, so Part C follows the same definition. |
 | 2026-12-06 | `DECISION 16`, point 4: which models the learning curve shows, and its spread | Found while writing the learning-curve script: section 4.5 names "FS1-ML and FS2-ML" without saying which of the three model classes. The author chose all three, so that no class is picked after its result is known, with one row of panels per class. `CLAUDE.md` asks for a bootstrap interval on every metric; the author chose to show the spread over the 20 subsets that point 4 already fixes and to add no cluster bootstrap, because the curve is exploratory and at 81 its models are those of the head-to-head, whose intervals are reported. Decided after the FS1 head-to-head was scored and while the FS2 head-to-head was running, with no FS2 result and no point of the curve known. |
+| 2026-12-07 | Added `DECISION 6b`: complex type's encoding and permutation, importance and when it is above zero, a feature's direction, and agreement in section 5.3 | The cover listed three terms Part C left undefined; writing them down found a fourth, the "partial direction" section 6.2 requires. Left open, the script would have settled them. The author chose: complex type as three 0/1 columns permuted as one feature, every other feature permuted within its type, so that importance measures what the within-type endpoint of `DECISION 6a` measures; importance as the rise in squared error over 10 shuffles in each of the 25 outer folds, above zero if the 5th percentile of a 10 000-resample cluster bootstrap is, the same one-sided reading as the endpoint; direction as the partial dependence from the 25th to the 75th percentile, positive if its mean over the folds is, read only when importance is above zero; agreement as the same verdict on section 6.2 with the loop fraction in place of the B-factor ratio. Decided after Part A, Part B, its learning curve and the strata were scored. The strata had shown PRODIGY's signed error changing with interface contacts, a Part C feature, and the B-factor ratio and loop fraction had been computed on the hold-out for Part B, their medians by type seen; neither had been set against PRODIGY's error, and no Part C model had been fitted. |

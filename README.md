@@ -39,7 +39,7 @@ Rechecking after Part A found problems in the preregistered rules for Parts B an
 the stratified analysis. They have been fixed in `PREREGISTRATION.md`, each in its own
 commit with a reason (`DECISION 5a`, `6a`, `8a` and `9a`), before those parts run. What
 Part B had left unsaid, from the search grids to the definitions of the FS2 features, is
-fixed in `DECISION 16`. Part C still has three terms to define before it runs.
+fixed in `DECISION 16`, and what Part C had left unsaid in `DECISION 6b`.
 
 Excluding the benchmark by PDB code turned out not to be enough: 50 hold-out complexes are
 other structures of benchmark complexes, mostly point mutants, 30 of them among the 78
