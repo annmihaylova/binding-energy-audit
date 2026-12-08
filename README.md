@@ -17,9 +17,9 @@ properties of its interface.
 
 ## Status
 
-In progress. As of 6 December 2026 Part A has been scored on the hold-out, and so has the
-head-to-head of Part B on both feature sets, with its learning curve; Part C has not been
-run.
+In progress. As of 7 December 2026 Part A has been scored on the hold-out and stratified,
+and so has the head-to-head of Part B on both feature sets, with its learning curve; Part C
+has not been run.
 
 Part A in one line: on 48 primary complexes PRODIGY has never seen, its mean absolute
 error rises from 1.63 to 2.26 kcal/mol and its correlation falls from 0.64 to 0.46, and
@@ -130,6 +130,66 @@ PRODIGY-CRYSTAL classifies as biological rather than crystal contacts. On the 26
 complexes that remain, R is 0.44 [0.21, 0.70] and MAE 2.57 [1.79, 3.44]: the same picture
 with wider intervals. On the 106 antibody-antigen complexes R is 0.20 [−0.09, 0.42]. The
 TCR-pMHC subset has 8 clusters, below the floor of 15, and is not analysed.
+
+### Stratification: where PRODIGY's error is larger (exploratory)
+
+All figures in this section come from `scripts/stratification.py`, which writes them to
+`results/stratification.csv` and the tertile of every complex to `results/strata.csv`. The
+script was committed and pushed before it was run. It fits nothing: it splits the 379
+complexes of the analysis set by the rules of `DECISION 9` and `9a` and compares PRODIGY's
+MAE between the parts, with cluster-bootstrap intervals as in Part A. Every stratum is
+exploratory (`DECISION 10`). The mean signed error is shown beside the MAE; R is printed
+in the CSV and compared with nothing, because a stratum narrows a spread and R falls
+whenever a spread narrows.
+
+**Complex type.** The levels repeat Part A; the three pairwise differences in MAE are new,
+read off 98.3% intervals.
+
+| Difference in MAE, kcal/mol | | 98.3% interval |
+|---|---|---|
+| Antibody-antigen minus primary | −0.23 | [−0.96, +0.42] |
+| TCR-pMHC minus primary | +2.38 | [+1.25, +3.46] |
+| TCR-pMHC minus antibody-antigen | +2.61 | [+1.59, +3.56] |
+
+PRODIGY's error on TCR-pMHC complexes is larger than on either other type, by 2.4 to 2.6
+kcal/mol, and both intervals lie far from zero. This is the one firm difference the strata
+find. Antibody-antigen complexes are not shown to differ from the primary group in MAE,
+although, as Part A found, PRODIGY does not rank them at all.
+
+**Interface size and predicted affinity.** Each type is split into thirds by the number
+of interface contacts, or by PRODIGY's predicted dG, and the thirds are pooled, so every
+third holds about a third of each type. The test is one contrast, top third minus bottom
+third, with a 95% interval.
+
+| Third | MAE, kcal/mol | Mean signed error, kcal/mol |
+|---|---|---|
+| Fewest contacts | 2.62 [2.10, 3.15] | −0.95 [−1.78, −0.12] |
+| Middle | 2.34 [1.95, 2.76] | −0.12 [−0.85, +0.62] |
+| Most contacts | 2.33 [1.85, 2.84] | +1.26 [+0.55, +1.98] |
+| *Most minus fewest contacts* | *−0.29 [−1.05, +0.45]* | |
+| Strongest predicted binding | 2.31 [1.74, 2.92] | +1.71 [+1.02, +2.41] |
+| Middle | 2.28 [1.86, 2.70] | −0.17 [−0.95, +0.69] |
+| Weakest predicted binding | 2.70 [2.23, 3.19] | −1.36 [−2.10, −0.67] |
+| *Strongest minus weakest predicted* | *−0.38 [−1.16, +0.36]* | |
+
+Neither contrast shows a difference in MAE. The intervals came out wider than anticipated,
+about +/- 0.75 kcal/mol, so a difference would have been detected with 80% power only at
+about 1.1 kcal/mol, not at the 0.44 to 0.76 expected in advance (`LIMITATIONS.md`). PRODIGY
+is not shown to have a working range of interface sizes, or to be more or less accurate
+when it predicts tight binding, but differences of up to about 1 kcal/mol are not ruled
+out.
+
+**The direction of the error is not the same across the thirds.** Where the MAE barely
+moves, the signed error changes sign. Complexes with few contacts are predicted to bind
+about 1 kcal/mol more weakly than measured, and those with many contacts about 1.3 more
+strongly; when PRODIGY predicts the strongest binding it overshoots by 1.7, and when it
+predicts the weakest it undershoots by 1.4. PRODIGY's predictions are spread more widely
+than the information in them supports: they separate the complexes more than the
+measurements do. This fits the finding that a constant does as well as PRODIGY in MAE.
+Part of it is expected whenever predictions correlate weakly with the truth, as in the
+antibody-antigen group (R 0.03), because the most extreme predictions are then extreme
+mostly through error. The signed errors were preregistered as shown, not as tested, so
+this is a description.
 
 ### Part B: the head-to-head on PRODIGY's own features (FS1)
 
@@ -398,6 +458,7 @@ python -m venv .venv
 .venv/Scripts/python scripts/head_to_head_power.py       # DECISION 5: what difference in MAE can be detected
 .venv/Scripts/python scripts/part_c_power.py             # DECISION 6: what correlation Part C can detect
 .venv/Scripts/python scripts/part_a_holdout.py           # Part A: PRODIGY scored on the hold-out
+.venv/Scripts/python scripts/stratification.py           # DECISION 9 and 9a: PRODIGY's error by stratum
 .venv/Scripts/python scripts/fs2_features.py             # FS2 features of DECISION 16; fetches the 81 from RCSB
 .venv/Scripts/python scripts/part_b_head_to_head.py      # Part B, FS1 and FS2: about 2 hours, mostly the nested CV
 .venv/Scripts/python scripts/part_b_learning_curve.py    # Part B learning curve, exploratory: about 5 hours

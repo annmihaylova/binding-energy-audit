@@ -207,6 +207,15 @@ drawn within each complex type, so that a difference between tertiles cannot be 
 difference between types. Near-copies of one cluster can still straddle a tertile boundary,
 which makes neighbouring tertiles slightly dependent.
 
+*Measured 2026-12-07 (`scripts/stratification.py`):* the two contrasts' 95% intervals came
+out at +/- 0.75 and 0.76 kcal/mol, wider than anticipated, so a difference in MAE would
+have been detected with 80% power at about 1.1 kcal/mol, not at 0.44 to 0.76. A likely
+reason, not checked, is that each third holds 18 TCR-pMHC complexes from only 20 clusters
+in all, whose errors are much larger than the rest. Neither contrast found a difference,
+and at this power that says little. Only the complex-type stratum found one: TCR-pMHC
+against each other type. The opposite signs of the mean signed error in the top and
+bottom thirds are described in the README, not tested.
+
 ### Part A's comparator includes two antibody complexes, and correcting that changes the verdict
 
 **measured; disclosed, not corrected.** `DECISION 15` compares the primary hold-out group
