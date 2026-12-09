@@ -3,13 +3,13 @@
 **Project:** binding-energy-audit — auditing PRODIGY outside its training set.
 **Author:** Anna Mikhailova.
 **Drafted:** 2026-11-26.
-**Status:** DRAFT. All thirty-one decisions are settled — `DECISION 1`, `DECISION 1a`,
+**Status:** DRAFT. All thirty-two decisions are settled — `DECISION 1`, `DECISION 1a`,
 `DECISION 1b`, `DECISION 1c`, `DECISION 2`, `DECISION 3`, `DECISION 4`, `DECISION 5`,
 `DECISION 5a`, `DECISION 6`, `DECISION 6a`, `DECISION 6b`, `DECISION 7`, `DECISION 8`, `DECISION 8a`, `DECISION 9`, `DECISION 9a`, `DECISION 10`, `DECISION 11`,
 `DECISION 11a`, `DECISION 12`, `DECISION 12a`, `DECISION 13`, `DECISION 14`,
 `DECISION 14a`,
-`DECISION 15`, `DECISION 15a`, `DECISION 16`, `DECISION 17`, `DECISION 17a`, `DECISION 18` — and none remain
-open.
+`DECISION 15`, `DECISION 15a`, `DECISION 16`, `DECISION 17`, `DECISION 17a`, `DECISION 18`, `DECISION 19` — and none
+remain open.
 The hold-out is assembled and split by complex type (`DECISION 11a`): 297 antibody-antigen,
 54 TCR-pMHC, 78 primary, after `DECISION 1c` removed 12 primary complexes whose papers did
 not support the recorded affinity. `DECISION 14` removes 50 near-copies of benchmark
@@ -31,7 +31,8 @@ peptide of a pMHC complex and so merged 23 TCR-pMHC complexes of 19 different an
 into one resampling group. No complex enters or leaves the hold-out; the figures it
 moves are reported beside the figures they replace. `DECISION 18` adds one further
 check, of whether the systematic error Part A found on TCR-pMHC complexes can be
-removed by a constant.
+removed by a constant, and `DECISION 19` one more, of whether the relationship
+between interface size and measured affinity accounts for that offset.
 
 ## How this document works
 
@@ -1444,6 +1445,62 @@ removed is a question none of Parts A to C asks.
 
 ---
 
+### 3.7 Where the systematic error comes from
+
+Added 2026-12-09, after section 3.6 had been scored. Section 3.6 established that the
+TCR-pMHC error is an offset of about 4.6 kcal/mol and that a constant removes it. It did
+not say why the offset is there. This project otherwise answers how badly the model fails
+rather than why, and this is the one place where why looks reachable.
+
+> **DECISION 19 — does the contacts-to-affinity relationship account for the TCR-pMHC
+> offset?** **Settled 2026-12-09, before any figure was computed.**
+>
+> **The hazard this design avoids.** PRODIGY's prediction is a linear function of its
+> contact counts and NIS terms, so its error is mechanically tied to contacts, and
+> regressing the error on contacts would rediscover the model's own equation. Nothing here
+> uses `dg_pred`. Both axes carry measured quantities: interface contacts counted from the
+> structure, and dG measured in the laboratory.
+>
+> **The quantity.** An ordinary least-squares line of measured dG on total interface
+> contacts, fitted on PRODIGY's 81 training complexes, using the contact counts this
+> project computed for them rather than the published ones, since the hold-out's come from
+> the same code. That line is the relationship the model was fitted on. It is applied to
+> each TCR-pMHC complex of the analysis set, and the quantity is the mean of
+> `dg_exp - dG_line`, in the sign convention of Part A: positive means the complex binds
+> more weakly than its interface size would suggest.
+>
+> **Endpoint, reported without a threshold.** Two figures, each with a cluster bootstrap
+> (`DECISION 14`, 10 000 resamples, seed 0): the offset the relationship predicts, and the
+> fraction it is of the 4.59 kcal/mol measured in Part A. Each draw resamples TCR-pMHC
+> clusters and the 81 training complexes together, so that the numerator and the
+> denominator move together and the ratio's interval accounts for it. **No verdict is
+> attached and no threshold is set**: the result is "this much of the offset is accounted
+> for by interface size alone", whatever that turns out to be. Fixing the line and
+> resampling only the TCR-pMHC side would give a narrower interval and a dishonest one,
+> since the line is itself estimated from 81 points.
+>
+> **Range overlap, checked before the figure is read.** A line fitted on the training
+> complexes says nothing reliable where TCR-pMHC complexes have contact counts outside the
+> training range. The share of TCR-pMHC complexes inside that range is reported, and the
+> endpoint is repeated on that subset as a sensitivity.
+>
+> **Reported beside it, with no verdict.** The same offset for the antibody-antigen and
+> primary hold-out groups. The primary group's should come out near zero if the method is
+> sound, since Part A found that group has almost no bias.
+>
+> **What this cannot establish.** That interface size *causes* the error. A matching figure
+> is consistent with the mechanism and does not prove it. The line is also a one-predictor
+> simplification of a model with six contact classes and three NIS terms, so the fraction
+> is a statement about interface size and not a decomposition of PRODIGY's equation.
+> Measured dG in the two sets comes from different methods, temperatures and eras; Part A
+> step 2 reproduced the training contacts exactly, which limits that worry without removing
+> it. Near-copies inside the 81 are not grouped when resampled, which makes that part of
+> each interval slightly narrow.
+>
+> **Status: exploratory** under `DECISION 10`. Not a primary test.
+
+---
+
 ## 4. Part B — head-to-head
 
 ### 4.1 Design
@@ -2742,3 +2799,4 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-12-08 | Added `DECISION 17a`: how figure values, supplement values and doubtful values are treated in the measured-entropy check | Reading the 49 papers turned up three cases `DECISION 17` did not foresee: 7 complexes whose dH is printed only inside a figure, 2 whose dH is in the Supporting Information, and 4 whose dH the paper itself makes doubtful (an approximate value, figures that contradict the paper's own Kd, or a fit that assumes 42% active protein). The author chose: numbers printed in figures count, values read off curves do not; supplements count, with the row chosen by its match to the Kd behind dG_exp; doubtful values are excluded from the endpoint under a stated three-part test, with one pre-specified sensitivity run that adds them back. Decided after the dH values in text and tables had been read, including the four doubtful ones, and before the 9 figure and supplement values were read or any endpoint computed. The 28 values already clean cleared the floor of 25, so no rule was needed to keep the check alive. |
 | 2026-12-09 | Added `DECISION 14a`: the grouping rule is repaired so that it sees every chain of a side, peptides included | `DECISION 14` grouped near-copies by the best matching chain on each side and ignored chains under 10 residues. For TCR-pMHC that is the wrong test: the MHC heavy chain is shared across HLA-A2 complexes and matches at close to 100%, while the peptide that distinguishes them is 8 to 11 residues in 35 of the 54 complexes and never reaches the comparison. The result was one group of 23 complexes holding 19 distinct antigens and affinities from -5.26 to -14.08 kcal/mol. The defect, and the prediction that this group merges different TCRs or peptides, were recorded in `LIMITATIONS.md` on 2026-11-29, four days before Part A was first scored. The rule now requires every chain of a side to find a partner and compares chains down to 5 residues; the threshold, the linkage and the both-ways test are unchanged, and `REMOVE_AT` is untouched, so no complex enters or leaves the hold-out. Settled on group counts alone, with no metric recomputed beforehand, and pushed before the antibody count was obtained. The correction narrows intervals and so favours the author, which is stated in the decision; every figure it moves is reported beside the one it replaces. |
 | 2026-12-09 | Added `DECISION 18`: whether the systematic error on TCR-pMHC can be removed by a per-type constant | Part A found that 53 of 54 TCR-pMHC complexes are predicted to bind more strongly than measured, by 4.59 kcal/mol. Nothing in Parts A to C asks whether that offset is removable, and the answer changes what a reader should do with the tool. The author chose: one constant per complex type, the mean signed error of the training folds, estimated by repeated 5-fold cross-validation split by cluster with seeds 0 to 4; the endpoint is the reduction in MAE on TCR-pMHC with a 95% cluster bootstrap, counted as working if the interval excludes zero; the other two types are reported beside it without a verdict, so there is one comparison and no family to correct. Recorded before it ran: a constant, and any affine map, leaves Pearson R and Spearman rho unchanged, so the check can move the systematic error and nothing else; and because the constant is learned from hold-out affinities, a positive result licenses de-biasing a class from measured examples, not a correction applied without data. The mean rather than the median was chosen so that the estimator is not picked to suit the metric it is judged by. Exploratory under `DECISION 10`, and not a fifth primary test. |
+| 2026-12-09 | Added `DECISION 19`: whether the relationship between interface size and measured affinity accounts for the TCR-pMHC offset | Section 3.6 showed the offset is about 4.6 kcal/mol and removable by a constant, but not where it comes from. The author chose a test that uses no model output at all: a line of measured dG on total interface contacts, fitted on the 81 training complexes, applied to the TCR-pMHC complexes, with the mean of dg_exp - dG_line as the quantity. Regressing PRODIGY's error on contacts was rejected as circular, since the prediction is a linear function of those same counts. Two figures are reported, the predicted offset and the fraction it is of the measured 4.59, each with a cluster bootstrap that resamples the TCR-pMHC clusters and the 81 training complexes together so the ratio's interval accounts for both; no threshold and no verdict. The share of TCR-pMHC complexes whose contact count lies inside the training range is reported first, and the endpoint repeated on that subset, because a line says nothing reliable outside the range it was fitted on. Recorded before it ran: a matching figure is consistent with the mechanism and does not prove it, and one predictor is a simplification of a model with nine terms. Exploratory under `DECISION 10`. |
