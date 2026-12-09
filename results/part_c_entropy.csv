@@ -1,0 +1,9 @@
+run,n,clusters,quantity,value,p05,low,high,undefined,note
+endpoint set,32,30,"endpoint: partial correlation of -TdS with error, dG_exp held fixed",0.1864,-0.1811,-0.2434,0.5487,0.0,not positive
+endpoint set,32,30,"beside it: correlation of -TdS with error, no control",0.1768,-0.1887,-0.25,0.5507,0.0,
+endpoint set,32,30,beside it: correlation of dG_exp with error,-0.0006,-0.3241,-0.3802,0.3989,0.0,
+endpoint set,32,30,power,,,,,,80% power at rho 0.46 (32 complexes) to 0.48 (30 clusters)
+sensitivity run: doubtful values added back (decides nothing),37,33,"endpoint: partial correlation of -TdS with error, dG_exp held fixed",0.1574,-0.1624,-0.2172,0.4902,0.0,not positive
+sensitivity run: doubtful values added back (decides nothing),37,33,"beside it: correlation of -TdS with error, no control",0.1403,-0.1642,-0.2254,0.4808,0.0,
+sensitivity run: doubtful values added back (decides nothing),37,33,beside it: correlation of dG_exp with error,0.0213,-0.2984,-0.3564,0.3956,0.0,
+sensitivity run: doubtful values added back (decides nothing),37,33,power,,,,,,80% power at rho 0.43 (37 complexes) to 0.46 (33 clusters)

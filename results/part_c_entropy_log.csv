@@ -1,0 +1,51 @@
+code,complex_type,cluster,temperature_k,temperature_status,t_dh_k,dh_kcal_mol,dg_exp,minus_tds,dg_pred,error,decision
+1FY8,primary,1FY8,298.0,reported,,,-6.88,,-10.8,3.92,excluded: the cited paper reports no dH (DECISION 17 point 5)
+1GUA,primary,1GUA,298.0,reported,298.15,-5.6,-8.6,-3.0,-7.4,1.2,endpoint
+1OHZ,primary,1OHZ,338.0,reported,,,-12.223,,-9.1,3.123,excluded: the cited paper reports no dH (DECISION 17 point 5)
+1YCS,primary,1YCS,293.0,reported,,,-7.585,,-8.4,0.815,excluded: the cited paper reports no dH (DECISION 17 point 5)
+1YQV,antibody,1YQV,283.0,reported,283.15,-18.7,-14.8,3.9,-9.8,5.0,endpoint
+1YYL,antibody,1YYL,310.15,reported,310.15,-20.6,-11.918,8.682,-7.9,4.018,endpoint
+2CCL,primary,1OHZ,338.0,reported,,,-12.132,,-9.0,3.132,excluded: the cited paper reports no dH (DECISION 17 point 5)
+2NOJ,primary,2NOJ,298.0,reported,298.15,-9.46,-10.753,-1.293,-10.0,0.753,endpoint
+2REX,primary,2REX,298.0,reported,298.15,-6.7,-7.172,-0.472,-8.1,0.928,endpoint
+2VN5,primary,2VN5,308.0,reported,308.0,-20.8,-12.684,8.116,-11.0,1.684,endpoint
+2VYR,antibody,2VYR,288.15,reported,,,-9.7,,-9.2,0.5,excluded: dH shown only as a curve (DECISION 17a rule 1)
+3EG5,primary,3EG5,293.0,reported,293.15,3.28,-7.914,-11.194,-8.8,0.886,endpoint
+3M62,primary,3M62,298.0,reported,298.15,-17.3,-9.756,7.544,-7.7,2.056,endpoint
+3M63,primary,3M63,298.0,reported,298.15,-10.1,-9.214,0.886,-7.1,2.114,endpoint
+3MA9,antibody,3MA9,301.15,reported,,,-11.024,,-12.7,1.676,excluded: dH shown only as a curve (DECISION 17a rule 1)
+3MAC,antibody,3MA9,301.15,reported,,,-9.231,,-12.1,2.869,excluded: dH shown only as a curve (DECISION 17a rule 1)
+3MXW,antibody,3MXW,303.15,reported,303.15,-19.6,-12.699,6.901,-12.3,0.399,endpoint
+3NVN,primary,3NVN,303.0,reported,303.15,-14.6,-11.129,3.471,-10.6,0.529,endpoint
+3NVQ,primary,3NVQ,303.0,reported,303.15,-2.0,-9.07,-7.07,-11.1,2.03,sensitivity only: 3(a) approximate value only (DECISION 17a rule 3)
+3Q1S,antibody,3Q1S,298.15,reported,298.0,-10.78,-9.736,1.044,-9.8,0.064,endpoint
+3Q3J,primary,3Q3J,298.0,reported,298.15,-8.0,-7.029,0.971,-9.0,1.971,endpoint
+3QFJ,tcr_pmhc,1AO7,277.0,reported,,,-7.504,,-12.9,5.396,dropped: the only TCR-pMHC complex has no within-type rank (DECISION 17 point 2)
+3QSK,antibody,3QSK,298.15,reported,298.15,-9.0,-9.55,-0.55,-11.5,1.95,sensitivity only: 3(b) dG from Kd -9.55 vs dH + (-T*dS) -12.80 kcal/mol (DECISION 17a rule 3)
+3R9A,primary,3R9A,298.0,reported,298.15,3.8,-7.439,-11.239,-10.6,3.161,endpoint
+3RVV,antibody,3RVV,298.15,not reported,298.15,-5.39,-10.6,-5.21,-10.6,0.0,endpoint
+3RVW,antibody,3RVW,298.15,not reported,298.15,-6.66,-10.534,-3.874,-10.9,0.366,endpoint
+3TGK,primary,1FY8,298.0,reported,,,-6.71,,-11.5,4.79,excluded: the cited paper reports no dH (DECISION 17 point 5)
+3WIH,antibody,3WIH,298.15,not reported,298.15,-11.783,-10.534,1.249,-8.8,1.734,sensitivity only: 3(b) Table V Kd 19 nM disagrees with its own Ka and dG (about 1.9 nM) (DECISION 17a rule 3)
+3WWN,primary,3WWN,333.0,reported,333.15,-6.36,-7.892,-1.532,-7.0,0.892,endpoint
+4DGI,antibody,4DGI,298.15,not reported,298.0,-2.868,-8.659,-5.791,-9.9,1.241,sensitivity only: 3(b) the paper's dH and T*dS do not reconcile with its own Kd (DECISION 17a rule 3)
+4G0N,primary,4G0N,308.0,reported,308.15,-8.6,-10.0,-1.4,-7.4,2.6,endpoint
+4JGH,primary,4JGH,298.0,reported,,,-10.297,,-8.6,1.697,excluded: dH shown only as a curve (DECISION 17a rule 1)
+4KHT,antibody,4KHT,298.15,not reported,298.15,-11.1,-11.414,-0.314,-8.9,2.514,sensitivity only: 3(c) fit assumes 42% of the trimer is active (DECISION 17a rule 3)
+4KHX,antibody,4KHT,298.15,not reported,298.15,-9.2,-11.428,-2.228,-10.4,1.028,endpoint
+4POU,antibody,3QSK,298.15,not reported,298.15,-17.8,-9.282,8.518,-12.0,2.718,endpoint
+4X7D,antibody,4X7D,298.15,not reported,298.15,-11.7,-11.536,0.164,-11.5,0.036,endpoint
+4X7E,antibody,4X7E,298.15,not reported,298.15,-11.5,-11.125,0.375,-9.5,1.625,endpoint
+4X7F,antibody,4X7F,298.15,not reported,298.15,-11.4,-10.304,1.096,-9.9,0.404,endpoint
+5IMK,antibody,5IMK,298.15,not reported,298.15,-16.1,-8.282,7.818,-10.5,2.218,endpoint
+5IMM,antibody,5IMM,298.15,not reported,298.15,-15.5,-11.536,3.964,-10.2,1.336,endpoint
+5M2O,primary,5M2O,308.0,reported,308.0,-50.68,-11.376,39.304,-10.6,0.776,endpoint
+5O03,antibody,5O03,298.15,not reported,298.15,5.0,-9.852,-14.852,-7.6,2.252,endpoint
+5O05,antibody,5O05,298.15,not reported,298.15,-9.84,-12.403,-2.563,-9.6,2.803,endpoint
+5OMM,antibody,5OMM,298.15,not reported,298.15,-22.0,-10.891,11.109,-9.6,1.291,endpoint
+5OMN,antibody,5OMN,298.15,not reported,298.15,-8.1,-10.944,-2.844,-9.4,1.544,endpoint
+5VPG,antibody,3RVW,298.15,not reported,298.15,-6.66,-10.534,-3.874,-10.9,0.366,endpoint
+5VPL,antibody,3RVV,298.15,not reported,298.15,-5.39,-10.6,-5.21,-10.6,0.0,endpoint
+6DDM,antibody,6DDM,298.15,not reported,,,-12.792,,-10.5,2.292,"excluded: the cited paper measured by SPR, not ITC (DECISION 17 point 5)"
+6DDR,antibody,6DDR,298.15,not reported,,,-12.315,,-12.1,0.215,"excluded: the cited paper measured by SPR, not ITC (DECISION 17 point 5)"
+6DDV,antibody,6DDV,298.15,not reported,,,-11.239,,-10.7,0.539,"excluded: the cited paper measured by SPR, not ITC (DECISION 17 point 5)"
