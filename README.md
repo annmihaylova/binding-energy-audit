@@ -45,6 +45,12 @@ directional prediction comes out unsupported on both structural proxies, and als
 measured entropic term for the 32 complexes whose enthalpy could be read from the paper
 their affinity came from.
 
+`DECISION 18` adds the one check that ends in something usable: the TCR-pMHC error is an
+offset, not scatter. Removing it with a single constant per complex type, estimated out of
+fold, drops the mean absolute error there from 4.64 to 1.72 kcal/mol — below what PRODIGY
+manages on either other group — while leaving the ranking of complexes exactly as poor as
+it was.
+
 What is done: the pipeline reproduces the published model, the analysis is preregistered,
 the hold-out has been assembled and split by complex type, and Part A has been scored.
 Rechecking after Part A found problems in the preregistered rules for Parts B and C and for
@@ -161,6 +167,51 @@ floor of 15, and were not analysed. Under `DECISION 14a` they fall into 16 and c
 floor, so this subset is reported here for the first time: R is −0.16 [−0.53, 0.22] and
 MAE 4.52 [3.26, 5.69]. No new rule admits it; it passes the floor that `DECISION 9`
 already set.
+
+### Removing the systematic error with one constant per type (exploratory)
+
+All figures in this section come from `scripts/part_a_offset.py`, which writes them to
+`results/part_a_offset.csv`. The script was committed before it was run on the hold-out.
+`DECISION 18` fixed everything about it in advance: one constant per complex type,
+subtracted from the predicted dG; the constant is the mean signed error of the training
+folds; it is estimated by repeated 5-fold cross-validation split by cluster, seeds 0 to 4,
+so no complex contributes to its own correction; the endpoint is the reduction in MAE on
+TCR-pMHC with a 95% cluster bootstrap, and the other two types are reported beside it
+without a verdict.
+
+| Group | MAE before | MAE after | Reduction | 95% interval |
+|---|---|---|---|---|
+| **TCR-pMHC** (the endpoint) | **4.64** | **1.72** | **+2.92** | **[+2.08, +3.72]** |
+| Antibody-antigen | 2.03 | 1.95 | +0.08 | [−0.04, +0.19] |
+| Primary | 2.26 | 2.32 | −0.06 | [−0.10, −0.02] |
+
+**The TCR-pMHC offset comes out, and the interval is far from zero.** What is left after
+it is removed, MAE 1.72, is lower than either other group's uncorrected error. The
+constant is stable across the 25 folds — mean −4.60, from −5.28 to −4.25 — so it is a
+property of the class rather than of a few complexes. In the plainer direction: PRODIGY
+predicts TCR-pMHC complexes to bind about 4.6 kcal/mol more strongly than they do, and
+adding that back leaves an error smaller than it makes anywhere else.
+
+**The two groups reported beside it behave as a working method should.** The
+antibody-antigen group carries a smaller bias (+0.83 kcal/mol) and the correction returns
++0.08 with an interval containing zero: no benefit shown. The primary group has almost no
+bias to remove (−0.09) and there the correction makes things *worse* by 0.06, with an
+interval that excludes zero on the wrong side. A procedure that improved every group would
+be suspect; this one helps where there is a bias, does nothing where there is little, and
+costs something where there is none.
+
+**It does not improve ranking, and could not have.** `DECISION 18` recorded before the run
+that subtracting a constant leaves Pearson R and Spearman rho unchanged. On TCR-pMHC they
+move slightly anyway — R from +0.085 to +0.040, rho from +0.070 to +0.026 — because
+cross-validation gives each fold its own constant, so the pooled predictions are a
+piecewise shift rather than a single one. Both moved down, and neither movement is a gain
+in ranking.
+
+**What this licenses, and what it does not.** The constant is learned from measured
+affinities inside the hold-out. The honest claim is that *given a modest number of measured
+complexes of a class, PRODIGY's predictions for that class can be de-biased*, not that
+there is a universal correction to apply without data. Section 3.6 of the preregistration
+states it that way, and so does this file.
 
 ### Stratification: where PRODIGY's error is larger (exploratory)
 
@@ -661,6 +712,7 @@ python -m venv .venv
 .venv/Scripts/python scripts/part_b_learning_curve.py    # Part B learning curve, exploratory: about 5 hours
 .venv/Scripts/python scripts/part_c_error_model.py       # Part C: the error model, three runs
 .venv/Scripts/python scripts/part_c_entropy.py           # Part C: DECISION 17, the measured-entropy check
+.venv/Scripts/python scripts/part_a_offset.py            # section 3.6: DECISION 18, the per-type offset
 ```
 
 Two raw files cannot be fetched automatically, and `download_data.py` says so rather than

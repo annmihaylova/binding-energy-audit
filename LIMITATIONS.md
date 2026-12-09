@@ -391,6 +391,44 @@ complex that differ by a truncated or tagged chain could now be counted apart. N
 found, and the project's duplicates of that kind were removed by `DECISION 12a` before
 grouping ever ran.
 
+### The offset correction needs measured affinities for the class it corrects
+
+**measured.** The check of `DECISION 18` removes 2.92 kcal/mol [+2.08, +3.72] of
+TCR-pMHC error, leaving MAE 1.72. The constant that does it is the mean signed error of
+complexes **inside the hold-out**, estimated out of fold. So the result is not a
+correction a reader can apply to a new class blind; it says that a class whose bias can be
+measured on a handful of known complexes can then be de-biased for the rest.
+
+How many is a handful is not established here. Each training fold held between 42 and 48
+of the 54 TCR-pMHC complexes, so the figures speak to estimating a constant from roughly
+that many, not from five or ten. The spread of the fold constants, −5.28 to −4.25, is the
+only evidence on stability, and it comes from folds that overlap heavily and so understates
+how much the constant would move between independent samples.
+
+The correction also assumes the bias is one number for the whole class. Nothing here tests
+whether it varies within TCR-pMHC — by MHC class, by peptide length, by affinity range —
+and with 38 clusters there is not enough to look without inviting the subgroup fishing the
+preregistration exists to prevent.
+
+### What the offset check cannot claim about ranking
+
+**measured.** `DECISION 18` recorded in advance that a constant leaves Pearson R and
+Spearman rho unchanged, so no version of this correction can make PRODIGY order complexes
+better. The run bears that out in the only direction that matters: on TCR-pMHC R went from
++0.085 to +0.040 and rho from +0.070 to +0.026, both down.
+
+Those two numbers moved at all only because cross-validation gives each fold its own
+constant, which makes the pooled corrected predictions a piecewise shift rather than a
+single one. That was not foreseen when `DECISION 18` was written — the decision says "a
+constant, and any affine map", which is true of one constant and not of five times five of
+them. The script's docstring records the gap, the printed output shows both figures so the
+size of the movement is visible, and the decision itself was left as written rather than
+edited after the fact.
+
+The practical consequence is that a corrected prediction is useful as an estimate of how
+strongly a complex binds, and no more useful than before for choosing which of two
+complexes binds more strongly. The README says so where it reports the result.
+
 ### Curation errors in an upstream source
 
 **unverified.** A 2025 study in *Database* reports that around 19% of the protein-protein
