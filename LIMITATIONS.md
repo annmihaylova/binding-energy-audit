@@ -210,9 +210,12 @@ which makes neighbouring tertiles slightly dependent.
 *Measured 2026-12-07 (`scripts/stratification.py`):* the two contrasts' 95% intervals came
 out at +/- 0.75 and 0.76 kcal/mol, wider than anticipated, so a difference in MAE would
 have been detected with 80% power at about 1.1 kcal/mol, not at 0.44 to 0.76. A likely
-reason, not checked, is that each third holds 18 TCR-pMHC complexes from only 20 clusters
-in all, whose errors are much larger than the rest. Neither contrast found a difference,
-and at this power that says little. Only the complex-type stratum found one: TCR-pMHC
+reason, not checked, was that each third holds 18 TCR-pMHC complexes from only 20 clusters
+in all, whose errors are much larger than the rest. *Rerun 2026-12-09 under
+`DECISION 14a`:* that reason was part of it. With the TCR-pMHC group in 38 clusters the
+half-widths fall to 0.64 and 0.68, and the detectable difference to about 0.9 kcal/mol,
+which is closer to the 0.44 to 0.76 expected but still above it. Neither contrast found a
+difference, and at this power that says little. Only the complex-type stratum found one: TCR-pMHC
 against each other type. The opposite signs of the mean signed error in the top and
 bottom thirds are described in the README, not tested.
 
@@ -238,7 +241,7 @@ The two errors push in opposite directions and are not known to cancel.
 
 **measured; recorded, not fixed.** `DECISION 6` fits the error model on all three complex
 types, because the primary group alone has 35 complexes in 30 clusters and cannot detect a
-correlation below rho = 0.42. The pooled subset has 219 complexes in 178 clusters, and 160
+correlation below rho = 0.42. The pooled subset has 219 complexes in 186 clusters, and 160
 of them — 73% — are antibody-antigen. Since `DECISION 6a` the endpoint ranks complexes only
 against others of their own type, so the difference between the groups no longer counts
 in the model's favour; but each group still weighs in by its number of complexes, so a
@@ -271,9 +274,10 @@ did clear zero by a small margin (5th percentile +0.018), so this caveat is live
 ### The error model is no better than its baseline, which makes its importances hard to read
 
 **measured; recorded, not fixed.** On the preregistered 2.5 A subset the forest's R^2
-against a model that predicts each complex type's mean error is −0.024 [−0.171, +0.086],
-and on the 3.0 A subset +0.013 [−0.079, +0.094]. In both it is indistinguishable from that
-baseline.
+against a model that predicts each complex type's mean error is −0.008 [−0.138, +0.090],
+and on the 3.0 A subset +0.012 [−0.077, +0.085]. In both it is indistinguishable from that
+baseline. (Figures rerun under `DECISION 14a`; they were −0.024 and +0.013 before, with
+the same reading.)
 
 Permutation importance is still reported, because `DECISION 6b` fixed it in advance and
 because section 6.2's verdict is defined through it. But the quantity it measures is how
@@ -291,23 +295,32 @@ test against a measured quantity.
 ### The two resolution subsets of Part C disagree about the endpoint
 
 **measured; recorded, not fixed.** The preregistered subset (X-ray, 2.5 A or better, 219
-complexes in 178 clusters) gives an endpoint of +0.026 with a 5th percentile of −0.096:
+complexes in 186 clusters) gives an endpoint of +0.052 with a 5th percentile of −0.061:
 not positive. The preregistered sensitivity subset of `DECISION 3` (3.0 A, 376 complexes
-in 297 clusters) gives +0.121 with a 5th percentile of +0.018: positive by the same rule.
+in 320 clusters) gives +0.100 with a 5th percentile of +0.0007: positive by the same rule,
+by seven ten-thousandths.
 
 Nothing in the preregistration says what happens when the primary and the sensitivity
 subset disagree, so there is no rule to appeal to and none has been written after the fact.
 The README reports both and reads the verdict off the primary, which is the subset
 `DECISION 3` and section 5.4 chose in advance and for stated reasons.
 
-Three things bear on how much the disagreement is worth. The larger subset has 1.7 times
-the complexes, so part of the difference may be power rather than substance. Its R^2 is
-still about zero, so even there the model predicts no better than per-type means, and a
-rank correlation that clears zero while R^2 does not is a weak kind of positive. And the
-extra complexes are exactly the lower-resolution ones whose B-factors section 5.4 argued
-carry the least information, so the subset where the mobility feature should work worst is
-the one where the overall endpoint looks better. Whether that is a real effect of sample
-size or an artefact is not resolved here.
+Four things bear on how much the disagreement is worth. The margin is now seven
+ten-thousandths, where the rule asks only that the 5th percentile be above zero; a
+threshold cleared by that much is cleared in form rather than in substance. The larger
+subset has 1.7 times the complexes, so part of the difference may be power rather than
+substance. Its R^2 is still about zero, so even there the model predicts no better than
+per-type means, and a rank correlation that clears zero while R^2 does not is a weak kind
+of positive. And the extra complexes are exactly the lower-resolution ones whose B-factors
+section 5.4 argued carry the least information, so the subset where the mobility feature
+should work worst is the one where the overall endpoint looks better. Whether that is a
+real effect of sample size or an artefact is not resolved here.
+
+*Rerun 2026-12-09 under `DECISION 14a`.* The disagreement survived the regrouping, but it
+narrowed: the sensitivity subset's 5th percentile fell from +0.018 to +0.0007 while the
+primary subset's rose from −0.096 to −0.061. Had the margin gone the other way by as
+little as it moved, this entry would have described no disagreement at all, which is
+itself a measure of how much weight the verdict on that subset can carry.
 
 ### Excluding by PDB code leaves the same complexes in the hold-out
 
@@ -329,10 +342,15 @@ What remains after that filter:
   same BPTI as 2TGP and another trypsin (72-74%), and antibodies against an antigen of the
   benchmark (1YQV, 2I26, 3P9W, 5W06). The check says nothing below 50% identity.
 - Near-copies inside the hold-out are not removed but resampled together as clusters. The
-  clusters come from the same sequence rule, which cannot see a pMHC peptide (under 10
-  residues) and treats shared TCR constant domains as identity, so the 23-member TCR-pMHC
-  cluster around 1AO7 probably merges different TCRs or peptides. That makes intervals
-  wider than necessary, not narrower.
+  clusters came from the same sequence rule, which could not see a pMHC peptide (under 10
+  residues) and treated shared TCR constant domains as identity, so the 23-member TCR-pMHC
+  cluster around 1AO7 probably merged different TCRs or peptides. That made intervals
+  wider than necessary, not narrower. **Fixed 2026-12-09 by `DECISION 14a`**, which was
+  settled on the strength of this entry: the group did merge 19 distinct antigens, and
+  under the repaired rule the 54 TCR-pMHC complexes fall into 38 clusters rather than 20,
+  the largest holding 4. The removal threshold was left alone, so the hold-out is the same
+  379 complexes; `scripts/check_sequence_overlap.py` reproduced `sequence_overlap.csv` and
+  `benchmark_near_copies.csv` byte for byte, which is the check that it was.
 - The grouping was wrong in one direction until 2026-12-05, after Part A had been reported.
   Identity is divided by the length of the query chain, so a short chain can sit wholly
   inside a longer one and score 95% one way and 75% the other; the script tested each pair
@@ -341,6 +359,37 @@ What remains after that filter:
   clusters instead of 238. Part A was rerun: no point estimate moved, and the antibody
   intervals widened by 0.01 to 0.02. The primary and TCR-pMHC groups did not change, so
   neither did the verdict. The README gives the rerun figures.
+
+### What the repaired grouping rule can still get wrong
+
+**measured.** `DECISION 14a` makes a side count as matched only when every one of its
+chains is matched, and compares chains down to 5 residues. Both changes cut one way: a
+stricter test can only split groups, never merge them, so the risk it carries is the
+opposite of the one it fixes — treating genuine near-copies as independent, which makes
+intervals too narrow rather than too wide.
+
+What actually moved outside TCR-pMHC was small and checkable. The primary group did not
+change at all. Five antibody groups split, each into two, and nothing merged. Reading what
+they are, every split is right: in each pair the antigen is the same or closely related
+while the antibody is a different one — VRC01 against 45-46M2 on gp120, 2A10G6 against
+ZV-67 on Zika envelope, 85RF45.1 against TB31F on Pfs48/45, VRC01 against VRC01c-HuGL2 on
+two engineered outer domains, and an unnamed anti-integrin Fab against AL-57. The old rule
+joined them because the antigen matched and antibody frameworks are more than 90%
+identical, which is the same blindness that produced the TCR-pMHC group, in milder form.
+
+One of the five, 5JHL with 5KVG, had been *joined* on 2026-12-05 by the correction that
+made the identity test symmetric. That correction was right about asymmetry and wrong
+about this pair; `DECISION 14a` separates them again, for a reason that does not depend on
+direction.
+
+Two risks are recorded rather than ruled out. The 5-residue floor could in principle let a
+short peptide find a spurious local match inside a long chain and so link two complexes
+that differ; that would have shown up as *fewer* groups, and the count rose in every type,
+so it did not happen here, but the rule is not proof against it. And the "every chain"
+test says nothing about how much of a chain must be shared, so two structures of one
+complex that differ by a truncated or tagged chain could now be counted apart. None was
+found, and the project's duplicates of that kind were removed by `DECISION 12a` before
+grouping ever ran.
 
 ### Curation errors in an upstream source
 
@@ -444,7 +493,7 @@ Methods among the tools run but appears in neither Figure 8, nor Table S8, nor t
 the specific figure for PRODIGY seems not to have been published; the reason for its
 absence is not stated by them and is not inferred here.
 
-Two things follow. The hold-out figure of R = 0.03 [−0.13, +0.18] on 277 complexes should
+Two things follow. The hold-out figure of R = 0.03 [−0.13, +0.19] on 277 complexes should
 be presented as filling in a number, on a set five times larger and with the training
 overlap removed, not as a discovery that the class is hard. And the comparison with their
 table is loose: 51 complexes against 277, a different spread of dG, Pearson against
@@ -456,7 +505,9 @@ out of sample.
 By contrast no published evaluation of PRODIGY, or of any other contact-based dG predictor,
 on TCR-pMHC complexes was found, and the original paper contains no TCR-pMHC complex and no
 statement restricting the model's use by class. The TCR-pMHC result therefore has the least
-prior work behind it and the fewest clusters supporting it, 20, at the same time.
+prior work behind it and the fewest clusters supporting it, 38, at the same time. That
+count was 20 when this entry was written; `DECISION 14a` repaired the grouping rule and
+the figures above are the rerun ones.
 
 ### Power of the secondary method comparison
 
@@ -628,8 +679,11 @@ the practice should not have slipped, and it is recorded rather than quietly rep
 constant, `DETECTABLE`, computed for the preregistered 2.5 A subset: rho 0.17 at 219
 complexes to 0.19 at 178 clusters, and 0.42 to 0.46 for the 35 primary complexes. It prints
 that same constant for all three runs. The 3.0 A sensitivity subset has 376 complexes in
-297 clusters, where the detectable effect is 0.13 to 0.15, and 48 primary complexes in 42
+320 clusters, where the detectable effect is 0.13 to 0.14, and 48 primary complexes in 42
 clusters, where it is 0.36 to 0.39. Its printed power line is therefore too pessimistic.
+The hard-coded cluster figure is now stale for the primary subset as well: `DECISION 14a`
+made it 186 clusters, not 178, which moves the detectable effect by less than 0.005 and so
+changes no reading, but the constant no longer matches the run either way.
 
 The defect is confined to the console output. `results/part_c.csv` stores no power figure,
 no reported result was derived from the printed line, and the README quotes the detectable

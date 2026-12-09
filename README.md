@@ -20,7 +20,9 @@ properties of its interface.
 In progress. As of 9 December 2026 every preregistered part has been scored: Part A on the
 hold-out and stratified, the head-to-head of Part B on both feature sets with its learning
 curve, and Part C's error model together with the measured-entropy check that `DECISION 17`
-and `DECISION 17a` added to it.
+and `DECISION 17a` added to it. Everything that resamples by group was then rerun under
+`DECISION 14a`, which repaired a grouping rule that could not see the peptide of a pMHC
+complex; point estimates did not move and the TCR-pMHC intervals narrowed.
 
 Part A in one line: on 48 primary complexes PRODIGY has never seen, its mean absolute
 error rises from 1.63 to 2.26 kcal/mol and its correlation falls from 0.64 to 0.46, and
@@ -36,12 +38,12 @@ leaves the same picture.
 
 Part C in one line: on the preregistered subset PRODIGY's absolute error is **not** shown
 to be predictable from the eight interface properties fixed in advance. The endpoint is
-+0.03 and does not clear zero, the error model does no better than predicting each complex
-type's mean error, and the only feature that carries weight is the complex type itself,
-which Part A had already established. The entropy hypothesis behind section 6.2's
-directional prediction comes out unsupported on both structural proxies — with the
-B-factor ratio pointing the wrong way — and also on a measured entropic term for the 32
-complexes whose enthalpy could be read from the paper their affinity came from.
++0.05 and does not clear zero, the error model does no better than predicting each complex
+type's mean error, and the feature that carries by far the most weight is the complex type
+itself, which Part A had already established. The entropy hypothesis behind section 6.2's
+directional prediction comes out unsupported on both structural proxies, and also on a
+measured entropic term for the 32 complexes whose enthalpy could be read from the paper
+their affinity came from.
 
 What is done: the pipeline reproduces the published model, the analysis is preregistered,
 the hold-out has been assembled and split by complex type, and Part A has been scored.
@@ -55,7 +57,12 @@ Excluding the benchmark by PDB code turned out not to be enough: 50 hold-out com
 other structures of benchmark complexes, mostly point mutants, 30 of them among the 78
 primary left after `DECISION 1c`. `DECISION 14` removes them by sequence, which leaves 277 antibody-antigen, 54
 TCR-pMHC and 48 primary, 379 in all, and groups the near-copies that remain inside the
-hold-out so that they are resampled together.
+hold-out so that they are resampled together. That grouping was itself wrong for TCR-pMHC:
+it compared only the best-matching chain of each side, which for a pMHC complex is the
+shared MHC heavy chain, so 23 complexes of 19 different antigens became one group.
+`DECISION 14a` makes a side count as matched only when every one of its chains is, and
+lets chains as short as a peptide take part. The 379 complexes now fall into 320 groups
+rather than 297, no complex having entered or left.
 
 ## The three parts
 
@@ -123,23 +130,37 @@ positive value means PRODIGY predicts stronger binding than was measured.
 
 | Group | Complexes (clusters) | R | MAE, kcal/mol | Mean signed error |
 |---|---|---|---|---|
-| Antibody-antigen | 277 (235) | 0.03 [−0.13, 0.18] | 2.03 [1.79, 2.29] | −0.83 [−1.20, −0.45] |
-| TCR-pMHC | 54 (20) | 0.08 [−0.40, 0.29] | 4.64 [3.88, 5.34] | +4.59 [+3.87, +5.34] |
+| Antibody-antigen | 277 (240) | 0.03 [−0.13, 0.19] | 2.03 [1.78, 2.29] | −0.83 [−1.19, −0.46] |
+| TCR-pMHC | 54 (38) | 0.08 [−0.19, 0.33] | 4.64 [4.00, 5.29] | +4.59 [+3.92, +5.27] |
 
 In both groups PRODIGY's predictions carry essentially no information about which complex
 binds more strongly. A narrower spread does not account for this: at the spread of these
 groups the same correction predicts R near 0.48 and 0.47. The two groups fail in opposite
 directions. Antibody-antigen complexes are predicted on average 0.8 kcal/mol weaker than
 measured. TCR-pMHC complexes are predicted 4.6 kcal/mol stronger, 53 of the 54 of them,
-and the training set contains no TCR-pMHC complex at all. The 54 fall into only 20
-clusters, so they are less independent than their number suggests, and the interval
-allows for that. The signed errors are exploratory as well.
+and the training set contains no TCR-pMHC complex at all. The signed errors are
+exploratory as well.
+
+*Regrouped 2026-12-09.* These intervals were first reported with the TCR-pMHC group in 20
+clusters, because the grouping rule of `DECISION 14` compared the best-matching chain of
+each side and so read 23 complexes of 19 different antigens as near-copies of one another.
+`DECISION 14a` repairs that: the group holds 38 clusters, the largest of them 4. No
+complex entered or left the hold-out and no point estimate moved; the intervals narrowed,
+most for the TCR-pMHC correlation, whose span was [−0.40, 0.29] under the old grouping
+against [−0.19, 0.33] here. The antibody-antigen group gained five clusters and its
+intervals are unchanged to within a percent. The primary group's grouping is identical
+under both rules, so nothing in the headline table above moved at all, and the verdict
+could not have changed for this reason.
 
 **Biological interfaces only.** `DECISION 12` repeats the analysis on the interfaces
 PRODIGY-CRYSTAL classifies as biological rather than crystal contacts. On the 26 primary
 complexes that remain, R is 0.44 [0.21, 0.70] and MAE 2.57 [1.79, 3.44]: the same picture
 with wider intervals. On the 106 antibody-antigen complexes R is 0.20 [−0.09, 0.42]. The
-TCR-pMHC subset has 8 clusters, below the floor of 15, and is not analysed.
+27 TCR-pMHC complexes that remain fell into 8 clusters under the old grouping, below the
+floor of 15, and were not analysed. Under `DECISION 14a` they fall into 16 and clear the
+floor, so this subset is reported here for the first time: R is −0.16 [−0.53, 0.22] and
+MAE 4.52 [3.26, 5.69]. No new rule admits it; it passes the floor that `DECISION 9`
+already set.
 
 ### Stratification: where PRODIGY's error is larger (exploratory)
 
@@ -157,9 +178,9 @@ read off 98.3% intervals.
 
 | Difference in MAE, kcal/mol | | 98.3% interval |
 |---|---|---|
-| Antibody-antigen minus primary | −0.23 | [−0.96, +0.42] |
-| TCR-pMHC minus primary | +2.38 | [+1.25, +3.46] |
-| TCR-pMHC minus antibody-antigen | +2.61 | [+1.59, +3.56] |
+| Antibody-antigen minus primary | −0.23 | [−0.95, +0.43] |
+| TCR-pMHC minus primary | +2.38 | [+1.34, +3.38] |
+| TCR-pMHC minus antibody-antigen | +2.61 | [+1.74, +3.46] |
 
 PRODIGY's error on TCR-pMHC complexes is larger than on either other type, by 2.4 to 2.6
 kcal/mol, and both intervals lie far from zero. This is the one firm difference the strata
@@ -173,18 +194,18 @@ third, with a 95% interval.
 
 | Third | MAE, kcal/mol | Mean signed error, kcal/mol |
 |---|---|---|
-| Fewest contacts | 2.62 [2.10, 3.15] | −0.95 [−1.78, −0.12] |
-| Middle | 2.34 [1.95, 2.76] | −0.12 [−0.85, +0.62] |
-| Most contacts | 2.33 [1.85, 2.84] | +1.26 [+0.55, +1.98] |
-| *Most minus fewest contacts* | *−0.29 [−1.05, +0.45]* | |
-| Strongest predicted binding | 2.31 [1.74, 2.92] | +1.71 [+1.02, +2.41] |
-| Middle | 2.28 [1.86, 2.70] | −0.17 [−0.95, +0.69] |
-| Weakest predicted binding | 2.70 [2.23, 3.19] | −1.36 [−2.10, −0.67] |
-| *Strongest minus weakest predicted* | *−0.38 [−1.16, +0.36]* | |
+| Fewest contacts | 2.62 [2.13, 3.13] | −0.95 [−1.69, −0.24] |
+| Middle | 2.34 [1.99, 2.75] | −0.12 [−0.75, +0.55] |
+| Most contacts | 2.33 [1.96, 2.72] | +1.26 [+0.74, +1.79] |
+| *Most minus fewest contacts* | *−0.29 [−0.93, +0.35]* | |
+| Strongest predicted binding | 2.31 [1.86, 2.79] | +1.71 [+1.15, +2.29] |
+| Middle | 2.28 [1.99, 2.58] | −0.17 [−0.71, +0.36] |
+| Weakest predicted binding | 2.70 [2.23, 3.18] | −1.36 [−2.06, −0.68] |
+| *Strongest minus weakest predicted* | *−0.38 [−1.07, +0.29]* | |
 
 Neither contrast shows a difference in MAE. The intervals came out wider than anticipated,
-about +/- 0.75 kcal/mol, so a difference would have been detected with 80% power only at
-about 1.1 kcal/mol, not at the 0.44 to 0.76 expected in advance (`LIMITATIONS.md`). PRODIGY
+about +/- 0.65 kcal/mol, so a difference would have been detected with 80% power only at
+about 0.9 kcal/mol, not at the 0.44 to 0.76 expected in advance (`LIMITATIONS.md`). PRODIGY
 is not shown to have a working range of interface sizes, or to be more or less accurate
 when it predicts tight binding, but differences of up to about 1 kcal/mol are not ruled
 out.
@@ -406,22 +427,21 @@ it was run on the hold-out. A random forest predicts the absolute error
 cross-validation split by cluster: 5 outer folds, 5 repeats, 5 inner folds for tuning.
 
 The preregistered subset is the X-ray structures of the analysis set at 2.5 A or better,
-219 complexes in 178 clusters, of which 160 are antibody-antigen and 35 primary.
+219 complexes in 186 clusters, of which 160 are antibody-antigen and 35 primary.
 
 | Run | Endpoint, within-type rank correlation | 5th percentile | 95% interval |
 |---|---|---|---|
-| Primary, mobility = B-factor ratio | +0.026 | −0.096 | [−0.120, +0.174] |
-| Robustness check, mobility = loop fraction | −0.044 | −0.154 | [−0.176, +0.095] |
-| 3.0 A sensitivity subset, 376 in 297 | +0.121 | +0.018 | [−0.004, +0.236] |
+| Primary, mobility = B-factor ratio | +0.052 | −0.061 | [−0.081, +0.181] |
+| Robustness check, mobility = loop fraction | −0.007 | −0.103 | [−0.124, +0.111] |
+| 3.0 A sensitivity subset, 376 in 320 | +0.100 | +0.0007 | [−0.020, +0.213] |
 
 **Verdict on the preregistered subset: not shown to be predictable.** The endpoint does not
-clear zero, and an effect of rho 0.17 (219 complexes) to 0.19 (178 clusters) would have
+clear zero, and an effect of rho 0.17 (219 complexes) to 0.19 (186 clusters) would have
 been found with 80% power, so this is a null with power behind it rather than an absence of
 data. The secondary R^2 against a model that predicts each complex type's mean error is
-−0.024 [−0.171, +0.086]: the forest is not better than that baseline, and slightly worse.
-On the 35 primary complexes alone the Spearman correlation is +0.115 [−0.234, +0.422],
-where only an effect above rho 0.42 would have been visible, so that subset settles nothing
-either way.
+−0.008 [−0.115, +0.097]: the forest is not better than that baseline. On the 35 primary
+complexes alone the Spearman correlation is +0.128 [−0.189, +0.413], where only an effect
+above rho 0.42 would have been visible, so that subset settles nothing either way.
 
 **Only the complex type carries weight.** Permutation importance is the rise in squared
 error when one feature is shuffled, averaged over the 25 outer folds, with cluster-bootstrap
@@ -430,14 +450,14 @@ percentile, averaged over folds.
 
 | Feature | Importance, (kcal/mol)^2 | 5th percentile | Direction |
 |---|---|---|---|
-| Complex type | +0.342 | +0.161 | — |
-| NIS apolar | +0.162 | +0.084 | +0.011 |
-| Interface mobility (B-factor ratio) | +0.145 | +0.022 | −0.094 |
-| Interface contacts | +0.067 | −0.079 | −0.089 |
-| NIS charged | +0.054 | −0.005 | +0.063 |
-| Charged-charged fraction | +0.038 | −0.018 | −0.282 |
-| Apolar-apolar fraction | −0.005 | −0.160 | −0.163 |
-| Resolution | −0.020 | −0.064 | +0.004 |
+| Complex type | +0.409 | +0.220 | — |
+| NIS apolar | +0.140 | +0.048 | +0.016 |
+| Interface contacts | +0.134 | +0.033 | −0.108 |
+| Interface mobility (B-factor ratio) | +0.126 | −0.0003 | −0.117 |
+| Charged-charged fraction | +0.048 | −0.004 | −0.260 |
+| NIS charged | +0.030 | −0.021 | +0.069 |
+| Apolar-apolar fraction | +0.012 | −0.104 | −0.141 |
+| Resolution | −0.015 | −0.052 | +0.003 |
 
 Complex type is the one feature with a clear effect, and Part A had already shown what it
 contains: TCR-pMHC complexes carry a far larger error than the other two types. So the
@@ -445,29 +465,44 @@ model's one usable statement is something this project knew before Part C ran. R
 other importances is of limited use anyway when the model as a whole is no better than its
 baseline (`LIMITATIONS.md`).
 
-**Section 6.2's prediction: not supported, with the proxy pointing the other way.** The
-preregistration predicted that a more mobile interface carries a larger error, because the
-contact model ignores the entropic cost of rigidifying it. The B-factor ratio's importance
-does clear zero (+0.145, 5th percentile +0.022), but its direction is −0.094: a *more*
-mobile interface goes with a *smaller* predicted error. Under `DECISION 6b` that is "not
-supported", and the opposite sign is recorded rather than announced as a finding in the
-other direction, because nothing was preregistered that way. The robustness check of
-section 5.3, with loop fraction in place of the B-factor ratio, gives mobility an
-importance of −0.065 that does not clear zero, so the two proxies agree on the verdict.
+**Section 6.2's prediction: not supported.** The preregistration predicted that a more
+mobile interface carries a larger error, because the contact model ignores the entropic
+cost of rigidifying it. The B-factor ratio's importance does not clear zero: +0.126 with a
+5th percentile of −0.0003, which under `DECISION 6b` fails the first of the two conditions,
+so the direction never comes into it. The robustness check of section 5.3, with loop
+fraction in place of the B-factor ratio, gives mobility an importance of −0.059 that does
+not clear zero either, so the two proxies agree on the verdict. Both directions are
+negative, −0.117 and −0.035, which is the opposite of what was predicted, but on a feature
+of no established importance that is a description and not a finding.
 
-**The 3.0 A subset disagrees about the endpoint, and that is reported rather than
-resolved.** The preregistered sensitivity subset of `DECISION 3` admits structures down to
-3.0 A, which gives 376 complexes in 297 clusters. There the endpoint is +0.121 with a 5th
-percentile of +0.018, which under the same rule counts as positive. Three things keep this
-from overturning the primary run: the 2.5 A subset is the preregistered primary and this
-one is the check, not the other way round; the R^2 on the larger subset is +0.013 [−0.079,
-+0.094], so even where the ranking clears zero the forest still predicts no better than
-each type's mean error; and the larger subset admits exactly the low-resolution structures
-whose B-factors section 5.4 argued carry the least information. Section 6.2's verdict does
-not change on it: mobility's importance is +0.042 with a 5th percentile of −0.010.
+**The 3.0 A subset still disagrees about the endpoint, now by a hair.** The preregistered
+sensitivity subset of `DECISION 3` admits structures down to 3.0 A, which gives 376
+complexes in 320 clusters. There the endpoint is +0.100 with a 5th percentile of +0.0007,
+which under the same rule counts as positive — by seven ten-thousandths. Four things keep
+this from overturning the primary run: the margin itself, which is as thin as the rule
+allows; the 2.5 A subset being the preregistered primary and this one the check, not the
+other way round; the R^2 on the larger subset, +0.012 [−0.077, +0.085], so that even where
+the ranking clears zero the forest still predicts no better than each type's mean error;
+and the extra complexes being exactly the low-resolution ones whose B-factors section 5.4
+argued carry the least information. Section 6.2's verdict does not change on it either:
+mobility's importance is +0.032 with a 5th percentile of −0.019.
 
 The honest reading is that a very weak ordering of the errors may exist and would need more
 than 219 complexes to see, and that it is in any case too weak to be useful.
+
+*Regrouped 2026-12-09.* Unlike Part A, Part C's point estimates do move under
+`DECISION 14a`, because the outer and inner folds are split by cluster and there are now
+320 clusters rather than 297. Nothing above is a rerun artefact in the sense of changing a
+verdict: the endpoint was +0.026 and is +0.052, both short of zero; section 6.2 was not
+supported on both proxies and still is; the two resolution subsets disagreed and still do.
+Two details did change. The B-factor ratio's importance was +0.145 with a 5th percentile of
++0.022, which made it "important but pointing the wrong way"; it is now +0.126 with a 5th
+percentile of −0.0003, so it is simply not established as important, and the earlier
+phrasing has been withdrawn. And the number of interface contacts, whose importance did not
+clear zero before, now does, at +0.134 with a 5th percentile of +0.033, in both 2.5 A runs.
+That
+is a feature of the fitted forest, not a statement about PRODIGY's error, for the reason
+given above.
 
 ### Part C: a measured entropic term instead of a structural proxy (exploratory)
 
@@ -530,7 +565,7 @@ structure-based predictors do poorly on this class is therefore published.
 PRODIGY is named in their Methods among the tools run, but it appears in neither Figure 8
 nor Table S8 nor the text, so no correlation for it on antibody-antigen complexes appears
 to have been published. Why it is absent is not stated, and is not guessed at here. The
-figure above, R = 0.03 [−0.13, +0.18] on 277 complexes in 235 clusters, appears to be the
+figure above, R = 0.03 [−0.13, +0.19] on 277 complexes in 240 clusters, appears to be the
 first, and it falls below the simplest descriptors in their table — interface size 0.18,
 DCOMPLEX 0.16, VDW 0.12 — which are the nearest things there to a contact count. The two
 sets are not directly comparable: theirs is 51 complexes with its own spread of dG, and at
