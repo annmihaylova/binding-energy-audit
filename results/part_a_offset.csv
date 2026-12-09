@@ -1,0 +1,19 @@
+complex_type,n,clusters,role,quantity,value,low,high,undefined,note
+tcr_pmhc,54,38,endpoint,MAE uncorrected,4.64,,,,
+tcr_pmhc,54,38,endpoint,MAE corrected,1.7178,,,,
+tcr_pmhc,54,38,endpoint,reduction in MAE,2.9222,2.0776,3.7211,0.0,works
+tcr_pmhc,54,38,endpoint,"constant, mean over folds",-4.6029,-5.2802,-4.2475,,25 folds
+tcr_pmhc,54,38,endpoint,R before and after,0.0848,,0.0399,,a single constant cannot change R; fold-wise constants can
+tcr_pmhc,54,38,endpoint,rho before and after,0.0702,,0.0259,,a single constant cannot change rho
+antibody,277,240,"reported beside, no verdict",MAE uncorrected,2.0268,,,,
+antibody,277,240,"reported beside, no verdict",MAE corrected,1.9498,,,,
+antibody,277,240,"reported beside, no verdict",reduction in MAE,0.077,-0.0366,0.186,0.0,no verdict
+antibody,277,240,"reported beside, no verdict","constant, mean over folds",0.826,0.6565,0.9664,,25 folds
+antibody,277,240,"reported beside, no verdict",R before and after,0.0291,,0.0224,,a single constant cannot change R; fold-wise constants can
+antibody,277,240,"reported beside, no verdict",rho before and after,0.0102,,0.0045,,a single constant cannot change rho
+primary,48,42,"reported beside, no verdict",MAE uncorrected,2.2578,,,,
+primary,48,42,"reported beside, no verdict",MAE corrected,2.3162,,,,
+primary,48,42,"reported beside, no verdict",reduction in MAE,-0.0585,-0.1018,-0.0164,0.0,no verdict
+primary,48,42,"reported beside, no verdict","constant, mean over folds",-0.091,-0.4159,0.2119,,25 folds
+primary,48,42,"reported beside, no verdict",R before and after,0.4632,,0.4461,,a single constant cannot change R; fold-wise constants can
+primary,48,42,"reported beside, no verdict",rho before and after,0.5219,,0.4916,,a single constant cannot change rho
