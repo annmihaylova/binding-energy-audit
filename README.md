@@ -268,6 +268,30 @@ version of PRODIGY itself (`LIMITATIONS.md`). What the 89% adds beyond the data 
 that the model's other eight terms — the contact classes by polarity, and the three NIS
 fractions — do not rescue it.
 
+**What was already known, and what was not.** That TCR-pMHC interfaces are large while
+their affinities are weak is documented. Raybould et al. (2023) give mean buried surface
+area 1852.6 +/- 243.8 A^2 for TCRs against 1496.7 +/- 468.7 for general antibodies, with
+TCR affinities of 1 to 100 uM against nanomolar to picomolar for antibodies; Szeto et al.
+(2020) tabulate 82 TCR-pMHC-I structures at a mean 1885 A^2 and a mean Kd of 40 uM. Those
+are two numbers placed side by side. What no one appears to have done is fit the
+relationship and ask how far this class sits from it, which is the quantity reported above.
+
+Two published findings cut against a tidy story and are cited rather than omitted. Szeto et
+al. report a *positive* correlation between affinity and buried surface area **within**
+TCR-pMHC, so the class is not internally flat even though it sits low as a whole. And
+PRODIGY's own authors document an error running the other way: Xue et al. (2016) write that
+some ultra-high-affinity complexes have average or below-average buried surface area and
+that PRODIGY may underestimate their affinity. The overprediction reported here is a
+different failure mode from the one its authors anticipated.
+
+**The offset has to clear the scatter of this relationship, and it does.** Published fits
+of interface size against affinity are loose: Chen et al. (2013) report R^2 = 0.25 across
+113 heterodimers, with dissociation constants spanning four orders of magnitude at a given
+buried area; Kastritis et al. (2011) report R = 0.54 and an RMS of 2.4 kcal/mol on rigid
+complexes; Vreven et al. (2015) report r = −0.16. PRODIGY's own RMSE is 1.89 kcal/mol. An
+offset of 1 to 2 kcal/mol would sit inside the noise of every one of those. The 4.10
+measured here, with a lower bound of 3.36, is about twice it.
+
 ### Stratification: where PRODIGY's error is larger (exploratory)
 
 All figures in this section come from `scripts/stratification.py`, which writes them to
@@ -679,15 +703,37 @@ the spread of this project's antibody group a correlation near 0.48 would be exp
 spread alone. 19 of the 42 complexes with affinities in their published table are in this
 project's analysis set, and none of those 42 is in PRODIGY's training set.
 
-**TCR-pMHC.** No published evaluation of PRODIGY, or of any other contact-based dG
-predictor, on TCR-pMHC complexes was found. The model was never fitted on one: the 81
-training complexes contain no TCR-pMHC complex, and of the 122 the original paper starts
-from it describes 10 as antibody-antigen and names no TCR category at all. That paper
-reports neither a breakdown of accuracy by class nor any statement about where the model
-should not be used.
-The systematic overprediction reported above — 53 of 54 complexes predicted to bind more
-strongly, by 4.6 kcal/mol on average — is the result here with the least prior work behind
-it, and also the one resting on the fewest clusters.
+**TCR-pMHC.** No published evaluation of **PRODIGY** on TCR-pMHC complexes was found. The
+model was never fitted on one: the 81 training complexes contain no TCR-pMHC complex, and
+of the 122 the original paper starts from it describes 10 as antibody-antigen and names no
+TCR category at all. That paper reports neither a breakdown of accuracy by class nor any
+statement about where the model should not be used. One MHC-containing complex is in the
+81 — 1AKJ, the CD8 coreceptor with HLA-A2, filed as miscellaneous — and it is discussed
+below.
+
+Other structure-based functions **have** been put to this class, and the claim here is
+narrower than "nobody has looked". Pierce and Weng (2013) scored 22 TCR-pMHC complexes
+with Rosetta, ZAFFI, ZRANK and the ACE potential and report correlations of 0.73 to 0.79.
+Their figure plots *scores* against measured affinity with a best-fit line drawn for each
+function, so the quantity measured is how well a score orders these complexes once it has
+been calibrated on them; an offset cannot survive fitting a line, and no error in kcal/mol
+is reported. Five of the 22 are engineered high-affinity mutants, which widen the range a
+correlation is read over. Borrman et al. (2017), introducing ATLAS, state outright that
+"no correlation was found between experimental and predicted dGs ... using the Rosetta
+modeling software's standard scoring function", and then fit eight Rosetta energy terms
+*on TCR-pMHC data itself*, reaching r = 0.65 by leave-one-out and r = 0.45, RMSE 1.52
+kcal/mol, when every entry sharing a template structure is held out together.
+
+So the published picture is: an off-the-shelf scoring function is already known to fail
+here, and a function fitted on the class can reach r ≈ 0.45 out of sample. What has not
+been reported is the **size and sign of the error in kcal/mol** for a general-purpose
+predictor used as its authors intend — which neither a fitted line nor a model trained on
+the class can show. The systematic overprediction reported above, 53 of 54 complexes
+predicted to bind more strongly by 4.6 kcal/mol, is that missing quantity, and it rests on
+the fewest clusters of anything here.
+
+Borrman et al.'s drop from 0.65 to 0.45 on holding out whole complexes is also a published
+precedent for the effect Part A measures, in a different setting.
 
 ### Inside the training set
 
@@ -713,6 +759,17 @@ span a narrower range of measured affinity than the rest: SD 1.07 against 2.87, 
 higher. In the candidate pool for the hold-out, 63% of complexes come from SAbDab alone,
 against 15% antibody in the training set, so one pooled correlation would mix a model
 effect with a composition effect. The hold-out is split by complex type for that reason.
+
+**The one MHC complex in the training set behaves like the TCR-pMHC group.** Two of the 81
+carry a piece of an MHC: 1AKJ, the CD8 coreceptor bound to HLA-A2, and 1DE4,
+beta-2-microglobulin with the transferrin receptor. Neither is a TCR-pMHC complex, so the
+statement above stands. But against the line of section 3.7, 1AKJ sits 5.21 kcal/mol weaker
+than its 73 interface contacts predict — **the most positive residual of all 81**, against a
+spread of 2.24 — while 1DE4, which has no peptide-binding groove in play, is unremarkable
+at +0.24. The TCR-pMHC offset measured on the hold-out is 4.10. One complex is an anecdote
+and not evidence, but the pattern section 3.7 reports was already sitting inside PRODIGY's
+own training data as its largest outlier in that direction, and this is recorded rather
+than left for a reader to find.
 
 **A finding that turned out to be built in.** All 8 complexes the training set files as
 non-cognate (NC) are predicted to bind more strongly than measured: mean signed error +1.97
@@ -856,6 +913,53 @@ anticipated or unverified. Nothing marked unverified appears in this file.
 - Sun Z, Liu Q, Qu G, Feng Y, Reetz MT. *Utility of B-factors in protein science.* Chem Rev
   2019;119:1626-1665, doi:10.1021/acs.chemrev.8b00290. Why raw B-factors need normalizing
   before they are read as flexibility, which is what section 5.4 does.
+- Pierce BG, Weng Z. *A flexible docking approach for prediction of T cell
+  receptor-peptide-MHC complexes.* Protein Sci 2013;22:35-46, doi:10.1002/pro.2181. The
+  only evaluation found of structure-based scoring functions on a set of TCR-pMHC
+  complexes with measured affinity; scores against affinity with a fitted line, n = 22.
+- Borrman TM, Cimons JM, Cosiano M, Purcaro MJ, Pierce BG, Baker BM, Weng Z. *ATLAS: a
+  database linking binding affinities with structures for wild-type and mutant TCR-pMHC
+  complexes.* Proteins 2017;85:908-916, doi:10.1002/prot.25260. Source of 24 of the
+  TCR-pMHC affinities used here, and of the only published statement that an off-the-shelf
+  scoring function shows no correlation on this class.
+- Kastritis PL, Bonvin AMJJ. *Are scoring functions in protein-protein docking ready to
+  predict interactomes?* J Proteome Res 2010;9:2216-2225, doi:10.1021/pr9009854. Nine
+  scoring functions on the 81-complex benchmark, five years before PRODIGY was fitted to
+  it; stratified by measurement method and affinity range, not by functional class.
+- Vreven T, Hwang H, Pierce BG, Weng Z. *Prediction of protein-protein binding free
+  energies.* Protein Sci 2012;21:396-404, doi:10.1002/pro.2027. A nine-term linear
+  function reaching r = 0.63 on 144 complexes under leave-one-out cross-validation, which
+  is the fairest published comparator for PRODIGY's resampled 0.65.
+- Dias R, Kolaczkowski B. *Improving the accuracy of high-throughput protein-protein
+  affinity prediction may require better training data.* BMC Bioinformatics 2017;18:102,
+  doi:10.1186/s12859-017-1533-z. Finds crystal resolution the strongest single factor, and
+  flags errors in structure-affinity databases.
+- Gans JD, Miller JE, Sokullu E, Velappan N, Jha RK. *The impact of curation errors in the
+  PDBBind database on machine learning predictions of protein-protein binding affinity.*
+  Database 2025;2025:baaf061, doi:10.1093/database/baaf061. About 19% of the
+  protein-protein records checked carry KD values their primary publications do not
+  support.
+- Raybould MIJ, Nissley DA, Kumar S, Deane CM. *Computationally profiling peptide:MHC
+  recognition by T-cell receptors and T-cell receptor-mimetic antibodies.* Front Immunol
+  2023;13:1080596, doi:10.3389/fimmu.2022.1080596. Mean buried surface area 1852.6 +/-
+  243.8 A^2 for TCRs against 1496.7 +/- 468.7 for general antibodies.
+- Szeto C, Lobos CA, Nguyen AT, Gras S. *TCR recognition of peptide-MHC-I: rule makers and
+  breakers.* Int J Mol Sci 2020;22:68, doi:10.3390/ijms22010068. Eighty-two TCR-pMHC-I
+  structures with buried surface area and Kd side by side; reports a positive correlation
+  between the two within the class.
+- Chen J, Sawyer N, Regan L. *Protein-protein interactions: general trends in the
+  relationship between binding affinity and interfacial buried surface area.* Protein Sci
+  2013;22:510-515, doi:10.1002/pro.2230. R^2 = 0.25 over 113 heterodimers, with Kd ranging
+  over four orders of magnitude at a given buried area.
+- Armstrong KM, Insaidoo FK, Baker BM. *Thermodynamics of T-cell receptor-peptide/MHC
+  interactions: progress and opportunities.* J Mol Recognit 2008;21:275-287,
+  doi:10.1002/jmr.896. Calorimetry across TCR-pMHC systems; finds no entropic signature,
+  which bears on section 6.2's prediction.
+- Xue LC, Rodrigues JP, Kastritis PL, Bonvin AMJJ, Vangone A. *PRODIGY: a web server for
+  predicting the binding affinity of protein-protein complexes.* Bioinformatics
+  2016;32:3676-3678, doi:10.1093/bioinformatics/btw514. The implementation audited here,
+  and the source of the authors' own note that PRODIGY may underestimate the affinity of
+  ultra-high-affinity complexes with small interfaces.
 
 ## Tools
 

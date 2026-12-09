@@ -462,11 +462,58 @@ affinities and the hold-out's come from different methods, temperatures and eras
 Part A step 2 limits for the contacts, having reproduced all 81 exactly, but not for the
 affinities.
 
+### Shape complementarity is a rival mechanism this project cannot separate
+
+**anticipated.** Section 3.7 shows that TCR-pMHC complexes bind weakly for their interface
+size, and section 6.2's prediction blamed entropy. The structural immunology literature
+offers a third candidate that neither Part C nor section 3.7 can rule out: poor shape
+complementarity. Armstrong, Piepenbrink and Baker (2008, *Biochem J* 415:183,
+doi 10.1042/BJ20080850) write that TCR-pMHC interfaces "do not have hallmarks of
+high-affinity complexes: the interfaces tend to be relatively flat, with poor packing,
+suboptimal surface complementarity and buried water molecules".
+
+Shape complementarity is a structural property PRODIGY does not use, and neither FS1 nor
+FS2 contains it, so a model built on either cannot tell it apart from the mobility proxies
+section 5.3 does test. Adding an Sc term would be a different project and a fourth feature
+set, which `CLAUDE.md` forbids. What can be said is that interface size accounts for most
+of the offset and that whatever makes these interfaces weak for their size — entropy, poor
+packing, buried water, or several at once — is not resolved here.
+
+### The entropy hypothesis was already contested in the primary literature
+
+**measured.** Part C's null on both structural proxies, and the measured-entropy check of
+`DECISION 17`, came out against section 6.2's prediction. That is consistent with the
+calorimetry literature on this class, which the preregistration did not cite because it was
+not found until 2026-12-09.
+
+Armstrong KM, Insaidoo FK, Baker BM (2008), *J Mol Recognit* 21:275-287,
+doi 10.1002/jmr.896, state that "numerous other TCR binding reactions have been shown to be
+entropically favorable, conclusively demonstrating that unfavorable binding entropies are
+not a signature of TCR recognition of pMHC", and that "the notion that TCR-pMHC
+interactions should have an enthalpic/entropic 'signature' is too much of a
+generalization". They also report that binding enthalpies are not well predicted from
+buried polar and apolar surface area, and that across the available data the enthalpy
+spans 40 kcal/mol while the free energy spans only 3.
+
+Two consequences. The project's null is better supported than it looked: it agrees with
+direct calorimetry rather than contradicting it. And the narrow free-energy span is a
+warning for Part A — a class whose measured affinities vary little gives any correlation
+little room, which is why the README reports the correlation expected from spread alone
+beside the measured one.
+
+The older sources behind the entropy story, Willcox et al. (1999, *Immunity* 10:357) and
+Boniface et al. (1999, *PNAS* 96:11446), rest on one or two systems each and are
+superseded on the general point by Armstrong 2008. Neither was read beyond its abstract.
+
 ### Curation errors in an upstream source
 
-**unverified.** A 2025 study in *Database* reports that around 19% of the protein-protein
-records in PDBbind v2020 carry KD values not supported by their primary publications. The
-paper has been located but not read, and the figure has not been checked.
+**measured.** *Verified 2026-12-09; this entry was marked unverified until then.* Gans JD,
+Miller JE, Sokullu E, Velappan N, Jha RK (2025), *Database* 2025:baaf061,
+doi 10.1093/database/baaf061, examined the PDBbind protein-protein records whose primary
+publications are in PubMed Central Open Access and report that **about 19%** carry KD
+values their primary publications do not support. Correcting them raised the Pearson
+correlation of a random forest on that data by roughly 8 percentage points, so the errors
+are not cosmetic.
 
 PPB-Affinity draws on PDBbind v2020, so if the figure holds it propagates. In this
 project's candidate pool no PDBbind-sourced row survives the requirement of a recorded
@@ -573,12 +620,36 @@ Pearson but on different selections, and no cluster structure in their intervals
 and none of the 42 is in PRODIGY's training set, so the two measurements are at least both
 out of sample.
 
-By contrast no published evaluation of PRODIGY, or of any other contact-based dG predictor,
-on TCR-pMHC complexes was found, and the original paper contains no TCR-pMHC complex and no
-statement restricting the model's use by class. The TCR-pMHC result therefore has the least
-prior work behind it and the fewest clusters supporting it, 38, at the same time. That
-count was 20 when this entry was written; `DECISION 14a` repaired the grouping rule and
-the figures above are the rerun ones.
+No published evaluation of **PRODIGY** on TCR-pMHC complexes was found, and the original
+paper contains no TCR-pMHC complex and no statement restricting the model's use by class.
+The TCR-pMHC result therefore has the fewest clusters supporting it, 38. That count was 20
+when this entry was written; `DECISION 14a` repaired the grouping rule and the figures
+above are the rerun ones.
+
+*Corrected 2026-12-09.* This entry, and the README, previously said that no evaluation of
+**any** contact-based dG predictor on TCR-pMHC had been found. That was wrong, and the
+claim is now narrower. Two papers put structure-based functions to this class:
+
+- Pierce BG, Weng Z (2013), *Protein Sci* 22:35-46, doi 10.1002/pro.2181. Rosetta, ZAFFI,
+  ZRANK and the ACE potential on 22 TCR-pMHC complexes, correlations 0.73 to 0.79. Read in
+  the primary source, the figure plots *scores* against measured affinity with a best-fit
+  line per function, so what is measured is ordering after calibration on the same
+  complexes; an offset cannot survive that fit, and no kcal/mol error is given. Five of
+  the 22 are engineered high-affinity mutants.
+- Borrman TM et al. (2017), *Proteins* 85:908-916, doi 10.1002/prot.25260. States that
+  "no correlation was found between experimental and predicted dGs ... using the Rosetta
+  modeling software's standard scoring function", then fits eight Rosetta terms on
+  TCR-pMHC data, reaching r = 0.65 by leave-one-out and r = 0.45, RMSE 1.52 kcal/mol when
+  whole complexes are held out.
+
+So "an off-the-shelf function fails on this class" is published, qualitatively, in one
+sentence of the ATLAS paper. What is not published is the size and sign of that failure in
+kcal/mol for a general-purpose predictor used as intended — which neither a fitted line nor
+a model trained on the class can show. That is the claim this project makes, and it is
+smaller than the one it replaced.
+
+Borrman et al.'s fall from 0.65 to 0.45 on holding out whole complexes is also a published
+precedent for the leakage effect Part A measures, which the README now cites.
 
 ### Power of the secondary method comparison
 
