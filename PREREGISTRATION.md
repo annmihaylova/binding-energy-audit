@@ -3,10 +3,11 @@
 **Project:** binding-energy-audit — auditing PRODIGY outside its training set.
 **Author:** Anna Mikhailova.
 **Drafted:** 2026-11-26.
-**Status:** DRAFT. All twenty-nine decisions are settled — `DECISION 1`, `DECISION 1a`,
+**Status:** DRAFT. All thirty decisions are settled — `DECISION 1`, `DECISION 1a`,
 `DECISION 1b`, `DECISION 1c`, `DECISION 2`, `DECISION 3`, `DECISION 4`, `DECISION 5`,
 `DECISION 5a`, `DECISION 6`, `DECISION 6a`, `DECISION 6b`, `DECISION 7`, `DECISION 8`, `DECISION 8a`, `DECISION 9`, `DECISION 9a`, `DECISION 10`, `DECISION 11`,
 `DECISION 11a`, `DECISION 12`, `DECISION 12a`, `DECISION 13`, `DECISION 14`,
+`DECISION 14a`,
 `DECISION 15`, `DECISION 15a`, `DECISION 16`, `DECISION 17`, `DECISION 17a` — and none remain open.
 The hold-out is assembled and split by complex type (`DECISION 11a`): 297 antibody-antigen,
 54 TCR-pMHC, 78 primary, after `DECISION 1c` removed 12 primary complexes whose papers did
@@ -24,6 +25,10 @@ before any enthalpy value was read. *Updated again 2026-12-08:* `DECISION 17a` f
 three extraction cases `DECISION 17` did not foresee — values printed only in a figure,
 values in a paper's supplement, and values the paper itself makes doubtful — after the
 enthalpies in text and tables had been read and before any endpoint was computed.
+*Updated 2026-12-09:* `DECISION 14a` repairs the grouping rule, which could not see the
+peptide of a pMHC complex and so merged 23 TCR-pMHC complexes of 19 different antigens
+into one resampling group. No complex enters or leaves the hold-out; the figures it
+moves are reported beside the figures they replace.
 
 ## How this document works
 
@@ -293,6 +298,74 @@ and no affinity or prediction was looked at.
 > finding about exclusion by PDB code. Variants left inside the hold-out are resampled as
 > clusters rather than dropped, so no data is lost and the intervals do not count
 > near-copies as independent complexes.
+
+> **DECISION 14a — the grouping rule cannot see what distinguishes a pMHC complex.**
+> **Settled 2026-12-09, before any figure was recomputed under it.**
+>
+> **The defect.** `side_identity` in `scripts/check_sequence_overlap.py` takes the **best**
+> matching chain: a side counts as matched when any one of its chains is found on the other
+> side. It also drops chains under 10 residues before comparing.
+>
+> For a TCR-pMHC complex the ligand side is three chains — the MHC heavy chain, beta-2
+> microglobulin and the peptide. Almost every such complex here is HLA-A2, so the heavy
+> chain matches at close to 100% and the rule looks no further. The peptide, which is what
+> actually differs, is 8 to 11 residues in 35 of the 54 complexes and never reaches the
+> comparison at all. The receptor side behaves the same way through the shared TCR constant
+> domains. The rule therefore reads "the same MHC allele" as "the same complex".
+>
+> **What it costs.** Single linkage puts 23 of the 54 TCR-pMHC complexes into one group.
+> Cross-referenced against STCRDab, that one group holds **19 distinct antigens** — Tax,
+> NY-ESO-1, MART-1, hTERT, EBV, HCMV pp65, HuD, Tel1p — and its measured affinities run
+> from -5.26 to -14.08 kcal/mol. Across all 54 complexes there are 44 distinct antigens
+> against 20 groups, and seven groups merge different antigens.
+>
+> **This was recorded before any result existed.** `LIMITATIONS.md` has carried the defect
+> since commit `61b62c3` of 2026-11-29, the commit that settled `DECISION 14` itself,
+> including the specific prediction that the group around 1AO7 merges different TCRs or
+> peptides and that the effect is to make intervals wider than necessary. Part A was first
+> scored on 2026-12-03, four days later. This amendment executes a correction that was
+> identified and written down before the figures it touches were known.
+>
+> **The new rule.** Two changes to grouping, both general and applied to every complex type:
+>
+> 1. A side matches only when **every** chain of the query side finds a partner at or above
+>    the threshold on the other side, in place of the best one.
+> 2. The minimum chain length for comparison drops from 10 residues to 5, so that peptides
+>    take part. The shortest peptide in the set is 8 residues; 5 leaves a margin without
+>    admitting fragments too short to align.
+>
+> Everything else is unchanged: the threshold stays 0.90, linkage stays single, and each
+> pair is still tested both ways round, as the 2026-12-05 correction requires.
+>
+> **Scope.** This changes `CLUSTER_AT` only. `REMOVE_AT`, which decides which complexes are
+> near-copies of the benchmark and therefore leave the hold-out, is **not** touched. No
+> complex enters or leaves; only the units of resampling change. The analysis set stays 379
+> complexes: 277 antibody-antigen, 54 TCR-pMHC and 48 primary.
+>
+> **What was looked at before settling.** Group counts only, as `DECISION 17` was settled on
+> counts. No metric, interval or verdict was recomputed under the new rule before this was
+> written, and this decision was committed and pushed before the antibody count below had
+> been obtained.
+>
+> | | as now | under the new rule |
+> |---|---|---|
+> | TCR-pMHC | 54 in 20 groups, largest 23 | 54 in 38 groups, largest 4 |
+> | primary | 48 in 42 groups, largest 4 | 48 in 42 groups, largest 4 |
+> | antibody-antigen | 277 in 235 groups, largest 9 | not yet counted when this was settled |
+>
+> **Which way this cuts, stated plainly.** More groups mean narrower intervals, and narrower
+> intervals make this project's conclusions stronger, so the correction runs in the author's
+> favour. That is why it is confined to a mechanism named in advance, why the removal
+> threshold is left alone, and why every figure it moves is reported beside the figure it
+> replaces.
+>
+> **What is rerun, and what is not.** `scripts/check_sequence_overlap.py` produces the new
+> groups; `part_a_holdout.py`, `stratification.py`, `part_c_error_model.py`,
+> `part_c_entropy.py` and the two power scripts are rerun on them. Part B is not rerun: it
+> is scored on the 48 primary complexes, whose groups are identical under both rules. The
+> verdict rules of `DECISION 15a`, `6a`, `6b` and `17` are unchanged. Because the primary
+> group's groups do not move, Part A's verdict cannot change for this reason; the intervals
+> of the antibody-antigen and TCR-pMHC groups will, and both readings are reported.
 
 ### 3.2 Inclusion filters
 
@@ -2612,3 +2685,4 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-12-07 | Added `DECISION 6b`: complex type's encoding and permutation, importance and when it is above zero, a feature's direction, and agreement in section 5.3 | The cover listed three terms Part C left undefined; writing them down found a fourth, the "partial direction" section 6.2 requires. Left open, the script would have settled them. The author chose: complex type as three 0/1 columns permuted as one feature, every other feature permuted within its type, so that importance measures what the within-type endpoint of `DECISION 6a` measures; importance as the rise in squared error over 10 shuffles in each of the 25 outer folds, above zero if the 5th percentile of a 10 000-resample cluster bootstrap is, the same one-sided reading as the endpoint; direction as the partial dependence from the 25th to the 75th percentile, positive if its mean over the folds is, read only when importance is above zero; agreement as the same verdict on section 6.2 with the loop fraction in place of the B-factor ratio. Decided after Part A, Part B, its learning curve and the strata were scored. The strata had shown PRODIGY's signed error changing with interface contacts, a Part C feature, and the B-factor ratio and loop fraction had been computed on the hold-out for Part B, their medians by type seen; neither had been set against PRODIGY's error, and no Part C model had been fitted. |
 | 2026-12-08 | Added `DECISION 17`: the measured-entropy check on the ITC subset | Part C tested the entropy hypothesis only through structural proxies, the B-factor ratio and the loop fraction, and both came back not supported, the B-factor ratio with the opposite sign. The author asked whether the hypothesis could be tested against a measured quantity instead and authorized the data scope it needs: enthalpies read from the affinity papers of the 50 complexes of the analysis set measured by ITC. ddG is still untouched and the target is still PRODIGY's absolute error on dG. The author chose: -T*dS* as dG_exp - dH, which puts dG_exp inside the predictor; every ITC complex with no structural filter, the single TCR-pMHC complex dropped for want of a within-type rank, leaving 49 in 42 clusters; the endpoint as the partial correlation of -T*dS* with the absolute error holding dG_exp fixed, on within-type ranks, one-sided, positive if the 5th percentile of the cluster bootstrap is above zero, with the uncontrolled correlation and that of dG_exp beside it; a 2 K tolerance between the temperature of dH and that behind dG_exp, wider differences excluded and logged; and a floor of 25 surviving complexes below which the check is declared underpowered and reports no correlation at all. Exploratory under `DECISION 10`. Decided after Part C had been scored on the hold-out, with its three runs known, and before any enthalpy value was read; the only things looked at were how many complexes are ITC, how they fall by type and cluster, how many carry a reported temperature, and the power those counts give. Two published objections to the design are recorded in section 5.8 beside it. |
 | 2026-12-08 | Added `DECISION 17a`: how figure values, supplement values and doubtful values are treated in the measured-entropy check | Reading the 49 papers turned up three cases `DECISION 17` did not foresee: 7 complexes whose dH is printed only inside a figure, 2 whose dH is in the Supporting Information, and 4 whose dH the paper itself makes doubtful (an approximate value, figures that contradict the paper's own Kd, or a fit that assumes 42% active protein). The author chose: numbers printed in figures count, values read off curves do not; supplements count, with the row chosen by its match to the Kd behind dG_exp; doubtful values are excluded from the endpoint under a stated three-part test, with one pre-specified sensitivity run that adds them back. Decided after the dH values in text and tables had been read, including the four doubtful ones, and before the 9 figure and supplement values were read or any endpoint computed. The 28 values already clean cleared the floor of 25, so no rule was needed to keep the check alive. |
+| 2026-12-09 | Added `DECISION 14a`: the grouping rule is repaired so that it sees every chain of a side, peptides included | `DECISION 14` grouped near-copies by the best matching chain on each side and ignored chains under 10 residues. For TCR-pMHC that is the wrong test: the MHC heavy chain is shared across HLA-A2 complexes and matches at close to 100%, while the peptide that distinguishes them is 8 to 11 residues in 35 of the 54 complexes and never reaches the comparison. The result was one group of 23 complexes holding 19 distinct antigens and affinities from -5.26 to -14.08 kcal/mol. The defect, and the prediction that this group merges different TCRs or peptides, were recorded in `LIMITATIONS.md` on 2026-11-29, four days before Part A was first scored. The rule now requires every chain of a side to find a partner and compares chains down to 5 residues; the threshold, the linkage and the both-ways test are unchanged, and `REMOVE_AT` is untouched, so no complex enters or leaves the hold-out. Settled on group counts alone, with no metric recomputed beforehand, and pushed before the antibody count was obtained. The correction narrows intervals and so favours the author, which is stated in the decision; every figure it moves is reported beside the one it replaces. |
