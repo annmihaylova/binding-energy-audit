@@ -20,7 +20,7 @@ code,complex_type,cluster,temperature_k,temperature_status,t_dh_k,dh_kcal_mol,dg
 3NVQ,primary,3NVQ,303.0,reported,303.15,-2.0,-9.07,-7.07,-11.1,2.03,sensitivity only: 3(a) approximate value only (DECISION 17a rule 3)
 3Q1S,antibody,3Q1S,298.15,reported,298.0,-10.78,-9.736,1.044,-9.8,0.064,endpoint
 3Q3J,primary,3Q3J,298.0,reported,298.15,-8.0,-7.029,0.971,-9.0,1.971,endpoint
-3QFJ,tcr_pmhc,1AO7,277.0,reported,,,-7.504,,-12.9,5.396,dropped: the only TCR-pMHC complex has no within-type rank (DECISION 17 point 2)
+3QFJ,tcr_pmhc,3QFJ,277.0,reported,,,-7.504,,-12.9,5.396,dropped: the only TCR-pMHC complex has no within-type rank (DECISION 17 point 2)
 3QSK,antibody,3QSK,298.15,reported,298.15,-9.0,-9.55,-0.55,-11.5,1.95,sensitivity only: 3(b) dG from Kd -9.55 vs dH + (-T*dS) -12.80 kcal/mol (DECISION 17a rule 3)
 3R9A,primary,3R9A,298.0,reported,298.15,3.8,-7.439,-11.239,-10.6,3.161,endpoint
 3RVV,antibody,3RVV,298.15,not reported,298.15,-5.39,-10.6,-5.21,-10.6,0.0,endpoint

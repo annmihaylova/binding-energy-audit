@@ -2,32 +2,32 @@ stratum,level,n,clusters,quantity,value,low,high,interval
 complex type,primary,48,42,MAE,2.2578,1.7753,2.8028,95% cluster bootstrap
 complex type,primary,48,42,mean signed error,0.0866,-0.8049,0.9699,95% cluster bootstrap
 complex type,primary,48,42,"R (printed, not compared)",0.4632,,,
-complex type,antibody,277,235,MAE,2.0268,1.7857,2.289,95% cluster bootstrap
-complex type,antibody,277,235,mean signed error,-0.8257,-1.2017,-0.4539,95% cluster bootstrap
-complex type,antibody,277,235,"R (printed, not compared)",0.0291,,,
-complex type,tcr_pmhc,54,20,MAE,4.64,3.8771,5.3436,95% cluster bootstrap
-complex type,tcr_pmhc,54,20,mean signed error,4.5925,3.8682,5.3354,95% cluster bootstrap
-complex type,tcr_pmhc,54,20,"R (printed, not compared)",0.0848,,,
-complex type,antibody minus primary,325,277,difference in MAE,-0.231,-0.9591,0.4204,98.3% cluster bootstrap; interval includes 0
-complex type,tcr_pmhc minus primary,102,62,difference in MAE,2.3822,1.2467,3.4612,98.3% cluster bootstrap; interval excludes 0
-complex type,tcr_pmhc minus antibody,331,255,difference in MAE,2.6132,1.5855,3.56,98.3% cluster bootstrap; interval excludes 0
-interface size,fewest contacts,127,95,MAE,2.6166,2.0951,3.1488,95% cluster bootstrap
-interface size,fewest contacts,127,95,mean signed error,-0.9486,-1.7755,-0.1243,95% cluster bootstrap
-interface size,fewest contacts,127,95,"R (printed, not compared)",-0.1869,,,
-interface size,middle,126,111,MAE,2.3401,1.945,2.7641,95% cluster bootstrap
-interface size,middle,126,111,mean signed error,-0.1188,-0.8472,0.6233,95% cluster bootstrap
-interface size,middle,126,111,"R (printed, not compared)",-0.2069,,,
-interface size,most contacts,126,103,MAE,2.3269,1.8512,2.8389,95% cluster bootstrap
-interface size,most contacts,126,103,mean signed error,1.2608,0.5511,1.9848,95% cluster bootstrap
-interface size,most contacts,126,103,"R (printed, not compared)",0.029,,,
-interface size,most contacts minus fewest contacts,253,198,difference in MAE,-0.2896,-1.0496,0.4466,95% cluster bootstrap; interval includes 0
-predicted affinity,strongest predicted,127,103,MAE,2.3121,1.7368,2.9243,95% cluster bootstrap
-predicted affinity,strongest predicted,127,103,mean signed error,1.708,1.0169,2.4087,95% cluster bootstrap
-predicted affinity,strongest predicted,127,103,"R (printed, not compared)",-0.0827,,,
-predicted affinity,middle,126,110,MAE,2.2783,1.8632,2.696,95% cluster bootstrap
-predicted affinity,middle,126,110,mean signed error,-0.1724,-0.9453,0.6875,95% cluster bootstrap
-predicted affinity,middle,126,110,"R (printed, not compared)",-0.3112,,,
-predicted affinity,weakest predicted,126,99,MAE,2.6955,2.2263,3.1896,95% cluster bootstrap
-predicted affinity,weakest predicted,126,99,mean signed error,-1.3632,-2.0987,-0.6671,95% cluster bootstrap
-predicted affinity,weakest predicted,126,99,"R (printed, not compared)",-0.2417,,,
-predicted affinity,strongest predicted minus weakest predicted,253,202,difference in MAE,-0.3834,-1.1602,0.3555,95% cluster bootstrap; interval includes 0
+complex type,antibody,277,240,MAE,2.0268,1.7763,2.2852,95% cluster bootstrap
+complex type,antibody,277,240,mean signed error,-0.8257,-1.1939,-0.4581,95% cluster bootstrap
+complex type,antibody,277,240,"R (printed, not compared)",0.0291,,,
+complex type,tcr_pmhc,54,38,MAE,4.64,4.0001,5.2916,95% cluster bootstrap
+complex type,tcr_pmhc,54,38,mean signed error,4.5925,3.9238,5.2729,95% cluster bootstrap
+complex type,tcr_pmhc,54,38,"R (printed, not compared)",0.0848,,,
+complex type,antibody minus primary,325,282,difference in MAE,-0.231,-0.9493,0.4273,98.3% cluster bootstrap; interval includes 0
+complex type,tcr_pmhc minus primary,102,80,difference in MAE,2.3822,1.3381,3.3829,98.3% cluster bootstrap; interval excludes 0
+complex type,tcr_pmhc minus antibody,331,278,difference in MAE,2.6132,1.7435,3.458,98.3% cluster bootstrap; interval excludes 0
+interface size,fewest contacts,127,101,MAE,2.6166,2.1258,3.1295,95% cluster bootstrap
+interface size,fewest contacts,127,101,mean signed error,-0.9486,-1.6869,-0.2369,95% cluster bootstrap
+interface size,fewest contacts,127,101,"R (printed, not compared)",-0.1869,,,
+interface size,middle,126,116,MAE,2.3401,1.9871,2.747,95% cluster bootstrap
+interface size,middle,126,116,mean signed error,-0.1188,-0.7459,0.5504,95% cluster bootstrap
+interface size,middle,126,116,"R (printed, not compared)",-0.2069,,,
+interface size,most contacts,126,111,MAE,2.3269,1.9625,2.7175,95% cluster bootstrap
+interface size,most contacts,126,111,mean signed error,1.2608,0.7372,1.7948,95% cluster bootstrap
+interface size,most contacts,126,111,"R (printed, not compared)",0.029,,,
+interface size,most contacts minus fewest contacts,253,212,difference in MAE,-0.2896,-0.9286,0.3461,95% cluster bootstrap; interval includes 0
+predicted affinity,strongest predicted,127,111,MAE,2.3121,1.8574,2.795,95% cluster bootstrap
+predicted affinity,strongest predicted,127,111,mean signed error,1.708,1.1503,2.2915,95% cluster bootstrap
+predicted affinity,strongest predicted,127,111,"R (printed, not compared)",-0.0827,,,
+predicted affinity,middle,126,118,MAE,2.2783,1.989,2.5752,95% cluster bootstrap
+predicted affinity,middle,126,118,mean signed error,-0.1724,-0.7073,0.3618,95% cluster bootstrap
+predicted affinity,middle,126,118,"R (printed, not compared)",-0.3112,,,
+predicted affinity,weakest predicted,126,101,MAE,2.6955,2.2333,3.1793,95% cluster bootstrap
+predicted affinity,weakest predicted,126,101,mean signed error,-1.3632,-2.0623,-0.6763,95% cluster bootstrap
+predicted affinity,weakest predicted,126,101,"R (printed, not compared)",-0.2417,,,
+predicted affinity,strongest predicted minus weakest predicted,253,212,difference in MAE,-0.3834,-1.0674,0.286,95% cluster bootstrap; interval includes 0
