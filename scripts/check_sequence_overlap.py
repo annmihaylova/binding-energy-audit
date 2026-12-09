@@ -78,6 +78,10 @@ ANALYSIS_SET = ROOT / "results" / "holdout_analysis_set.csv"
 RCSB = "https://files.rcsb.org/download/{code}.pdb"
 THRESHOLDS = (0.9, 0.7, 0.5)
 MIN_CHAIN_LENGTH = 10
+# DECISION 14a: grouping compares chains down to 5 residues, so that a pMHC
+# peptide takes part. The benchmark comparison above keeps the 10-residue floor,
+# because lowering it there could change which complexes leave the hold-out.
+CLUSTER_MIN_CHAIN_LENGTH = 5
 
 # DECISION 14: both sides at 90% or more, against all 144 benchmark entries,
 # the same threshold for every complex type. The same rule groups the rest.
@@ -138,6 +142,27 @@ def side_identity(queries: list[str], targets: list[tuple[str, set[str]]]) -> fl
                 continue
             best = max(best, identity(query, target))
     return best
+
+
+def side_every(queries: list[str], targets: list[tuple[str, set[str]]]) -> float:
+    """Weakest match among the query chains (DECISION 14a).
+
+    `side_identity` above asks whether *some* chain of the side is found on the
+    other side, which for a pMHC complex is answered by the shared MHC heavy
+    chain alone. This asks whether *every* chain is found, so the peptide has to
+    match as well. Used for grouping only; the benchmark comparison still uses
+    `side_identity`.
+    """
+    if not queries:
+        return 0.0
+    return min(side_identity([query], targets) for query in queries)
+
+
+def complex_identity_every(lig: list[str], rec: list[str], sides) -> float:
+    """`complex_identity` with `side_every` in place of `side_identity`."""
+    one, two = sides
+    return max(min(side_every(lig, one), side_every(rec, two)),
+               min(side_every(lig, two), side_every(rec, one)))
 
 
 def download(code: str) -> Path:
@@ -230,6 +255,10 @@ def group_near_copies(sides: dict[str, tuple[list[str], list[str]]]) -> dict[str
     reaches CLUSTER_AT. A group is named after its alphabetically first member.
     Pairs already in the same group are not aligned again, which keeps this to
     a few minutes.
+
+    Since `DECISION 14a` a side counts as matched only when every one of its
+    chains is matched, and the sides passed in are built with the lower chain
+    floor, so a pMHC peptide takes part.
     """
     parent = {code: code for code in sides}
 
@@ -244,8 +273,8 @@ def group_near_copies(sides: dict[str, tuple[list[str], list[str]]]) -> dict[str
         for b in codes[i + 1:]:
             if root(a) == root(b):
                 continue
-            a_in_b = complex_identity(sides[a][0], sides[a][1], as_targets[b])
-            b_in_a = complex_identity(sides[b][0], sides[b][1], as_targets[a])
+            a_in_b = complex_identity_every(sides[a][0], sides[a][1], as_targets[b])
+            b_in_a = complex_identity_every(sides[b][0], sides[b][1], as_targets[a])
             if max(a_in_b, b_in_a) >= CLUSTER_AT:
                 ra, rb = root(a), root(b)
                 parent[max(ra, rb)] = min(ra, rb)     # the first code names the group
@@ -277,13 +306,20 @@ def main() -> int:
         holdout = list(csv.DictReader(fh))
     print(f"hold-out complexes: {len(holdout)}\n")
 
-    rows, sides, best_any = [], {}, {}
+    rows, sides, cluster_sides, best_any = [], {}, {}, {}
     for h in holdout:
         ligand, receptor = h["ligand"].split(","), h["receptor"].split(",")
-        seqs = chain_sequences(HOLDOUT / f"{h['code']}.pdb", set(ligand + receptor))
+        path = HOLDOUT / f"{h['code']}.pdb"
+        seqs = chain_sequences(path, set(ligand + receptor))
         lig = [seqs[c] for c in ligand if c in seqs]
         rec = [seqs[c] for c in receptor if c in seqs]
         sides[h["code"]] = (lig, rec)
+        # DECISION 14a: grouping sees the shorter chains as well. The benchmark
+        # comparison below keeps `sides`, so what it removes cannot change.
+        every = {c: s for c, s in all_chain_sequences(path).items()
+                 if c in set(ligand + receptor) and len(s) >= CLUSTER_MIN_CHAIN_LENGTH}
+        cluster_sides[h["code"]] = ([every[c] for c in ligand if c in every],
+                                    [every[c] for c in receptor if c in every])
         row = {"code": h["code"], "complex_type": h["complex_type"]}
         best = {}
         for which in ("training", "other benchmark"):
@@ -352,7 +388,7 @@ def main() -> int:
 
     # --- DECISION 14, part 2: group what is left, for resampling by group.
     print("grouping the rest, hold-out against hold-out (a few minutes)...")
-    group = group_near_copies({r["code"]: sides[r["code"]] for r in kept})
+    group = group_near_copies({r["code"]: cluster_sides[r["code"]] for r in kept})
     size = Counter(group.values())
     with ANALYSIS_SET.open("w", newline="", encoding="utf-8") as fh:
         writer = csv.writer(fh)
