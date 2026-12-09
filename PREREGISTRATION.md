@@ -3,11 +3,11 @@
 **Project:** binding-energy-audit — auditing PRODIGY outside its training set.
 **Author:** Anna Mikhailova.
 **Drafted:** 2026-11-26.
-**Status:** DRAFT. All twenty-eight decisions are settled — `DECISION 1`, `DECISION 1a`,
+**Status:** DRAFT. All twenty-nine decisions are settled — `DECISION 1`, `DECISION 1a`,
 `DECISION 1b`, `DECISION 1c`, `DECISION 2`, `DECISION 3`, `DECISION 4`, `DECISION 5`,
 `DECISION 5a`, `DECISION 6`, `DECISION 6a`, `DECISION 6b`, `DECISION 7`, `DECISION 8`, `DECISION 8a`, `DECISION 9`, `DECISION 9a`, `DECISION 10`, `DECISION 11`,
 `DECISION 11a`, `DECISION 12`, `DECISION 12a`, `DECISION 13`, `DECISION 14`,
-`DECISION 15`, `DECISION 15a`, `DECISION 16`, `DECISION 17` — and none remain open.
+`DECISION 15`, `DECISION 15a`, `DECISION 16`, `DECISION 17`, `DECISION 17a` — and none remain open.
 The hold-out is assembled and split by complex type (`DECISION 11a`): 297 antibody-antigen,
 54 TCR-pMHC, 78 primary, after `DECISION 1c` removed 12 primary complexes whose papers did
 not support the recorded affinity. `DECISION 14` removes 50 near-copies of benchmark
@@ -20,7 +20,10 @@ with a fourth found while writing them: how the direction of a feature is measur
 *Updated 2026-12-08:* `DECISION 17` adds one check to Part C, of section 6.2's
 prediction against a measured entropic term on the ITC subset of the analysis set,
 with its quantity, set, endpoint, temperature rule and stopping threshold fixed
-before any enthalpy value was read.
+before any enthalpy value was read. *Updated again 2026-12-08:* `DECISION 17a` fixes
+three extraction cases `DECISION 17` did not foresee — values printed only in a figure,
+values in a paper's supplement, and values the paper itself makes doubtful — after the
+enthalpies in text and tables had been read and before any endpoint was computed.
 
 ## How this document works
 
@@ -2082,6 +2085,61 @@ constant.
 > points the same way as Part C's own result on both structural proxies. The author chose
 > to run the check with both of these on the record.
 
+> **DECISION 17a — three extraction cases `DECISION 17` left open.** **Settled 2026-12-08,
+> after the enthalpies printed in the text and tables of the 49 papers had been read and
+> before any value printed only in a figure or a supplement was read, and before -T*dS* or
+> any correlation was computed.**
+>
+> **What was known when this was decided.** Reading the papers sorted the 49 complexes as
+> follows: 28 (in 26 clusters) with a dH in the text or a table and nothing wrong with it;
+> 4 with a dH the paper itself makes doubtful (rule 3); 7 whose dH appears only inside a
+> figure (rule 1); 2 whose dH the authors place in the Supporting Information (rule 2); 5
+> whose cited paper reports no dH; and 3 whose cited paper measured the affinity by surface
+> plasmon resonance, not ITC, although the affinity database records ITC. The 28 already
+> clear the floor of 25 in `DECISION 17` point 5, so none of these rules was needed to
+> rescue the check. Every complex that survived so far meets the 2 K temperature rule.
+> The values of the 4 doubtful enthalpies were seen; the 9 values of rules 1 and 2 were not.
+>
+> **1. Figures.** A dH printed **as a number** inside a figure — the inset of an ITC panel,
+> or a table set as an image — counts as reported, and is taken at the precision and in the
+> unit printed. A value that would have to be read off a plotted curve or an axis does not
+> count; that complex is excluded and logged as "dH only graphical". Applies to 2VYR, 4JGH,
+> 3MA9, 3MAC, 4X7D, 4X7E and 4X7F.
+>
+> **2. Supplements.** The paper's Supporting Information counts as part of the paper. Where
+> it gives more than one row for the complex (another pH, construct or buffer), the row
+> taken is the one whose conditions and dissociation constant match the record behind that
+> complex's dG_exp. If no row matches, or more than one matches with different dH, the
+> complex is excluded and logged as "no unambiguous row"; if the supplement cannot be
+> obtained, as "supplement unavailable". Applies to 3R9A and 3QSK.
+>
+> **3. Doubtful values.** A dH is **flagged** if (a) the paper gives it only as an
+> approximation; (b) the paper's own Kd, dG, dH and T*dS* disagree, so that dG computed
+> from its Kd and dG computed as dH - T*dS* differ by more than 0.5 kcal/mol; or (c) the
+> paper states that the value depends on an assumed fraction of active protein. Flagged
+> complexes are **excluded from the endpoint** and logged with the reason. The four found
+> in text and tables are:
+>
+> - 3NVQ — the text gives only an approximate value, about -2 kcal/mol (a);
+> - 4DGI — its dH and T*dS* cannot be reconciled with its Kd of 0.45 uM (b);
+> - 4KHT — the fit holds only if 42% of the trimer is assumed active (c);
+> - 3WIH — its table gives Kd 19 nM beside a Ka and a dG that correspond to about 1.9 nM
+>   (b). Our dG_exp for 3WIH comes from the 19 nM, so if that is a misprint the error
+>   reaches -T*dS* directly.
+>
+> The same three tests are applied to every value read under rules 1 and 2.
+>
+> **One pre-specified sensitivity run** repeats the endpoint of `DECISION 17` point 3 with
+> every flagged complex that meets the temperature rule added back, taken as printed. It is
+> reported beside the endpoint, and the verdict is read from the endpoint alone. In it 3WIH
+> keeps the dG_exp the project already uses: whether that value is corrected is a question
+> about Part A's data, not about this check, and it has not been decided.
+>
+> **For the record.** The 3 complexes whose cited paper used surface plasmon resonance
+> (6DDM, 6DDR, 6DDV) report no dH and are excluded under `DECISION 17` point 5, logged with
+> the method the paper actually used. The 5 complexes whose paper reports no dH (1YCS,
+> 1FY8, 3TGK, 1OHZ, 2CCL) are excluded under the same point.
+
 ---
 
 ## 6. Pre-registered directional predictions
@@ -2553,3 +2611,4 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-12-06 | `DECISION 16`, point 4: which models the learning curve shows, and its spread | Found while writing the learning-curve script: section 4.5 names "FS1-ML and FS2-ML" without saying which of the three model classes. The author chose all three, so that no class is picked after its result is known, with one row of panels per class. `CLAUDE.md` asks for a bootstrap interval on every metric; the author chose to show the spread over the 20 subsets that point 4 already fixes and to add no cluster bootstrap, because the curve is exploratory and at 81 its models are those of the head-to-head, whose intervals are reported. Decided after the FS1 head-to-head was scored and while the FS2 head-to-head was running, with no FS2 result and no point of the curve known. |
 | 2026-12-07 | Added `DECISION 6b`: complex type's encoding and permutation, importance and when it is above zero, a feature's direction, and agreement in section 5.3 | The cover listed three terms Part C left undefined; writing them down found a fourth, the "partial direction" section 6.2 requires. Left open, the script would have settled them. The author chose: complex type as three 0/1 columns permuted as one feature, every other feature permuted within its type, so that importance measures what the within-type endpoint of `DECISION 6a` measures; importance as the rise in squared error over 10 shuffles in each of the 25 outer folds, above zero if the 5th percentile of a 10 000-resample cluster bootstrap is, the same one-sided reading as the endpoint; direction as the partial dependence from the 25th to the 75th percentile, positive if its mean over the folds is, read only when importance is above zero; agreement as the same verdict on section 6.2 with the loop fraction in place of the B-factor ratio. Decided after Part A, Part B, its learning curve and the strata were scored. The strata had shown PRODIGY's signed error changing with interface contacts, a Part C feature, and the B-factor ratio and loop fraction had been computed on the hold-out for Part B, their medians by type seen; neither had been set against PRODIGY's error, and no Part C model had been fitted. |
 | 2026-12-08 | Added `DECISION 17`: the measured-entropy check on the ITC subset | Part C tested the entropy hypothesis only through structural proxies, the B-factor ratio and the loop fraction, and both came back not supported, the B-factor ratio with the opposite sign. The author asked whether the hypothesis could be tested against a measured quantity instead and authorized the data scope it needs: enthalpies read from the affinity papers of the 50 complexes of the analysis set measured by ITC. ddG is still untouched and the target is still PRODIGY's absolute error on dG. The author chose: -T*dS* as dG_exp - dH, which puts dG_exp inside the predictor; every ITC complex with no structural filter, the single TCR-pMHC complex dropped for want of a within-type rank, leaving 49 in 42 clusters; the endpoint as the partial correlation of -T*dS* with the absolute error holding dG_exp fixed, on within-type ranks, one-sided, positive if the 5th percentile of the cluster bootstrap is above zero, with the uncontrolled correlation and that of dG_exp beside it; a 2 K tolerance between the temperature of dH and that behind dG_exp, wider differences excluded and logged; and a floor of 25 surviving complexes below which the check is declared underpowered and reports no correlation at all. Exploratory under `DECISION 10`. Decided after Part C had been scored on the hold-out, with its three runs known, and before any enthalpy value was read; the only things looked at were how many complexes are ITC, how they fall by type and cluster, how many carry a reported temperature, and the power those counts give. Two published objections to the design are recorded in section 5.8 beside it. |
+| 2026-12-08 | Added `DECISION 17a`: how figure values, supplement values and doubtful values are treated in the measured-entropy check | Reading the 49 papers turned up three cases `DECISION 17` did not foresee: 7 complexes whose dH is printed only inside a figure, 2 whose dH is in the Supporting Information, and 4 whose dH the paper itself makes doubtful (an approximate value, figures that contradict the paper's own Kd, or a fit that assumes 42% active protein). The author chose: numbers printed in figures count, values read off curves do not; supplements count, with the row chosen by its match to the Kd behind dG_exp; doubtful values are excluded from the endpoint under a stated three-part test, with one pre-specified sensitivity run that adds them back. Decided after the dH values in text and tables had been read, including the four doubtful ones, and before the 9 figure and supplement values were read or any endpoint computed. The 28 values already clean cleared the floor of 25, so no rule was needed to keep the check alive. |
