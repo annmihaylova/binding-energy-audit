@@ -3,12 +3,13 @@
 **Project:** binding-energy-audit — auditing PRODIGY outside its training set.
 **Author:** Anna Mikhailova.
 **Drafted:** 2026-11-26.
-**Status:** DRAFT. All thirty decisions are settled — `DECISION 1`, `DECISION 1a`,
+**Status:** DRAFT. All thirty-one decisions are settled — `DECISION 1`, `DECISION 1a`,
 `DECISION 1b`, `DECISION 1c`, `DECISION 2`, `DECISION 3`, `DECISION 4`, `DECISION 5`,
 `DECISION 5a`, `DECISION 6`, `DECISION 6a`, `DECISION 6b`, `DECISION 7`, `DECISION 8`, `DECISION 8a`, `DECISION 9`, `DECISION 9a`, `DECISION 10`, `DECISION 11`,
 `DECISION 11a`, `DECISION 12`, `DECISION 12a`, `DECISION 13`, `DECISION 14`,
 `DECISION 14a`,
-`DECISION 15`, `DECISION 15a`, `DECISION 16`, `DECISION 17`, `DECISION 17a` — and none remain open.
+`DECISION 15`, `DECISION 15a`, `DECISION 16`, `DECISION 17`, `DECISION 17a`, `DECISION 18` — and none remain
+open.
 The hold-out is assembled and split by complex type (`DECISION 11a`): 297 antibody-antigen,
 54 TCR-pMHC, 78 primary, after `DECISION 1c` removed 12 primary complexes whose papers did
 not support the recorded affinity. `DECISION 14` removes 50 near-copies of benchmark
@@ -28,7 +29,9 @@ enthalpies in text and tables had been read and before any endpoint was computed
 *Updated 2026-12-09:* `DECISION 14a` repairs the grouping rule, which could not see the
 peptide of a pMHC complex and so merged 23 TCR-pMHC complexes of 19 different antigens
 into one resampling group. No complex enters or leaves the hold-out; the figures it
-moves are reported beside the figures they replace.
+moves are reported beside the figures they replace. `DECISION 18` adds one further
+check, of whether the systematic error Part A found on TCR-pMHC complexes can be
+removed by a constant.
 
 ## How this document works
 
@@ -1389,6 +1392,58 @@ then took out 12 primary complexes whose cited papers do not support the recorde
 
 ---
 
+### 3.6 Removing the systematic error
+
+Added 2026-12-09, after Parts A, B and C had been scored. Part A found that PRODIGY's
+error on TCR-pMHC complexes is not scatter around zero but a one-sided offset: 53 of the
+54 complexes are predicted to bind more strongly than measured. Whether that offset can be
+removed is a question none of Parts A to C asks.
+
+> **DECISION 18 — can the systematic error be removed by a constant?** **Settled
+> 2026-12-09, before any constant was computed.**
+>
+> **Why it exists.** Part A found TCR-pMHC complexes predicted to bind more strongly than
+> measured in 53 of 54 cases, by 4.59 kcal/mol [+3.92, +5.27]. An audit that stops at "the
+> error is large" leaves open whether it is a removable offset or irreducible scatter, and
+> those have different consequences for anyone using the tool.
+>
+> **What this check cannot deliver, stated before it runs.** Subtracting a constant leaves
+> both Pearson R and Spearman rho exactly unchanged, and so does any affine map of the
+> predictions. Whatever it finds, PRODIGY will still rank TCR-pMHC complexes no better than
+> it does now (R 0.08 [-0.19, 0.33]). Only the systematic part of the error can move. This
+> is written down here so that a positive result is not later described as fixing the model.
+>
+> **The correction.** One constant per complex type, subtracted from `dg_pred`. The
+> constant is the **mean** signed error over the complexes of that type in the training
+> folds. The median would minimise mean absolute error directly, which is the quantity the
+> endpoint below judges; the mean is used instead because it is the plain bias Part A
+> already reports and is not chosen to flatter the metric. No claim of optimality is made.
+>
+> **Estimation.** Repeated 5-fold cross-validation split by cluster, 5 repeats with seeds 0
+> to 4, the scheme of `DECISION 6` and `6a`. The constant is computed on the training folds
+> and applied to the held-out fold, so no complex contributes to its own correction.
+> Reported figures average the five repeats.
+>
+> **Endpoint, one comparison.** On TCR-pMHC, the reduction in mean absolute error,
+> uncorrected minus corrected, with a 95% cluster bootstrap (`DECISION 14`, 10 000
+> resamples, seed 0). The correction counts as working if the interval excludes zero.
+> Antibody-antigen and primary are reported beside it without a verdict, so this is one
+> comparison and not a family: `DECISION 10`'s correction for multiplicity does not apply,
+> and the power it would have cost is not spent on two types the question is not about.
+>
+> **Also reported.** The corrected mean absolute error itself; the fold constants with
+> their spread; and a restatement that the correlations are unchanged.
+>
+> **Status: exploratory** under `DECISION 10`. It is not a fifth primary test.
+>
+> **What it would and would not license.** The constant is learned from measured affinities
+> inside the hold-out. A positive result therefore supports "given a modest number of
+> measured complexes of a class, PRODIGY's predictions for that class can be de-biased",
+> not "here is a universal correction that can be applied without data". The README states
+> it that way or not at all.
+
+---
+
 ## 4. Part B — head-to-head
 
 ### 4.1 Design
@@ -2686,3 +2741,4 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-12-08 | Added `DECISION 17`: the measured-entropy check on the ITC subset | Part C tested the entropy hypothesis only through structural proxies, the B-factor ratio and the loop fraction, and both came back not supported, the B-factor ratio with the opposite sign. The author asked whether the hypothesis could be tested against a measured quantity instead and authorized the data scope it needs: enthalpies read from the affinity papers of the 50 complexes of the analysis set measured by ITC. ddG is still untouched and the target is still PRODIGY's absolute error on dG. The author chose: -T*dS* as dG_exp - dH, which puts dG_exp inside the predictor; every ITC complex with no structural filter, the single TCR-pMHC complex dropped for want of a within-type rank, leaving 49 in 42 clusters; the endpoint as the partial correlation of -T*dS* with the absolute error holding dG_exp fixed, on within-type ranks, one-sided, positive if the 5th percentile of the cluster bootstrap is above zero, with the uncontrolled correlation and that of dG_exp beside it; a 2 K tolerance between the temperature of dH and that behind dG_exp, wider differences excluded and logged; and a floor of 25 surviving complexes below which the check is declared underpowered and reports no correlation at all. Exploratory under `DECISION 10`. Decided after Part C had been scored on the hold-out, with its three runs known, and before any enthalpy value was read; the only things looked at were how many complexes are ITC, how they fall by type and cluster, how many carry a reported temperature, and the power those counts give. Two published objections to the design are recorded in section 5.8 beside it. |
 | 2026-12-08 | Added `DECISION 17a`: how figure values, supplement values and doubtful values are treated in the measured-entropy check | Reading the 49 papers turned up three cases `DECISION 17` did not foresee: 7 complexes whose dH is printed only inside a figure, 2 whose dH is in the Supporting Information, and 4 whose dH the paper itself makes doubtful (an approximate value, figures that contradict the paper's own Kd, or a fit that assumes 42% active protein). The author chose: numbers printed in figures count, values read off curves do not; supplements count, with the row chosen by its match to the Kd behind dG_exp; doubtful values are excluded from the endpoint under a stated three-part test, with one pre-specified sensitivity run that adds them back. Decided after the dH values in text and tables had been read, including the four doubtful ones, and before the 9 figure and supplement values were read or any endpoint computed. The 28 values already clean cleared the floor of 25, so no rule was needed to keep the check alive. |
 | 2026-12-09 | Added `DECISION 14a`: the grouping rule is repaired so that it sees every chain of a side, peptides included | `DECISION 14` grouped near-copies by the best matching chain on each side and ignored chains under 10 residues. For TCR-pMHC that is the wrong test: the MHC heavy chain is shared across HLA-A2 complexes and matches at close to 100%, while the peptide that distinguishes them is 8 to 11 residues in 35 of the 54 complexes and never reaches the comparison. The result was one group of 23 complexes holding 19 distinct antigens and affinities from -5.26 to -14.08 kcal/mol. The defect, and the prediction that this group merges different TCRs or peptides, were recorded in `LIMITATIONS.md` on 2026-11-29, four days before Part A was first scored. The rule now requires every chain of a side to find a partner and compares chains down to 5 residues; the threshold, the linkage and the both-ways test are unchanged, and `REMOVE_AT` is untouched, so no complex enters or leaves the hold-out. Settled on group counts alone, with no metric recomputed beforehand, and pushed before the antibody count was obtained. The correction narrows intervals and so favours the author, which is stated in the decision; every figure it moves is reported beside the one it replaces. |
+| 2026-12-09 | Added `DECISION 18`: whether the systematic error on TCR-pMHC can be removed by a per-type constant | Part A found that 53 of 54 TCR-pMHC complexes are predicted to bind more strongly than measured, by 4.59 kcal/mol. Nothing in Parts A to C asks whether that offset is removable, and the answer changes what a reader should do with the tool. The author chose: one constant per complex type, the mean signed error of the training folds, estimated by repeated 5-fold cross-validation split by cluster with seeds 0 to 4; the endpoint is the reduction in MAE on TCR-pMHC with a 95% cluster bootstrap, counted as working if the interval excludes zero; the other two types are reported beside it without a verdict, so there is one comparison and no family to correct. Recorded before it ran: a constant, and any affine map, leaves Pearson R and Spearman rho unchanged, so the check can move the systematic error and nothing else; and because the constant is learned from hold-out affinities, a positive result licenses de-biasing a class from measured examples, not a correction applied without data. The mean rather than the median was chosen so that the estimator is not picked to suit the metric it is judged by. Exploratory under `DECISION 10`, and not a fifth primary test. |
