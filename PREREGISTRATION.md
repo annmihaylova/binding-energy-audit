@@ -3,11 +3,11 @@
 **Project:** binding-energy-audit — auditing PRODIGY outside its training set.
 **Author:** Anna Mikhailova.
 **Drafted:** 2026-11-26.
-**Status:** DRAFT. All twenty-seven decisions are settled — `DECISION 1`, `DECISION 1a`,
+**Status:** DRAFT. All twenty-eight decisions are settled — `DECISION 1`, `DECISION 1a`,
 `DECISION 1b`, `DECISION 1c`, `DECISION 2`, `DECISION 3`, `DECISION 4`, `DECISION 5`,
 `DECISION 5a`, `DECISION 6`, `DECISION 6a`, `DECISION 6b`, `DECISION 7`, `DECISION 8`, `DECISION 8a`, `DECISION 9`, `DECISION 9a`, `DECISION 10`, `DECISION 11`,
 `DECISION 11a`, `DECISION 12`, `DECISION 12a`, `DECISION 13`, `DECISION 14`,
-`DECISION 15`, `DECISION 15a`, `DECISION 16` — and none remain open.
+`DECISION 15`, `DECISION 15a`, `DECISION 16`, `DECISION 17` — and none remain open.
 The hold-out is assembled and split by complex type (`DECISION 11a`): 297 antibody-antigen,
 54 TCR-pMHC, 78 primary, after `DECISION 1c` removed 12 primary complexes whose papers did
 not support the recorded affinity. `DECISION 14` removes 50 near-copies of benchmark
@@ -17,6 +17,10 @@ left unsaid). *Updated 2026-12-07:* the three terms Part C had left undefined �
 complex type is encoded and permuted, what counts as agreement in section 5.3, and what
 counts as an importance above zero in section 6.2 — are fixed in `DECISION 6b`, together
 with a fourth found while writing them: how the direction of a feature is measured.
+*Updated 2026-12-08:* `DECISION 17` adds one check to Part C, of section 6.2's
+prediction against a measured entropic term on the ITC subset of the analysis set,
+with its quantity, set, endpoint, temperature rule and stopping threshold fixed
+before any enthalpy value was read.
 
 ## How this document works
 
@@ -1987,6 +1991,99 @@ table beside it. `scripts/part_c_power.py` reproduces the numbers.
 
 ---
 
+### 5.8 Measured entropy instead of a structural proxy
+
+Sections 5.3, 5.4 and 6.2 test the entropy hypothesis through structural proxies: the
+normalized interface B-factor ratio and the loop fraction. `DECISION 6` records why that
+makes section 6.2 a secondary result and not the headline — a zero there cannot tell a
+wrong hypothesis from a poor proxy. This section tests the same hypothesis with a
+**measured** quantity, on the complexes of the analysis set whose affinity was determined
+by isothermal titration calorimetry, which reports an enthalpy beside a dissociation
+constant.
+
+> **DECISION 17 — the measured-entropy check: its quantity, set, endpoint, temperature
+> rule and stopping threshold.** **Settled 2026-12-08, before any enthalpy value was
+> read.**
+>
+> **Why it is here at all.** `CLAUDE.md` restricts the project to dG and says SKEMPI is
+> used only for measurement method and temperature metadata. The author authorized this
+> check on 2026-12-08 and chose its terms. It does not touch ddG, and the target stays
+> what it has been throughout Part C: PRODIGY's absolute error on dG. The enthalpy enters
+> as a **predictor**, not as a target, and every enthalpy is read from the paper the
+> affinity record cites, not from a database's thermodynamic columns. Whether
+> `CLAUDE.md`'s scope line is reworded is a separate decision, and the author has not been
+> asked to make it.
+>
+> **1. The quantity: -T*dS* = dG_exp - dH.** The enthalpy is read from the paper; the
+> entropic term is the difference. The author chose this over taking dH and dS only as a
+> paper prints them, which would have kept fewer complexes. The cost of the choice is
+> point 3's problem, and point 3 states the control for it.
+>
+> **2. The set: every ITC complex of the analysis set, with no structural filter.** 50
+> complexes in 43 clusters — 29 antibody-antigen in 24 clusters, 20 primary in 18, and 1
+> TCR-pMHC. No filter on structure method or resolution is applied, because this check uses
+> no structural feature at all: only measured quantities and PRODIGY's already-computed
+> prediction. The single TCR-pMHC complex is **dropped and logged**: point 3's endpoint
+> ranks within complex type, and a type of one has no rank. That leaves **49 complexes in
+> 42 clusters**, and both remaining types stay above the 15-cluster floor of `DECISION 9`.
+>
+> **3. The endpoint, and the control that point 1 makes necessary.** -T*dS* is built from
+> dG_exp, and PRODIGY's absolute error |dG_pred - dG_exp| is built from the same dG_exp,
+> so a plain correlation between the two would be partly mechanical. This is the same
+> objection for which `DECISION 7` excluded the measured affinity from the error model's
+> features.
+>
+> All three quantities (-T*dS*, the absolute error, and dG_exp) are converted to
+> ranks **within complex type**, divided by the size of that type, as `DECISION 6a`'s
+> endpoint does. The endpoint is the **partial correlation of -T*dS* with the absolute
+> error, holding dG_exp fixed**, on those ranks. Reported beside it, and never read as the
+> verdict: the same correlation without the control, and the correlation of dG_exp with the
+> absolute error.
+>
+> **Prediction, one-sided:** a larger entropic penalty carries a larger absolute error, so
+> the partial correlation is positive. It counts as positive if the 5th percentile of a
+> cluster bootstrap (`DECISION 14`, 10 000 resamples, seed 0) is above zero, the reading
+> `DECISION 6a` and `DECISION 6b` already use.
+>
+> **Power.** At 49 complexes and 42 clusters, 80% power is reached at rho 0.37 and 0.40
+> respectively (`scripts/part_c_power.py`, one-sided, alpha 0.05). Nothing weaker is
+> detectable, and the report says so whatever the result.
+>
+> **4. The temperature rule.** dG and dH may only be subtracted at the same temperature. 29
+> of the 50 complexes carry a reported affinity temperature, spread from 277 to 338 K; for
+> the other 21 the recorded dG_exp was computed at an assumed 298.15 K. For every complex
+> the temperature at which the paper measured dH is recorded and compared with the
+> temperature behind that complex's dG_exp. A difference of **more than 2 K excludes the
+> complex**, and the exclusion is logged with both temperatures. The author chose this over
+> keeping only the 29 with a reported temperature, which would very likely have fallen
+> below point 5's threshold, and over recomputing dG at the paper's temperature, which
+> would have put two different dG values in the project.
+>
+> **5. Missing values, and when the check is abandoned.** A complex whose paper does not
+> report dH, or reports it in a form that cannot be converted, is excluded and logged with
+> the reason, as every other filter in this document is. **If fewer than 25 complexes
+> survive points 4 and 5, the check is declared underpowered and no correlation is reported
+> from it** — not a null result, no interval, nothing to cite. The threshold is fixed
+> here, before extraction, so that it cannot be moved once the count is known.
+>
+> **Status: exploratory.** `DECISION 10` makes everything it does not name exploratory,
+> anything added after its date included. This check is reported with the word, it is not a
+> finding, and it does not enter the README's summary without the word.
+>
+> **What is already published against this design, recorded before the result exists.**
+> Chodera and Mobley (2013, *Annu Rev Biophys* 42:121–42,
+> doi 10.1146/annurev-biophys-083012-130318) find the evidence for severe
+> entropy-enthalpy compensation weak, because the errors in measured enthalpic and entropic
+> contributions to binding are large **and correlated**, and they recommend working with
+> the binding free energy directly rather than with its decomposition. That is an objection
+> to the quantity of point 1 itself, and point 3's control does not answer it. Marillet,
+> Boudinot and Cazals (2016, *Proteins* 84:9–20, doi 10.1002/prot.24946) report that
+> interface flexibility and the hardness of affinity prediction do not correlate, which
+> points the same way as Part C's own result on both structural proxies. The author chose
+> to run the check with both of these on the record.
+
+---
+
 ## 6. Pre-registered directional predictions
 
 Two tests have a known in-sample value to be compared against. Both are stated here with
@@ -2153,6 +2250,10 @@ error when the feature is shuffled within type, above zero if the 5th percentile
 cluster bootstrap is above zero; the direction is the partial dependence from the 25th to
 the 75th percentile, positive if its mean over the 25 folds is. The prediction is
 supported only if both hold.
+*Added 2026-12-08 by `DECISION 17`:* section 5.8 tests this same prediction once more, with
+a measured entropic term in place of a structural proxy, on the ITC subset of the analysis
+set. It is exploratory, and it does not change this section's verdict, which rests on the
+B-factor ratio as written above.
 
 ---
 
@@ -2451,3 +2552,4 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-12-06 | `DECISION 16`: atoms with occupancy 0 left out of the interface mobility ratio | Found while writing `scripts/fs2_features.py`: some structures carry heavy atoms with occupancy 0, placed in the model but not observed. They occur in 15 of the 81 training complexes and 24 of the 379 in the hold-out analysis set, and in 4 training complexes they also have B = 0, up to 15% of the atoms in 1FC2, which would make an interface look rigid for no physical reason. The author chose to leave them out of both means of the B ratio and to keep them everywhere else. The counts of such atoms were the only thing looked at; at the time no model had been fitted and no FS2 feature had been computed on the hold-out beyond the first five complexes while testing the script. The ratio is also feature 2 of `DECISION 7`, so Part C follows the same definition. |
 | 2026-12-06 | `DECISION 16`, point 4: which models the learning curve shows, and its spread | Found while writing the learning-curve script: section 4.5 names "FS1-ML and FS2-ML" without saying which of the three model classes. The author chose all three, so that no class is picked after its result is known, with one row of panels per class. `CLAUDE.md` asks for a bootstrap interval on every metric; the author chose to show the spread over the 20 subsets that point 4 already fixes and to add no cluster bootstrap, because the curve is exploratory and at 81 its models are those of the head-to-head, whose intervals are reported. Decided after the FS1 head-to-head was scored and while the FS2 head-to-head was running, with no FS2 result and no point of the curve known. |
 | 2026-12-07 | Added `DECISION 6b`: complex type's encoding and permutation, importance and when it is above zero, a feature's direction, and agreement in section 5.3 | The cover listed three terms Part C left undefined; writing them down found a fourth, the "partial direction" section 6.2 requires. Left open, the script would have settled them. The author chose: complex type as three 0/1 columns permuted as one feature, every other feature permuted within its type, so that importance measures what the within-type endpoint of `DECISION 6a` measures; importance as the rise in squared error over 10 shuffles in each of the 25 outer folds, above zero if the 5th percentile of a 10 000-resample cluster bootstrap is, the same one-sided reading as the endpoint; direction as the partial dependence from the 25th to the 75th percentile, positive if its mean over the folds is, read only when importance is above zero; agreement as the same verdict on section 6.2 with the loop fraction in place of the B-factor ratio. Decided after Part A, Part B, its learning curve and the strata were scored. The strata had shown PRODIGY's signed error changing with interface contacts, a Part C feature, and the B-factor ratio and loop fraction had been computed on the hold-out for Part B, their medians by type seen; neither had been set against PRODIGY's error, and no Part C model had been fitted. |
+| 2026-12-08 | Added `DECISION 17`: the measured-entropy check on the ITC subset | Part C tested the entropy hypothesis only through structural proxies, the B-factor ratio and the loop fraction, and both came back not supported, the B-factor ratio with the opposite sign. The author asked whether the hypothesis could be tested against a measured quantity instead and authorized the data scope it needs: enthalpies read from the affinity papers of the 50 complexes of the analysis set measured by ITC. ddG is still untouched and the target is still PRODIGY's absolute error on dG. The author chose: -T*dS* as dG_exp - dH, which puts dG_exp inside the predictor; every ITC complex with no structural filter, the single TCR-pMHC complex dropped for want of a within-type rank, leaving 49 in 42 clusters; the endpoint as the partial correlation of -T*dS* with the absolute error holding dG_exp fixed, on within-type ranks, one-sided, positive if the 5th percentile of the cluster bootstrap is above zero, with the uncontrolled correlation and that of dG_exp beside it; a 2 K tolerance between the temperature of dH and that behind dG_exp, wider differences excluded and logged; and a floor of 25 surviving complexes below which the check is declared underpowered and reports no correlation at all. Exploratory under `DECISION 10`. Decided after Part C had been scored on the hold-out, with its three runs known, and before any enthalpy value was read; the only things looked at were how many complexes are ITC, how they fall by type and cluster, how many carry a reported temperature, and the power those counts give. Two published objections to the design are recorded in section 5.8 beside it. |
