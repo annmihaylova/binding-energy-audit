@@ -429,6 +429,39 @@ The practical consequence is that a corrected prediction is useful as an estimat
 strongly a complex binds, and no more useful than before for choosing which of two
 complexes binds more strongly. The README says so where it reports the result.
 
+### The mechanism check is only partly free of the model it explains
+
+**measured.** `DECISION 19` was designed around one hazard: PRODIGY's prediction is a
+linear function of its contact counts, so regressing its error on contacts would
+rediscover the model's own equation. The design avoids that by putting measured quantities
+on both axes, and `dg_pred` enters the script in one place only, as the denominator of the
+fraction.
+
+A second hazard survives, and the figure of 89% should be read with it in view. The line is
+fitted on the same 81 complexes PRODIGY was fitted on, against the same contact counts, so
+it is a one-term version of the model. Were PRODIGY exactly that line, the fraction would
+come out at 100% by construction rather than by discovery. It is not exactly that line — it
+carries six contact classes by polarity and three NIS fractions — but the two are not
+independent either.
+
+What survives the objection is the measurement underneath, which needs no model at all:
+**TCR-pMHC complexes bind about 4.1 kcal/mol [3.36, 4.91] more weakly than training-set
+complexes with the same number of interface contacts.** That is a statement about
+experiments and structures. The inference to PRODIGY's error needs only the further fact
+that the model is driven by interface size, which is true of it by construction.
+
+What the 89% adds beyond that measurement is narrower than it looks: that the model's other
+eight terms do not rescue it. The README states the result in those terms, and not as a
+decomposition of PRODIGY's equation.
+
+Three smaller things are not established. That the relationship *causes* the error: a
+matching figure is consistent with the mechanism and does not prove it. That a line is the
+right shape: no curvature was tested, and with contacts spanning 57 to 115 in this group a
+mild curve would be hard to see. And that the two sets are measured alike: the training
+affinities and the hold-out's come from different methods, temperatures and eras, which
+Part A step 2 limits for the contacts, having reproduced all 81 exactly, but not for the
+affinities.
+
 ### Curation errors in an upstream source
 
 **unverified.** A 2025 study in *Database* reports that around 19% of the protein-protein

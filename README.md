@@ -49,7 +49,10 @@ their affinity came from.
 offset, not scatter. Removing it with a single constant per complex type, estimated out of
 fold, drops the mean absolute error there from 4.64 to 1.72 kcal/mol — below what PRODIGY
 manages on either other group — while leaving the ranking of complexes exactly as poor as
-it was.
+it was. `DECISION 19` then asks where the offset comes from, using no model output at all,
+and finds it: TCR-pMHC complexes bind about 4.1 kcal/mol more weakly than training-set
+complexes with the same number of interface contacts, which accounts for 89% [75%, 106%]
+of what PRODIGY gets wrong on them.
 
 What is done: the pipeline reproduces the published model, the analysis is preregistered,
 the hold-out has been assembled and split by complex type, and Part A has been scored.
@@ -212,6 +215,58 @@ affinities inside the hold-out. The honest claim is that *given a modest number 
 complexes of a class, PRODIGY's predictions for that class can be de-biased*, not that
 there is a universal correction to apply without data. Section 3.6 of the preregistration
 states it that way, and so does this file.
+
+### Where the systematic error comes from (exploratory)
+
+All figures in this section come from `scripts/part_a_mechanism.py`, which writes them to
+`results/part_a_mechanism.csv`. The script was committed before it was run on the hold-out.
+`DECISION 19` fixed its terms in advance, including the one that keeps it honest: the
+quantity being explained uses no model output. PRODIGY's prediction is a linear function of
+its contact counts, so regressing its error on contacts would rediscover the model's own
+equation. Both axes carry measured quantities instead — interface contacts counted from the
+structure, and dG measured in the laboratory. `dg_pred` enters only as the denominator of
+the fraction below.
+
+A line of measured dG on total interface contacts, fitted on PRODIGY's 81 training
+complexes, comes out at dG = −0.0782 × contacts − 4.797: each contact buys about 0.078
+kcal/mol of binding. That is the relationship the model was fitted on. Applying it to the
+hold-out asks how much more weakly, or strongly, each group binds than its interface size
+would suggest.
+
+| Group | Offset from the line | 95% interval | PRODIGY's own offset (Part A) |
+|---|---|---|---|
+| **TCR-pMHC** | **+4.10** | [+3.36, +4.91] | +4.59 |
+| Antibody-antigen | −1.50 | [−2.10, −0.88] | −0.83 |
+| Primary | +0.39 | [−0.64, +1.48] | +0.09 |
+
+Positive means a group binds *more weakly* than complexes of the same interface size in the
+training set.
+
+**Interface size accounts for 89% of the TCR-pMHC offset, with a 95% interval of [75%,
+106%].** The interval includes everything and sits far from nothing. TCR-pMHC complexes
+bind about 4.1 kcal/mol more weakly than training-set complexes with the same number of
+interface contacts; a model that maps interface size to affinity must therefore overpredict
+them, and PRODIGY does, by 4.59.
+
+**The range check passes outright.** A line says nothing reliable outside the range it was
+fitted on. The training complexes span 33 to 136 contacts and the TCR-pMHC complexes 57 to
+115, so **all 54 lie inside** and nothing is extrapolated. The sensitivity run `DECISION 19`
+required for complexes outside the range was not needed.
+
+**The two groups beside it agree in sign, including the one that goes the other way.**
+Antibody-antigen complexes bind 1.5 kcal/mol *more strongly* than their interface size
+suggests, and PRODIGY correspondingly *under*-predicts them, by 0.83. The primary group's
+offset includes zero, matching the near-zero bias Part A found there. A mechanism that only
+fitted the group it was invented for would be worth little; this one gets the sign right in
+three groups out of three, in two directions.
+
+**What this is, and what it is not.** It is a fact about measurements: a whole class of
+complexes breaks the size-to-affinity relationship the model rests on. It is not a
+decomposition of PRODIGY's equation, and the agreement is partly built in, since the line
+is fitted on the same 81 complexes with the same contacts and is in that sense a crude
+version of PRODIGY itself (`LIMITATIONS.md`). What the 89% adds beyond the data fact is
+that the model's other eight terms — the contact classes by polarity, and the three NIS
+fractions — do not rescue it.
 
 ### Stratification: where PRODIGY's error is larger (exploratory)
 
@@ -703,6 +758,8 @@ without a place in the pipeline is caught rather than silently skipped.
 .venv/Scripts/python run_all.py --only part_a_holdout stratification
 .venv/Scripts/python run_all.py --skip part_b_learning_curve
 ```
+
+Twenty-five steps, since `DECISION 19` added one.
 
 A full run takes the better part of a day, nearly all of it in three steps: the Part B
 head-to-head (about 2 hours), its learning curve (about 5 hours) and the Part C error
