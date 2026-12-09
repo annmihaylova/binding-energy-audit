@@ -689,31 +689,28 @@ python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt   # Windows
 # freesasa has no wheel for Python 3.14 and builds from source, so a C compiler is needed
 
-.venv/Scripts/python scripts/download_data.py            # fetch and verify raw data
-.venv/Scripts/python scripts/build_exclusion_set.py      # the 143-code exclusion list
-.venv/Scripts/python scripts/reproduce_training_set.py   # Part A step 2
-.venv/Scripts/python scripts/resample_training_fit.py    # optimism and non-cognate
-.venv/Scripts/python scripts/training_set_composition.py # spread by complex type
-.venv/Scripts/python scripts/irmsd_error_correlation.py  # i_rmsd against error, in-sample
-.venv/Scripts/python scripts/survey_holdout_source.py    # what the hold-out can draw on
-.venv/Scripts/python scripts/pilot_holdout.py            # the 60-complex pilot behind DECISION 12
-.venv/Scripts/python scripts/resolve_tcr_chains.py       # TCR-pMHC chains from the structures
-.venv/Scripts/python scripts/build_holdout.py            # assemble the hold-out, no metric
-.venv/Scripts/python scripts/classify_complex_type.py    # DECISION 11a: antibody, TCR-pMHC, primary
-.venv/Scripts/python scripts/measure_modified_residue_bias.py  # DECISION 13 residual
-.venv/Scripts/python scripts/check_sequence_overlap.py   # DECISION 14: remove near-copies, group the rest
-.venv/Scripts/python scripts/crystal_substitutions.py    # DECISION 1c: substitutions and their distance to the interface
-.venv/Scripts/python scripts/head_to_head_power.py       # DECISION 5: what difference in MAE can be detected
-.venv/Scripts/python scripts/part_c_power.py             # DECISION 6: what correlation Part C can detect
-.venv/Scripts/python scripts/part_a_holdout.py           # Part A: PRODIGY scored on the hold-out
-.venv/Scripts/python scripts/stratification.py           # DECISION 9 and 9a: PRODIGY's error by stratum
-.venv/Scripts/python scripts/fs2_features.py             # FS2 features of DECISION 16; fetches the 81 from RCSB
-.venv/Scripts/python scripts/part_b_head_to_head.py      # Part B, FS1 and FS2: about 2 hours, mostly the nested CV
-.venv/Scripts/python scripts/part_b_learning_curve.py    # Part B learning curve, exploratory: about 5 hours
-.venv/Scripts/python scripts/part_c_error_model.py       # Part C: the error model, three runs
-.venv/Scripts/python scripts/part_c_entropy.py           # Part C: DECISION 17, the measured-entropy check
-.venv/Scripts/python scripts/part_a_offset.py            # section 3.6: DECISION 18, the per-type offset
+.venv/Scripts/python run_all.py                  # every number and figure, from the raw data up
 ```
+
+`run_all.py` holds the 24 scripts in the only order their inputs allow, runs them one
+after another, times each, and stops at the first failure rather than carrying on with
+stale inputs. It refuses to start if its list and `scripts/` disagree, so a script added
+without a place in the pipeline is caught rather than silently skipped.
+
+```bash
+.venv/Scripts/python run_all.py --list           # the plan, and what each step costs
+.venv/Scripts/python run_all.py --from part_a_holdout     # carry on after a failure
+.venv/Scripts/python run_all.py --only part_a_holdout stratification
+.venv/Scripts/python run_all.py --skip part_b_learning_curve
+```
+
+A full run takes the better part of a day, nearly all of it in three steps: the Part B
+head-to-head (about 2 hours), its learning curve (about 5 hours) and the Part C error
+model (several). Everything else together is under an hour. The four quickest scoring
+steps were rerun through `run_all.py` after it was written and reproduced
+`results/part_a.csv`, `results/stratification.csv`, `results/strata.csv`,
+`results/part_a_offset.csv`, `results/part_c_entropy.csv` and
+`results/part_c_entropy_log.csv` byte for byte.
 
 Two raw files cannot be fetched automatically, and `download_data.py` says so rather than
 pretending otherwise: the eLife supplement and the Kastritis benchmark table are both
@@ -733,6 +730,7 @@ is used anywhere.
 ```
 PREREGISTRATION.md    the analysis, fixed before results existed
 LIMITATIONS.md        what this project cannot conclude, and why
+run_all.py            the 24 scripts in order; regenerates everything
 data/
   kastritis2011_exclusion_set.txt   143 PDB codes excluded from the hold-out
   tcr_chain_mapping.csv             TCR-pMHC chains read from the structures
