@@ -17,9 +17,10 @@ properties of its interface.
 
 ## Status
 
-In progress. As of 7 December 2026 Part A has been scored on the hold-out and stratified,
-and so has the head-to-head of Part B on both feature sets, with its learning curve; Part C
-has not been run.
+In progress. As of 9 December 2026 every preregistered part has been scored: Part A on the
+hold-out and stratified, the head-to-head of Part B on both feature sets with its learning
+curve, and Part C's error model together with the measured-entropy check that `DECISION 17`
+and `DECISION 17a` added to it.
 
 Part A in one line: on 48 primary complexes PRODIGY has never seen, its mean absolute
 error rises from 1.63 to 2.26 kcal/mol and its correlation falls from 0.64 to 0.46, and
@@ -32,6 +33,15 @@ training complexes, none of ridge, random forest or gradient boosting is shown t
 PRODIGY on the 48 primary complexes. Ridge is shown to be practically the same; for the
 forest and boosting the data cannot tell. Adding five interface features (FS2, exploratory)
 leaves the same picture.
+
+Part C in one line: on the preregistered subset PRODIGY's absolute error is **not** shown
+to be predictable from the eight interface properties fixed in advance. The endpoint is
++0.03 and does not clear zero, the error model does no better than predicting each complex
+type's mean error, and the only feature that carries weight is the complex type itself,
+which Part A had already established. The entropy hypothesis behind section 6.2's
+directional prediction comes out unsupported on both structural proxies — with the
+B-factor ratio pointing the wrong way — and also on a measured entropic term for the 32
+complexes whose enthalpy could be read from the paper their affinity came from.
 
 What is done: the pipeline reproduces the published model, the analysis is preregistered,
 the hold-out has been assembled and split by complex type, and Part A has been scored.
@@ -53,7 +63,7 @@ hold-out so that they are resampled together.
 |---|---|---|
 | A | How far does the contact model fall on complexes it has never seen? | scored; verdict mixed |
 | B | Is the limitation the functional form or the features? PRODIGY against ridge, gradient boosting and random forest on identical training data, with two feature sets. | FS1 and FS2 scored; no model shown better on either |
-| C | Can the model's absolute error be predicted from interface properties? | not run |
+| C | Can the model's absolute error be predicted from interface properties? | scored; not shown to be predictable |
 
 Part B uses two feature sets. FS1 is PRODIGY's own — six contact classes by polarity plus
 non-interacting surface — and asks whether the limitation is the functional form. FS2 adds
@@ -386,6 +396,158 @@ undefined: on 20 complexes, cross-validation chose `min_samples_leaf` 10, with w
 tree can split, and the forest returns about the subset's mean. These fits are left out
 of the R medians and the figure (`LIMITATIONS.md`).
 
+### Part C: predicting PRODIGY's error from interface properties
+
+All figures in this section come from `scripts/part_c_error_model.py`, which writes them to
+`results/part_c.csv`, the per-fold figures to `results/part_c_folds.csv` and every
+out-of-fold prediction to `results/part_c_predictions.csv`. The script was committed before
+it was run on the hold-out. A random forest predicts the absolute error
+|dG_pred - dG_exp| from the eight features of `DECISION 7`, in repeated nested
+cross-validation split by cluster: 5 outer folds, 5 repeats, 5 inner folds for tuning.
+
+The preregistered subset is the X-ray structures of the analysis set at 2.5 A or better,
+219 complexes in 178 clusters, of which 160 are antibody-antigen and 35 primary.
+
+| Run | Endpoint, within-type rank correlation | 5th percentile | 95% interval |
+|---|---|---|---|
+| Primary, mobility = B-factor ratio | +0.026 | −0.096 | [−0.120, +0.174] |
+| Robustness check, mobility = loop fraction | −0.044 | −0.154 | [−0.176, +0.095] |
+| 3.0 A sensitivity subset, 376 in 297 | +0.121 | +0.018 | [−0.004, +0.236] |
+
+**Verdict on the preregistered subset: not shown to be predictable.** The endpoint does not
+clear zero, and an effect of rho 0.17 (219 complexes) to 0.19 (178 clusters) would have
+been found with 80% power, so this is a null with power behind it rather than an absence of
+data. The secondary R^2 against a model that predicts each complex type's mean error is
+−0.024 [−0.171, +0.086]: the forest is not better than that baseline, and slightly worse.
+On the 35 primary complexes alone the Spearman correlation is +0.115 [−0.234, +0.422],
+where only an effect above rho 0.42 would have been visible, so that subset settles nothing
+either way.
+
+**Only the complex type carries weight.** Permutation importance is the rise in squared
+error when one feature is shuffled, averaged over the 25 outer folds, with cluster-bootstrap
+intervals (`DECISION 6b`). Direction is the partial dependence from the 25th to the 75th
+percentile, averaged over folds.
+
+| Feature | Importance, (kcal/mol)^2 | 5th percentile | Direction |
+|---|---|---|---|
+| Complex type | +0.342 | +0.161 | — |
+| NIS apolar | +0.162 | +0.084 | +0.011 |
+| Interface mobility (B-factor ratio) | +0.145 | +0.022 | −0.094 |
+| Interface contacts | +0.067 | −0.079 | −0.089 |
+| NIS charged | +0.054 | −0.005 | +0.063 |
+| Charged-charged fraction | +0.038 | −0.018 | −0.282 |
+| Apolar-apolar fraction | −0.005 | −0.160 | −0.163 |
+| Resolution | −0.020 | −0.064 | +0.004 |
+
+Complex type is the one feature with a clear effect, and Part A had already shown what it
+contains: TCR-pMHC complexes carry a far larger error than the other two types. So the
+model's one usable statement is something this project knew before Part C ran. Reading the
+other importances is of limited use anyway when the model as a whole is no better than its
+baseline (`LIMITATIONS.md`).
+
+**Section 6.2's prediction: not supported, with the proxy pointing the other way.** The
+preregistration predicted that a more mobile interface carries a larger error, because the
+contact model ignores the entropic cost of rigidifying it. The B-factor ratio's importance
+does clear zero (+0.145, 5th percentile +0.022), but its direction is −0.094: a *more*
+mobile interface goes with a *smaller* predicted error. Under `DECISION 6b` that is "not
+supported", and the opposite sign is recorded rather than announced as a finding in the
+other direction, because nothing was preregistered that way. The robustness check of
+section 5.3, with loop fraction in place of the B-factor ratio, gives mobility an
+importance of −0.065 that does not clear zero, so the two proxies agree on the verdict.
+
+**The 3.0 A subset disagrees about the endpoint, and that is reported rather than
+resolved.** The preregistered sensitivity subset of `DECISION 3` admits structures down to
+3.0 A, which gives 376 complexes in 297 clusters. There the endpoint is +0.121 with a 5th
+percentile of +0.018, which under the same rule counts as positive. Three things keep this
+from overturning the primary run: the 2.5 A subset is the preregistered primary and this
+one is the check, not the other way round; the R^2 on the larger subset is +0.013 [−0.079,
++0.094], so even where the ranking clears zero the forest still predicts no better than
+each type's mean error; and the larger subset admits exactly the low-resolution structures
+whose B-factors section 5.4 argued carry the least information. Section 6.2's verdict does
+not change on it: mobility's importance is +0.042 with a 5th percentile of −0.010.
+
+The honest reading is that a very weak ordering of the errors may exist and would need more
+than 219 complexes to see, and that it is in any case too weak to be useful.
+
+### Part C: a measured entropic term instead of a structural proxy (exploratory)
+
+All figures in this section come from `scripts/part_c_entropy.py`, which writes them to
+`results/part_c_entropy.csv` and the fate of every ITC complex to
+`results/part_c_entropy_log.csv`. The enthalpies it reads are curated in
+`data/itc_enthalpy.csv`: one row per complex with the value, the temperature it was
+measured at, the paper and the place in that paper. `DECISION 17` and `DECISION 17a` were
+both committed and pushed before any enthalpy entered a calculation, but the script itself
+was committed only after it ran, which departs from this project's usual order
+(`LIMITATIONS.md`).
+
+Both structural proxies came back unsupported, so the preregistration added one test of the
+same hypothesis against a measured quantity: on the complexes whose affinity was determined
+by isothermal titration calorimetry, -T*dS* = dG_exp - dH, with dH read from the paper the
+affinity record cites.
+
+Of the 50 ITC complexes in the analysis set, 32 in 30 clusters reach the endpoint. The
+other 18 are logged with a reason: one TCR-pMHC complex dropped for want of a within-type
+rank, 5 papers that report no dH at all, 4 that print it only as a curve, 3 whose paper
+measured by surface plasmon resonance although the database records ITC, and 5 whose value
+the paper itself makes doubtful. No complex was lost to the 2 K temperature rule; the
+largest gap found was 0.15 K.
+
+| | Value | 5th percentile | 95% interval |
+|---|---|---|---|
+| **Endpoint: partial correlation of -T*dS* with the error, dG_exp held fixed** | **+0.186** | −0.181 | [−0.243, +0.549] |
+| Beside it: the same correlation with no control | +0.177 | −0.189 | [−0.250, +0.551] |
+| Beside it: correlation of dG_exp with the error | −0.001 | −0.324 | [−0.380, +0.399] |
+
+**Not positive.** The sign agrees with the prediction, and so differs from the B-factor
+ratio, but the interval is far too wide to read anything into that. At 32 complexes in 30
+clusters only an effect above rho 0.46 to 0.48 would have been found with 80% power, so a
+weak or moderate relationship is not ruled out. The pre-specified sensitivity run that adds
+the 5 doubtful values back gives +0.157 [−0.217, +0.490] on 37 complexes: the same picture.
+
+The control mattered little here, because dG_exp and the error are themselves uncorrelated
+(−0.001), so the partial correlation and the uncontrolled one nearly coincide. This is
+exploratory under `DECISION 10`, and the published objections recorded in section 5.8
+before it ran — chiefly that the errors in measured dH and T*dS* are large and correlated —
+are not answered by it.
+
+### Where these numbers sit in the published record
+
+Checked against the original papers rather than secondary descriptions.
+
+**PRODIGY outside its own benchmark.** Romero-Molina et al. 2022 report R = 0.74 on the
+79-complex benchmark of the original paper, quoted from it rather than re-measured, and
+R = 0.31 with MAE 2.5 on 90 complexes from PDBbind v2020. A fall out of sample is therefore
+already published. What this project adds is a hold-out with the overlap removed by
+sequence rather than by PDB code, split by complex type, with intervals and a stated
+detectable effect.
+
+**Antibody-antigen.** Guest et al. 2021 assembled 67 antibody-antigen complexes, 51 of them
+with a measured dG, and correlated 20 scoring functions and interface descriptors against
+those values. The best was Rosetta REF15 at r = 0.46; interface size reached only r = 0.18,
+and 14 of the 23 terms in their Table S8 do not clear p = 0.05 at n = 51. That
+structure-based predictors do poorly on this class is therefore published.
+
+PRODIGY is named in their Methods among the tools run, but it appears in neither Figure 8
+nor Table S8 nor the text, so no correlation for it on antibody-antigen complexes appears
+to have been published. Why it is absent is not stated, and is not guessed at here. The
+figure above, R = 0.03 [−0.13, +0.18] on 277 complexes in 235 clusters, appears to be the
+first, and it falls below the simplest descriptors in their table — interface size 0.18,
+DCOMPLEX 0.16, VDW 0.12 — which are the nearest things there to a contact count. The two
+sets are not directly comparable: theirs is 51 complexes with its own spread of dG, and at
+the spread of this project's antibody group a correlation near 0.48 would be expected from
+spread alone. 19 of the 42 complexes with affinities in their published table are in this
+project's analysis set, and none of those 42 is in PRODIGY's training set.
+
+**TCR-pMHC.** No published evaluation of PRODIGY, or of any other contact-based dG
+predictor, on TCR-pMHC complexes was found. The model was never fitted on one: the 81
+training complexes contain no TCR-pMHC complex, and of the 122 the original paper starts
+from it describes 10 as antibody-antigen and names no TCR category at all. That paper
+reports neither a breakdown of accuracy by class nor any statement about where the model
+should not be used.
+The systematic overprediction reported above — 53 of 54 complexes predicted to bind more
+strongly, by 4.6 kcal/mol on average — is the result here with the least prior work behind
+it, and also the one resting on the fewest clusters.
+
 ### Inside the training set
 
 None of this involves the hold-out.
@@ -462,6 +624,8 @@ python -m venv .venv
 .venv/Scripts/python scripts/fs2_features.py             # FS2 features of DECISION 16; fetches the 81 from RCSB
 .venv/Scripts/python scripts/part_b_head_to_head.py      # Part B, FS1 and FS2: about 2 hours, mostly the nested CV
 .venv/Scripts/python scripts/part_b_learning_curve.py    # Part B learning curve, exploratory: about 5 hours
+.venv/Scripts/python scripts/part_c_error_model.py       # Part C: the error model, three runs
+.venv/Scripts/python scripts/part_c_entropy.py           # Part C: DECISION 17, the measured-entropy check
 ```
 
 Two raw files cannot be fetched automatically, and `download_data.py` says so rather than
@@ -487,6 +651,7 @@ data/
   tcr_chain_mapping.csv             TCR-pMHC chains read from the structures
   complex_types.csv                 complex type per hold-out entry (DECISION 11a)
   other_method_lookup.csv           methods looked up for "Other" complexes (DECISION 1b)
+  itc_enthalpy.csv                  dH read from the affinity papers of the ITC complexes (DECISION 17)
   raw/                              not committed; fetched by download_data.py
   structures/                       not committed; downloaded or unpacked by the scripts
 results/              tables regenerated by the scripts
@@ -530,6 +695,25 @@ anticipated or unverified. Nothing marked unverified appears in this file.
   T-cell receptor databases, for complex type (`DECISION 11a`).
 - Geng C et al. Protein Eng Des Sel 2016, doi:10.1093/protein/gzw020. Table I defines
   the measurement-method codes SKEMPI uses.
+- Guest JD, Vreven T, Zhou J, Moal I, Jeliazkov JR, Gray JJ, Weng Z, Pierce BG. *An
+  expanded benchmark for antibody-antigen docking and affinity prediction reveals insights
+  into antibody recognition determinants.* Structure 2021;29:606-621.e5,
+  doi:10.1016/j.str.2021.01.005. The only independent benchmark of affinity predictors on
+  antibody-antigen complexes found; Figure 8 and Table S8 are the comparison used above.
+- Romero-Molina S, Ruiz-Blanco YB, Mieres-Perez J, Harms M, Munch J, Ehrmann M,
+  Sanchez-Garcia E. *PPI-Affinity: a web tool for the prediction and optimization of
+  protein-peptide and protein-protein binding affinity.* J Proteome Res 2022;21:1829-1841,
+  doi:10.1021/acs.jproteome.2c00020. Table 1 is the source of the 0.74 against 0.31 figures.
+- Chodera JD, Mobley DL. *Entropy-enthalpy compensation: role and ramifications in
+  biomolecular ligand recognition and design.* Annu Rev Biophys 2013;42:121-142,
+  doi:10.1146/annurev-biophys-083012-130318. Recorded in section 5.8 as an objection to
+  decomposing dG, before the measured-entropy check ran.
+- Marillet S, Boudinot P, Cazals F. *High-resolution crystal structures leverage protein
+  binding affinity predictions.* Proteins 2016;84:9-20, doi:10.1002/prot.24946. Reports
+  that interface flexibility and the difficulty of affinity prediction do not correlate.
+- Sun Z, Liu Q, Qu G, Feng Y, Reetz MT. *Utility of B-factors in protein science.* Chem Rev
+  2019;119:1626-1665, doi:10.1021/acs.chemrev.8b00290. Why raw B-factors need normalizing
+  before they are read as flexibility, which is what section 5.4 does.
 
 ## Tools
 

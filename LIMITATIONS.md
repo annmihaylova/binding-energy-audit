@@ -265,7 +265,49 @@ chosen because it takes hours to run and needs its own rule for shuffling cluste
 near-copies, which would be one more decision made with the hold-out in view.
 
 The size of the effect is not known. A result that clears zero by a small margin should be
-read with that in mind, and the README says so if it happens.
+read with that in mind, and the README says so if it happens. The 3.0 A sensitivity subset
+did clear zero by a small margin (5th percentile +0.018), so this caveat is live.
+
+### The error model is no better than its baseline, which makes its importances hard to read
+
+**measured; recorded, not fixed.** On the preregistered 2.5 A subset the forest's R^2
+against a model that predicts each complex type's mean error is −0.024 [−0.171, +0.086],
+and on the 3.0 A subset +0.013 [−0.079, +0.094]. In both it is indistinguishable from that
+baseline.
+
+Permutation importance is still reported, because `DECISION 6b` fixed it in advance and
+because section 6.2's verdict is defined through it. But the quantity it measures is how
+much a feature contributes to *this* model's predictions, and a model that predicts no
+better than a per-type mean has little for a feature to contribute to. The importances
+should therefore be read as a description of the fitted forest, not as evidence about which
+interface properties govern PRODIGY's error. The one importance that is large and stable,
+complex type, is also the one Part A had already established.
+
+This weakens the "not supported" verdict for section 6.2 in a direction worth naming: a
+feature can fail to matter to a model that itself does not work, without that saying much
+about the hypothesis behind the feature. It is one of the reasons `DECISION 17` added a
+test against a measured quantity.
+
+### The two resolution subsets of Part C disagree about the endpoint
+
+**measured; recorded, not fixed.** The preregistered subset (X-ray, 2.5 A or better, 219
+complexes in 178 clusters) gives an endpoint of +0.026 with a 5th percentile of −0.096:
+not positive. The preregistered sensitivity subset of `DECISION 3` (3.0 A, 376 complexes
+in 297 clusters) gives +0.121 with a 5th percentile of +0.018: positive by the same rule.
+
+Nothing in the preregistration says what happens when the primary and the sensitivity
+subset disagree, so there is no rule to appeal to and none has been written after the fact.
+The README reports both and reads the verdict off the primary, which is the subset
+`DECISION 3` and section 5.4 chose in advance and for stated reasons.
+
+Three things bear on how much the disagreement is worth. The larger subset has 1.7 times
+the complexes, so part of the difference may be power rather than substance. Its R^2 is
+still about zero, so even there the model predicts no better than per-type means, and a
+rank correlation that clears zero while R^2 does not is a weak kind of positive. And the
+extra complexes are exactly the lower-resolution ones whose B-factors section 5.4 argued
+carry the least information, so the subset where the mobility feature should work worst is
+the one where the overall endpoint looks better. Whether that is a real effect of sample
+size or an artefact is not resolved here.
 
 ### Excluding by PDB code leaves the same complexes in the hold-out
 
@@ -311,6 +353,28 @@ project's candidate pool no PDBbind-sourced row survives the requirement of a re
 measurement method, which happens to exclude them, but that is a coincidence of filtering
 rather than a correction.
 
+### Two curation errors in the affinity source, found while reading its papers
+
+**measured.** Reading the affinity papers of the 50 ITC complexes for `DECISION 17` turned
+up two errors in PPB-Affinity that this project inherited.
+
+6DDM, 6DDR and 6DDV are recorded as measured by isothermal titration calorimetry. Their
+cited paper measured binding kinetics by surface plasmon resonance on a Biacore T200 and
+reports no calorimetry at all. The three were kept in the analysis set, because the
+measurement method enters this project only through `DECISION 1`'s reliability filter,
+which admits both methods; but any count of ITC complexes here is three too high, and the
+same mislabel will affect anyone who filters that dataset by method.
+
+3WIH's affinity looks like a misprint in the *paper*, not in the database. Its Table V
+gives K_d = 19 nM beside a K_a and a dG that correspond to about 1.9 nM, a difference of
+roughly 1.35 kcal/mol in dG. The recorded dG_exp used throughout this project comes from
+the 19 nM, so if the misprint is in K_d then 3WIH's contribution to Part A, Part B and the
+stratification is wrong by that amount. One complex out of 379 cannot move any reported
+figure appreciably, and the value was left as recorded rather than corrected on a reading
+of a table, which would be a change to the data made after the results were known.
+`DECISION 17a` excludes 3WIH from the measured-entropy endpoint for the same reason and
+keeps it in that check's sensitivity run.
+
 ---
 
 ## Findings that are weaker than they first appear
@@ -348,6 +412,51 @@ against the typeset article, where Table II is on page 485.
 filed as NC, are antibody-antigen complexes as well. Its correlation is 0.360 with a bootstrap CI of [-0.33, 0.77], which
 supports no claim at all and is used nowhere. Only the statement about spread is used,
 because spread is estimated far more stably at that sample size than association is.
+
+### The measured-entropy check is thinner than DECISION 17 expected
+
+**measured.** `DECISION 17` was settled on counts, before any enthalpy was read, and it
+recorded that both remaining complex types would stay above the 15-cluster floor of
+`DECISION 9`: 49 complexes in 42 clusters, 29 antibody-antigen and 20 primary. Extraction
+removed more than that arithmetic allowed for. What reaches the endpoint is 32 complexes in
+30 clusters: 19 antibody-antigen in 17 clusters and **13 primary in 13 clusters**, which is
+below the floor.
+
+The floor is not formally breached, because the check reports one pooled partial
+correlation and never analyses a type on its own; the types enter only through ranking
+within type. But the statement in `DECISION 17` that both types would stay above 15 is no
+longer true of the set that was actually analysed, and the pooled figure now leans on 19
+antibody complexes in 17 clusters.
+
+The stopping threshold of 25 complexes was cleared with 32, so the check was run rather
+than abandoned. At that size only an effect above rho 0.46 to 0.48 is detectable with 80%
+power, which is a weaker test than the 0.37 to 0.40 `DECISION 17` quoted from its 49-complex
+count. The README gives the figures that apply to the set analysed, not the ones in the
+decision.
+
+### The antibody result is new as a number, not as a direction
+
+**measured.** Guest et al. 2021 correlated 20 scoring functions and interface descriptors
+against measured dG on 51 antibody-antigen complexes. The best reached r = 0.46 and
+interface size only 0.18, so the general claim that structure-based predictors rank this
+class poorly was published five years before this project. PRODIGY is named in their
+Methods among the tools run but appears in neither Figure 8, nor Table S8, nor the text, so
+the specific figure for PRODIGY seems not to have been published; the reason for its
+absence is not stated by them and is not inferred here.
+
+Two things follow. The hold-out figure of R = 0.03 [−0.13, +0.18] on 277 complexes should
+be presented as filling in a number, on a set five times larger and with the training
+overlap removed, not as a discovery that the class is hard. And the comparison with their
+table is loose: 51 complexes against 277, a different spread of dG, Pearson against
+Pearson but on different selections, and no cluster structure in their intervals. 19 of the
+42 complexes with affinities in their published table are in this project's analysis set,
+and none of the 42 is in PRODIGY's training set, so the two measurements are at least both
+out of sample.
+
+By contrast no published evaluation of PRODIGY, or of any other contact-based dG predictor,
+on TCR-pMHC complexes was found, and the original paper contains no TCR-pMHC complex and no
+statement restricting the model's use by class. The TCR-pMHC result therefore has the least
+prior work behind it and the fewest clusters supporting it, 20, at the same time.
 
 ### Power of the secondary method comparison
 
@@ -493,6 +602,40 @@ This project does not inherit that silently: `DECISION 1` turns it into a questi
 ---
 
 ## Process
+
+### The measured-entropy script was committed only after it had run
+
+**measured.** Every other script that touches the hold-out was committed, and usually
+pushed, before it ran, and the git history shows the order. `scripts/part_c_entropy.py` was
+not: it was written, explained, approved and run in one sitting, and committed afterwards
+together with its results.
+
+What the binding rule requires was still met. `DECISION 17` and `DECISION 17a` fixed the
+quantity, the set, the endpoint, the temperature rule, the stopping threshold and the
+treatment of doubtful values, and both were committed and pushed before any enthalpy
+entered a calculation; `DECISION 17a` was settled after the values in text and tables had
+been read but before the figure and supplement values were read and before anything was
+computed, and says so. So the analysis was fixed in advance even though the file was not.
+
+What is lost is the external check. With the script committed first, a reader can verify
+from the history that the code could not have been adjusted once the answer was visible.
+Here that has to be taken on the author's word. The result is exploratory in any case, but
+the practice should not have slipped, and it is recorded rather than quietly repaired.
+
+### Part C's error model prints the wrong detectable effect for two of its three runs
+
+**measured; not yet fixed.** `scripts/part_c_error_model.py` holds the power figures in a
+constant, `DETECTABLE`, computed for the preregistered 2.5 A subset: rho 0.17 at 219
+complexes to 0.19 at 178 clusters, and 0.42 to 0.46 for the 35 primary complexes. It prints
+that same constant for all three runs. The 3.0 A sensitivity subset has 376 complexes in
+297 clusters, where the detectable effect is 0.13 to 0.15, and 48 primary complexes in 42
+clusters, where it is 0.36 to 0.39. Its printed power line is therefore too pessimistic.
+
+The defect is confined to the console output. `results/part_c.csv` stores no power figure,
+no reported result was derived from the printed line, and the README quotes the detectable
+effect only for the 2.5 A subset, where the constant is correct. Fixing it means computing
+the figures from each run's own counts, as `scripts/part_c_entropy.py` already does, which
+would change no number in any output file.
 
 ### The reproduction tolerances were generous, not well calibrated
 
