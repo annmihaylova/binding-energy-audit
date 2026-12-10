@@ -1120,6 +1120,33 @@ project's data, and neither was known when Parts A to C ran.
 >
 > **Status.** Not a new analysis and not exploratory: the same preregistered analyses on
 > corrected input. Reported with the same rules as before.
+>
+> **Addition, 9 December 2026: which records follow the new numbering.** Renumbering the
+> coordinates leaves the header records pointing at residue numbers that no longer exist.
+> Two scripts in this project read such records, so the choice matters and is recorded here
+> rather than left to the code.
+>
+> MODRES records are rewritten along with the coordinates. `measure_modified_residue_bias.py`
+> reads them to find a modified residue and its standard parent, and it checks that the dG
+> it recomputes equals the dG the build recorded, which forces it onto the same files the
+> build scores. Across the hold-out every MODRES record names a residue that has
+> coordinates, so the rewrite cannot make its lookup miss or land on a different residue.
+>
+> SEQADV records are **also** rewritten where they name a residue that has coordinates, but
+> `crystal_substitutions.py` keeps reading the deposited files, because 2586 SEQADV records
+> across the hold-out name a residue the crystal never resolved, an expression tag most
+> often. Renumbering cannot give those a residue to point at, and for 897 of them the number
+> they carry is the new number of some other residue; reading the rewritten files would make
+> that script report a substitution where the crystal has none. It therefore reports
+> deposited numbering, which a reader can also check against the PDB entry.
+>
+> HELIX, SHEET, SITE, SSBOND, LINK, CISPEP and DBREF are left as deposited. Nothing in this
+> project reads them and PRODIGY ignores them, so in a rewritten file they disagree with the
+> coordinates. Any later script that reads them must use `data/structures/holdout`. This is
+> recorded in `LIMITATIONS.md` so that it is not rediscovered the hard way.
+>
+> This addition changes no endpoint, no filter and no prediction. It states which files each
+> script reads, and why.
 
 ---
 
@@ -2883,3 +2910,4 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-12-09 | Added `DECISION 18`: whether the systematic error on TCR-pMHC can be removed by a per-type constant | Part A found that 53 of 54 TCR-pMHC complexes are predicted to bind more strongly than measured, by 4.59 kcal/mol. Nothing in Parts A to C asks whether that offset is removable, and the answer changes what a reader should do with the tool. The author chose: one constant per complex type, the mean signed error of the training folds, estimated by repeated 5-fold cross-validation split by cluster with seeds 0 to 4; the endpoint is the reduction in MAE on TCR-pMHC with a 95% cluster bootstrap, counted as working if the interval excludes zero; the other two types are reported beside it without a verdict, so there is one comparison and no family to correct. Recorded before it ran: a constant, and any affine map, leaves Pearson R and Spearman rho unchanged, so the check can move the systematic error and nothing else; and because the constant is learned from hold-out affinities, a positive result licenses de-biasing a class from measured examples, not a correction applied without data. The mean rather than the median was chosen so that the estimator is not picked to suit the metric it is judged by. Exploratory under `DECISION 10`, and not a fifth primary test. |
 | 2026-12-09 | Added `DECISION 19`: whether the relationship between interface size and measured affinity accounts for the TCR-pMHC offset | Section 3.6 showed the offset is about 4.6 kcal/mol and removable by a constant, but not where it comes from. The author chose a test that uses no model output at all: a line of measured dG on total interface contacts, fitted on the 81 training complexes, applied to the TCR-pMHC complexes, with the mean of dg_exp - dG_line as the quantity. Regressing PRODIGY's error on contacts was rejected as circular, since the prediction is a linear function of those same counts. Two figures are reported, the predicted offset and the fraction it is of the measured 4.59, each with a cluster bootstrap that resamples the TCR-pMHC clusters and the 81 training complexes together so the ratio's interval accounts for both; no threshold and no verdict. The share of TCR-pMHC complexes whose contact count lies inside the training range is reported first, and the endpoint repeated on that subset, because a line says nothing reliable outside the range it was fitted on. Recorded before it ran: a matching figure is consistent with the mechanism and does not prove it, and one predictor is a simplification of a model with nine terms. Exploratory under `DECISION 10`. |
 | 2026-12-09 | Added `DECISION 20`: hold-out structures are renumbered, because PRODIGY silently deletes residues with an insertion code | An external review of the repository found that `prodigy_prot` 2.5.1 detaches every residue whose insertion code is not blank, without warning. The 81 training structures are renumbered and carry none; the hold-out comes from RCSB and does. Over the analysis set that is 1054 residues in 96 of 277 antibody-antigen complexes, 31 in 23 of 54 TCR-pMHC and 6 in 2 of 48 primary, and for antibodies the Kabat scheme puts them in the CDR loops that contact the antigen. So the model was fitted on whole interfaces and tested on truncated ones. Fourteen affected complexes were rescored before and after renumbering: antibodies move by -0.483 kcal/mol on average, TCR-pMHC by +0.033, primary by -0.050; the direction could not be reasoned out beforehand because Equation 2 carries mixed signs. The author chose to renumber every hold-out structure and rerun, making that the primary result since the training archive is renumbered too, while keeping the as-deposited figures beside it because that is how a reader runs the tool. Membership, filters and grouping are untouched; only the scoring input changes. The expected shifts are written into the decision before the rerun. |
+| 2026-12-09 | `DECISION 20` addition: MODRES and SEQADV follow the new numbering, and `crystal_substitutions.py` stays on the deposited files | Renumbering the coordinates left the header records pointing at numbers that no longer exist, and two scripts read such records. `measure_modified_residue_bias.py` finds a modified residue through MODRES and checks that the dG it recomputes equals the dG the build recorded; on the deposited files that check failed for 2J4W (10.509 against 11.6), which is how the inconsistency was found. The author chose to rewrite MODRES and SEQADV along with the coordinates, so that the first script can read the same files the build scores: across the hold-out every MODRES record names a residue that has coordinates, so no lookup can miss or land on another residue. `crystal_substitutions.py` keeps reading the deposited files, because 2586 SEQADV records name a residue the crystal never resolved and for 897 of them the number they carry is the new number of a different residue, which would make it report substitutions the crystal does not have. HELIX, SHEET, SITE, SSBOND, LINK, CISPEP and DBREF are left as deposited and nothing reads them. The same work fixed two things in `scripts/build_holdout.py`: a missing structure was fetched into whichever folder was being scored, so the renumbered folder could have received a file carrying insertion codes under a name promising none, and the as-deposited run wrote over the primary table instead of its own. No endpoint, filter or prediction changes; the renumbered coordinates are byte-identical to those already scored. |
