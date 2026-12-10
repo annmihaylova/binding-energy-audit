@@ -41,7 +41,13 @@ TCR_MAPPING = ROOT / "data" / "tcr_chain_mapping.csv"
 SABDAB = ROOT / "data" / "raw" / "sabdab2" / "sabdab_summary_all.csv"
 LOOKUP = ROOT / "data" / "other_method_lookup.csv"
 PAPER_CHECK = ROOT / "data" / "primary_paper_check.csv"
-STRUCTURES = ROOT / "data" / "structures" / "holdout"
+DEPOSITED = ROOT / "data" / "structures" / "holdout"
+RENUMBERED = ROOT / "data" / "structures" / "holdout_renumbered"
+# DECISION 20: the renumbered structures are the primary input, because the 81
+# training structures are renumbered too and PRODIGY silently deletes residues
+# carrying an insertion code. --structures deposited reproduces the figures as
+# they were first reported, which is how a reader runs the tool on a PDB file.
+STRUCTURES = RENUMBERED
 # Copies holding only the two partners of each complex; see selected_chains().
 SELECTED = ROOT / "data" / "structures" / "holdout_selected"
 RESULTS = ROOT / "results"
@@ -421,7 +427,17 @@ def run(exe: Path, path: Path, ligand: list[str], receptor: list[str],
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument("--structures", choices=("renumbered", "deposited"),
+                        default="renumbered",
+                        help="which copy of the structures to score (DECISION 20)")
     args = parser.parse_args()
+
+    global STRUCTURES
+    STRUCTURES = RENUMBERED if args.structures == "renumbered" else DEPOSITED
+    if args.structures == "renumbered" and not STRUCTURES.is_dir():
+        sys.exit("data/structures/holdout_renumbered is missing. "
+                 "Run scripts/renumber_structures.py first (DECISION 20).")
+    print(f"scoring the {args.structures} structures: {STRUCTURES.relative_to(ROOT)}")
 
     prodigy, crystal = tool("prodigy"), tool("prodigy_cryst")
     scfv = load_scfv_chains()
