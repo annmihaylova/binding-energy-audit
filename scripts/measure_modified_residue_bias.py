@@ -13,8 +13,17 @@ by its standard parent amino acid, as named in the file's own MODRES record
 parent also has. PRODIGY is run on both versions with the same selection and
 cut-off, and the difference in predicted dG is the bias the rule accepts.
 
-Run after scripts/build_holdout.py. It computes no metric against measured
-affinity; only predictions are compared with predictions.
+It reads the renumbered structures (`DECISION 20`), the same files the build
+scores, because its own check requires the dG it recomputes to match the dG the
+build recorded. That is safe here: of the MODRES records across the hold-out,
+every one names a residue that has coordinates, so renumbering them cannot make
+a lookup miss or land on the wrong residue. `crystal_substitutions.py`, which
+reads SEQADV rather than MODRES, stays on the deposited files for the opposite
+reason, stated there.
+
+Run after scripts/build_holdout.py and scripts/renumber_structures.py. It
+computes no metric against measured affinity; only predictions are compared
+with predictions.
 
 Usage:
     .venv/Scripts/python scripts/measure_modified_residue_bias.py
@@ -36,7 +45,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_holdout import selected_chains  # noqa: E402
 
 TABLE = ROOT / "results" / "holdout.csv"
-STRUCTURES = ROOT / "data" / "structures" / "holdout"
+# The renumbered copies, so that the baseline PRODIGY run here reproduces the
+# build's own dg_pred. See the note in the module docstring.
+STRUCTURES = ROOT / "data" / "structures" / "holdout_renumbered"
 OUT = ROOT / "results" / "modified_residue_bias.csv"
 CUTOFF = "5.5"
 

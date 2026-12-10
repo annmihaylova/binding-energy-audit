@@ -15,6 +15,15 @@ substituted residue to any heavy atom of the other side of the complex. The
 cut-off that counts as "in the interface" is PRODIGY's own contact cut-off,
 5.5 A, the same one DECISION 13 already uses for modified residues.
 
+This script reads the structures as they were deposited, not the renumbered
+copies of `DECISION 20`, and must keep doing so. Many SEQADV lines name a
+residue that the crystal never resolved, an expression tag above all: 2586 of
+them across the hold-out. Renumbering cannot give those a residue to point at,
+and for 897 of them the number they carry happens to be the new number of some
+other residue, which would make this script report a substitution at a place
+that has none. The numbers printed here are also the deposited ones, so a
+reader can check any row against the PDB entry itself.
+
 Nothing here reads an affinity or a prediction.
 
 Usage:
@@ -34,6 +43,7 @@ from Bio.PDB.Polypeptide import is_aa
 ROOT = Path(__file__).resolve().parent.parent
 HOLDOUT = ROOT / "results" / "holdout.csv"
 ANALYSIS = ROOT / "results" / "holdout_analysis_set.csv"
+# Deposited, not renumbered, and deliberately. See the module docstring.
 STRUCTURES = ROOT / "data" / "structures" / "holdout"
 OUT = ROOT / "results" / "crystal_substitutions.csv"
 

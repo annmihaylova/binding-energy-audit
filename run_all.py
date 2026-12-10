@@ -40,6 +40,14 @@ class Step:
     what: str          # one line, what it is for
     cost: str          # rough wall-clock, measured unless marked otherwise
     network: bool = False
+    args: tuple[str, ...] = ()        # command-line arguments, if the step needs any
+    label: str | None = None          # set when one script runs twice, so that
+                                      # --only, --from and --skip can name each run
+
+    @property
+    def key(self) -> str:
+        """What --only, --from and --skip call this step."""
+        return self.label or self.name
 
 
 # The order is the one the inputs force: a script may only read what an earlier
@@ -54,7 +62,16 @@ STEPS: tuple[Step, ...] = (
     Step("survey_holdout_source", "what the hold-out can draw on", "seconds"),
     Step("pilot_holdout", "the 60-complex pilot behind DECISION 12", "minutes", True),
     Step("resolve_tcr_chains", "TCR-pMHC chains read from the structures", "minutes", True),
-    Step("build_holdout", "assemble the hold-out; computes no metric", "tens of minutes", True),
+    # DECISION 20 runs the build twice. The first pass downloads every structure
+    # and scores the files as RCSB deposits them; those figures are the ones the
+    # write-up reports beside the primary ones. The renumbering then needs those
+    # downloads, and the second pass scores what it produced.
+    Step("build_holdout", "DECISION 20: download the structures and score them as deposited",
+         "tens of minutes", True, ("--structures", "deposited"), "build_holdout_as_deposited"),
+    Step("renumber_structures", "DECISION 20: remove the insertion codes PRODIGY deletes",
+         "about 10 seconds"),
+    Step("build_holdout", "assemble the hold-out, on the renumbered structures; "
+         "computes no metric", "tens of minutes", True),
     Step("classify_complex_type", "DECISION 11a: antibody, TCR-pMHC, primary", "minutes"),
     Step("measure_modified_residue_bias", "DECISION 13 residual", "minutes"),
     Step("check_sequence_overlap", "DECISION 14 and 14a: remove near-copies, group the rest",
@@ -77,14 +94,14 @@ STEPS: tuple[Step, ...] = (
     Step("part_c_entropy", "Part C: DECISION 17, the measured-entropy check", "about 30 seconds"),
 )
 
-BY_NAME = {step.name: step for step in STEPS}
+BY_NAME = {step.key: step for step in STEPS}
 
 
 def check_scripts_exist() -> list[str]:
     """Every step must name a script, and every script must be a step."""
-    missing = [s.name for s in STEPS if not (SCRIPTS / f"{s.name}.py").exists()]
+    missing = [s.key for s in STEPS if not (SCRIPTS / f"{s.name}.py").exists()]
     on_disk = {p.stem for p in SCRIPTS.glob("*.py")} - {"__init__"}
-    unlisted = sorted(on_disk - set(BY_NAME))
+    unlisted = sorted(on_disk - {s.name for s in STEPS})
     problems = []
     if missing:
         problems.append(f"listed here but not in scripts/: {', '.join(missing)}")
@@ -99,26 +116,26 @@ def choose(args: argparse.Namespace) -> list[Step]:
         unknown = [n for n in args.only if n not in BY_NAME]
         if unknown:
             raise SystemExit(f"unknown step: {', '.join(unknown)}")
-        steps = [s for s in steps if s.name in args.only]
+        steps = [s for s in steps if s.key in args.only]
     elif args.start:
         if args.start not in BY_NAME:
             raise SystemExit(f"unknown step: {args.start}")
-        at = [s.name for s in steps].index(args.start)
+        at = [s.key for s in steps].index(args.start)
         steps = steps[at:]
     if args.skip:
         unknown = [n for n in args.skip if n not in BY_NAME]
         if unknown:
             raise SystemExit(f"unknown step: {', '.join(unknown)}")
-        steps = [s for s in steps if s.name not in args.skip]
+        steps = [s for s in steps if s.key not in args.skip]
     return steps
 
 
 def show(steps: list[Step]) -> None:
-    width = max(len(s.name) for s in steps)
+    width = max(len(s.key) for s in steps)
     print(f"{len(steps)} steps, in order:\n")
     for i, step in enumerate(steps, 1):
         net = " [network]" if step.network else ""
-        print(f"  {i:2d}. {step.name:{width}}  {step.cost:<18}{net}\n"
+        print(f"  {i:2d}. {step.key:{width}}  {step.cost:<18}{net}\n"
               f"      {step.what}")
     print("\nCosts are rough wall-clock on the author's laptop, not a promise.")
 
@@ -129,26 +146,27 @@ def run(steps: list[Step]) -> int:
     done: list[tuple[str, float]] = []
 
     for i, step in enumerate(steps, 1):
-        head = f"[{i}/{len(steps)}] {step.name}"
+        head = f"[{i}/{len(steps)}] {step.key}"
         print(f"\n{'=' * 78}\n{head}  —  {step.what}\n{'=' * 78}", flush=True)
         at = time.time()
         finished = subprocess.run(
-            [sys.executable, "-X", "utf8", str(SCRIPTS / f"{step.name}.py")],
+            [sys.executable, "-X", "utf8", str(SCRIPTS / f"{step.name}.py"),
+             *step.args],
             cwd=ROOT)
         took = time.time() - at
         if finished.returncode != 0:
             print(f"\n{'=' * 78}")
-            print(f"{step.name} exited with {finished.returncode} after {minutes(took)}.")
+            print(f"{step.key} exited with {finished.returncode} after {minutes(took)}.")
             print("Nothing after it was run, because every later step reads what it writes.")
-            if step.name == "download_data":
+            if step.key == "download_data":
                 print("On a fresh machine this is expected: two raw files have to be\n"
                       "fetched by hand. The step above says which, and where from.")
             print(f"Fix it, then carry on with:\n"
-                  f"  {Path(sys.executable).name} run_all.py --from {step.name}")
+                  f"  {Path(sys.executable).name} run_all.py --from {step.key}")
             report(done, time.time() - started)
             return finished.returncode
-        done.append((step.name, took))
-        print(f"\n-- {step.name} finished in {minutes(took)}", flush=True)
+        done.append((step.key, took))
+        print(f"\n-- {step.key} finished in {minutes(took)}", flush=True)
 
     print(f"\n{'=' * 78}\nAll {len(steps)} steps finished.")
     report(done, time.time() - started)

@@ -544,6 +544,32 @@ keeps it in that check's sensitivity run.
 
 ---
 
+### The renumbered structures disagree with their own header records
+
+`DECISION 20` renumbers the hold-out structures so that PRODIGY stops deleting residues
+that carry an insertion code. The coordinate records are renumbered, and so are the MODRES
+and SEQADV records that name a residue which has coordinates. Every other header record
+that names a residue by number is left exactly as deposited: HELIX, SHEET, SITE, SSBOND,
+LINK, CISPEP and DBREF. In a rewritten file those records therefore point at residue
+numbers that no longer exist, or worse, at numbers that now belong to a different residue.
+
+This is harmless for everything in this project today. PRODIGY reads none of them, and the
+two scripts that do read header records were checked one at a time:
+`measure_modified_residue_bias.py` reads MODRES, which is rewritten and which across the
+hold-out never names an unresolved residue, so it reads the renumbered files;
+`crystal_substitutions.py` reads SEQADV, of which 2586 records name a residue the crystal
+never resolved and 897 carry a number that after renumbering belongs to some other
+residue, so it reads the deposited files and says so in its own docstring.
+
+Any script added later that reads a header record must use `data/structures/holdout`, the
+deposited copy, and not `data/structures/holdout_renumbered`. Nothing in the code enforces
+this; it is a convention held up by comments and by this entry. The honest fix would be to
+remap every record type, which was judged more surface area than the question justifies.
+
+The inconsistency was found by a check already in the code rather than by reading: on the
+deposited files `measure_modified_residue_bias.py` recomputed dG = 10.509 for 2J4W while
+the build had recorded 11.6, and refused to continue.
+
 ## Findings that are weaker than they first appear
 
 ### Non-cognate complexes

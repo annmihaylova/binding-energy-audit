@@ -53,6 +53,10 @@ SELECTED = ROOT / "data" / "structures" / "holdout_selected"
 RESULTS = ROOT / "results"
 TABLE = RESULTS / "holdout.csv"
 LOG = RESULTS / "holdout_filter_log.csv"
+# The as-deposited run of `DECISION 20` writes beside the primary one, so that
+# neither overwrites the other and both can be compared afterwards.
+TABLE_DEPOSITED = RESULTS / "holdout_as_deposited.csv"
+LOG_DEPOSITED = RESULTS / "holdout_filter_log_as_deposited.csv"
 
 # PREREGISTRATION.md: DECISION 1 and 1a fix the methods, DECISION 3 the
 # resolution, DECISION 12a the unit and the spread limit.
@@ -287,9 +291,15 @@ def download(code: str) -> Path:
     A failed download stops the build. It is not a filter, and logging it as a
     dropped complex would shrink the hold-out for a reason that has nothing to
     do with the complex.
+
+    The file is cached in data/structures/holdout, the deposited copy, and the
+    caller decides which copy to score.
     """
-    STRUCTURES.mkdir(parents=True, exist_ok=True)
-    path = STRUCTURES / f"{code}.pdb"
+    # Always the deposited folder, whichever copy is being scored. Fetching
+    # into the renumbered folder would put a file carrying insertion codes
+    # under a name that promises none, and nothing afterwards would notice.
+    DEPOSITED.mkdir(parents=True, exist_ok=True)
+    path = DEPOSITED / f"{code}.pdb"
     if path.exists() and path.stat().st_size > 0:
         return path
     try:
@@ -432,12 +442,15 @@ def main() -> int:
                         help="which copy of the structures to score (DECISION 20)")
     args = parser.parse_args()
 
-    global STRUCTURES
+    global STRUCTURES, TABLE, LOG
     STRUCTURES = RENUMBERED if args.structures == "renumbered" else DEPOSITED
     if args.structures == "renumbered" and not STRUCTURES.is_dir():
         sys.exit("data/structures/holdout_renumbered is missing. "
                  "Run scripts/renumber_structures.py first (DECISION 20).")
+    if args.structures == "deposited":
+        TABLE, LOG = TABLE_DEPOSITED, LOG_DEPOSITED
     print(f"scoring the {args.structures} structures: {STRUCTURES.relative_to(ROOT)}")
+    print(f"writing {TABLE.relative_to(ROOT)}")
 
     prodigy, crystal = tool("prodigy"), tool("prodigy_cryst")
     scfv = load_scfv_chains()
@@ -492,7 +505,11 @@ def main() -> int:
                        "p_bio": "", "dg_pred": "", "modified_residues": "",
                        "chain_note": ""})
 
-        path = download(code)
+        download(code)                 # fetched once, into the deposited folder
+        path = STRUCTURES / f"{code}.pdb"
+        if not path.exists():
+            sys.exit(f"{path.relative_to(ROOT)} is missing. Run "
+                     f"scripts/renumber_structures.py first (DECISION 20).")
         try:
             facts = inspect(path, ligand, receptor)
         except Exception as exc:                      # noqa: BLE001
