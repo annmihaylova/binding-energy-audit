@@ -3,13 +3,13 @@
 **Project:** binding-energy-audit — auditing PRODIGY outside its training set.
 **Author:** Anna Mikhailova.
 **Drafted:** 2026-11-26.
-**Status:** DRAFT. All thirty-two decisions are settled — `DECISION 1`, `DECISION 1a`,
+**Status:** DRAFT. All thirty-three decisions are settled — `DECISION 1`, `DECISION 1a`,
 `DECISION 1b`, `DECISION 1c`, `DECISION 2`, `DECISION 3`, `DECISION 4`, `DECISION 5`,
 `DECISION 5a`, `DECISION 6`, `DECISION 6a`, `DECISION 6b`, `DECISION 7`, `DECISION 8`, `DECISION 8a`, `DECISION 9`, `DECISION 9a`, `DECISION 10`, `DECISION 11`,
 `DECISION 11a`, `DECISION 12`, `DECISION 12a`, `DECISION 13`, `DECISION 14`,
 `DECISION 14a`,
-`DECISION 15`, `DECISION 15a`, `DECISION 16`, `DECISION 17`, `DECISION 17a`, `DECISION 18`, `DECISION 19` — and none
-remain open.
+`DECISION 15`, `DECISION 15a`, `DECISION 16`, `DECISION 17`, `DECISION 17a`, `DECISION 18`, `DECISION 19`,
+`DECISION 20` — and none remain open.
 The hold-out is assembled and split by complex type (`DECISION 11a`): 297 antibody-antigen,
 54 TCR-pMHC, 78 primary, after `DECISION 1c` removed 12 primary complexes whose papers did
 not support the recorded affinity. `DECISION 14` removes 50 near-copies of benchmark
@@ -33,6 +33,9 @@ moves are reported beside the figures they replace. `DECISION 18` adds one furth
 check, of whether the systematic error Part A found on TCR-pMHC complexes can be
 removed by a constant, and `DECISION 19` one more, of whether the relationship
 between interface size and measured affinity accounts for that offset.
+*Updated 2026-12-09, later the same day:* `DECISION 20` repairs a flaw in the scoring
+pipeline found in review — PRODIGY silently deletes residues carrying an insertion
+code, which affects the hold-out and not the renumbered training archive.
 
 ## How this document works
 
@@ -1040,6 +1043,85 @@ engine, and dG with contacts and NIS both agreeing points to the wrong coefficie
 
 Criterion 1 was set at 90% rather than 95% so that the project does not stall over three
 malformed structures. This is a deliberate trade and is recorded as such.
+
+### 3.3a Residues PRODIGY silently deletes
+
+Added 2026-12-09, after every part had been scored, when an external review of the
+repository found it. The flaw is in the tool, the asymmetry it creates is in this
+project's data, and neither was known when Parts A to C ran.
+
+> **DECISION 20 — insertion-code residues, and the renumbering that answers them.**
+> **Settled 2026-12-09, after the effect was measured on a sample and before anything was
+> rescored.**
+>
+> **The flaw.** `prodigy_prot/modules/parsers.py` (version 2.5.1, lines 98-102) deletes
+> every residue whose PDB insertion code is not blank, with no warning and no entry in any
+> log:
+>
+> ```python
+> # Insertion code check
+> for c in chains:
+>     for residue in c.get_residues():
+>         if residue.get_id()[2] != " ":
+>             c.detach_child(residue.id)
+> ```
+>
+> **Why it matters here and not in the paper.** The 81 training structures come from the
+> authors' own archive, which is renumbered: **not one** of them carries an insertion code.
+> The hold-out structures come straight from RCSB and do. Counted over the analysis set:
+> 96 of 277 antibody-antigen complexes lose 1054 residues between them, 23 of 54 TCR-pMHC
+> lose 31, and 2 of 48 primary lose 6. For antibodies the Kabat scheme puts those
+> insertions in the CDR loops that touch the antigen. So the model was fitted on whole
+> interfaces and tested here on truncated ones, and the degradation Part A reports is
+> measured across that asymmetry.
+>
+> `ics_total` is parsed from PRODIGY's own output, so the contact counts section 3.7 uses
+> are truncated in the same way.
+>
+> **What was measured before deciding.** Fourteen affected complexes were rescored twice,
+> once as the project scored them and once after renumbering each chain's residues
+> sequentially so that no insertion code remains. The direction could not be reasoned out
+> in advance, because Equation 2 carries mixed signs — polar/apolar at +0.22671 and
+> polar/polar at -0.19577 — so losing residues can push the prediction either way
+> depending on which contacts go with them.
+>
+> | Class | Sampled | Mean change in predicted dG on renumbering |
+> |---|---|---|
+> | antibody-antigen | 6 | **-0.483 kcal/mol** (predicted more strongly) |
+> | TCR-pMHC | 6 | +0.033 |
+> | primary | 2 | -0.050 |
+>
+> The sample is representative of the affected antibody complexes by residues lost: 11.8 on
+> average against 11.0 over all 96. Restoring the residues adds 3 to 9 interface contacts
+> per antibody complex and essentially none for the other two classes, whose insertion-code
+> residues lie away from the interface.
+>
+> **The decision.** Every hold-out structure is renumbered — residues numbered sequentially
+> within each chain, insertion codes removed, nothing else altered — and the whole pipeline
+> is rerun on the renumbered structures. **The renumbered run becomes the primary result**,
+> because the training archive is renumbered and only this makes the two sides comparable.
+>
+> **The figures as first reported are kept and shown beside it**, labelled as PRODIGY
+> scored on structures as deposited. That is how a reader runs the tool on a PDB file, so
+> the pair is informative rather than merely a correction: it measures what the silent
+> deletion costs in practice.
+>
+> **What this does not change.** The hold-out's membership, the filters, the exclusion set
+> and the grouping are untouched; only the scoring input changes. `dg_exp` is a measured
+> quantity and does not move. No verdict rule is rewritten, and every figure that moves is
+> reported beside the figure it replaces.
+>
+> **Expected effect, written down before the rerun.** On the measured sample the antibody
+> group's mean signed error should fall by roughly 96/277 x 0.48, about 0.17 kcal/mol, from
+> -0.83 toward about -0.66. The TCR-pMHC and primary groups should barely move, which means
+> sections 3.6 and 3.7 should stand. The effect on the antibody correlation is **not**
+> predicted here: a systematic shift applied to a third of a group adds scatter, and
+> whether R rises or falls is left to the rerun rather than guessed at now.
+>
+> **Status.** Not a new analysis and not exploratory: the same preregistered analyses on
+> corrected input. Reported with the same rules as before.
+
+---
 
 ### 3.4 Metrics
 
@@ -2800,3 +2882,4 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-12-09 | Added `DECISION 14a`: the grouping rule is repaired so that it sees every chain of a side, peptides included | `DECISION 14` grouped near-copies by the best matching chain on each side and ignored chains under 10 residues. For TCR-pMHC that is the wrong test: the MHC heavy chain is shared across HLA-A2 complexes and matches at close to 100%, while the peptide that distinguishes them is 8 to 11 residues in 35 of the 54 complexes and never reaches the comparison. The result was one group of 23 complexes holding 19 distinct antigens and affinities from -5.26 to -14.08 kcal/mol. The defect, and the prediction that this group merges different TCRs or peptides, were recorded in `LIMITATIONS.md` on 2026-11-29, four days before Part A was first scored. The rule now requires every chain of a side to find a partner and compares chains down to 5 residues; the threshold, the linkage and the both-ways test are unchanged, and `REMOVE_AT` is untouched, so no complex enters or leaves the hold-out. Settled on group counts alone, with no metric recomputed beforehand, and pushed before the antibody count was obtained. The correction narrows intervals and so favours the author, which is stated in the decision; every figure it moves is reported beside the one it replaces. |
 | 2026-12-09 | Added `DECISION 18`: whether the systematic error on TCR-pMHC can be removed by a per-type constant | Part A found that 53 of 54 TCR-pMHC complexes are predicted to bind more strongly than measured, by 4.59 kcal/mol. Nothing in Parts A to C asks whether that offset is removable, and the answer changes what a reader should do with the tool. The author chose: one constant per complex type, the mean signed error of the training folds, estimated by repeated 5-fold cross-validation split by cluster with seeds 0 to 4; the endpoint is the reduction in MAE on TCR-pMHC with a 95% cluster bootstrap, counted as working if the interval excludes zero; the other two types are reported beside it without a verdict, so there is one comparison and no family to correct. Recorded before it ran: a constant, and any affine map, leaves Pearson R and Spearman rho unchanged, so the check can move the systematic error and nothing else; and because the constant is learned from hold-out affinities, a positive result licenses de-biasing a class from measured examples, not a correction applied without data. The mean rather than the median was chosen so that the estimator is not picked to suit the metric it is judged by. Exploratory under `DECISION 10`, and not a fifth primary test. |
 | 2026-12-09 | Added `DECISION 19`: whether the relationship between interface size and measured affinity accounts for the TCR-pMHC offset | Section 3.6 showed the offset is about 4.6 kcal/mol and removable by a constant, but not where it comes from. The author chose a test that uses no model output at all: a line of measured dG on total interface contacts, fitted on the 81 training complexes, applied to the TCR-pMHC complexes, with the mean of dg_exp - dG_line as the quantity. Regressing PRODIGY's error on contacts was rejected as circular, since the prediction is a linear function of those same counts. Two figures are reported, the predicted offset and the fraction it is of the measured 4.59, each with a cluster bootstrap that resamples the TCR-pMHC clusters and the 81 training complexes together so the ratio's interval accounts for both; no threshold and no verdict. The share of TCR-pMHC complexes whose contact count lies inside the training range is reported first, and the endpoint repeated on that subset, because a line says nothing reliable outside the range it was fitted on. Recorded before it ran: a matching figure is consistent with the mechanism and does not prove it, and one predictor is a simplification of a model with nine terms. Exploratory under `DECISION 10`. |
+| 2026-12-09 | Added `DECISION 20`: hold-out structures are renumbered, because PRODIGY silently deletes residues with an insertion code | An external review of the repository found that `prodigy_prot` 2.5.1 detaches every residue whose insertion code is not blank, without warning. The 81 training structures are renumbered and carry none; the hold-out comes from RCSB and does. Over the analysis set that is 1054 residues in 96 of 277 antibody-antigen complexes, 31 in 23 of 54 TCR-pMHC and 6 in 2 of 48 primary, and for antibodies the Kabat scheme puts them in the CDR loops that contact the antigen. So the model was fitted on whole interfaces and tested on truncated ones. Fourteen affected complexes were rescored before and after renumbering: antibodies move by -0.483 kcal/mol on average, TCR-pMHC by +0.033, primary by -0.050; the direction could not be reasoned out beforehand because Equation 2 carries mixed signs. The author chose to renumber every hold-out structure and rerun, making that the primary result since the training archive is renumbered too, while keeping the as-deposited figures beside it because that is how a reader runs the tool. Membership, filters and grouping are untouched; only the scoring input changes. The expected shifts are written into the decision before the rerun. |
