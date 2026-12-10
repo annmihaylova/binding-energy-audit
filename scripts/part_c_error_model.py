@@ -6,7 +6,7 @@ judged on complexes it was not trained on. Everything below was fixed in
 PREREGISTRATION.md before this script was written:
 
   - the subset (DECISION 3, 6): X-ray structures at 2.5 A or better from the
-    analysis set, 219 complexes in 178 clusters; the same at 3.0 A is a
+    analysis set, 219 complexes in 186 clusters; the same at 3.0 A is a
     sensitivity check;
   - the eight features (DECISION 7): complex type; the B-factor ratio;
     resolution; the number of interface contacts; the apolar-apolar and the
@@ -103,7 +103,7 @@ FEATURES = {"complex type": [0, 1, 2],
 
 # Section 5.7, fixed before any Part C result: the rho the endpoint detects with
 # 80% power (scripts/part_c_power.py).
-DETECTABLE = {"pooled": "0.17 (219 complexes) to 0.19 (178 clusters)",
+DETECTABLE = {"pooled": "0.17 (219 complexes) to 0.19 (186 clusters)",
               "primary": "0.42 (35 complexes) to 0.46 (30 clusters)"}
 
 
@@ -283,9 +283,19 @@ def report(result: dict, run_name: str, mobility: str, rows_out: list[dict]) -> 
     everyone = np.arange(n)
     draws = cluster_draws(result["clusters"])
 
-    def record(quantity: str, figures: dict, note: str = "") -> None:
-        rows_out.append({"run": run_name, "quantity": quantity, "n": n,
-                         "clusters": len(set(result["clusters"])),
+    def record(quantity: str, figures: dict, note: str = "",
+               rows: int | None = None, clusters: int | None = None) -> None:
+        """One row of the table.
+
+        `rows` and `clusters` override the run's own counts, for a quantity
+        computed on part of the run rather than all of it. Without them the
+        columns would say how big the run is, not how big the sample behind
+        this number is, which is the same mistake in a table as in a sentence.
+        """
+        rows_out.append({"run": run_name, "quantity": quantity,
+                         "n": n if rows is None else rows,
+                         "clusters": (len(set(result["clusters"])) if clusters is None
+                                      else clusters),
                          **{k: round(v, 4) if isinstance(v, float) else v
                             for k, v in figures.items()}, "note": note})
 
@@ -325,7 +335,8 @@ def report(result: dict, run_name: str, mobility: str, rows_out: list[dict]) -> 
           f" Detectable: rho {DETECTABLE['primary']}.")
     record("primary complexes only: Spearman (secondary)",
            {k: v for k, v in figures.items() if k != "n"},
-           f"{len(primary)} complexes; {'positive' if figures['p05'] > 0 else 'not positive'}")
+           f"{len(primary)} complexes; {'positive' if figures['p05'] > 0 else 'not positive'}",
+           rows=len(primary), clusters=len(set(result["clusters"][primary])))
 
     # Importance and direction (DECISION 6b).
     folds = result["folds"]

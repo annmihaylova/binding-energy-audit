@@ -4,7 +4,7 @@ Diagnostic and exploratory throughout (section 7, DECISION 9, 9a and 10).
 Everything below was fixed in PREREGISTRATION.md before this script was
 written:
 
-  - the set: the whole analysis set, 379 complexes in 297 clusters, not the
+  - the set: the whole analysis set, 379 complexes in 320 clusters, not the
     primary group alone (DECISION 9);
   - three strata (DECISION 9, as amended by 9a):
       1. complex type: antibody-antigen, TCR-pMHC, primary (DECISION 11a);
