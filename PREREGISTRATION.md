@@ -374,6 +374,53 @@ and no affinity or prediction was looked at.
 > group's groups do not move, Part A's verdict cannot change for this reason; the intervals
 > of the antibody-antigen and TCR-pMHC groups will, and both readings are reported.
 
+> **DECISION 14b — a robustness check on peptide variants.** **Settled 2026-12-09, adding
+> to `DECISION 14a`; it changes no rule and no verdict.**
+>
+> **The question.** `DECISION 14a` deliberately puts peptide variants in separate groups: a
+> nine-residue peptide with one substitution matches at 8/9 = 89%, below the 90% threshold,
+> so two complexes sharing a TCR and an MHC but presenting different antigens are counted
+> as independent. For measured affinity that is right, because they are different complexes
+> with different affinities, and that was the whole point of the repair. For PRODIGY's
+> prediction it may be wrong: the tool sees almost the same interface either way, so the
+> two predictions are not independent even though the two measurements are. The bootstrap
+> resamples complexes to account for dependence, and the dependence here is in the
+> prediction.
+>
+> **The alternative grouping.** Two TCR-pMHC complexes are merged when every chain of 12
+> residues or more on each side finds a partner on the other side at 90% identity or
+> better, so that only a chain shorter than 12 residues may differ. Single linkage, both
+> directions tested, exactly as `DECISION 14a` does; nothing else changes, no complex
+> enters or leaves the hold-out, and the primary grouping stays primary.
+>
+> **What is reported.** On the TCR-pMHC group, with the bootstrap resampling the merged
+> groups: MAE, R, rho and the mean signed error of Part A; the MAE reduction of section
+> 3.6; and the offset and the fraction of section 3.7. Each stands beside the figure the
+> primary grouping gives. No verdict is restated from them, and the figure a reader should
+> quote remains the primary one.
+>
+> **The direction, stated in advance.** Merging can only reduce the number of groups, so
+> the intervals can only widen. A conclusion that survives is therefore safe against this
+> objection, and one that does not is not refuted either: it is shown to rest on treating
+> peptide variants as independent.
+>
+> **What was already known when this was written, in full.** The counts had been measured
+> before this decision was recorded, and they are the reason it exists. Among the 54
+> TCR-pMHC complexes there are 24 pairs in different groups whose every chain of 12
+> residues or more matches at 90%; merging all of them takes the group count from 38 to 28.
+> Within those pairs PRODIGY's predictions differ by 0.60 kcal/mol on average while the
+> measured affinities differ by 1.70, and in the widest cases 2BNQ against 2P5E differ by
+> 6.93 kcal/mol measured against 0.6 predicted, and 4JFF against 4QOK by 5.49 against 0.1.
+> A back-of-the-envelope figure was also formed before writing this: intervals scaled by
+> sqrt(38/28), about 16% wider, would leave both section 3.6's reduction and Part A's mean
+> signed error clear of zero. That estimate is not a result and is not reported as one; the
+> script computes the intervals properly. No TCR endpoint had been recomputed under the
+> alternative grouping when this was written.
+>
+> **Status.** Exploratory under `DECISION 10`, and a robustness check rather than a test:
+> it has no threshold and produces no verdict. It is not a fifth primary test, and
+> `DECISION 14a` stands as the project's grouping rule.
+
 ### 3.2 Inclusion filters
 
 Applied in order. Each filter logs how many entries it removed; the counts go in the
@@ -2911,3 +2958,4 @@ Every post-push change to a decision above gets one line here, plus its own comm
 | 2026-12-09 | Added `DECISION 19`: whether the relationship between interface size and measured affinity accounts for the TCR-pMHC offset | Section 3.6 showed the offset is about 4.6 kcal/mol and removable by a constant, but not where it comes from. The author chose a test that uses no model output at all: a line of measured dG on total interface contacts, fitted on the 81 training complexes, applied to the TCR-pMHC complexes, with the mean of dg_exp - dG_line as the quantity. Regressing PRODIGY's error on contacts was rejected as circular, since the prediction is a linear function of those same counts. Two figures are reported, the predicted offset and the fraction it is of the measured 4.59, each with a cluster bootstrap that resamples the TCR-pMHC clusters and the 81 training complexes together so the ratio's interval accounts for both; no threshold and no verdict. The share of TCR-pMHC complexes whose contact count lies inside the training range is reported first, and the endpoint repeated on that subset, because a line says nothing reliable outside the range it was fitted on. Recorded before it ran: a matching figure is consistent with the mechanism and does not prove it, and one predictor is a simplification of a model with nine terms. Exploratory under `DECISION 10`. |
 | 2026-12-09 | Added `DECISION 20`: hold-out structures are renumbered, because PRODIGY silently deletes residues with an insertion code | An external review of the repository found that `prodigy_prot` 2.5.1 detaches every residue whose insertion code is not blank, without warning. The 81 training structures are renumbered and carry none; the hold-out comes from RCSB and does. Over the analysis set that is 1054 residues in 96 of 277 antibody-antigen complexes, 31 in 23 of 54 TCR-pMHC and 6 in 2 of 48 primary, and for antibodies the Kabat scheme puts them in the CDR loops that contact the antigen. So the model was fitted on whole interfaces and tested on truncated ones. Fourteen affected complexes were rescored before and after renumbering: antibodies move by -0.483 kcal/mol on average, TCR-pMHC by +0.033, primary by -0.050; the direction could not be reasoned out beforehand because Equation 2 carries mixed signs. The author chose to renumber every hold-out structure and rerun, making that the primary result since the training archive is renumbered too, while keeping the as-deposited figures beside it because that is how a reader runs the tool. Membership, filters and grouping are untouched; only the scoring input changes. The expected shifts are written into the decision before the rerun. |
 | 2026-12-09 | `DECISION 20` addition: MODRES and SEQADV follow the new numbering, and `crystal_substitutions.py` stays on the deposited files | Renumbering the coordinates left the header records pointing at numbers that no longer exist, and two scripts read such records. `measure_modified_residue_bias.py` finds a modified residue through MODRES and checks that the dG it recomputes equals the dG the build recorded; on the deposited files that check failed for 2J4W (10.509 against 11.6), which is how the inconsistency was found. The author chose to rewrite MODRES and SEQADV along with the coordinates, so that the first script can read the same files the build scores: across the hold-out every MODRES record names a residue that has coordinates, so no lookup can miss or land on another residue. `crystal_substitutions.py` keeps reading the deposited files, because 2586 SEQADV records name a residue the crystal never resolved and for 897 of them the number they carry is the new number of a different residue, which would make it report substitutions the crystal does not have. HELIX, SHEET, SITE, SSBOND, LINK, CISPEP and DBREF are left as deposited and nothing reads them. The same work fixed two things in `scripts/build_holdout.py`: a missing structure was fetched into whichever folder was being scored, so the renumbered folder could have received a file carrying insertion codes under a name promising none, and the as-deposited run wrote over the primary table instead of its own. No endpoint, filter or prediction changes; the renumbered coordinates are byte-identical to those already scored. |
+| 2026-12-09 | Added `DECISION 14b`: a robustness check that groups TCR-pMHC peptide variants together | `DECISION 14a` splits peptide variants apart, which is right for measured affinity and may be wrong for the prediction: PRODIGY sees almost the same interface whichever peptide sits in the groove, so the predictions are dependent where the measurements are not. Measuring this first found 24 pairs of TCR-pMHC complexes in different groups whose every chain of 12 residues or more matches at 90%, so that only the peptide separates them; merging them takes the group count from 38 to 28; and within those pairs the predictions differ by 0.60 kcal/mol on average against 1.70 for the measurements. The author chose to keep `DECISION 14a` as the rule and to report the TCR-pMHC endpoints of Part A, section 3.6 and section 3.7 a second time under the merged grouping, each beside the primary figure, with no threshold and no verdict. Merging can only widen the intervals, so a conclusion that survives is safe against the objection and one that does not is shown to depend on treating peptide variants as independent. Everything known before the decision was written is listed inside it. |
