@@ -1,36 +1,36 @@
 subset,n,clusters,metric,value,ci_low,ci_high,undefined_resamples
-primary,48,42,R,0.4632,0.304,0.6283,0
+primary,48,42,R,0.4621,0.302,0.6276,0
 primary,48,42,rho,0.5219,0.2864,0.6991,0
-primary,48,42,MAE,2.2578,1.7753,2.8028,0
-primary,48,42,RMSE,2.7856,2.1951,3.3775,0
-antibody,277,240,R,0.0291,-0.1292,0.194,0
-antibody,277,240,rho,0.0102,-0.1575,0.1934,0
-antibody,277,240,MAE,2.0268,1.7763,2.2852,0
-antibody,277,240,RMSE,2.5776,2.27,2.8789,0
-tcr_pmhc,54,38,R,0.0848,-0.191,0.3322,0
-tcr_pmhc,54,38,rho,0.0702,-0.2276,0.4016,0
-tcr_pmhc,54,38,MAE,4.64,4.0001,5.2916,0
-tcr_pmhc,54,38,RMSE,5.0656,4.4714,5.6278,0
+primary,48,42,MAE,2.2599,1.7756,2.8064,0
+primary,48,42,RMSE,2.7886,2.196,3.382,0
+antibody,277,240,R,0.03,-0.1256,0.1902,0
+antibody,277,240,rho,0.0132,-0.1589,0.1976,0
+antibody,277,240,MAE,1.9928,1.7602,2.2312,0
+antibody,277,240,RMSE,2.5086,2.2434,2.7708,0
+tcr_pmhc,54,38,R,0.0806,-0.1947,0.3275,0
+tcr_pmhc,54,38,rho,0.0565,-0.2414,0.3891,0
+tcr_pmhc,54,38,MAE,4.6455,4.0013,5.2981,0
+tcr_pmhc,54,38,RMSE,5.0742,4.4767,5.6387,0
 primary,48,42,verdict (DECISION 15a),mixed,,,
 primary,48,42,"disclosed check, comparator on 67 (not the verdict)",degradation,,,
 primary,48,42,R expected from spread alone (exploratory),0.5977,,,
 antibody,277,240,R expected from spread alone (exploratory),0.4832,,,
 tcr_pmhc,54,38,R expected from spread alone (exploratory),0.4667,,,
-primary,48,42,mean signed error (exploratory),0.0866,-0.8049,0.9699,0
+primary,48,42,mean signed error (exploratory),0.0887,-0.803,0.9742,0
 primary,48,42,complexes predicted stronger (exploratory),23,,,
-antibody,277,240,mean signed error (exploratory),-0.8257,-1.1939,-0.4581,0
-antibody,277,240,complexes predicted stronger (exploratory),104,,,
-tcr_pmhc,54,38,mean signed error (exploratory),4.5925,3.9238,5.2729,0
+antibody,277,240,mean signed error (exploratory),-0.6543,-1.0086,-0.3056,0
+antibody,277,240,complexes predicted stronger (exploratory),111,,,
+tcr_pmhc,54,38,mean signed error (exploratory),4.5981,3.9239,5.2817,0
 tcr_pmhc,54,38,complexes predicted stronger (exploratory),53,,,
-"primary, BIO only",26,21,R,0.4425,0.2059,0.6977,0
+"primary, BIO only",26,21,R,0.4408,0.2019,0.6971,0
 "primary, BIO only",26,21,rho,0.3999,0.0209,0.6577,0
-"primary, BIO only",26,21,MAE,2.5734,1.7922,3.4424,0
-"primary, BIO only",26,21,RMSE,3.1922,2.2768,4.0731,0
-"antibody, BIO only",106,86,R,0.2032,-0.0881,0.4164,0
-"antibody, BIO only",106,86,rho,0.1488,-0.1849,0.4387,0
-"antibody, BIO only",106,86,MAE,1.7884,1.4729,2.1331,0
-"antibody, BIO only",106,86,RMSE,2.2615,1.9214,2.5974,0
-"tcr_pmhc, BIO only",27,16,R,-0.1602,-0.5284,0.2163,0
-"tcr_pmhc, BIO only",27,16,rho,-0.2597,-0.5687,0.1954,0
-"tcr_pmhc, BIO only",27,16,MAE,4.5184,3.2562,5.6877,0
-"tcr_pmhc, BIO only",27,16,RMSE,5.1925,4.0387,6.1079,0
+"primary, BIO only",26,21,MAE,2.5773,1.7933,3.45,0
+"primary, BIO only",26,21,RMSE,3.197,2.2792,4.0771,0
+"antibody, BIO only",106,86,R,0.1946,-0.1151,0.4241,0
+"antibody, BIO only",106,86,rho,0.1625,-0.1926,0.4678,0
+"antibody, BIO only",106,86,MAE,1.7973,1.4912,2.1383,0
+"antibody, BIO only",106,86,RMSE,2.2639,1.9345,2.6076,0
+"tcr_pmhc, BIO only",27,16,R,-0.1622,-0.5299,0.2159,0
+"tcr_pmhc, BIO only",27,16,rho,-0.2696,-0.5745,0.1875,0
+"tcr_pmhc, BIO only",27,16,MAE,4.5221,3.2568,5.6954,0
+"tcr_pmhc, BIO only",27,16,RMSE,5.1975,4.0387,6.1167,0

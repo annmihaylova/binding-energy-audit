@@ -1,6 +1,6 @@
 group,n,clusters,quantity,value,low,high,undefined,note
-tcr_pmhc,54,38,offset predicted by interface size,4.0977,3.3647,4.9087,0.0,
-tcr_pmhc,54,38,offset PRODIGY makes (Part A),4.5925,,,,
-tcr_pmhc,54,38,fraction of the measured offset,0.8922,0.7535,1.0553,0.0,"no threshold, no verdict (DECISION 19)"
-antibody,277,240,offset predicted by interface size,-1.502,-2.0959,-0.8831,0.0,
+tcr_pmhc,54,38,offset predicted by interface size,4.1136,3.3779,4.9261,0.0,
+tcr_pmhc,54,38,offset PRODIGY makes (Part A),4.5981,,,,
+tcr_pmhc,54,38,fraction of the measured offset,0.8946,0.7546,1.0591,0.0,"no threshold, no verdict (DECISION 19)"
+antibody,277,240,offset predicted by interface size,-1.3357,-1.9214,-0.7193,0.0,
 primary,48,42,offset predicted by interface size,0.3896,-0.6419,1.4786,0.0,
