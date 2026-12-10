@@ -436,7 +436,9 @@ def run(exe: Path, path: Path, ligand: list[str], receptor: list[str],
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument("--limit", type=int, default=None,
+                        help="smoke test over the first N complexes; writes its "
+                             "own table, never the hold-out")
     parser.add_argument("--structures", choices=("renumbered", "deposited"),
                         default="renumbered",
                         help="which copy of the structures to score (DECISION 20)")
@@ -449,6 +451,15 @@ def main() -> int:
                  "Run scripts/renumber_structures.py first (DECISION 20).")
     if args.structures == "deposited":
         TABLE, LOG = TABLE_DEPOSITED, LOG_DEPOSITED
+    if args.limit:
+        # A run over a handful of complexes is a smoke test, not a hold-out. It
+        # used to write the real table, so testing the script destroyed the
+        # result it exists to produce. It now writes beside it under a name no
+        # one can mistake for the real thing.
+        TABLE = TABLE.with_name(f"{TABLE.stem}_first{args.limit}.csv")
+        LOG = LOG.with_name(f"{LOG.stem}_first{args.limit}.csv")
+        print(f"--limit {args.limit}: a smoke test over the first {args.limit} "
+              f"complexes, not the hold-out")
     print(f"scoring the {args.structures} structures: {STRUCTURES.relative_to(ROOT)}")
     print(f"writing {TABLE.relative_to(ROOT)}")
 

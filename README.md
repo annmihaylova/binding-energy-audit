@@ -269,7 +269,7 @@ that the model's other eight terms — the contact classes by polarity, and the 
 fractions — do not rescue it.
 
 **What was already known, and what was not.** That TCR-pMHC interfaces are large while
-their affinities are weak is documented. Raybould et al. (2023) give mean buried surface
+their affinities are weak is documented. Raybould et al. (2022) give mean buried surface
 area 1852.6 +/- 243.8 A^2 for TCRs against 1496.7 +/- 468.7 for general antibodies, with
 TCR affinities of 1 to 100 uM against nanomolar to picomolar for antibodies; Szeto et al.
 (2020) tabulate 82 TCR-pMHC-I structures at a mean 1885 A^2 and a mean Kd of 40 uM. Those
@@ -885,9 +885,10 @@ anticipated or unverified. Nothing marked unverified appears in this file.
 - Kastritis PL, Moal IH, Hwang H, Weng Z, Bates PA, Bonvin AMJJ, Janin J. *A
   structure-based benchmark for protein-protein binding affinity.* Protein Science
   2011;20:482-491. The 144-complex benchmark, used here as the exclusion set.
-- Liu H et al. *PPB-Affinity: Protein-Protein Binding Affinity dataset for AI-based
-  protein drug discovery.* Scientific Data 2024. Zenodo record 14271435, CC-BY-4.0. The
-  candidate pool for the hold-out.
+- Liu H, Chen P, Zhai X, Huo KG, Zhou S, Han L, Fan G. *PPB-Affinity: Protein-Protein
+  Binding Affinity dataset for AI-based protein drug discovery.* Sci Data
+  2024;11(1):1316, doi:10.1038/s41597-024-03997-4. Zenodo record 14271435, CC-BY-4.0.
+  The candidate pool for the hold-out.
 - `prodigy-prot` 2.5.1, the maintained implementation of the model, and `prodigy-cryst`
   2.0.0 (PRODIGY-CRYSTAL), recorded for `DECISION 12`.
 - SAbDab2 and STCRDab, the Oxford Protein Informatics Group's structural antibody and
@@ -930,6 +931,14 @@ anticipated or unverified. Nothing marked unverified appears in this file.
   energies.* Protein Sci 2012;21:396-404, doi:10.1002/pro.2027. A nine-term linear
   function reaching r = 0.63 on 144 complexes under leave-one-out cross-validation, which
   is the fairest published comparator for PRODIGY's resampled 0.65.
+- Vreven T, Moal IH, Vangone A, Pierce BG, Kastritis PL, Torchala M, Chaleil R,
+  Jimenez-Garcia B, Bates PA, Fernandez-Recio J, Bonvin AMJJ, Weng Z. *Updates to the
+  integrated protein-protein interaction benchmarks: docking benchmark version 5 and
+  affinity benchmark version 2.* J Mol Biol 2015;427(19):3031-41,
+  doi:10.1016/j.jmb.2015.07.016. Of the 179 affinity-benchmark entries, buried surface
+  area "does not correlate well with binding energy (r = -0.16), even for the rigid
+  complexes (I-RMSD < 1.0 A, r = -0.28)", and a minimal linear model combining it with
+  I-RMSD reaches only r = 0.31. The source of the r = -0.16 quoted in section 3.7.
 - Dias R, Kolaczkowski B. *Improving the accuracy of high-throughput protein-protein
   affinity prediction may require better training data.* BMC Bioinformatics 2017;18:102,
   doi:10.1186/s12859-017-1533-z. Finds crystal resolution the strongest single factor, and
@@ -941,8 +950,9 @@ anticipated or unverified. Nothing marked unverified appears in this file.
   support.
 - Raybould MIJ, Nissley DA, Kumar S, Deane CM. *Computationally profiling peptide:MHC
   recognition by T-cell receptors and T-cell receptor-mimetic antibodies.* Front Immunol
-  2023;13:1080596, doi:10.3389/fimmu.2022.1080596. Mean buried surface area 1852.6 +/-
-  243.8 A^2 for TCRs against 1496.7 +/- 468.7 for general antibodies.
+  2022;13:1080596, doi:10.3389/fimmu.2022.1080596 (published online 9 January 2023).
+  Mean buried surface area 1852.6 +/- 243.8 A^2 for TCRs against 1496.7 +/- 468.7 for
+  general antibodies.
 - Szeto C, Lobos CA, Nguyen AT, Gras S. *TCR recognition of peptide-MHC-I: rule makers and
   breakers.* Int J Mol Sci 2020;22:68, doi:10.3390/ijms22010068. Eighty-two TCR-pMHC-I
   structures with buried surface area and Kd side by side; reports a positive correlation

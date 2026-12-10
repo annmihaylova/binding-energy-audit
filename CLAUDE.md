@@ -29,8 +29,10 @@ prediction) outside its training set. The author must be able to explain every l
   sources. Check every PDB code against the source paper.
 - Remove all train/hold-out overlap. Log every filter and how many entries it removed.
 - If PRODIGY does not reproduce on its home benchmark, stop and debug the pipeline.
-- Screen out crystallographic interfaces with PRODIGY-CRYSTAL. Count and report
-  complexes dropped for non-standard residues.
+- Record PRODIGY-CRYSTAL's call on every interface and use it for the pre-specified
+  sensitivity analysis, not as a filter (DECISION 12 revised this on 2026-11-28: it
+  calls two thirds of the hold-out crystallographic although every entry has a measured
+  Kd). Count and report complexes dropped for non-standard residues.
 - Repeated nested CV (5x5), split by complex. At most 8-10 preregistered features in
   the error model. Permutation importance, averaged over folds, with the spread shown.
 - Every metric gets a bootstrap confidence interval. Compare models with a bootstrap

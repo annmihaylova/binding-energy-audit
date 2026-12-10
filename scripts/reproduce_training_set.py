@@ -110,10 +110,16 @@ def parse_prodigy_output(text: str) -> dict:
 
 
 def run_one(exe: Path, pdb: Path) -> dict:
+    # The same call as scripts/build_holdout.py makes, down to the encoding.
+    # PRODIGY prints a degree sign, and without a UTF-8 stdout it crashes on a
+    # Windows console code page; leaving the encoding to the shell would also
+    # mean this script and the build could read the same tool differently.
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
     proc = subprocess.run(
         [str(exe), str(pdb), "--selection", "A", "B",
          "--distance-cutoff", str(CONTACT_CUTOFF_ANGSTROM), "-s"],
-        capture_output=True, text=True, timeout=300,
+        capture_output=True, text=True, encoding="utf-8", errors="replace",
+        env=env, timeout=300,
     )
     if proc.returncode != 0:
         raise RuntimeError(proc.stderr.strip() or f"exit code {proc.returncode}")
