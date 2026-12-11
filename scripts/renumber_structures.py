@@ -27,11 +27,17 @@ every other record and every other field survives byte for byte:
     differently from padded ones;
   - the counter restarts at each MODEL record and at each new chain.
 
-Records this script does **not** remap, because nothing in this project reads
-them: HELIX, SHEET, SITE, SSBOND, LINK, CISPEP, DBREF. In a rewritten file they
-still carry the deposited numbering and no longer agree with the coordinates.
-PRODIGY ignores them, but any future script that reads them must use
-`data/structures/holdout` rather than the rewritten copies (`LIMITATIONS.md`).
+Records this script does **not** remap: HELIX, SHEET, SITE, SSBOND, LINK,
+CISPEP and DBREF. In a rewritten file they still carry the deposited numbering
+and no longer agree with the coordinates. PRODIGY ignores them, but a script
+that reads one of them has to either read `data/structures/holdout`, the
+deposited copy, or translate each residue back to the label it was deposited
+under. So that it can, the mapping this script uses is written out beside the
+structures as `renumbering_map.csv`: one row per residue of every rewritten
+file, giving the chain, the deposited number, the deposited insertion code and
+the new number. `fs2_features.py` reads HELIX and SHEET and uses it. Files
+copied unchanged are absent from the map, because for them the two numberings
+are the same (`LIMITATIONS.md`).
 
 The residues themselves are untouched: none is added, removed or reordered, and
 no coordinate changes. Only the labels change, which is exactly enough to stop
@@ -40,8 +46,8 @@ PRODIGY throwing residues away.
 Usage:
     .venv/Scripts/python scripts/renumber_structures.py
 
-Reads data/structures/holdout, writes data/structures/holdout_renumbered and
-results/renumbering_log.csv.
+Reads data/structures/holdout, writes data/structures/holdout_renumbered (the
+structures and renumbering_map.csv) and results/renumbering_log.csv.
 """
 
 from __future__ import annotations
@@ -52,19 +58,23 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "data" / "structures" / "holdout"
 TARGET = ROOT / "data" / "structures" / "holdout_renumbered"
+MAP = TARGET / "renumbering_map.csv"
 LOG = ROOT / "results" / "renumbering_log.csv"
 
 COORDINATES = ("ATOM  ", "HETATM", "ANISOU")
 POINTERS = ("MODRES", "SEQADV")          # records that name a residue by number
 
 
-def renumber(text: str) -> tuple[str, dict]:
-    """Return the rewritten file and what the rewrite did.
+def renumber(text: str) -> tuple[str, dict, list[tuple[str, int, str, int]]]:
+    """Return the rewritten file, what the rewrite did, and the mapping.
 
     One pass numbers the coordinate records and records the mapping; a second
-    applies it to the records that point at residues.
+    applies it to the records that point at residues. The mapping is returned
+    as well, so that a script which reads a record this one leaves stale can
+    translate a residue back to the label it was deposited under.
     """
     mapping: dict[tuple[str, str], int] = {}   # (chain, old label) -> new number
+    order: list[tuple[str, int, str, int]] = []  # chain, old number, old iCode, new
     numbering: dict[str, int] = {}
     current: dict[str, str] = {}
     residues = inserted = 0
@@ -81,6 +91,7 @@ def renumber(text: str) -> tuple[str, dict]:
             numbering[chain] = numbering.get(chain, 0) + 1
             current[chain] = label
             mapping[(chain, label.strip())] = numbering[chain]
+            order.append((chain, int(line[22:26]), line[26], numbering[chain]))
             residues += 1
             if label[-1] != " ":
                 inserted += 1
@@ -104,7 +115,8 @@ def renumber(text: str) -> tuple[str, dict]:
             out.append(line)
 
     return "".join(out), {"residues": residues, "inserted": inserted,
-                          "pointers_remapped": remapped, "pointers_stale": stale}
+                          "pointers_remapped": remapped,
+                          "pointers_stale": stale}, order
 
 
 def count_insertion_codes(text: str) -> int:
@@ -121,6 +133,7 @@ def main() -> int:
     TARGET.mkdir(parents=True, exist_ok=True)
 
     rows: list[dict] = []
+    map_rows: list[dict] = []
     changed = total_inserted = total_remapped = total_stale = 0
     files = sorted(p for p in SOURCE.glob("*.pdb") if not p.name.startswith("._"))
     for path in files:
@@ -135,11 +148,21 @@ def main() -> int:
                          "insertion_codes_before": 0, "insertion_codes_after": 0,
                          "pointers_remapped": "", "pointers_stale": ""})
             continue
-        rewritten, what = renumber(text)
+        rewritten, what, order = renumber(text)
         after = count_insertion_codes(rewritten)
         if after != 0:
             raise SystemExit(f"{path.name}: {after} insertion codes survived the rewrite")
         (TARGET / path.name).write_text(rewritten, encoding="latin-1", newline="")
+        seen: set[tuple[str, int]] = set()
+        for chain, old, icode, new in order:
+            if (chain, new) in seen:
+                # A later MODEL repeats the numbering of the first one, because
+                # the counter restarts at every MODEL record. One row is enough.
+                continue
+            seen.add((chain, new))
+            map_rows.append({"code": path.stem, "chain": chain,
+                             "old_resseq": old, "old_icode": icode.strip(),
+                             "new_resseq": new})
         rows.append({"code": path.stem, "rewritten": "yes",
                      "residues": what["residues"],
                      "insertion_codes_before": before, "insertion_codes_after": after,
@@ -156,6 +179,12 @@ def main() -> int:
         writer.writeheader()
         writer.writerows(rows)
 
+    with MAP.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=["code", "chain", "old_resseq",
+                                                    "old_icode", "new_resseq"])
+        writer.writeheader()
+        writer.writerows(map_rows)
+
     print(f"{len(files)} structures read from {SOURCE.relative_to(ROOT)}")
     print(f"{changed} carried insertion codes and were rewritten, "
           f"{total_inserted} such residues in all")
@@ -163,6 +192,8 @@ def main() -> int:
     print(f"MODRES and SEQADV lines remapped: {total_remapped}; "
           f"left stale because they name a residue with no coordinates: {total_stale}")
     print(f"written to {TARGET.relative_to(ROOT)}; none of them now carries one")
+    print(f"mapping for the rewritten files: {MAP.relative_to(ROOT)}, "
+          f"{len(map_rows)} residues")
     print(f"log: {LOG.relative_to(ROOT)}")
     return 0
 

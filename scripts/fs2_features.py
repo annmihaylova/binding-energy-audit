@@ -14,7 +14,15 @@ files PRODIGY scored:
 
 Two features need what those files lack. Resolution and secondary structure
 (HELIX and SHEET records) are read from the full PDB file from RCSB. For the
-hold-out that file is already in data/structures/holdout. For the 81 training
+hold-out that file is already in data/structures/holdout.
+
+The hold-out needs one more step because of `DECISION 20`. The files PRODIGY
+scored, and so the files holdout_selected is cut from, are renumbered; HELIX
+and SHEET were deliberately left with the numbering they were deposited under.
+Each interface residue is therefore translated back to its deposited label,
+through the map renumber_structures.py writes, before those records are tested.
+Without that step loop_fraction is quietly wrong for every renumbered file: it
+was wrong for 114 of the 379 hold-out complexes until this was found. For the 81 training
 complexes it is downloaded to data/structures/training_rcsb, and every residue
 of the archive is matched to a residue of the RCSB file (see match_archive).
 If any residue cannot be matched, the script stops; it does not guess.
@@ -45,6 +53,7 @@ Writes results/fs2_features.csv.
 from __future__ import annotations
 
 import argparse
+import csv
 import re
 import sys
 import urllib.request
@@ -64,6 +73,7 @@ ARCHIVE = STRUCTURES / "PRODIGYdataset"
 TRAINING_RCSB = STRUCTURES / "training_rcsb"
 HOLDOUT_FULL = STRUCTURES / "holdout"
 HOLDOUT_SELECTED = STRUCTURES / "holdout_selected"
+RENUMBERING_MAP = STRUCTURES / "holdout_renumbered" / "renumbering_map.csv"
 TRAINING_TABLE = RAW / "PRODIGY_dataset.csv"
 KASTRITIS = RAW / "kastritis2011_benchmark.tsv"
 HOLDOUT_TABLE = ROOT / "results" / "holdout.csv"
@@ -190,6 +200,39 @@ def resolution(path: Path) -> float:
 def residue_key(seq: int, icode: str) -> tuple[int, str]:
     # Insertion codes sort after the plain number: 82 < 82A < 82B < 83.
     return seq, icode.strip()
+
+
+def renumbering_map() -> dict[str, dict[tuple[str, int], tuple[int, str]]]:
+    """For every rewritten hold-out file, new residue number -> deposited label.
+
+    `DECISION 20` renumbered the hold-out coordinates and left HELIX and SHEET
+    as deposited, so a residue read out of a renumbered file has to be
+    translated back before those records can be tested. Files that carried no
+    insertion code were copied unchanged and are absent from the map: for them
+    the two numberings are the same.
+    """
+    if not RENUMBERING_MAP.exists():
+        sys.exit(f"{RENUMBERING_MAP.relative_to(ROOT)} is missing. Run "
+                 f"scripts/renumber_structures.py first (DECISION 20).")
+    back: dict[str, dict[tuple[str, int], tuple[int, str]]] = {}
+    with RENUMBERING_MAP.open(newline="", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            key = (row["chain"], int(row["new_resseq"]))
+            back.setdefault(row["code"], {})[key] = (int(row["old_resseq"]),
+                                                     row["old_icode"] or " ")
+    return back
+
+
+def deposited_label(code: str, back: dict, chain: str, residue) -> tuple[int, str]:
+    """The number and insertion code this residue was deposited under."""
+    if not back:
+        return residue.id[1], residue.id[2]      # the file was never renumbered
+    key = (chain, residue.id[1])
+    if key not in back:
+        sys.exit(f"{code}: residue {chain} {residue.id[1]} of the renumbered file "
+                 f"is not in {RENUMBERING_MAP.name}; rerun "
+                 f"scripts/renumber_structures.py")
+    return back[key]
 
 
 def secondary_structure(path: Path) -> list[tuple[str, tuple, tuple]]:
@@ -356,6 +399,7 @@ def holdout_rows(limit: int | None) -> tuple[list[dict], list[str]]:
         codes = codes[:limit]
 
     rows, disagreements = [], []
+    all_labels = renumbering_map()
     for i, code in enumerate(codes, 1):
         entry = table.loc[code]
         selected = first_model(HOLDOUT_SELECTED / f"{code}.pdb")
@@ -363,11 +407,18 @@ def holdout_rows(limit: int | None) -> tuple[list[dict], list[str]]:
         side_a = side_residues(selected, chain_list(entry.ligand))
         side_b = side_residues(selected, chain_list(entry.receptor))
         interface = interface_residues(side_a, side_b)
-        # The selected file keeps the chain names and numbers of the full one,
-        # so the HELIX and SHEET records apply to it directly.
+        # The selected file keeps the chain names of the full one, but after
+        # DECISION 20 not the residue numbers, so each interface residue is
+        # translated back to the label it was deposited under before the HELIX
+        # and SHEET records of the full file are tested against it.
         ranges = secondary_structure(full)
-        loops = sum(not in_helix_or_sheet(r.get_parent().id, r.id[1], r.id[2], ranges)
-                    for r in interface)
+        back = all_labels.get(code, {})
+        loops = 0
+        for residue in interface:
+            chain = residue.get_parent().id
+            seq, icode = deposited_label(code, back, chain, residue)
+            if not in_helix_or_sheet(chain, seq, icode, ranges):
+                loops += 1
 
         header = resolution(full)
         if not pd.isna(entry.resolution) and abs(header - float(entry.resolution)) > 0.005:
