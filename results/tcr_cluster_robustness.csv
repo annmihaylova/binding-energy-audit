@@ -1,0 +1,12 @@
+quantity,source,primary_value,primary_low,primary_high,merged_value,merged_low,merged_high,widened,group,n,clusters,value,low,high,undefined,grouping,note
+MAE,Part A,4.6455,4.0013,5.2981,4.6455,3.9015,5.3122,1.088,,,,,,,,,
+R,Part A,0.0806,-0.1947,0.3275,0.0806,-0.201,0.3218,1.001,,,,,,,,,
+rho,Part A,0.0565,-0.2414,0.3891,0.0565,-0.2533,0.3361,0.935,,,,,,,,,
+mean signed error,Part A,4.5981,3.9239,5.2817,4.5981,3.8359,5.2981,1.077,,,,,,,,,
+MAE reduction,section 3.6,2.9166,2.0717,3.7192,2.8839,1.9992,3.6519,1.003,,,,,,,,,
+offset predicted by interface size,section 3.7,,,,,,,,tcr_pmhc (primary grouping),54,38,4.1136,3.3779,4.9261,0,primary,
+offset PRODIGY makes (Part A),section 3.7,,,,,,,,tcr_pmhc (primary grouping),54,38,4.5981,,,,primary,
+fraction of the measured offset,section 3.7,,,,,,,,tcr_pmhc (primary grouping),54,38,0.8946,0.7546,1.0591,0,primary,"no threshold, no verdict (DECISION 19)"
+offset predicted by interface size,section 3.7,,,,,,,,tcr_pmhc (merged grouping),54,28,4.1136,3.3835,4.9485,0,merged,
+offset PRODIGY makes (Part A),section 3.7,,,,,,,,tcr_pmhc (merged grouping),54,28,4.5981,,,,merged,
+fraction of the measured offset,section 3.7,,,,,,,,tcr_pmhc (merged grouping),54,28,0.8946,0.7485,1.0798,0,merged,"no threshold, no verdict (DECISION 19)"
