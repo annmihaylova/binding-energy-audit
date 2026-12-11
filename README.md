@@ -17,7 +17,7 @@ properties of its interface.
 
 ## Status
 
-In progress. As of 10 December 2026 every preregistered part has been scored: Part A on
+In progress. As of 11 December 2026 every preregistered part has been scored: Part A on
 the hold-out and stratified, the head-to-head of Part B on both feature sets with its
 learning curve, and Part C's error model together with the measured-entropy check that
 `DECISION 17` and `DECISION 17a` added to it.
@@ -29,8 +29,9 @@ that PRODIGY silently deletes every residue carrying a PDB insertion code, which
 hold-out 1091 interface residues and cost the training set none, and renumbers the hold-out
 structures so that it cannot. Everything downstream of a PRODIGY score was rescored on the
 renumbered structures. No verdict in Part A or Part B changed; in Part C the 3.0 A
-sensitivity subset stopped disagreeing with the primary run. The one figure not yet
-rescored is Part B's learning curve, which is flagged where it appears.
+sensitivity subset stopped disagreeing with the primary run. Part B's learning curve
+was the last figure left on the old scoring; it was rerun on 11 December 2026, and its
+full-set row now reproduces the rescored head-to-head to four decimals.
 
 Part A in one line: on 48 primary complexes PRODIGY has never seen, its mean absolute
 error rises from 1.63 to 2.26 kcal/mol and its correlation falls from 0.64 to 0.46, and
@@ -516,29 +517,36 @@ squares on the subset; the published PRODIGY is the dashed line.
 
 ![Learning curve](figures/learning_curve.png)
 
-**These are the only figures in this file still computed on the scoring before
-`DECISION 20`.** The curve takes about five hours and has not been rerun yet. The gap it
-leaves is small: at 81 complexes on FS1 it gives ridge 2.2613 where the rescored
-head-to-head gives 2.2635, the forest 1.9026 against 1.9028, and boosting 2.0585 against
-2.0585. Nothing in the readings below turns on differences that size, but the numbers are
-not interchangeable with the rest of this file until the curve is rerun.
+**The curve was rescored for `DECISION 20` on 11 December 2026**, and these figures
+are on the same scoring as the rest of this file. Its row at 81 complexes is the same
+quantity the head-to-head computes, and the two agree to four decimals on all six model
+and feature-set combinations: ridge 2.2635 and 2.2503, the forest 1.9028 and 1.8614,
+boosting 2.0585 and 1.9143. Two scripts reaching the same number independently is the
+check that the renumbering is applied consistently. Over all 427 fits the rescoring moved
+MAE by at most 0.016 and R by at most 0.024, and no reading below changed.
+
+One figure below was corrected at the same time but for an unrelated reason: the range of
+R from 40 complexes on was given here as 0.43 to 0.50, and is 0.38 to 0.50. Ridge on FS2
+has a median R of 0.384 at 40 complexes, in the run before the rescoring as well as the
+one after it, so this was a mistake in the text rather than anything the rescoring moved.
 
 Median MAE over the subsets, kcal/mol (published PRODIGY: 2.26). At 81 there is one fit, so
 no spread:
 
 | | 20 | 40 | 60 | 81 |
 |---|---|---|---|---|
-| PRODIGY refitted | 2.39 | 2.27 | 2.30 | 2.25 |
-| Ridge, FS1 / FS2 | 2.14 / 2.15 | 2.16 / 2.13 | 2.23 / 2.23 | 2.26 / 2.25 |
+| PRODIGY refitted | 2.39 | 2.28 | 2.30 | 2.25 |
+| Ridge, FS1 / FS2 | 2.15 / 2.15 | 2.16 / 2.12 | 2.24 / 2.23 | 2.26 / 2.25 |
 | Random forest, FS1 / FS2 | 1.97 / 2.02 | 1.85 / 1.90 | 1.90 / 1.89 | 1.90 / 1.86 |
-| Gradient boosting, FS1 / FS2 | 2.12 / 2.23 | 2.02 / 2.02 | 1.91 / 1.91 | 2.06 / 1.91 |
+| Gradient boosting, FS1 / FS2 | 2.12 / 2.23 | 2.01 / 2.02 | 1.91 / 1.91 | 2.06 / 1.91 |
 
 What the figure shows:
 
 - **From 40 complexes on, the curves are close to flat.** Between 40 and 81 the medians
-  move by hundredths or without a direction, and every model's R stays between about 0.43
-  and 0.50. Within this range, more data of the same kind does not visibly help. The
-  curve says nothing about sizes beyond 81, and subsets of 60 drawn from 81 overlap
+  move by hundredths or without a direction, and every model's R stays between about 0.38
+  and 0.50, the lowest being ridge on FS2 at 40 complexes. Within this range, more data of
+  the same kind does not visibly help. The curve says nothing about sizes beyond 81, and
+  subsets of 60 drawn from 81 overlap
   heavily, so the spread at 60 understates how much a truly new 60 would vary
   (`LIMITATIONS.md`).
 - **The refitted equation matches the published one at 81**, MAE 2.25 against 2.26. With
@@ -547,7 +555,7 @@ What the figure shows:
   and does not change much with more data, while its R is close to PRODIGY's. One
   possible reading is that its predictions sit closer to the mean, as the constant's do;
   this has not been checked.
-- **Ridge gets slightly worse with more data**, from 2.14 to 2.26. A likely reason, not
+- **Ridge gets slightly worse with more data**, from 2.15 to 2.26. A likely reason, not
   checked because the script does not keep the chosen alpha, is that on small subsets
   cross-validation picks stronger shrinkage, which pulls the predictions toward the mean,
   and the mean alone scores 2.21.

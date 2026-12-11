@@ -827,8 +827,9 @@ accepted these simplifications to keep it simple and explainable:
 
 ### The learning curve shows less spread than it should, and stops at 81
 
-*Measured 2026-12-07 (`scripts/part_b_learning_curve.py`).* The curve is exploratory, and
-three things limit what it can show:
+*Measured 2026-12-07, rescored for `DECISION 20` on 2026-12-11
+(`scripts/part_b_learning_curve.py`).* The curve is exploratory, and three things limit
+what it can show:
 
 - **Its subsets are not independent.** All of them are drawn from the same 81 complexes.
   Two random subsets of 60 share about 44 complexes on average (60 x 60 / 81), and two of
@@ -844,13 +845,23 @@ three things limit what it can show:
   does not help within this range. It does not say what several hundred complexes, or
   complexes of other kinds, would do.
 
-In three of the 427 fits, all of them the random forest on 20 complexes (subset 7 on FS1
-and FS2, subset 2 on FS2), cross-validation chose `min_samples_leaf` 10. With 20 complexes
+In three of the 427 fits, all of them the random forest on 20 complexes (subset 2 on FS1
+and FS2, subset 7 on FS2), cross-validation chose `min_samples_leaf` 10. With 20 complexes
 no tree can then split, every tree has depth 0, and the forest predicts about the
-subset's mean for all 48 complexes, so R is undefined. Re-tuning these two subsets
-confirmed it. Their MAE is kept; their R is missing from `results/learning_curve.csv`,
-so the forest's median R at 20 is over 19 subsets on FS1 and 18 on FS2, and the figure
-omits these points. One further forest fit at 20 has R of about 0.
+subset's mean for all 48 complexes, so R is undefined. Re-tuning the two subsets confirmed
+it, on the run of 2026-12-07. Their MAE is kept; their R is missing from
+`results/learning_curve.csv`, so the forest's median R at 20 is over 19 subsets on FS1 and
+18 on FS2, and the figure omits these points.
+
+Four fits are degenerate in this way, not three: subsets 2 and 7, each on both feature
+sets. The fourth reports an R of about 0 rather than a missing one, and which of the four
+that is depends on floating-point crumbs in the standard deviation of a constant vector.
+It moved when the curve was rescored: before, subset 2 on FS1 reported -1.5e-16 and subset
+7 on FS1 was undefined; after, subset 7 on FS1 reports +1.5e-16 and subset 2 on FS1 is
+undefined. The counts above are unaffected. The MAE of these fits is identical across both
+runs to six decimals, 2.246020 for subset 2 and 2.208532 for subset 7, because a forest
+that predicts its training subset's mean does not depend on the hold-out features that the
+renumbering changed.
 
 ### Stopped-flow cannot be matched
 
