@@ -1,59 +1,59 @@
 run,quantity,n,clusters,value,p05,low,high,undefined,note
-primary run,endpoint: within-type rank correlation,219.0,186.0,0.0515,-0.0609,-0.0807,0.1807,0.0,not positive
-primary run,R^2 against each type's mean error (secondary),219.0,186.0,-0.0081,-0.1144,-0.1376,0.0895,0.0,
-primary run,primary complexes only: Spearman (secondary),219.0,186.0,0.1277,-0.1387,-0.1869,0.4046,0.0,35 complexes; not positive
-primary run,importance of complex type,219.0,186.0,0.4091,0.2198,0.1917,0.6632,0.0,above zero
-primary run,"direction of mobility, mean over folds",219.0,186.0,-0.1174,,-0.4959,0.1044,,range over the 25 folds
-primary run,importance of mobility,219.0,186.0,0.1265,-0.0003,-0.0236,0.2852,0.0,"not above zero; direction -0.1174, not positive"
-primary run,"direction of resolution, mean over folds",219.0,186.0,0.003,,-0.1264,0.1182,,range over the 25 folds
-primary run,importance of resolution,219.0,186.0,-0.0154,-0.0519,-0.0582,0.0274,0.0,"not above zero; direction +0.0030, positive"
-primary run,"direction of ics_total, mean over folds",219.0,186.0,-0.1081,,-0.3279,0.0522,,range over the 25 folds
-primary run,importance of ics_total,219.0,186.0,0.1345,0.0332,0.0136,0.259,0.0,"above zero; direction -0.1081, not positive"
-primary run,"direction of apolar_apolar_fraction, mean over folds",219.0,186.0,-0.1406,,-0.3128,0.0553,,range over the 25 folds
-primary run,importance of apolar_apolar_fraction,219.0,186.0,0.0115,-0.1038,-0.129,0.132,0.0,"not above zero; direction -0.1406, not positive"
-primary run,"direction of charged_charged_fraction, mean over folds",219.0,186.0,-0.2601,,-0.404,-0.0971,,range over the 25 folds
-primary run,importance of charged_charged_fraction,219.0,186.0,0.048,-0.004,-0.0136,0.1083,0.0,"not above zero; direction -0.2601, not positive"
-primary run,"direction of nis_apolar, mean over folds",219.0,186.0,0.0157,,-0.095,0.2138,,range over the 25 folds
-primary run,importance of nis_apolar,219.0,186.0,0.1405,0.0477,0.0294,0.2587,0.0,"above zero; direction +0.0157, positive"
-primary run,"direction of nis_charged, mean over folds",219.0,186.0,0.0693,,-0.3176,0.3306,,range over the 25 folds
-primary run,importance of nis_charged,219.0,186.0,0.0299,-0.0213,-0.0309,0.0887,0.0,"not above zero; direction +0.0693, positive"
+primary run,endpoint: within-type rank correlation,219.0,186.0,-0.0858,-0.1957,-0.2169,0.0542,0.0,not positive
+primary run,R^2 against each type's mean error (secondary),219.0,186.0,-0.0904,-0.1765,-0.1952,0.006,0.0,
+primary run,primary complexes only: Spearman (secondary),35.0,30.0,0.1151,-0.1685,-0.2187,0.3986,0.0,35 complexes; not positive
+primary run,importance of complex type,219.0,186.0,0.3951,0.1967,0.1653,0.661,0.0,above zero
+primary run,"direction of mobility, mean over folds",219.0,186.0,-0.0347,,-0.4815,0.2301,,range over the 25 folds
+primary run,importance of mobility,219.0,186.0,0.1055,-0.0026,-0.02,0.2409,0.0,"not above zero; direction -0.0347, not positive"
+primary run,"direction of resolution, mean over folds",219.0,186.0,-0.0261,,-0.1837,0.1073,,range over the 25 folds
+primary run,importance of resolution,219.0,186.0,-0.0062,-0.0451,-0.0526,0.0388,0.0,"not above zero; direction -0.0261, not positive"
+primary run,"direction of ics_total, mean over folds",219.0,186.0,-0.1072,,-0.2714,0.0308,,range over the 25 folds
+primary run,importance of ics_total,219.0,186.0,-0.0023,-0.0378,-0.0454,0.0424,0.0,"not above zero; direction -0.1072, not positive"
+primary run,"direction of apolar_apolar_fraction, mean over folds",219.0,186.0,-0.0701,,-0.2289,0.0349,,range over the 25 folds
+primary run,importance of apolar_apolar_fraction,219.0,186.0,-0.0904,-0.2318,-0.2651,0.0301,0.0,"not above zero; direction -0.0701, not positive"
+primary run,"direction of charged_charged_fraction, mean over folds",219.0,186.0,-0.3547,,-0.6277,-0.1667,,range over the 25 folds
+primary run,importance of charged_charged_fraction,219.0,186.0,0.0179,-0.0313,-0.0408,0.0756,0.0,"not above zero; direction -0.3547, not positive"
+primary run,"direction of nis_apolar, mean over folds",219.0,186.0,0.0353,,-0.1467,0.2293,,range over the 25 folds
+primary run,importance of nis_apolar,219.0,186.0,0.044,-0.0112,-0.0218,0.1122,0.0,"not above zero; direction +0.0353, positive"
+primary run,"direction of nis_charged, mean over folds",219.0,186.0,0.0937,,-0.1942,0.3283,,range over the 25 folds
+primary run,importance of nis_charged,219.0,186.0,0.0206,-0.0227,-0.0308,0.072,0.0,"not above zero; direction +0.0937, positive"
 primary run,section 6.2 verdict,219.0,186.0,,,,,,b_ratio: not supported
-loop-fraction check (section 5.3),endpoint: within-type rank correlation,219.0,186.0,-0.0065,-0.1034,-0.1239,0.1109,0.0,not positive
-loop-fraction check (section 5.3),R^2 against each type's mean error (secondary),219.0,186.0,-0.0541,-0.1301,-0.1458,0.0202,0.0,
-loop-fraction check (section 5.3),primary complexes only: Spearman (secondary),219.0,186.0,0.1129,-0.1441,-0.1955,0.3715,0.0,35 complexes; not positive
-loop-fraction check (section 5.3),importance of complex type,219.0,186.0,0.5334,0.3062,0.2678,0.829,0.0,above zero
-loop-fraction check (section 5.3),"direction of mobility, mean over folds",219.0,186.0,-0.0348,,-0.2399,0.0928,,range over the 25 folds
-loop-fraction check (section 5.3),importance of mobility,219.0,186.0,-0.059,-0.1055,-0.1163,-0.0181,0.0,"not above zero; direction -0.0348, not positive"
-loop-fraction check (section 5.3),"direction of resolution, mean over folds",219.0,186.0,0.0029,,-0.1184,0.1061,,range over the 25 folds
-loop-fraction check (section 5.3),importance of resolution,219.0,186.0,-0.026,-0.0569,-0.063,0.0091,0.0,"not above zero; direction +0.0029, positive"
-loop-fraction check (section 5.3),"direction of ics_total, mean over folds",219.0,186.0,-0.2192,,-0.538,0.0517,,range over the 25 folds
-loop-fraction check (section 5.3),importance of ics_total,219.0,186.0,0.2038,0.0822,0.0608,0.3502,0.0,"above zero; direction -0.2192, not positive"
-loop-fraction check (section 5.3),"direction of apolar_apolar_fraction, mean over folds",219.0,186.0,-0.221,,-0.6645,-0.0043,,range over the 25 folds
-loop-fraction check (section 5.3),importance of apolar_apolar_fraction,219.0,186.0,0.0177,-0.1226,-0.1518,0.1678,0.0,"not above zero; direction -0.2210, not positive"
-loop-fraction check (section 5.3),"direction of charged_charged_fraction, mean over folds",219.0,186.0,-0.2946,,-0.5984,-0.1164,,range over the 25 folds
-loop-fraction check (section 5.3),importance of charged_charged_fraction,219.0,186.0,0.0652,-0.0024,-0.0179,0.1465,0.0,"not above zero; direction -0.2946, not positive"
-loop-fraction check (section 5.3),"direction of nis_apolar, mean over folds",219.0,186.0,0.0521,,-0.1325,0.3693,,range over the 25 folds
-loop-fraction check (section 5.3),importance of nis_apolar,219.0,186.0,0.1664,0.0743,0.055,0.2828,0.0,"above zero; direction +0.0521, positive"
-loop-fraction check (section 5.3),"direction of nis_charged, mean over folds",219.0,186.0,0.0787,,-0.2793,0.2922,,range over the 25 folds
-loop-fraction check (section 5.3),importance of nis_charged,219.0,186.0,-0.0371,-0.0778,-0.0877,0.0113,0.0,"not above zero; direction +0.0787, positive"
+loop-fraction check (section 5.3),endpoint: within-type rank correlation,219.0,186.0,-0.1783,-0.2783,-0.2996,-0.0461,0.0,not positive
+loop-fraction check (section 5.3),R^2 against each type's mean error (secondary),219.0,186.0,-0.1193,-0.1844,-0.1967,-0.0407,0.0,
+loop-fraction check (section 5.3),primary complexes only: Spearman (secondary),35.0,30.0,0.0271,-0.2321,-0.2871,0.2858,0.0,35 complexes; not positive
+loop-fraction check (section 5.3),importance of complex type,219.0,186.0,0.4789,0.2511,0.2176,0.7885,0.0,above zero
+loop-fraction check (section 5.3),"direction of mobility, mean over folds",219.0,186.0,-0.0643,,-0.2184,0.0905,,range over the 25 folds
+loop-fraction check (section 5.3),importance of mobility,219.0,186.0,-0.0479,-0.0766,-0.0826,-0.0177,0.0,"not above zero; direction -0.0643, not positive"
+loop-fraction check (section 5.3),"direction of resolution, mean over folds",219.0,186.0,-0.0304,,-0.1438,0.0455,,range over the 25 folds
+loop-fraction check (section 5.3),importance of resolution,219.0,186.0,-0.0185,-0.0507,-0.0569,0.0182,0.0,"not above zero; direction -0.0304, not positive"
+loop-fraction check (section 5.3),"direction of ics_total, mean over folds",219.0,186.0,-0.1247,,-0.3802,0.0316,,range over the 25 folds
+loop-fraction check (section 5.3),importance of ics_total,219.0,186.0,-0.0064,-0.047,-0.0553,0.0411,0.0,"not above zero; direction -0.1247, not positive"
+loop-fraction check (section 5.3),"direction of apolar_apolar_fraction, mean over folds",219.0,186.0,-0.1035,,-0.3967,-0.0269,,range over the 25 folds
+loop-fraction check (section 5.3),importance of apolar_apolar_fraction,219.0,186.0,-0.0607,-0.201,-0.232,0.0549,0.0,"not above zero; direction -0.1035, not positive"
+loop-fraction check (section 5.3),"direction of charged_charged_fraction, mean over folds",219.0,186.0,-0.3791,,-0.6927,-0.1653,,range over the 25 folds
+loop-fraction check (section 5.3),importance of charged_charged_fraction,219.0,186.0,0.0268,-0.0257,-0.0359,0.0886,0.0,"not above zero; direction -0.3791, not positive"
+loop-fraction check (section 5.3),"direction of nis_apolar, mean over folds",219.0,186.0,0.0626,,-0.0805,0.2624,,range over the 25 folds
+loop-fraction check (section 5.3),importance of nis_apolar,219.0,186.0,0.0272,-0.0308,-0.0412,0.0985,0.0,"not above zero; direction +0.0626, positive"
+loop-fraction check (section 5.3),"direction of nis_charged, mean over folds",219.0,186.0,0.0997,,-0.2101,0.3312,,range over the 25 folds
+loop-fraction check (section 5.3),importance of nis_charged,219.0,186.0,-0.0275,-0.0686,-0.0766,0.0222,0.0,"not above zero; direction +0.0997, positive"
 loop-fraction check (section 5.3),section 6.2 verdict,219.0,186.0,,,,,,loop_fraction: not supported
-3.0 A sensitivity subset (DECISION 3),endpoint: within-type rank correlation,376.0,320.0,0.0997,0.0007,-0.0196,0.2135,0.0,positive
-3.0 A sensitivity subset (DECISION 3),R^2 against each type's mean error (secondary),376.0,320.0,0.0115,-0.0637,-0.0767,0.0851,0.0,
-3.0 A sensitivity subset (DECISION 3),primary complexes only: Spearman (secondary),376.0,320.0,0.0503,-0.1672,-0.2032,0.3021,0.0,48 complexes; not positive
-3.0 A sensitivity subset (DECISION 3),importance of complex type,376.0,320.0,0.7607,0.5088,0.465,1.0961,0.0,above zero
-3.0 A sensitivity subset (DECISION 3),"direction of mobility, mean over folds",376.0,320.0,-0.0927,,-0.223,0.0607,,range over the 25 folds
-3.0 A sensitivity subset (DECISION 3),importance of mobility,376.0,320.0,0.0318,-0.0188,-0.0283,0.0953,0.0,"not above zero; direction -0.0927, not positive"
-3.0 A sensitivity subset (DECISION 3),"direction of resolution, mean over folds",376.0,320.0,0.1481,,0.0088,0.303,,range over the 25 folds
-3.0 A sensitivity subset (DECISION 3),importance of resolution,376.0,320.0,0.0168,-0.0185,-0.0252,0.0568,0.0,"not above zero; direction +0.1481, positive"
-3.0 A sensitivity subset (DECISION 3),"direction of ics_total, mean over folds",376.0,320.0,-0.0587,,-0.2055,0.051,,range over the 25 folds
-3.0 A sensitivity subset (DECISION 3),importance of ics_total,376.0,320.0,0.1428,0.0467,0.0303,0.2623,0.0,"above zero; direction -0.0587, not positive"
-3.0 A sensitivity subset (DECISION 3),"direction of apolar_apolar_fraction, mean over folds",376.0,320.0,-0.164,,-0.3768,0.0298,,range over the 25 folds
-3.0 A sensitivity subset (DECISION 3),importance of apolar_apolar_fraction,376.0,320.0,-0.0256,-0.0823,-0.0944,0.0305,0.0,"not above zero; direction -0.1640, not positive"
-3.0 A sensitivity subset (DECISION 3),"direction of charged_charged_fraction, mean over folds",376.0,320.0,-0.0336,,-0.1374,0.1048,,range over the 25 folds
-3.0 A sensitivity subset (DECISION 3),importance of charged_charged_fraction,376.0,320.0,-0.0202,-0.0467,-0.0524,0.011,0.0,"not above zero; direction -0.0336, not positive"
-3.0 A sensitivity subset (DECISION 3),"direction of nis_apolar, mean over folds",376.0,320.0,0.2629,,0.1359,0.5516,,range over the 25 folds
-3.0 A sensitivity subset (DECISION 3),importance of nis_apolar,376.0,320.0,0.0938,0.0371,0.0263,0.1636,0.0,"above zero; direction +0.2629, positive"
-3.0 A sensitivity subset (DECISION 3),"direction of nis_charged, mean over folds",376.0,320.0,0.2653,,0.0367,0.44,,range over the 25 folds
-3.0 A sensitivity subset (DECISION 3),importance of nis_charged,376.0,320.0,0.1047,0.0381,0.0269,0.1829,0.0,"above zero; direction +0.2653, positive"
+3.0 A sensitivity subset (DECISION 3),endpoint: within-type rank correlation,376.0,320.0,-0.0074,-0.1004,-0.1189,0.1031,0.0,not positive
+3.0 A sensitivity subset (DECISION 3),R^2 against each type's mean error (secondary),376.0,320.0,-0.0312,-0.0945,-0.108,0.037,0.0,
+3.0 A sensitivity subset (DECISION 3),primary complexes only: Spearman (secondary),48.0,42.0,-0.0411,-0.2698,-0.3048,0.2404,0.0,48 complexes; not positive
+3.0 A sensitivity subset (DECISION 3),importance of complex type,376.0,320.0,0.6953,0.462,0.4195,0.9997,0.0,above zero
+3.0 A sensitivity subset (DECISION 3),"direction of mobility, mean over folds",376.0,320.0,-0.0628,,-0.167,0.035,,range over the 25 folds
+3.0 A sensitivity subset (DECISION 3),importance of mobility,376.0,320.0,0.0179,-0.0253,-0.033,0.0723,0.0,"not above zero; direction -0.0628, not positive"
+3.0 A sensitivity subset (DECISION 3),"direction of resolution, mean over folds",376.0,320.0,0.1108,,-0.0384,0.2473,,range over the 25 folds
+3.0 A sensitivity subset (DECISION 3),importance of resolution,376.0,320.0,0.0122,-0.0176,-0.0236,0.0472,0.0,"not above zero; direction +0.1108, positive"
+3.0 A sensitivity subset (DECISION 3),"direction of ics_total, mean over folds",376.0,320.0,-0.046,,-0.1582,0.0805,,range over the 25 folds
+3.0 A sensitivity subset (DECISION 3),importance of ics_total,376.0,320.0,0.0114,-0.0373,-0.0484,0.0657,0.0,"not above zero; direction -0.0460, not positive"
+3.0 A sensitivity subset (DECISION 3),"direction of apolar_apolar_fraction, mean over folds",376.0,320.0,-0.1153,,-0.2851,0.0463,,range over the 25 folds
+3.0 A sensitivity subset (DECISION 3),importance of apolar_apolar_fraction,376.0,320.0,-0.0376,-0.0871,-0.099,0.0098,0.0,"not above zero; direction -0.1153, not positive"
+3.0 A sensitivity subset (DECISION 3),"direction of charged_charged_fraction, mean over folds",376.0,320.0,-0.0578,,-0.1532,0.0315,,range over the 25 folds
+3.0 A sensitivity subset (DECISION 3),importance of charged_charged_fraction,376.0,320.0,-0.0269,-0.0461,-0.0501,-0.0037,0.0,"not above zero; direction -0.0578, not positive"
+3.0 A sensitivity subset (DECISION 3),"direction of nis_apolar, mean over folds",376.0,320.0,0.1749,,0.0438,0.338,,range over the 25 folds
+3.0 A sensitivity subset (DECISION 3),importance of nis_apolar,376.0,320.0,0.0286,-0.0119,-0.02,0.0771,0.0,"not above zero; direction +0.1749, positive"
+3.0 A sensitivity subset (DECISION 3),"direction of nis_charged, mean over folds",376.0,320.0,0.2587,,0.0123,0.4645,,range over the 25 folds
+3.0 A sensitivity subset (DECISION 3),importance of nis_charged,376.0,320.0,0.1003,0.0364,0.0246,0.178,0.0,"above zero; direction +0.2587, positive"
 3.0 A sensitivity subset (DECISION 3),section 6.2 verdict,376.0,320.0,,,,,,b_ratio: not supported
 section 5.3,agreement,,,,,,,,"agree: b_ratio not supported, loop_fraction not supported"
