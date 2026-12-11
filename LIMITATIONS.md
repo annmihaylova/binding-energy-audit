@@ -214,8 +214,10 @@ reason, not checked, was that each third holds 18 TCR-pMHC complexes from only 2
 in all, whose errors are much larger than the rest. *Rerun 2026-12-09 under
 `DECISION 14a`:* that reason was part of it. With the TCR-pMHC group in 38 clusters the
 half-widths fall to 0.64 and 0.68, and the detectable difference to about 0.9 kcal/mol,
-which is closer to the 0.44 to 0.76 expected but still above it. Neither contrast found a
-difference, and at this power that says little. Only the complex-type stratum found one: TCR-pMHC
+which is closer to the 0.44 to 0.76 expected but still above it. *Rescored 2026-12-10 under
+`DECISION 20`:* the half-widths are 0.60 and 0.63 and the detectable difference is still
+about 0.9 kcal/mol, so the power did not change in any way that matters. Neither contrast
+found a difference, and at this power that says little. Only the complex-type stratum found one: TCR-pMHC
 against each other type. The opposite signs of the mean signed error in the top and
 bottom thirds are described in the README, not tested.
 
@@ -225,7 +227,7 @@ bottom thirds are described in the README, not tested.
 with leave-one-out on the 69 training complexes outside functional classes A and AB, and
 described them as non-antibody. Two are not: 1MLC and 2VIS, filed as NC, are
 antibody-antigen complexes by their RCSB titles. Without them the 4-fold comparator rises
-from R = 0.622 to 0.637, the hold-out's R interval [0.304, 0.628] clears it, and the
+from R = 0.622 to 0.637, the hold-out's R interval [0.302, 0.628] clears it, and the
 verdict under `DECISION 15a` becomes degradation instead of mixed.
 
 This was found after the verdict was known, and the correction would move the headline in
@@ -274,10 +276,11 @@ did clear zero by a small margin (5th percentile +0.018), so this caveat is live
 ### The error model is no better than its baseline, which makes its importances hard to read
 
 **measured; recorded, not fixed.** On the preregistered 2.5 A subset the forest's R^2
-against a model that predicts each complex type's mean error is −0.008 [−0.138, +0.090],
-and on the 3.0 A subset +0.012 [−0.077, +0.085]. In both it is indistinguishable from that
-baseline. (Figures rerun under `DECISION 14a`; they were −0.024 and +0.013 before, with
-the same reading.)
+against a model that predicts each complex type's mean error is −0.090 [−0.195, +0.006],
+and on the 3.0 A subset −0.031 [−0.108, +0.037]. In both it is indistinguishable from that
+baseline, and on the primary subset it is now slightly worse than it. (Figures rerun under
+`DECISION 20`; they were −0.008 and +0.012 after `DECISION 14a` and −0.024 and +0.013
+before that. Every version has had the same reading.)
 
 Permutation importance is still reported, because `DECISION 6b` fixed it in advance and
 because section 6.2's verdict is defined through it. But the quantity it measures is how
@@ -287,40 +290,58 @@ should therefore be read as a description of the fitted forest, not as evidence 
 interface properties govern PRODIGY's error. The one importance that is large and stable,
 complex type, is also the one Part A had already established.
 
+The `DECISION 20` rerun made this sharper rather than softer. Before it, `ics_total` and
+`nis_apolar` also had importances whose lower bound cleared zero, in all three runs. After
+it, neither does, and the only feature left above zero is complex type, with `nis_charged`
+on the 3.0 A subset alone. Those two features are PRODIGY's own contact and non-interacting
+surface counts, which the renumbering changed directly. Every seed in the run is fixed, so
+the shift comes from the data and not from a different random draw. The forest's one
+durable finding is which type of complex it is looking at.
+
 This weakens the "not supported" verdict for section 6.2 in a direction worth naming: a
 feature can fail to matter to a model that itself does not work, without that saying much
 about the hypothesis behind the feature. It is one of the reasons `DECISION 17` added a
 test against a measured quantity.
 
-### The two resolution subsets of Part C disagree about the endpoint
+### The two resolution subsets of Part C no longer disagree, and the disagreement was never robust
 
-**measured; recorded, not fixed.** The preregistered subset (X-ray, 2.5 A or better, 219
-complexes in 186 clusters) gives an endpoint of +0.052 with a 5th percentile of −0.061:
-not positive. The preregistered sensitivity subset of `DECISION 3` (3.0 A, 376 complexes
-in 320 clusters) gives +0.100 with a 5th percentile of +0.0007: positive by the same rule,
-by seven ten-thousandths.
+**measured.** Both preregistered subsets now give the same reading. The primary subset
+(X-ray, 2.5 A or better, 219 complexes in 186 clusters) gives an endpoint of −0.086 with a
+5th percentile of −0.196. The sensitivity subset of `DECISION 3` (3.0 A, 376 complexes in
+320 clusters) gives −0.007 with a 5th percentile of −0.100. Neither is positive, so there
+is nothing left to reconcile, and the question of what to do when they disagree — which
+the preregistration never answered — does not have to be answered.
 
-Nothing in the preregistration says what happens when the primary and the sensitivity
-subset disagree, so there is no rule to appeal to and none has been written after the fact.
-The README reports both and reads the verdict off the primary, which is the subset
-`DECISION 3` and section 5.4 chose in advance and for stated reasons.
+**It is worth recording how the disagreement went away, because it says something about
+how little it weighed.** Until 2026-12-10 this entry described a real disagreement: the
+primary subset gave +0.052 with a 5th percentile of −0.061, and the sensitivity subset
+gave +0.100 with a 5th percentile of **+0.0007** — positive by the preregistered rule, by
+seven ten-thousandths. That margin did not survive `DECISION 20`. Rescoring the hold-out
+on structures PRODIGY no longer truncates changed the predictions, and so the errors the
+model is fitted to; the sensitivity subset's 5th percentile fell from +0.0007 to −0.100
+and the verdict with it. Nothing was tuned and nothing was chosen: the only change was
+the fix to a defect in the tool being audited, made for reasons that had nothing to do
+with this entry.
 
-Four things bear on how much the disagreement is worth. The margin is now seven
-ten-thousandths, where the rule asks only that the 5th percentile be above zero; a
-threshold cleared by that much is cleared in form rather than in substance. The larger
-subset has 1.7 times the complexes, so part of the difference may be power rather than
-substance. Its R^2 is still about zero, so even there the model predicts no better than
-per-type means, and a rank correlation that clears zero while R^2 does not is a weak kind
-of positive. And the extra complexes are exactly the lower-resolution ones whose B-factors
-section 5.4 argued carry the least information, so the subset where the mobility feature
-should work worst is the one where the overall endpoint looks better. Whether that is a
-real effect of sample size or an artefact is not resolved here.
+The previous version of this entry predicted this in as many words. It observed that the
+margin had already fallen from +0.018 to +0.0007 when `DECISION 14a` repaired the
+grouping, and that "had the margin gone the other way by as little as it moved, this entry
+would have described no disagreement at all, which is itself a measure of how much weight
+the verdict on that subset can carry." It then moved by more than that, in the other
+direction, for a third independent reason.
 
-*Rerun 2026-12-09 under `DECISION 14a`.* The disagreement survived the regrouping, but it
-narrowed: the sensitivity subset's 5th percentile fell from +0.018 to +0.0007 while the
-primary subset's rose from −0.096 to −0.061. Had the margin gone the other way by as
-little as it moved, this entry would have described no disagreement at all, which is
-itself a measure of how much weight the verdict on that subset can carry.
+Three of the four reasons the old entry gave for discounting the disagreement still stand
+on their own terms, and are the reason this is not a loss. The larger subset has 1.7 times
+the complexes, so sample size was always a candidate explanation. Its R^2 is still about
+zero (−0.031, interval [−0.108, +0.037]), so even where the rank correlation had looked
+positive the model predicted no better than per-type means. And the extra complexes are
+exactly the lower-resolution ones whose B-factors section 5.4 argued carry the least
+information, so the subset where the mobility feature should work worst was the one where
+the endpoint had looked better — which is now simply no longer the case.
+
+The practical consequence is that `DECISION 3`'s sensitivity analysis now agrees with the
+primary subset instead of cutting against it. That makes Part C's negative result cleaner
+than it was, and the cleanliness is not something this project went looking for.
 
 ### Excluding by PDB code leaves the same complexes in the hold-out
 
@@ -390,6 +411,32 @@ test says nothing about how much of a chain must be shared, so two structures of
 complex that differ by a truncated or tagged chain could now be counted apart. None was
 found, and the project's duplicates of that kind were removed by `DECISION 12a` before
 grouping ever ran.
+
+### A direction stated in advance for the merged-grouping check was wrong for one figure
+
+`DECISION 14b` reports the TCR-pMHC endpoints a second time with peptide variants merged
+into one group, taking the group count from 38 to 28. The decision states a direction in
+advance: "merging can only reduce the number of groups, so the intervals can only widen",
+and uses it to argue that any conclusion surviving the merge is safe against the objection.
+
+Six of the seven reported intervals did widen, by between 0.1% and 8.8%. One did not: the
+interval on Spearman's rho **narrowed**, from [-0.2414, +0.3891] to [-0.2533, +0.3361],
+a width of 0.935 of the original.
+
+The stated direction was a heuristic presented as if it were a theorem, and that was a
+mistake in the writing, not in the result. Fewer groups does mean fewer independent units
+and so, on average, a wider interval; but a cluster bootstrap resamples whole groups, and
+merging two groups also changes which combinations of complexes can be drawn at all. For a
+rank statistic on 54 complexes with a long tail, that can tighten a percentile as easily
+as loosen it. The conclusion `DECISION 14b` was written to protect is unaffected: rho was
+not positive under either grouping, and all seven figures kept their reading. But the
+argument "it can only widen, therefore survival proves robustness" does not hold in
+general, and should not be quoted from this project as though it did.
+
+The error was in the advance statement rather than in any number, so nothing was rerun and
+no decision was revised. It is recorded here because the statement is still in
+`PREREGISTRATION.md` where it was written, and a reader comparing the two will find the
+discrepancy.
 
 ### The offset correction needs measured affinities for the class it corrects
 
@@ -553,22 +600,48 @@ that names a residue by number is left exactly as deposited: HELIX, SHEET, SITE,
 LINK, CISPEP and DBREF. In a rewritten file those records therefore point at residue
 numbers that no longer exist, or worse, at numbers that now belong to a different residue.
 
-This is harmless for everything in this project today. PRODIGY reads none of them, and the
-two scripts that do read header records were checked one at a time:
-`measure_modified_residue_bias.py` reads MODRES, which is rewritten and which across the
-hold-out never names an unresolved residue, so it reads the renumbered files;
-`crystal_substitutions.py` reads SEQADV, of which 2586 records name a residue the crystal
-never resolved and 897 carry a number that after renumbering belongs to some other
-residue, so it reads the deposited files and says so in its own docstring.
+PRODIGY reads none of them. Three scripts in this project do, and each is handled
+differently:
 
-Any script added later that reads a header record must use `data/structures/holdout`, the
-deposited copy, and not `data/structures/holdout_renumbered`. Nothing in the code enforces
-this; it is a convention held up by comments and by this entry. The honest fix would be to
-remap every record type, which was judged more surface area than the question justifies.
+- `measure_modified_residue_bias.py` reads MODRES, which is rewritten and which across the
+  hold-out never names an unresolved residue, so it reads the renumbered files;
+- `crystal_substitutions.py` reads SEQADV, of which 2586 records name a residue the crystal
+  never resolved and 897 carry a number that after renumbering belongs to some other
+  residue, so it reads the deposited files and says so in its own docstring;
+- `fs2_features.py` reads HELIX and SHEET, for `loop_fraction`. The records are left as
+  deposited, so each interface residue is translated back to the label it was deposited
+  under, through the map `renumber_structures.py` writes beside the renumbered structures.
 
-The inconsistency was found by a check already in the code rather than by reading: on the
-deposited files `measure_modified_residue_bias.py` recomputed dG = 10.509 for 2J4W while
-the build had recorded 11.6, and refused to continue.
+**This entry claimed the wrong thing for one day.** Written on 2026-12-09, it said the
+inconsistency was "harmless for everything in this project today" and that the "two
+scripts that do read header records were checked one at a time". There were three.
+`fs2_features.py` was missed, and from `DECISION 20` until 2026-12-10 it compared
+renumbered residue numbers against deposited HELIX and SHEET ranges. `loop_fraction` was
+wrong for 114 of the 379 hold-out complexes, by up to 0.44 with a mean change near zero,
+which is to say it was replaced by noise rather than shifted. Nothing else moved:
+`b_ratio`, `hbonds`, `salt_bridges`, `resolution` and `interface_residues` were identical
+for all 379, and the training set was untouched, because the interface itself never
+changed and `loop_fraction` was the only feature that looked a residue up by number.
+
+Everything computed from that feature was affected: the FS2 rows of Part B, which include
+`loop_fraction`, and the Part C run that measures mobility as `loop_fraction`
+(section 5.3). The Part C primary run and the 3.0 A sensitivity subset measure mobility as
+`b_ratio` and were not. Both affected parts were rerun once the translation was in place.
+The fix was verified by rerunning `fs2_features.py` alone: it reproduces the table
+committed before `DECISION 20` byte for byte, which is the right answer, since that table
+was computed when the two numberings still agreed.
+
+Any script added later that reads a header record must either read `data/structures/holdout`,
+the deposited copy, or translate the residue through `renumbering_map.csv`. Nothing in the
+code enforces this; it is a convention held up by comments and by this entry, and it has
+already failed once. The fix that would enforce it is to remap every record type, which was
+judged more surface area than the question justifies.
+
+Neither problem was found by reading the code. The first was caught by a check already in
+place: on the deposited files `measure_modified_residue_bias.py` recomputed dG = 10.509 for
+2J4W while the build had recorded 11.6, and refused to continue. The second was caught by
+comparing every column of the rerun against the committed table and asking why one of them
+had moved.
 
 ## Findings that are weaker than they first appear
 
