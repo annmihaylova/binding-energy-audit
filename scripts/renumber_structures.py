@@ -1,10 +1,12 @@
 """Rewrite hold-out structures so that no residue carries an insertion code.
 
-`DECISION 20`. PRODIGY 2.5.1 silently deletes every residue whose PDB insertion
-code is not blank (`prodigy_prot/modules/parsers.py`, lines 98-102). The 81
-training structures come from the authors' renumbered archive and have none; the
-hold-out comes from RCSB and does, which means the model was fitted on whole
-interfaces and scored here on truncated ones.
+`DECISION 20`. PRODIGY 2.5.1 silently deletes residues whose PDB insertion code
+is not blank (`prodigy_prot/modules/parsers.py`, lines 98-102), though not all of
+them: the loop removes items from the list it is walking, so the neighbour of each
+deleted residue is skipped and survives. The 81 training structures come from the
+authors' renumbered archive and have no insertion codes; the hold-out comes from
+RCSB and does, which means the model was fitted on whole interfaces and scored
+here on partly truncated ones.
 
 This script removes the asymmetry by renumbering, and nothing else.
 

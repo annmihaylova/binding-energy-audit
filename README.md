@@ -25,9 +25,13 @@ learning curve, and Part C's error model together with the measured-entropy chec
 Two repairs have since forced reruns, both of defects found after the parts had run.
 `DECISION 14a` repaired a grouping rule that could not see the peptide of a pMHC complex;
 point estimates did not move and the TCR-pMHC intervals narrowed. `DECISION 20` then found
-that PRODIGY silently deletes every residue carrying a PDB insertion code, which cost the
-hold-out 1091 interface residues and cost the training set none, and renumbers the hold-out
-structures so that it cannot. Everything downstream of a PRODIGY score was rescored on the
+that PRODIGY silently deletes residues carrying a PDB insertion code, though not all of
+them: its loop removes items from the list it is walking, so it skips the neighbour of
+each one it deletes. The training set has no insertion codes and the hold-out does.
+Putting the residues back added 600 interface contacts in 80 of the 379 analysis-set
+complexes, 76 antibody-antigen and 4 TCR-pMHC, and none in the 48 primary complexes, so
+Part A's headline could not move and did not. The hold-out structures were renumbered so
+that nothing is deleted. Everything downstream of a PRODIGY score was rescored on the
 renumbered structures. No verdict in Part A or Part B changed; in Part C the 3.0 A
 sensitivity subset stopped disagreeing with the primary run. Part B's learning curve
 was the last figure left on the old scoring; it was rerun on 11 December 2026, and its
