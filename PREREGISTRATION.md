@@ -3,11 +3,11 @@
 **Project:** binding-energy-audit — auditing PRODIGY outside its training set.
 **Author:** Anna Mikhailova.
 **Drafted:** 2026-11-26.
-**Status:** DRAFT. All thirty-three decisions are settled — `DECISION 1`, `DECISION 1a`,
+**Status:** DRAFT. All thirty-four decisions are settled — `DECISION 1`, `DECISION 1a`,
 `DECISION 1b`, `DECISION 1c`, `DECISION 2`, `DECISION 3`, `DECISION 4`, `DECISION 5`,
 `DECISION 5a`, `DECISION 6`, `DECISION 6a`, `DECISION 6b`, `DECISION 7`, `DECISION 8`, `DECISION 8a`, `DECISION 9`, `DECISION 9a`, `DECISION 10`, `DECISION 11`,
 `DECISION 11a`, `DECISION 12`, `DECISION 12a`, `DECISION 13`, `DECISION 14`,
-`DECISION 14a`,
+`DECISION 14a`, `DECISION 14b`,
 `DECISION 15`, `DECISION 15a`, `DECISION 16`, `DECISION 17`, `DECISION 17a`, `DECISION 18`, `DECISION 19`,
 `DECISION 20` — and none remain open.
 The hold-out is assembled and split by complex type (`DECISION 11a`): 297 antibody-antigen,
