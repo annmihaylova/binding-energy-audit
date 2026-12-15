@@ -22,12 +22,12 @@ the head-to-head of Part B on both feature sets with its learning curve, and Par
 error model together with the measured-entropy check that `DECISION 17` and
 `DECISION 17a` added to it.
 
-One analysis that the preregistration promises to report "whatever it shows" has **not
-been run**: the secondary comparison on the measurement methods the training set excluded
-(`DECISION 1`). It has no result, and no recorded decision drops it; `LIMITATIONS.md` says
-the same. The other one, the ten-feature sensitivity set of `DECISION 7`, was run on
-15 December 2026, late and after every other Part C result; it is reported in the Part C
-section below.
+Two analyses that the preregistration promises to report "whatever it shows" were
+done late, on 15 December 2026, after every other result: the ten-feature sensitivity set
+of `DECISION 7`, reported in the Part C section below, and the secondary comparison on
+the measurement methods the training set excluded (`DECISION 1`). The second one could
+not be carried out: no excluded method reaches the preregistered floor of 15 clusters,
+so none was scored (section "The methods the authors excluded").
 
 Two repairs have since forced reruns, both of defects found after the parts had run.
 `DECISION 14a` repaired a grouping rule that could not see the peptide of a pMHC complex;
@@ -805,6 +805,36 @@ exploratory under `DECISION 10`, and the published objections recorded in sectio
 before it ran — chiefly that the errors in measured dH and T*dS* are large and correlated —
 are not answered by it.
 
+### The methods the authors excluded (DECISION 1, secondary comparison)
+
+`DECISION 1` pre-specified a secondary comparison inside SKEMPI v2.0: PRODIGY on the
+complexes measured by the methods its authors dropped, against the methods they kept, with
+a floor of 15 clusters per group. What was compared and how the set is cut were fixed on
+15 December 2026, before any complex of the set was scored (dated addition to
+`DECISION 1`). `scripts/build_secondary_set.py` assembles it, with the primary build's own
+filters, and writes `results/secondary_set.csv`, `results/secondary_groups.csv` and
+`results/secondary_filter_log.csv`.
+
+| Group | After the metadata filters | After the structural filters | After the benchmark sequence filter | Clusters |
+|---|---|---|---|---|
+| IASP (inhibition assay) | 36 | 36 | 12 | 9 |
+| FL (fluorescence) | 11 | 9 | 8 | 8 |
+| RA (radioactivity) | 7 | 7 | 3 | 3 |
+| ELISA | 2 | 2 | 2 | 2 |
+| Reliable comparator (SPR, ITC, SP) | — | — | 97 | 80 |
+
+**No excluded group clears the floor, so none was scored and nothing was compared.** The
+largest, the inhibition assays, ends at 12 complexes in 9 clusters; fluorescence at 8,
+which `DECISION 1` had already said might not make it. By the rule fixed in advance, a
+group below the floor is listed with its count and not analysed, and the floor is not
+relaxed. Of the 56 excluded-method codes that passed the metadata filters, 29 were
+removed because they match a benchmark complex on both sides at 90% (`DECISION 14`): 24
+of the inhibition assays, 4 radioactivity and 1 fluorescence. Three complexes of the
+existing analysis set that have a SKEMPI row were left out of the comparator because their
+rows mix a reliable and another method (1AO7, 2BDN, 2OI9); 13 pool rows of 3 codes were
+mixed in all. No prediction exists for any excluded group, so the README cannot say whether
+the authors' exclusion of these methods was justified; this data cannot decide it.
+
 ### Where these numbers sit in the published record
 
 Checked against the original papers rather than secondary descriptions.
@@ -934,7 +964,7 @@ python -m venv .venv
 .venv/Scripts/python run_all.py                  # every number and figure, from the raw data up
 ```
 
-`run_all.py` holds the 29 scripts in the only order their inputs allow, runs them one
+`run_all.py` holds the 30 scripts in the only order their inputs allow, runs them one
 after another, times each, and stops at the first failure rather than carrying on with
 stale inputs. It refuses to start if its list and `scripts/` disagree, so a script added
 without a place in the pipeline is caught rather than silently skipped.
@@ -946,7 +976,7 @@ without a place in the pipeline is caught rather than silently skipped.
 .venv/Scripts/python run_all.py --skip part_b_learning_curve
 ```
 
-Thirty-one steps: two of the 29 scripts run twice, `build_holdout` and `part_a_holdout`,
+Thirty-two steps: two of the 30 scripts run twice, `build_holdout` and `part_a_holdout`,
 each once on the structures as deposited and once on the renumbered ones (`DECISION 20`).
 
 A full run takes the better part of a day, nearly all of it in three steps: the Part B
@@ -975,7 +1005,7 @@ is used anywhere.
 ```
 PREREGISTRATION.md    the analysis, fixed before results existed
 LIMITATIONS.md        what this project cannot conclude, and why
-run_all.py            the 29 scripts in order; regenerates everything
+run_all.py            the 30 scripts in order; regenerates everything
 data/
   kastritis2011_exclusion_set.txt   143 PDB codes excluded from the hold-out
   tcr_chain_mapping.csv             TCR-pMHC chains read from the structures

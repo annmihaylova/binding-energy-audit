@@ -753,17 +753,27 @@ smaller than the one it replaced.
 Borrman et al.'s fall from 0.65 to 0.45 on holding out whole complexes is also a published
 precedent for the leakage effect Part A measures, which the README now cites.
 
-### The secondary comparison on the excluded methods has not been run
+### The secondary comparison on the excluded methods could not be carried out
 
-**not run; recorded, not fixed.** `DECISION 1` pre-specifies, besides the primary hold-out,
-a secondary set of complexes measured by the methods the authors excluded, "analysed
-separately, to test whether the exclusion was justified" and "reported whatever it shows".
-No such set was assembled and no result exists. `scripts/build_holdout.py` removes 238
-entries (186 codes) at its step "method on the reliable list", which is where such a set
-would start, before any structural filter, and nothing downstream reads them. No recorded
-decision drops the comparison. The README therefore cannot say whether the authors'
-exclusion was justified. Running it now would be a choice made after the primary results
-were known, and the next entry says how little it could detect.
+**measured; a consequence of the preregistered floor.** `DECISION 1` pre-specifies, besides
+the primary hold-out, a secondary set of complexes measured by the methods the authors
+excluded, "analysed separately, to test whether the exclusion was justified" and "reported
+whatever it shows". It was not assembled with the rest of the project, because the decision
+did not say what to compare or how to cut the set. That was settled on 15 December 2026
+(dated addition to `DECISION 1`), after every other result and before any complex of the set
+was scored, and `scripts/build_secondary_set.py` then built it. No excluded group reaches
+the floor of 15 clusters: inhibition assays 12 complexes in 9 clusters, fluorescence 8 in 8,
+radioactivity 3, ELISA 2. By the rule fixed in advance none was scored, and no prediction
+for any of them exists. The README therefore cannot say whether the authors' exclusion
+was justified.
+
+Two features of how the floor came out are worth stating. Most of the loss is the
+benchmark sequence filter of `DECISION 14`: 24 of the 36 inhibition-assay complexes match a
+benchmark complex on both sides at 90% and are removed, as they must be for the primary set.
+Whether the group would have reached the floor without that filter was not computed, and
+the filter is not relaxed to find out. And the comparator, the existing analysis set restricted to
+SKEMPI codes with only reliable rows, is 97 complexes in 80 clusters, three fewer codes than
+the 100 with a SKEMPI row, because their rows mix methods.
 
 ### Power of the secondary method comparison
 
