@@ -17,10 +17,17 @@ properties of its interface.
 
 ## Status
 
-In progress. As of 11 December 2026 every preregistered part has been scored: Part A on
-the hold-out and stratified, the head-to-head of Part B on both feature sets with its
-learning curve, and Part C's error model together with the measured-entropy check that
-`DECISION 17` and `DECISION 17a` added to it.
+In progress. As of 11 December 2026 Part A has been scored on the hold-out and stratified,
+the head-to-head of Part B on both feature sets with its learning curve, and Part C's
+error model together with the measured-entropy check that `DECISION 17` and
+`DECISION 17a` added to it.
+
+Two analyses that the preregistration promises to report "whatever it shows" have **not
+been run**: the ten-feature sensitivity set of `DECISION 7` (its two extra features,
+contact cluster count and contact density, are computed nowhere in this repository) and
+the secondary comparison on the measurement methods the training set excluded
+(`DECISION 1`). Neither has a result, and no recorded decision drops either one;
+`LIMITATIONS.md` says the same.
 
 Two repairs have since forced reruns, both of defects found after the parts had run.
 `DECISION 14a` repaired a grouping rule that could not see the peptide of a pMHC complex;
@@ -30,7 +37,9 @@ them: its loop removes items from the list it is walking, so it skips the neighb
 each one it deletes. The training set has no insertion codes and the hold-out does.
 Putting the residues back added 600 interface contacts in 80 of the 379 analysis-set
 complexes, 76 antibody-antigen and 4 TCR-pMHC, and none in the 48 primary complexes, so
-Part A's headline could not move and did not. The hold-out structures were renumbered so
+no contact in Part A's headline changed. The non-interacting surface of one primary
+complex, 1FY8, did, and the headline moved at the third decimal (R 0.463 to 0.462, MAE
+2.258 to 2.260). The hold-out structures were renumbered so
 that nothing is deleted. Everything downstream of a PRODIGY score was rescored on the
 renumbered structures. No verdict in Part A or Part B changed; in Part C the 3.0 A
 sensitivity subset stopped disagreeing with the primary run. Part B's learning curve
@@ -184,6 +193,40 @@ floor, so this subset is reported here for the first time: R is −0.16 [−0.53
 MAE 4.52 [3.26, 5.70]. No new rule admits it; it passes the floor that `DECISION 9`
 already set.
 
+**The same figures on the structures as RCSB deposits them.** `DECISION 20` asks that
+these be kept beside the primary ones. They are in `results/part_a_as_deposited.csv`,
+written by `scripts/part_a_holdout.py --structures deposited`. Each cell gives the
+renumbered scoring used everywhere above, with the as-deposited one in brackets.
+
+| Group | R | MAE, kcal/mol | Mean signed error |
+|---|---|---|---|
+| Primary | 0.462 (0.463) | 2.260 (2.258) | +0.089 (+0.087) |
+| Antibody-antigen | 0.030 (0.029) | 1.993 (2.027) | −0.654 (−0.826) |
+| TCR-pMHC | 0.081 (0.085) | 4.646 (4.640) | +4.598 (+4.593) |
+
+The verdict is mixed under both scorings, and the disclosed check on the 67 gives
+degradation under both. Only the antibody-antigen group moved by more than rounding: its
+mean signed error went from −0.83 [−1.19, −0.46] to −0.65 [−1.01, −0.31], because the
+restored contacts add predicted binding. The two intervals overlap widely. The primary
+group moved only through the non-interacting surface of 1FY8.
+
+**Peptide variants merged (`DECISION 14b`).** The TCR-pMHC figures were recomputed with
+the variants of one peptide put into a single group, which takes the groups from 38 to 28
+(`results/tcr_cluster_robustness.csv`, from `scripts/tcr_cluster_robustness.py`). Point
+estimates are the same, except for the correction of the section below, whose
+cross-validation folds depend on the groups. Six of the seven intervals widened and the one
+on rho narrowed; no figure changed its reading.
+
+| TCR-pMHC figure | 38 groups | 28 groups |
+|---|---|---|
+| MAE | 4.65 [4.00, 5.30] | [3.90, 5.31] |
+| Pearson R | 0.081 [−0.19, 0.33] | [−0.20, 0.32] |
+| Spearman rho | 0.057 [−0.24, 0.39] | [−0.25, 0.34] |
+| Mean signed error | +4.60 [+3.92, +5.28] | [+3.84, +5.30] |
+| MAE reduction by one constant | +2.92 [+2.07, +3.72] | +2.88 [+2.00, +3.65] |
+| Offset predicted by interface size | +4.11 [+3.38, +4.93] | [+3.38, +4.95] |
+| Share of the offset that size accounts for | 0.89 [0.75, 1.06] | [0.75, 1.08] |
+
 ### Removing the systematic error with one constant per type (exploratory)
 
 All figures in this section come from `scripts/part_a_offset.py`, which writes them to
@@ -194,6 +237,11 @@ folds; it is estimated by repeated 5-fold cross-validation split by cluster, see
 so no complex contributes to its own correction; the endpoint is the reduction in MAE on
 TCR-pMHC with a 95% cluster bootstrap, and the other two types are reported beside it
 without a verdict.
+
+A note on signs. The constant is the mean of *predicted minus measured*, so a negative one
+means PRODIGY predicts stronger binding than was measured. The Part A tables above use the
+reverse, measured minus predicted. The same bias is therefore +4.60 there and −4.61 here
+for TCR-pMHC, −0.65 and +0.65 for antibody-antigen, and +0.09 and −0.09 for primary.
 
 | Group | MAE before | MAE after | Reduction | 95% interval |
 |---|---|---|---|---|
@@ -209,7 +257,8 @@ predicts TCR-pMHC complexes to bind about 4.6 kcal/mol more strongly than they d
 adding that back leaves an error smaller than it makes anywhere else.
 
 **The two groups reported beside it behave as a working method should.** The
-antibody-antigen group carries a smaller bias (+0.65 kcal/mol) and the correction returns
+antibody-antigen group carries a smaller bias (+0.65 kcal/mol in this section's sign) and
+the correction returns
 +0.04 with an interval containing zero: no benefit shown. The primary group has almost no
 bias to remove (−0.09) and there the correction makes things *worse* by 0.06, with an
 interval that excludes zero on the wrong side. A procedure that improved every group would
@@ -278,8 +327,8 @@ complexes breaks the size-to-affinity relationship the model rests on. It is not
 decomposition of PRODIGY's equation, and the agreement is partly built in, since the line
 is fitted on the same 81 complexes with the same contacts and is in that sense a crude
 version of PRODIGY itself (`LIMITATIONS.md`). What the 89% adds beyond the data fact is
-that the model's other eight terms — the contact classes by polarity, and the three NIS
-fractions — do not rescue it.
+that the rest of the model — its four contact classes by polarity and its two NIS
+fractions — does not rescue it.
 
 **What was already known, and what was not.** That TCR-pMHC interfaces are large while
 their affinities are weak is documented. Raybould et al. (2022) give mean buried surface
@@ -434,6 +483,12 @@ explanation; whether the predictions are spread too widely has not been checked.
 constant is a reference under `DECISION 4`, not a test: no interval on its difference from
 PRODIGY was preregistered, and the MAE intervals overlap widely. Only the forest and
 boosting have a lower MAE than the constant.
+
+**This rests on two complexes.** 3VR6 and 3SF4 have 217 and 178 interface contacts, and
+the training set stops at 136. They are also PRODIGY's two largest errors in this group
+(8.00 and 5.45 kcal/mol). On the other 46 PRODIGY's MAE is 2.07 and the constant's 2.23,
+so the order reverses. This was checked after the results were known and is not a reason
+to remove them (`LIMITATIONS.md`).
 
 **The metrics order the models differently**, which `DECISION 4` requires this file to
 say. Best first:
@@ -845,7 +900,7 @@ python -m venv .venv
 .venv/Scripts/python run_all.py                  # every number and figure, from the raw data up
 ```
 
-`run_all.py` holds the 24 scripts in the only order their inputs allow, runs them one
+`run_all.py` holds the 27 scripts in the only order their inputs allow, runs them one
 after another, times each, and stops at the first failure rather than carrying on with
 stale inputs. It refuses to start if its list and `scripts/` disagree, so a script added
 without a place in the pipeline is caught rather than silently skipped.
@@ -857,7 +912,8 @@ without a place in the pipeline is caught rather than silently skipped.
 .venv/Scripts/python run_all.py --skip part_b_learning_curve
 ```
 
-Twenty-five steps, since `DECISION 19` added one.
+Twenty-nine steps: two of the 27 scripts run twice, `build_holdout` and `part_a_holdout`,
+each once on the structures as deposited and once on the renumbered ones (`DECISION 20`).
 
 A full run takes the better part of a day, nearly all of it in three steps: the Part B
 head-to-head (about 2 hours), its learning curve (about 5 hours) and the Part C error
@@ -885,7 +941,7 @@ is used anywhere.
 ```
 PREREGISTRATION.md    the analysis, fixed before results existed
 LIMITATIONS.md        what this project cannot conclude, and why
-run_all.py            the 24 scripts in order; regenerates everything
+run_all.py            the 27 scripts in order; regenerates everything
 data/
   kastritis2011_exclusion_set.txt   143 PDB codes excluded from the hold-out
   tcr_chain_mapping.csv             TCR-pMHC chains read from the structures

@@ -271,7 +271,10 @@ near-copies, which would be one more decision made with the hold-out in view.
 
 The size of the effect is not known. A result that clears zero by a small margin should be
 read with that in mind, and the README says so if it happens. The 3.0 A sensitivity subset
-did clear zero by a small margin (5th percentile +0.018), so this caveat is live.
+once did (5th percentile +0.018 before `DECISION 14a`, +0.0007 after it), but not on the
+current scoring: its 5th percentile is −0.100 and the endpoint −0.007, not positive. No
+run clears zero now, so the caveat is not live today; it applies to any rerun that puts an
+interval just above zero.
 
 ### The error model is no better than its baseline, which makes its importances hard to read
 
@@ -440,8 +443,8 @@ discrepancy.
 
 ### The offset correction needs measured affinities for the class it corrects
 
-**measured.** The check of `DECISION 18` removes 2.92 kcal/mol [+2.08, +3.72] of
-TCR-pMHC error, leaving MAE 1.72. The constant that does it is the mean signed error of
+**measured.** The check of `DECISION 18` removes 2.92 kcal/mol [+2.07, +3.72] of
+TCR-pMHC error, leaving MAE 1.73. The constant that does it is the mean signed error of
 complexes **inside the hold-out**, estimated out of fold. So the result is not a
 correction a reader can apply to a new class blind; it says that a class whose bias can be
 measured on a handful of known complexes can then be de-biased for the rest.
@@ -462,7 +465,7 @@ preregistration exists to prevent.
 **measured.** `DECISION 18` recorded in advance that a constant leaves Pearson R and
 Spearman rho unchanged, so no version of this correction can make PRODIGY order complexes
 better. The run bears that out in the only direction that matters: on TCR-pMHC R went from
-+0.085 to +0.040 and rho from +0.070 to +0.026, both down.
++0.081 to +0.036 and rho from +0.057 to +0.017, both down.
 
 Those two numbers moved at all only because cross-validation gives each fold its own
 constant, which makes the pooled corrected predictions a piecewise shift rather than a
@@ -488,17 +491,17 @@ A second hazard survives, and the figure of 89% should be read with it in view. 
 fitted on the same 81 complexes PRODIGY was fitted on, against the same contact counts, so
 it is a one-term version of the model. Were PRODIGY exactly that line, the fraction would
 come out at 100% by construction rather than by discovery. It is not exactly that line — it
-carries six contact classes by polarity and three NIS fractions — but the two are not
+carries four contact classes by polarity and two NIS fractions — but the two are not
 independent either.
 
 What survives the objection is the measurement underneath, which needs no model at all:
-**TCR-pMHC complexes bind about 4.1 kcal/mol [3.36, 4.91] more weakly than training-set
+**TCR-pMHC complexes bind about 4.1 kcal/mol [3.38, 4.93] more weakly than training-set
 complexes with the same number of interface contacts.** That is a statement about
 experiments and structures. The inference to PRODIGY's error needs only the further fact
 that the model is driven by interface size, which is true of it by construction.
 
-What the 89% adds beyond that measurement is narrower than it looks: that the model's other
-eight terms do not rescue it. The README states the result in those terms, and not as a
+What the 89% adds beyond that measurement is narrower than it looks: that the rest of the
+model, four contact classes by polarity and two NIS fractions, does not rescue it. The README states the result in those terms, and not as a
 decomposition of PRODIGY's equation.
 
 Three smaller things are not established. That the relationship *causes* the error: a
@@ -750,6 +753,18 @@ smaller than the one it replaced.
 Borrman et al.'s fall from 0.65 to 0.45 on holding out whole complexes is also a published
 precedent for the leakage effect Part A measures, which the README now cites.
 
+### The secondary comparison on the excluded methods has not been run
+
+**not run; recorded, not fixed.** `DECISION 1` pre-specifies, besides the primary hold-out,
+a secondary set of complexes measured by the methods the authors excluded, "analysed
+separately, to test whether the exclusion was justified" and "reported whatever it shows".
+No such set was assembled and no result exists. `scripts/build_holdout.py` removes 238
+entries (186 codes) at its step "method on the reliable list", which is where such a set
+would start, before any structural filter, and nothing downstream reads them. No recorded
+decision drops the comparison. The README therefore cannot say whether the authors'
+exclusion was justified. Running it now would be a choice made after the primary results
+were known, and the next entry says how little it could detect.
+
 ### Power of the secondary method comparison
 
 **measured.** Within SKEMPI, before any resolution threshold, the method groups at or
@@ -762,6 +777,21 @@ more, so whether it reaches 15 is not settled; the floor is not relaxed to let
 it through. At n = 15 the 95% confidence interval on a correlation runs about +/- 0.5
 around zero. The comparison can detect a large difference between methods and nothing
 finer.
+
+### The constant being no worse than PRODIGY rests on two complexes
+
+**measured; made after the results were known.** On the 48 primary complexes the constant
+(the training mean, −10.10) has an MAE of 2.21 against PRODIGY's 2.26, which is the basis of
+the README's statement that the constant is no worse. Two complexes carry it. 3VR6 and
+3SF4 have 217 and 178 interface contacts; the training set stops at 136, so PRODIGY
+extrapolates on both. They are also its two largest errors in this group, 8.00 and 5.45
+kcal/mol. On the other 46 PRODIGY's MAE is 2.07 and the constant's 2.23, so the order
+reverses.
+
+This is a check made after the results, not a reason to remove either complex: the
+preregistration fixes the 48, and dropping the two that hurt PRODIGY most would be
+exactly the choice it excludes. It means only that "no worse than the constant" is a
+statement about these 48 and not about PRODIGY in general.
 
 ### Power of the head-to-head
 
@@ -925,17 +955,27 @@ from the history that the code could not have been adjusted once the answer was 
 Here that has to be taken on the author's word. The result is exploratory in any case, but
 the practice should not have slipped, and it is recorded rather than quietly repaired.
 
+### The ten-feature sensitivity set of `DECISION 7` has not been run
+
+**not run; recorded, not fixed.** `DECISION 7` adds a sensitivity set of the eight
+features plus contact cluster count and contact density, to be "reported whatever it
+shows, beside the primary set". Neither extra feature is computed anywhere in this
+repository, and `scripts/part_c_error_model.py` says only that two of the ten "are not yet
+defined". Part C's reading therefore rests on the eight-feature set alone. The decision
+also says why the two sets are not to be chosen between after seeing the results; a run
+now would come after every Part C result, and the history would show it.
+
 ### Part C's error model prints the wrong detectable effect for two of its three runs
 
 **measured; not yet fixed.** `scripts/part_c_error_model.py` holds the power figures in a
 constant, `DETECTABLE`, computed for the preregistered 2.5 A subset: rho 0.17 at 219
-complexes to 0.19 at 178 clusters, and 0.42 to 0.46 for the 35 primary complexes. It prints
+complexes to 0.19 at 186 clusters, and 0.42 to 0.46 for the 35 primary complexes. It prints
 that same constant for all three runs. The 3.0 A sensitivity subset has 376 complexes in
 320 clusters, where the detectable effect is 0.13 to 0.14, and 48 primary complexes in 42
 clusters, where it is 0.36 to 0.39. Its printed power line is therefore too pessimistic.
-The hard-coded cluster figure is now stale for the primary subset as well: `DECISION 14a`
-made it 186 clusters, not 178, which moves the detectable effect by less than 0.005 and so
-changes no reading, but the constant no longer matches the run either way.
+The hard-coded cluster figure was stale for the primary subset as well, since `DECISION 14a`
+made it 186 clusters, not 178. The constant now says 186; the change moved the detectable
+effect by less than 0.005 and so altered no reading.
 
 The defect is confined to the console output. `results/part_c.csv` stores no power figure,
 no reported result was derived from the printed line, and the README quotes the detectable
