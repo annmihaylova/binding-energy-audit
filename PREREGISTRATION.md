@@ -1194,6 +1194,32 @@ project's data, and neither was known when Parts A to C ran.
 >
 > This addition changes no endpoint, no filter and no prediction. It states which files each
 > script reads, and why.
+>
+> **Erratum, 15 December 2026: the flaw is narrower than stated.** Found while checking the
+> rescored results independently, after every part had been rerun. The text of this decision
+> is left as written, so that the history shows what was believed when it was settled. Two
+> statements in it are inexact.
+>
+> 1. *"Deletes every residue whose PDB insertion code is not blank."* The loop quoted above
+>    removes items from the list it is walking, so it skips the neighbour of each residue it
+>    deletes, and that neighbour survives. PRODIGY deletes most residues that carry an
+>    insertion code, not all of them. Run through PRODIGY's own `validate_structure` on the
+>    168 hold-out files that carry any, 2271 insertion-coded residues become 824: 1447 are
+>    deleted and 824 survive.
+> 2. *"Lose 1054 residues between them"*, and the 96 of 277, 23 of 54 and 2 of 48 that go
+>    with it, count residues and complexes that carry an insertion code **anywhere in the
+>    two partner chains**, not residues lost at the interface. What restoring the residues
+>    changed at the interface is smaller: 600 contacts added, in 80 of the 379 analysis-set
+>    complexes (76 antibody-antigen, 4 TCR-pMHC), and none in the 48 primary complexes, whose
+>    interface contacts did not change at all. The non-interacting surface of one of them,
+>    1FY8, did, which moved its predicted dG by 0.1 kcal/mol.
+>
+> The decision itself, to renumber every structure and make the renumbered run primary, is
+> unaffected: it removes every deletion whether PRODIGY would have made it or skipped it.
+> The 600, the 76 + 4 and the 0 of 48 follow from the committed tables
+> (`results/holdout.csv` against `results/holdout_as_deposited.csv`). The 2271, 824 and 1447
+> were counted by a check that is not part of `run_all.py` and are not yet reproducible from
+> it.
 
 ---
 
