@@ -2320,6 +2320,36 @@ contact features (cluster count, contact density).
 > `results/holdout_analysis_set.csv`; features 3 to 8 are in `results/holdout.csv` or are a
 > ratio of two of its columns. Feature 2, the loop fraction of section 5.3 and the two
 > sensitivity features need scripts that do not exist yet.
+>
+> **Addition, 15 December 2026: the two sensitivity features, defined.** This decision named
+> the two extra features of the ten-feature set but did not say how to compute either, and
+> the set was therefore never run. It is defined here, **after every Part C result was
+> known and before either feature has been computed for any complex**, so that no value of
+> either has been seen. The author chose these definitions from the options put to her on
+> 2026-12-15; the cutoff below is a convention, not something measured, and it is not tuned.
+>
+> - **Buried surface area (BSA)**, needed only as the denominator of contact density. For a
+>   complex, BSA = SASA(partner A) + SASA(partner B) - SASA(complex), in A^2, computed with
+>   freesasa, which is the engine PRODIGY itself uses, with a probe radius of 1.4 A. The
+>   partners are the two sides the build already uses for scoring, on the renumbered
+>   structures of `DECISION 20`.
+> - **Contact density** = `ics_total` / (BSA / 100), contacts per 100 A^2 of buried surface,
+>   as this decision already states.
+> - **Contact cluster count**, the number of spatial patches the interface falls into. An
+>   interface residue is one with at least one heavy-atom pair, across the two partners,
+>   within the 5.5 A of PRODIGY's own contact definition. Take the C-alpha atoms of the
+>   interface residues of **both** partners together. Join two residues when their C-alpha
+>   atoms are within **8 A** of each other (single linkage). The feature is the number of
+>   connected groups so formed. The 8 A is a conventional patch size, chosen here for being
+>   easy to state and easy to check; no other cutoff will be run, because a second one would
+>   be a free parameter.
+>
+> **How the set is used.** The ten-feature run is the primary run with these two columns
+> added: the same model, settings, folds, seeds, bootstrap and endpoint, and permutation
+> importance as `DECISION 6b` fixes it. It is reported beside the primary set and never in
+> its place, and the sentence above excluding a choice between the two sets stands. A
+> complex for which either feature cannot be computed is reported and counted, not dropped
+> silently.
 
 ### 5.6 Importance
 
