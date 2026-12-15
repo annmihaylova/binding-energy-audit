@@ -724,6 +724,63 @@ are still unread, so the final count is not yet known. The rule above stands.
 comparison can detect a large difference between methods and nothing finer. It is diagnostic, and the README reports it as such, with the detectable
 difference named.
 
+**Addition, 15 December 2026: what the secondary comparison compares, and how its set is
+cut.** This decision names the comparison and fixes its floor, but it never said what is
+compared between the method groups or how the secondary set is assembled, and it was
+therefore not run. That is settled here, **after every result of Parts A, B and C was known
+and before any complex of the secondary set has been scored**, so that no prediction for any
+of them has been seen. The author chose the comparison, the treatment of complex type and
+the treatment of mixed-method codes from options put to her on 2026-12-15; the rest follows
+from what this decision and section 3.2 already fix.
+
+- **The pool.** PPB-Affinity codes with at least one row from SKEMPI v2.0, the cut this
+  decision already fixes. A code's method group is read from all of its rows that pass the
+  filters below, the same rows the primary build uses.
+- **The filters.** The primary build's, in the same order, with one change. Wild type only;
+  a method recorded; not in the 144-entry benchmark; resolution 3.0 A or better
+  (`DECISION 3`); one entry per code with the KD handling of `DECISION 12a`; and the
+  structural filters of section 3.2 and the benchmark sequence filter of `DECISION 14`. The
+  one change is the method step, which keeps a code in the **reliable comparator** or in an
+  **excluded group** instead of keeping only the reliable list. Complexes are scored as the
+  primary ones are: the renumbered structures of `DECISION 20`, PRODIGY at 5.5 A and 25 C,
+  complex type from `DECISION 11a`.
+- **The groups.** The reliable comparator is the SKEMPI codes of the existing analysis set
+  whose every row is on the reliable list, SPR, ITC or SP; those complexes are already
+  scored and are not rescored. An excluded group is one SKEMPI method code not on that list:
+  IASP, FL, RA, ELISA and any other that occurs. BLI is not analysed (`DECISION 1a`), and a
+  row recorded as "Other" belongs to no group unless `DECISION 1b` assigned it to the
+  primary set. Excluded groups are **not pooled**: `DECISION 1` asks about each method the
+  authors dropped, and a pooled group would answer a different question.
+- **Mixed-method codes.** A code whose surviving rows carry more than one group, for example
+  SPR and an inhibition assay, belongs to no group and is not analysed. They are counted and
+  listed in the filter log, so that the size of the loss is visible. This also removes from
+  the comparator any analysis-set code with such a row.
+- **The floor.** A group is analysed only if it has at least 15 clusters after every filter,
+  the reading of the floor in `DECISION 9`. A group below it is listed with its count and not
+  analysed, and the floor is not relaxed to let it through, as already recorded above for
+  fluorescence.
+- **Clusters.** The near-copy clusters of `DECISION 14a` are recomputed over the analysis
+  set and the secondary set together, by the same rule, so that a secondary complex that
+  repeats a primary one shares its cluster. The primary results keep the clusters they have;
+  only this comparison uses the combined ones.
+- **What is compared.** For each analysed excluded group and for the reliable comparator:
+  Pearson R, MAE, and the signed error (measured minus predicted, as in Part A), each with a
+  95% interval from a bootstrap of whole clusters (10 000 resamples, seed 0). The difference
+  between an excluded group and the comparator, in each of the three, gets its own interval
+  from the same bootstrap resampling clusters of both groups together. A difference is called
+  detectable only if its 95% interval excludes zero. No further verdict is attached, because
+  this comparison is diagnostic and its power is stated above.
+- **Complex type.** The comparison is run twice: over all complex types together, and within
+  complex type **primary** only, where complex type is least confounded with method. The
+  within-type run is the headline when both groups in it have at least 15 clusters;
+  otherwise the all-types run is the headline and the README says that the within-type run
+  was not possible and why.
+- **What it cannot do.** It does not change any primary figure, it is reported whatever it
+  shows, and no group, filter or cutoff will be altered after the first score of the
+  secondary set has been seen. Its result bears on whether the authors' exclusion was
+  justified for the groups that clear the floor, and says nothing about the groups that do
+  not.
+
 > **DECISION 1a — how BLI is treated.** **Settled 2026-11-28.**
 
 Biolayer interferometry does not appear in the 2011 benchmark at all, so it is neither
