@@ -955,17 +955,29 @@ from the history that the code could not have been adjusted once the answer was 
 Here that has to be taken on the author's word. The result is exploratory in any case, but
 the practice should not have slipped, and it is recorded rather than quietly repaired.
 
-### The ten-feature sensitivity set of `DECISION 7` has not been run
+### The ten-feature sensitivity set of `DECISION 7` was run late
 
-**not run; recorded, not fixed.** `DECISION 7` adds a sensitivity set of the eight
-features plus contact cluster count and contact density, to be "reported whatever it
-shows, beside the primary set". The two extra features are defined (a dated addition to
-`DECISION 7`, 15 December 2026, after every Part C result and before any feature value
-existed) and computed for all 379 complexes by `scripts/sensitivity_features.py`; the
-error model has not been run with them, and `scripts/part_c_error_model.py` still builds
-the eight-feature table only. Part C's reading therefore rests on the eight-feature set alone. The decision
-also says why the two sets are not to be chosen between after seeing the results; a run
-now would come after every Part C result, and the history would show it.
+**measured; the lateness is recorded, not repairable.** `DECISION 7` adds a sensitivity set
+of the eight features plus contact cluster count and contact density, to be "reported
+whatever it shows, beside the primary set". The decision never said how to compute the two
+extra features, so the set was not run with the rest of Part C. They were defined on
+15 December 2026 (a dated addition to `DECISION 7`), after every Part C result was known
+and before either had been computed for any complex, and the run followed the same day
+(`scripts/sensitivity_features.py`, `scripts/part_c_ten_features.py`). The decision says
+why the two sets are not to be chosen between after seeing the results, and the history
+shows that the run came last. The definitions, though fixed before any value existed, were
+chosen by someone who already knew the eight-feature outcome, which cannot be undone; the
+8 A cutoff of the cluster count was not tuned and no other was run.
+
+Result: the endpoint is −0.039 (5th percentile −0.140), not positive, against −0.086
+(−0.196) for the eight features; section 6.2 is not supported; neither extra feature has an
+importance above zero. The null result of Part C does not depend on leaving those two
+properties out. Two limits remain. The cluster count is 1 for 255 of the 379 complexes, so
+it can say little whatever the truth is. And the run has the power of the primary one:
+only a rho of about 0.17 to 0.19 would have been found with 80%, and on the 35 primary
+complexes only about 0.42 to 0.46. The ten-feature run covers the preregistered primary
+configuration only, not the loop-fraction check or the 3.0 A subset, which is what
+`DECISION 7` asks for.
 
 ### Part C's error model prints the wrong detectable effect for two of its three runs
 

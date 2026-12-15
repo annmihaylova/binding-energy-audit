@@ -22,13 +22,12 @@ the head-to-head of Part B on both feature sets with its learning curve, and Par
 error model together with the measured-entropy check that `DECISION 17` and
 `DECISION 17a` added to it.
 
-Two analyses that the preregistration promises to report "whatever it shows" have **not
-been run**: the ten-feature sensitivity set of `DECISION 7` (its two extra features,
-contact cluster count and contact density, are now computed by
-`scripts/sensitivity_features.py`, but the error model has not been run with them) and
-the secondary comparison on the measurement methods the training set excluded
-(`DECISION 1`). Neither has a result, and no recorded decision drops either one;
-`LIMITATIONS.md` says the same.
+One analysis that the preregistration promises to report "whatever it shows" has **not
+been run**: the secondary comparison on the measurement methods the training set excluded
+(`DECISION 1`). It has no result, and no recorded decision drops it; `LIMITATIONS.md` says
+the same. The other one, the ten-feature sensitivity set of `DECISION 7`, was run on
+15 December 2026, late and after every other Part C result; it is reported in the Part C
+section below.
 
 Two repairs have since forced reruns, both of defects found after the parts had run.
 `DECISION 14a` repaired a grouping rule that could not see the peptide of a pMHC complex;
@@ -632,7 +631,8 @@ of the R medians and the figure (`LIMITATIONS.md`).
 
 ### Part C: predicting PRODIGY's error from interface properties
 
-All figures in this section come from `scripts/part_c_error_model.py`, which writes them to
+All figures in this section, except the ten-feature run below, come from
+`scripts/part_c_error_model.py`, which writes them to
 `results/part_c.csv`, the per-fold figures to `results/part_c_folds.csv` and every
 out-of-fold prediction to `results/part_c_predictions.csv`. The script was committed before
 it was run on the hold-out. A random forest predicts the absolute error
@@ -700,6 +700,39 @@ the fix to the tool's handling of insertion codes, made for unrelated reasons
 predicts no better than each type's mean error there either, as it did not when the ranking
 had looked positive. Section 6.2's verdict does not change on it: mobility's importance is
 +0.018 with a 5th percentile of −0.025.
+
+**The ten-feature sensitivity set of `DECISION 7` reads the same way.** `DECISION 7` adds
+two features to the eight, contact cluster count and contact density, and promises to
+report the run "whatever it shows, beside the primary set and never in its place". Both
+features were defined only on 15 December 2026, after every result above was known and
+before either had been computed for any complex (`DECISION 7`, dated addition). Contact
+density is the number of contacts per 100 A^2 of buried surface (freesasa, probe 1.4 A);
+the cluster count is the number of connected groups of interface C-alpha atoms joined at
+8 A, a convention that was not tuned and is not varied. They are computed by
+`scripts/sensitivity_features.py`, for all 379 complexes of the analysis set with no
+failures, and the run is `scripts/part_c_ten_features.py`: the primary run with these two
+columns added and nothing else changed. It writes `results/part_c_ten_features.csv`, the
+per-fold figures to `results/part_c_ten_features_folds.csv` and the out-of-fold predictions
+to `results/part_c_ten_features_predictions.csv`.
+
+| Figure, preregistered subset, 219 in 186 | Eight features | Ten features |
+|---|---|---|
+| Endpoint, within-type rank correlation | −0.086 [−0.217, +0.054] | −0.039 [−0.159, +0.086] |
+| 5th percentile of the endpoint | −0.196 | −0.140 |
+| R^2 against each type's mean error | −0.090 [−0.195, +0.006] | −0.056 [−0.146, +0.026] |
+| 35 primary complexes, Spearman | +0.115 [−0.219, +0.399] | +0.162 [−0.137, +0.407] |
+| Importance of the B-factor ratio, 5th percentile | +0.106, −0.003 | +0.064, −0.017 |
+
+The endpoint is still not positive (its 5th percentile is below zero), section 6.2 is still
+not supported, and the two sets differ by less than their intervals. Neither new feature
+clears zero: contact density has an importance of +0.037 with a 5th percentile of −0.004,
+and the cluster count −0.006 with a 5th percentile of −0.011, so it slightly hurts the
+forest. Complex type is again the only feature above zero (+0.399, 5th percentile +0.197).
+The cluster count has little to work with: it is 1 for 255 of the 379 complexes, and 2 to 4
+for 123 more, and one primary complex has 10. That follows from the definition fixed in
+advance and was not a reason to change it. Nothing was chosen between the two sets, and
+the primary set remains the one the conclusions rest on; the ten-feature run only
+confirms that the null result does not come from having left those two properties out.
 
 The honest reading is that no ordering of the errors is detectable, and that the intervals
 leave room only for a very weak one: on the preregistered subset any positive ordering is
@@ -901,7 +934,7 @@ python -m venv .venv
 .venv/Scripts/python run_all.py                  # every number and figure, from the raw data up
 ```
 
-`run_all.py` holds the 28 scripts in the only order their inputs allow, runs them one
+`run_all.py` holds the 29 scripts in the only order their inputs allow, runs them one
 after another, times each, and stops at the first failure rather than carrying on with
 stale inputs. It refuses to start if its list and `scripts/` disagree, so a script added
 without a place in the pipeline is caught rather than silently skipped.
@@ -913,7 +946,7 @@ without a place in the pipeline is caught rather than silently skipped.
 .venv/Scripts/python run_all.py --skip part_b_learning_curve
 ```
 
-Thirty steps: two of the 28 scripts run twice, `build_holdout` and `part_a_holdout`,
+Thirty-one steps: two of the 29 scripts run twice, `build_holdout` and `part_a_holdout`,
 each once on the structures as deposited and once on the renumbered ones (`DECISION 20`).
 
 A full run takes the better part of a day, nearly all of it in three steps: the Part B
@@ -942,7 +975,7 @@ is used anywhere.
 ```
 PREREGISTRATION.md    the analysis, fixed before results existed
 LIMITATIONS.md        what this project cannot conclude, and why
-run_all.py            the 28 scripts in order; regenerates everything
+run_all.py            the 29 scripts in order; regenerates everything
 data/
   kastritis2011_exclusion_set.txt   143 PDB codes excluded from the hold-out
   tcr_chain_mapping.csv             TCR-pMHC chains read from the structures
