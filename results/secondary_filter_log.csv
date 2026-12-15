@@ -1,0 +1,15 @@
+step,rows_removed,codes_removed
+start: rows and codes in PPB-Affinity (not removed),12062,3032
+code has no SKEMPI v2.0 row,4756,2687
+wild type only,6710,2
+affinity method recorded,176,0
+not in the Kastritis benchmark,58,52
+resolution <= 3.0 A (DECISION 3),72,49
+mixed-method code: rows in more than one group,13,3
+"method group not analysed (BLI, Other)",19,18
+analysis-set codes with a SKEMPI row not in the comparator,0,3
+no usable KD (DECISION 12a),0,0
+KD spread over 10.0x within a code (DECISION 12a),0,0
+collapsed to one entry per code (DECISION 12a),0,0
+structural: side under 30 residues,2,2
+"benchmark complex by sequence, both sides >= 90% (DECISION 14)",29,29

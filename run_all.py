@@ -76,6 +76,8 @@ STEPS: tuple[Step, ...] = (
     Step("measure_modified_residue_bias", "DECISION 13 residual", "minutes"),
     Step("check_sequence_overlap", "DECISION 14 and 14a: remove near-copies, group the rest",
          "about 20 minutes", True),
+    Step("build_secondary_set", "DECISION 1 addition: the methods the authors excluded, "
+         "assembled; scores only a group that clears the floor", "a few minutes", True),
     Step("crystal_substitutions", "DECISION 1c: substitutions and their distance to the interface",
          "minutes"),
     Step("head_to_head_power", "DECISION 5: what difference in MAE can be detected", "seconds"),

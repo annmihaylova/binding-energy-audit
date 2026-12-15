@@ -1,0 +1,123 @@
+code,group,set,complex_type,cluster,ligand,receptor,sources,methods,resolution,dg_exp,dg_pred,ics_total,interface_class,p_bio,scored,note
+1A22,reliable,comparator,primary,1A22,A,B,SKEMPI v2.0,SPR,2.6,-12.334,-15.7,116.0,BIO,0.548,yes,from results/holdout.csv
+1BD2,reliable,comparator,tcr_pmhc,1BD2,"A,B,C","D,E",ATLAS;SKEMPI v2.0,SPR,2.5,-7.952,-11.1,83.0,BIO,0.62,yes,from results/holdout.csv
+1DVF,reliable,comparator,antibody,1DVF,"A,B","C,D",SKEMPI v2.0,SPR,1.9,-10.863,-12.0,70.0,XTAL,0.408,yes,from results/holdout.csv
+1FY8,reliable,comparator,primary,1FY8,E,I,SKEMPI v2.0,ITC,1.7,-6.88,-10.9,72.0,BIO,0.924,yes,from results/holdout.csv
+1GUA,reliable,comparator,primary,1GUA,A,B,SKEMPI v2.0,ITC,2.0,-8.6,-7.4,44.0,XTAL,0.184,yes,from results/holdout.csv
+1IAR,reliable,comparator,primary,1IAR,A,B,SKEMPI v2.0,SPR,2.3,-13.35,-11.1,57.0,XTAL,0.18,yes,from results/holdout.csv
+1JRH,reliable,comparator,antibody,1JRH,"H,L",I,SKEMPI v2.0,SPR,2.8,-10.701,-12.2,63.0,XTAL,0.36,yes,from results/holdout.csv
+1LP9,reliable,comparator,tcr_pmhc,1LP9,"A,B,C","E,F",ATLAS;SKEMPI v2.0,SPR,2.0,-6.807,-14.1,89.0,BIO,0.876,yes,from results/holdout.csv
+1MHP,reliable,comparator,antibody,1MHP,"H,L",A,SKEMPI v2.0,SPR,2.8,-10.874,-10.4,72.0,XTAL,0.18,yes,from results/holdout.csv
+1MI5,reliable,comparator,tcr_pmhc,1MI5,"A,B,C","D,E",ATLAS;SKEMPI v2.0,SPR,2.5,-6.688,-10.9,98.0,BIO,0.608,yes,from results/holdout.csv
+1N8Z,reliable,comparator,antibody,1N8Z,"A,B",C,SKEMPI v2.0,SPR,2.52,-12.112,-9.9,61.0,XTAL,0.128,yes,from results/holdout.csv
+1NMB,reliable,comparator,antibody,1NMB,N,"H,L",SKEMPI v2.0,SPR,2.2,-10.011,-10.2,58.0,XTAL,0.296,yes,from results/holdout.csv
+1OGA,reliable,comparator,tcr_pmhc,1OGA,"A,B,C","D,E",SKEMPI v2.0,SPR,1.4,-7.205,-11.3,62.0,XTAL,0.168,yes,from results/holdout.csv
+1OHZ,reliable,comparator,primary,1OHZ,A,B,SKEMPI v2.0,ITC,2.2,-12.223,-9.1,69.0,XTAL,0.268,yes,from results/holdout.csv
+1QSE,reliable,comparator,tcr_pmhc,1QSE,"A,B,C","D,E",SKEMPI v2.0,SPR,2.8,-7.012,-13.1,79.0,XTAL,0.308,yes,from results/holdout.csv
+1REW,reliable,comparator,primary,1REW,"A,B",C,SKEMPI v2.0,SPR,1.86,-12.512,-13.3,106.0,BIO,0.876,yes,from results/holdout.csv
+1SBB,reliable,comparator,primary,1SBB,A,B,SKEMPI v2.0,SPR,2.4,-5.255,-8.4,44.0,XTAL,0.08,yes,from results/holdout.csv
+1YCS,reliable,comparator,primary,1YCS,A,B,SKEMPI v2.0,ITC,2.2,-7.585,-8.4,56.0,XTAL,0.064,yes,from results/holdout.csv
+1YQV,reliable,comparator,antibody,1YQV,"H,L",Y,SKEMPI v2.0,ITC,1.7,-14.8,-9.9,71.0,XTAL,0.164,yes,from results/holdout.csv
+1YY9,reliable,comparator,antibody,1YY9,"C,D",A,SAbDab;SKEMPI v2.0,SPR,2.6,-11.948,-10.7,83.0,XTAL,0.436,yes,from results/holdout.csv
+2AK4,reliable,comparator,tcr_pmhc,2AK4,"A,B,C","D,E",ATLAS;SKEMPI v2.0,SPR,2.5,-6.638,-11.3,81.0,XTAL,0.372,yes,from results/holdout.csv
+2AW2,reliable,comparator,primary,2AW2,A,B,SKEMPI v2.0,SPR,2.8,-9.083,-13.9,86.0,XTAL,0.496,yes,from results/holdout.csv
+2B0U,reliable,comparator,primary,2B0U,"A,B",C,SKEMPI v2.0,SPR,2.8,-14.589,-14.0,107.0,BIO,0.968,yes,from results/holdout.csv
+2BNQ,reliable,comparator,tcr_pmhc,2BNQ,"A,B,C","D,E",ATLAS;SKEMPI v2.0,SPR,1.7,-7.152,-12.2,91.0,BIO,0.692,yes,from results/holdout.csv
+2BNR,reliable,comparator,tcr_pmhc,2BNR,"A,B,C","D,E",ATLAS;SKEMPI v2.0,SPR,1.9,-6.655,-12.4,90.0,BIO,0.712,yes,from results/holdout.csv
+2CCL,reliable,comparator,primary,1OHZ,A,B,SKEMPI v2.0,ITC,2.03,-12.132,-9.0,69.0,XTAL,0.4,yes,from results/holdout.csv
+2DSQ,reliable,comparator,primary,2DSQ,I,G,SKEMPI v2.0,SPR,2.8,-12.794,-8.0,54.0,BIO,0.676,yes,from results/holdout.csv
+2E7L,reliable,comparator,tcr_pmhc,2E7L,"E,Q","A,D",SKEMPI v2.0,SPR,2.5,-10.155,-10.2,80.0,BIO,0.56,yes,from results/holdout.csv
+2I26,reliable,comparator,antibody,2I26,N,L,SKEMPI v2.0,SPR,2.5,-10.939,-11.6,59.0,XTAL,0.2,yes,from results/holdout.csv
+2J12,reliable,comparator,primary,2J12,A,B,SKEMPI v2.0,SPR,1.5,-10.498,-11.5,72.0,XTAL,0.332,yes,from results/holdout.csv
+2J1K,reliable,comparator,primary,2J1K,C,T,SKEMPI v2.0,SPR,2.3,-12.216,-11.2,66.0,XTAL,0.168,yes,from results/holdout.csv
+2J8U,reliable,comparator,tcr_pmhc,1LP9,"A,B,C","E,F",SKEMPI v2.0,SPR,2.88,-6.136,-13.2,81.0,BIO,0.78,yes,from results/holdout.csv
+2JCC,reliable,comparator,tcr_pmhc,1LP9,"A,B,C","E,F",SKEMPI v2.0,SPR,2.5,-6.565,-12.8,81.0,BIO,0.868,yes,from results/holdout.csv
+2NOJ,reliable,comparator,primary,2NOJ,A,B,SKEMPI v2.0,ITC,2.7,-10.753,-10.0,67.0,XTAL,0.184,yes,from results/holdout.csv
+2NY7,reliable,comparator,antibody,2NY7,"H,L",G,SKEMPI v2.0,SPR,2.3,-10.148,-13.4,83.0,BIO,0.556,yes,from results/holdout.csv
+2P5E,reliable,comparator,tcr_pmhc,2BNR,"A,B,C","D,E",SKEMPI v2.0,SPR,1.89,-14.081,-12.8,89.0,BIO,0.836,yes,from results/holdout.csv
+2PYE,reliable,comparator,tcr_pmhc,2BNR,"A,B,C","D,E",SKEMPI v2.0,SPR,2.3,-9.671,-11.1,82.0,BIO,0.608,yes,from results/holdout.csv
+2QJ9,reliable,comparator,primary,1REW,"A,B",C,SKEMPI v2.0,SPR,2.44,-11.76,-13.4,98.0,BIO,0.804,yes,from results/holdout.csv
+2QJA,reliable,comparator,primary,1REW,"A,B",C,SKEMPI v2.0,SPR,2.6,-12.222,-12.5,91.0,BIO,0.82,yes,from results/holdout.csv
+2QJB,reliable,comparator,primary,1REW,"A,B",C,SKEMPI v2.0,SPR,2.5,-11.337,-13.3,91.0,BIO,0.868,yes,from results/holdout.csv
+2REX,reliable,comparator,primary,2REX,A,B,SKEMPI v2.0,ITC,2.3,-7.172,-8.1,52.0,BIO,0.512,yes,from results/holdout.csv
+2UWE,reliable,comparator,tcr_pmhc,1LP9,"A,B,C","E,F",SKEMPI v2.0,SPR,2.4,-7.269,-14.3,87.0,BIO,0.868,yes,from results/holdout.csv
+2VLR,reliable,comparator,tcr_pmhc,1OGA,"A,B,C","D,E",SKEMPI v2.0,SPR,2.3,-7.24,-10.9,62.0,XTAL,0.236,yes,from results/holdout.csv
+2VN5,reliable,comparator,primary,2VN5,A,B,SKEMPI v2.0,ITC,1.9,-12.684,-11.0,66.0,BIO,0.572,yes,from results/holdout.csv
+3AAA,reliable,comparator,primary,3AAA,"A,B",C,SKEMPI v2.0,SPR,2.2,-10.293,-9.6,66.0,XTAL,0.056,yes,from results/holdout.csv
+3B4V,reliable,comparator,primary,3B4V,"A,B",C,SKEMPI v2.0,SPR,2.48,-13.436,-13.7,126.0,BIO,0.988,yes,from results/holdout.csv
+3BE1,reliable,comparator,antibody,1N8Z,"H,L",A,SKEMPI v2.0,SPR,2.9,-10.348,-9.7,54.0,XTAL,0.26,yes,from results/holdout.csv
+3BK3,reliable,comparator,primary,3BK3,A,C,SKEMPI v2.0,SPR,2.7,-10.447,-8.0,55.0,BIO,0.724,yes,from results/holdout.csv
+3EG5,reliable,comparator,primary,3EG5,A,B,SKEMPI v2.0,ITC,2.7,-7.914,-8.8,79.0,BIO,0.524,yes,from results/holdout.csv
+3H9S,reliable,comparator,tcr_pmhc,3H9S,"A,B,C","D,E",ATLAS;SKEMPI v2.0,SPR,2.7,-6.667,-12.6,74.0,XTAL,0.18,yes,from results/holdout.csv
+3HG1,reliable,comparator,tcr_pmhc,3HG1,"A,B,C","D,E",ATLAS;SKEMPI v2.0,SPR,3.0,-6.379,-12.7,90.0,BIO,0.856,yes,from results/holdout.csv
+3HH2,reliable,comparator,primary,3HH2,"A,B",C,SKEMPI v2.0,SPR,2.15,-11.182,-15.3,136.0,BIO,0.984,yes,from results/holdout.csv
+3L5X,reliable,comparator,antibody,3L5W,A,"H,L",SKEMPI v2.0,SPR,1.9,-12.439,-9.3,36.0,XTAL,0.46,yes,from results/holdout.csv
+3LZF,reliable,comparator,antibody,3LZF,"A,B","H,L",SKEMPI v2.0,SP,2.8,-11.735,-9.3,97.0,XTAL,0.248,yes,from results/holdout.csv
+3M62,reliable,comparator,primary,3M62,A,B,SKEMPI v2.0,ITC,2.4,-9.756,-7.7,49.0,XTAL,0.24,yes,from results/holdout.csv
+3M63,reliable,comparator,primary,3M63,A,B,SKEMPI v2.0,ITC,2.4,-9.214,-7.1,44.0,XTAL,0.264,yes,from results/holdout.csv
+3MZW,reliable,comparator,primary,3MZW,A,B,SKEMPI v2.0,SPR,2.9,-14.513,-11.2,66.0,XTAL,0.232,yes,from results/holdout.csv
+3NGB,reliable,comparator,antibody,3NGB,"B,C",A,SAbDab;SKEMPI v2.0,SPR,2.68,-10.971,-13.0,97.0,BIO,0.704,yes,from results/holdout.csv
+3NVN,reliable,comparator,primary,3NVN,B,A,SKEMPI v2.0,ITC,2.26,-11.129,-10.6,82.0,XTAL,0.116,yes,from results/holdout.csv
+3NVQ,reliable,comparator,primary,3NVQ,B,A,SKEMPI v2.0,ITC,2.4,-9.07,-11.1,94.0,XTAL,0.3,yes,from results/holdout.csv
+3PWP,reliable,comparator,tcr_pmhc,3PWP,"A,B,C","D,E",ATLAS;SKEMPI v2.0,SPR,2.69,-5.256,-12.9,71.0,XTAL,0.104,yes,from results/holdout.csv
+3Q3J,reliable,comparator,primary,3Q3J,A,B,SKEMPI v2.0,ITC,1.97,-7.029,-9.0,46.0,BIO,0.612,yes,from results/holdout.csv
+3QDG,reliable,comparator,tcr_pmhc,3QDG,"A,B,C","D,E",ATLAS;SKEMPI v2.0,SPR,2.69,-6.806,-12.1,93.0,XTAL,0.38,yes,from results/holdout.csv
+3QDJ,reliable,comparator,tcr_pmhc,3QDJ,"A,B,C","D,E",ATLAS;SKEMPI v2.0,SPR,2.3,-5.866,-10.9,84.0,XTAL,0.344,yes,from results/holdout.csv
+3QFJ,reliable,comparator,tcr_pmhc,3QFJ,"A,B,C","D,E",SKEMPI v2.0,ITC,2.29,-7.504,-12.9,83.0,XTAL,0.208,yes,from results/holdout.csv
+3QIB,reliable,comparator,tcr_pmhc,3QIB,"A,B,P","C,D",ATLAS;SKEMPI v2.0,SPR,2.7,-6.815,-13.4,115.0,BIO,0.556,yes,from results/holdout.csv
+3R9A,reliable,comparator,primary,3R9A,"A,C",B,SKEMPI v2.0,ITC,2.35,-7.439,-10.6,81.0,BIO,0.5,yes,from results/holdout.csv
+3S9D,reliable,comparator,primary,3S9D,A,B,SKEMPI v2.0,SP,2.0,-10.914,-8.2,64.0,BIO,0.532,yes,from results/holdout.csv
+3SE8,reliable,comparator,antibody,3SE8,"H,L",G,SKEMPI v2.0,SPR,1.9,-9.983,-14.5,123.0,BIO,0.836,yes,from results/holdout.csv
+3SE9,reliable,comparator,antibody,3SE9,"H,L",G,SKEMPI v2.0,SPR,2.0,-10.54,-12.7,87.0,XTAL,0.4,yes,from results/holdout.csv
+3SEK,reliable,comparator,primary,3SEK,B,C,SKEMPI v2.0,SPR,2.4,-12.117,-13.4,109.0,BIO,0.956,yes,from results/holdout.csv
+3SF4,reliable,comparator,primary,3SF4,A,D,SKEMPI v2.0,SPR,2.6,-11.754,-17.2,178.0,BIO,0.996,yes,from results/holdout.csv
+3TGK,reliable,comparator,primary,1FY8,E,I,SKEMPI v2.0,ITC,1.7,-6.71,-11.5,77.0,BIO,0.936,yes,from results/holdout.csv
+3VR6,reliable,comparator,primary,3VR6,"A,B,C,D,E,F","G,H",SKEMPI v2.0,SPR,2.68,-12.0,-20.0,217.0,BIO,0.972,yes,from results/holdout.csv
+3WWN,reliable,comparator,primary,3WWN,A,B,SKEMPI v2.0,ITC,1.85,-7.892,-7.0,65.0,BIO,0.516,yes,from results/holdout.csv
+4B0M,reliable,comparator,primary,4B0M,A,"B,M",SKEMPI v2.0,SPR,1.8,-7.662,-7.3,85.0,BIO,0.82,yes,from results/holdout.csv
+4CVW,reliable,comparator,primary,4CVW,A,C,SKEMPI v2.0,SPR,2.67,-14.149,-11.4,98.0,XTAL,0.24,yes,from results/holdout.csv
+4E6K,reliable,comparator,primary,4E6K,"A,B",G,SKEMPI v2.0,SPR,2.0,-7.399,-7.4,45.0,XTAL,0.268,yes,from results/holdout.csv
+4FTV,reliable,comparator,tcr_pmhc,1AO7,"A,B,C","D,E",SKEMPI v2.0,SPR,2.74,-7.811,-14.5,92.0,XTAL,0.348,yes,from results/holdout.csv
+4G0N,reliable,comparator,primary,4G0N,A,B,SKEMPI v2.0,ITC,2.45,-10.0,-7.4,41.0,XTAL,0.128,yes,from results/holdout.csv
+4HFK,reliable,comparator,primary,4HFK,A,"B,D",SKEMPI v2.0,SPR,2.1,-13.05,-10.7,84.0,BIO,0.736,yes,from results/holdout.csv
+4I77,reliable,comparator,antibody,4I77,"H,L",Z,SKEMPI v2.0,SPR,1.9,-14.999,-11.4,71.0,XTAL,0.42,yes,from results/holdout.csv
+4JFD,reliable,comparator,tcr_pmhc,3HG1,"A,B,C","D,E",SKEMPI v2.0,SPR,2.46,-6.059,-13.2,98.0,BIO,0.896,yes,from results/holdout.csv
+4JFE,reliable,comparator,tcr_pmhc,3HG1,"A,B,C","D,E",SKEMPI v2.0,SPR,2.7,-6.148,-13.6,97.0,BIO,0.884,yes,from results/holdout.csv
+4JFF,reliable,comparator,tcr_pmhc,3HG1,"A,B,C","D,E",SKEMPI v2.0,SPR,2.43,-12.575,-13.2,96.0,BIO,0.872,yes,from results/holdout.csv
+4JGH,reliable,comparator,primary,4JGH,"A,B,C",D,SKEMPI v2.0,ITC,3.0,-10.297,-8.6,68.0,XTAL,0.488,yes,from results/holdout.csv
+4JPK,reliable,comparator,antibody,4JPK,"H,L",A,SAbDab;SKEMPI v2.0,SPR,2.4,-10.036,-12.6,104.0,BIO,0.568,yes,from results/holdout.csv
+4KRL,reliable,comparator,antibody,4KRL,A,B,SAbDab;SKEMPI v2.0,SPR,2.85,-9.539,-10.6,55.0,XTAL,0.152,yes,from results/holdout.csv
+4KRP,reliable,comparator,antibody,4KRP,A,B,SAbDab;SKEMPI v2.0,SPR,2.82,-9.248,-11.4,68.0,XTAL,0.108,yes,from results/holdout.csv
+4L3E,reliable,comparator,tcr_pmhc,3QDG,"A,B,C","D,E",SKEMPI v2.0,SPR,2.56,-10.39,-11.2,94.0,BIO,0.716,yes,from results/holdout.csv
+4MNQ,reliable,comparator,tcr_pmhc,4MNQ,"A,B,C","D,E",ATLAS;SKEMPI v2.0,SPR,2.74,-11.865,-13.0,102.0,BIO,0.752,yes,from results/holdout.csv
+4N8V,reliable,comparator,primary,4N8V,G,"A,B,C",SKEMPI v2.0,SPR,2.5,-6.346,-8.0,38.0,XTAL,0.068,yes,from results/holdout.csv
+4OZG,reliable,comparator,tcr_pmhc,4OZF,"C,D,I","E,F",SKEMPI v2.0,SPR,3.0,-6.437,-11.4,81.0,XTAL,0.46,yes,from results/holdout.csv
+4P23,reliable,comparator,tcr_pmhc,4P23,"C,D","A,B",ATLAS;SKEMPI v2.0,SPR,2.25,-6.628,-10.5,67.0,XTAL,0.02,yes,from results/holdout.csv
+4UYP,reliable,comparator,primary,4UYP,A,D,SKEMPI v2.0,SPR,1.49,-15.078,-11.0,71.0,BIO,0.616,yes,from results/holdout.csv
+4UYQ,reliable,comparator,primary,4UYP,A,B,SKEMPI v2.0,SPR,1.81,-15.297,-11.1,75.0,BIO,0.664,yes,from results/holdout.csv
+5M2O,reliable,comparator,primary,5M2O,A,B,SKEMPI v2.0,ITC,1.26,-11.376,-10.6,87.0,XTAL,0.364,yes,from results/holdout.csv
+1B41,IASP,excluded,primary,1B41,A,B,SKEMPI v2.0,IASP,2.76,-13.679,,,,,no,group below the floor of 15 clusters; not scored
+1BP3,RA,excluded,primary,1BP3,A,B,SKEMPI v2.0,RA,2.9,-14.299,,,,,no,group below the floor of 15 clusters; not scored
+1C4Z,FL,excluded,primary,1C4Z,"A,B,C",D,SKEMPI v2.0,FL,2.6,-7.232,,,,,no,group below the floor of 15 clusters; not scored
+1CHO,FL,excluded,primary,1CHO,"E,F,G",I,SKEMPI v2.0,FL,1.8,-15.173,,,,,no,group below the floor of 15 clusters; not scored
+1CSE,IASP,excluded,primary,1CSE,E,I,SKEMPI v2.0,IASP,1.2,-16.077,,,,,no,group below the floor of 15 clusters; not scored
+1FSS,IASP,excluded,primary,1FSS,A,B,SKEMPI v2.0,IASP,3.0,-12.867,,,,,no,group below the floor of 15 clusters; not scored
+1GC1,RA,excluded,primary,1GC1,G,C,SKEMPI v2.0,RA,2.5,-11.519,,,,,no,group below the floor of 15 clusters; not scored
+1GL0,IASP,excluded,primary,1GL0,E,I,SKEMPI v2.0,IASP,3.0,-11.862,,,,,no,group below the floor of 15 clusters; not scored
+1N8O,FL,excluded,primary,1N8O,"A,B,C",E,SKEMPI v2.0,FL,2.0,-15.55,,,,,no,group below the floor of 15 clusters; not scored
+1PPF,FL,excluded,primary,1PPF,E,I,SKEMPI v2.0,FL,1.8,-13.164,,,,,no,group below the floor of 15 clusters; not scored
+1SBN,IASP,excluded,primary,1SBN,E,I,SKEMPI v2.0,IASP,2.1,-14.008,,,,,no,group below the floor of 15 clusters; not scored
+1SIB,IASP,excluded,primary,1SBN,E,I,SKEMPI v2.0,IASP,2.4,-13.586,,,,,no,group below the floor of 15 clusters; not scored
+1UUZ,IASP,excluded,primary,1UUZ,A,D,SKEMPI v2.0,IASP,1.8,-12.272,,,,,no,group below the floor of 15 clusters; not scored
+2G2U,IASP,excluded,primary,2G2U,A,B,SKEMPI v2.0,IASP,1.6,-8.109,,,,,no,group below the floor of 15 clusters; not scored
+2G2W,IASP,excluded,primary,2G2U,A,B,SKEMPI v2.0,IASP,1.8,-8.506,,,,,no,group below the floor of 15 clusters; not scored
+3BN9,FL,excluded,antibody,3BN9,B,"C,D",SKEMPI v2.0,FL,2.17,-14.884,,,,,no,group below the floor of 15 clusters; not scored
+3BX1,IASP,excluded,primary,3BX1,A,C,SKEMPI v2.0,IASP,1.85,-11.387,,,,,no,group below the floor of 15 clusters; not scored
+3N4I,IASP,excluded,primary,2G2U,A,B,SKEMPI v2.0,IASP,1.56,-12.257,,,,,no,group below the floor of 15 clusters; not scored
+3NPS,FL,excluded,antibody,3NPS,A,"B,C",SKEMPI v2.0,FL,1.5,-13.85,,,,,no,group below the floor of 15 clusters; not scored
+3QHY,IASP,excluded,primary,3QHY,A,B,SKEMPI v2.0,IASP,2.06,-17.084,,,,,no,group below the floor of 15 clusters; not scored
+4EKD,FL,excluded,primary,4EKD,A,B,SKEMPI v2.0,FL,2.71,-10.447,,,,,no,group below the floor of 15 clusters; not scored
+4K71,ELISA,excluded,primary,4K71,A,"B,C",SKEMPI v2.0,ELISA,2.4,-11.627,,,,,no,group below the floor of 15 clusters; not scored
+4L0P,ELISA,excluded,primary,4L0P,A,B,SKEMPI v2.0,ELISA,2.26,-10.976,,,,,no,group below the floor of 15 clusters; not scored
+4RS1,RA,excluded,primary,4RS1,A,B,SKEMPI v2.0,RA,2.68,-10.398,,,,,no,group below the floor of 15 clusters; not scored
+5E9D,FL,excluded,tcr_pmhc,5E9D,"A,B,C","D,E",SKEMPI v2.0,FL,2.51,-9.363,,,,,no,group below the floor of 15 clusters; not scored

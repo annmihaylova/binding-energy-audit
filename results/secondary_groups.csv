@@ -1,0 +1,6 @@
+group,set,after_metadata_filters,after_structural_filters,codes,clusters,clusters_antibody,clusters_tcr_pmhc,clusters_primary,clears_floor
+ELISA,excluded,2,2,2,2,0,0,2,no
+FL,excluded,11,9,8,8,2,1,5,no
+IASP,excluded,36,36,12,9,0,0,9,no
+RA,excluded,7,7,3,3,0,0,3,no
+reliable,comparator,,,97,80,18,20,42,yes
