@@ -45,12 +45,14 @@ from scipy import stats
 
 ROOT = Path(__file__).resolve().parent.parent
 ANALYSIS = ROOT / "results" / "holdout_analysis_set.csv"
+# Other scripts import this name: the renumbered scoring, the one every result uses.
+HOLDOUT = ROOT / "results" / "holdout.csv"
 
 # The default is the renumbered scoring of DECISION 20; "deposited" is the
 # scoring of the files as RCSB serves them. Each reads its own hold-out table
 # and writes its own result table.
 INPUTS = {
-    "renumbered": (ROOT / "results" / "holdout.csv",
+    "renumbered": (HOLDOUT,
                    ROOT / "results" / "part_a.csv"),
     "deposited": (ROOT / "results" / "holdout_as_deposited.csv",
                   ROOT / "results" / "part_a_as_deposited.csv"),
