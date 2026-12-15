@@ -21,12 +21,20 @@ Both dg_exp and dg_pred are negative here, where the paper works with |dG|.
 Pearson R, Spearman rho, MAE and RMSE are all unchanged by flipping the sign of
 both, so the figures are directly comparable with the training-set ones.
 
+DECISION 20 asks for the figures on the structures as RCSB deposits them to be
+kept beside the primary ones. `--structures deposited` reads
+results/holdout_as_deposited.csv instead of results/holdout.csv and writes
+results/part_a_as_deposited.csv instead of results/part_a.csv. Nothing else
+differs: the same complexes, the same clusters, the same seed.
+
 Usage:
     .venv/Scripts/python scripts/part_a_holdout.py
+    .venv/Scripts/python scripts/part_a_holdout.py --structures deposited
 """
 
 from __future__ import annotations
 
+import argparse
 import csv
 import random
 from pathlib import Path
@@ -36,9 +44,17 @@ import pandas as pd
 from scipy import stats
 
 ROOT = Path(__file__).resolve().parent.parent
-HOLDOUT = ROOT / "results" / "holdout.csv"
 ANALYSIS = ROOT / "results" / "holdout_analysis_set.csv"
-OUT = ROOT / "results" / "part_a.csv"
+
+# The default is the renumbered scoring of DECISION 20; "deposited" is the
+# scoring of the files as RCSB serves them. Each reads its own hold-out table
+# and writes its own result table.
+INPUTS = {
+    "renumbered": (ROOT / "results" / "holdout.csv",
+                   ROOT / "results" / "part_a.csv"),
+    "deposited": (ROOT / "results" / "holdout_as_deposited.csv",
+                  ROOT / "results" / "part_a_as_deposited.csv"),
+}
 
 SEED = 0
 BOOTSTRAP_REPEATS = 10_000
@@ -230,13 +246,20 @@ def spread_alone(r_reference: float, sd_holdout: float, sd_reference: float) -> 
 
 
 def main() -> int:
-    holdout = pd.read_csv(HOLDOUT, usecols=["code", "dg_exp", "dg_pred",
+    parser = argparse.ArgumentParser(description="Part A: PRODIGY on the hold-out.")
+    parser.add_argument("--structures", choices=sorted(INPUTS), default="renumbered",
+                        help="which scoring of the hold-out to read (DECISION 20)")
+    args = parser.parse_args()
+    holdout_path, out_path = INPUTS[args.structures]
+
+    holdout = pd.read_csv(holdout_path, usecols=["code", "dg_exp", "dg_pred",
                                             "interface_class", "p_bio"])
     analysis = pd.read_csv(ANALYSIS)
     table = analysis.merge(holdout, on="code", how="left")
     assert table.dg_pred.notna().all(), "a complex of the analysis set has no prediction"
 
-    print(f"Part A: PRODIGY on the hold-out analysis set")
+    print(f"Part A: PRODIGY on the hold-out analysis set"
+          f" ({args.structures} structures, {holdout_path.name})")
     print(f"{len(table)} complexes in {table.cluster.nunique()} clusters, "
           f"bootstrap {BOOTSTRAP_REPEATS} resamples of whole clusters, seed {SEED}")
 
@@ -345,11 +368,11 @@ def main() -> int:
 
     fields = ["subset", "n", "clusters", "metric", "value", "ci_low", "ci_high",
               "undefined_resamples"]
-    with OUT.open("w", newline="", encoding="utf-8") as handle:
+    with out_path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
         writer.writerows(rows)
-    print(f"\ntable: {OUT.relative_to(ROOT)}")
+    print(f"\ntable: {out_path.relative_to(ROOT)}")
     return 0
 
 
