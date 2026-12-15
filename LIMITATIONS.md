@@ -959,9 +959,11 @@ the practice should not have slipped, and it is recorded rather than quietly rep
 
 **not run; recorded, not fixed.** `DECISION 7` adds a sensitivity set of the eight
 features plus contact cluster count and contact density, to be "reported whatever it
-shows, beside the primary set". Neither extra feature is computed anywhere in this
-repository, and `scripts/part_c_error_model.py` says only that two of the ten "are not yet
-defined". Part C's reading therefore rests on the eight-feature set alone. The decision
+shows, beside the primary set". The two extra features are defined (a dated addition to
+`DECISION 7`, 15 December 2026, after every Part C result and before any feature value
+existed) and computed for all 379 complexes by `scripts/sensitivity_features.py`; the
+error model has not been run with them, and `scripts/part_c_error_model.py` still builds
+the eight-feature table only. Part C's reading therefore rests on the eight-feature set alone. The decision
 also says why the two sets are not to be chosen between after seeing the results; a run
 now would come after every Part C result, and the history would show it.
 

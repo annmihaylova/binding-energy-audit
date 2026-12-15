@@ -41,8 +41,9 @@ Every bootstrap resamples whole clusters of near-copies (DECISION 14), 10 000
 times with seed 0, as in Part A. It holds the fitted models fixed, which makes
 the intervals somewhat narrower than the truth (LIMITATIONS.md).
 
-The ten-feature sensitivity set of DECISION 7 is not run here: two of its
-features are not yet defined.
+The ten-feature sensitivity set of DECISION 7 is not run here. Its two extra
+features are defined and computed by scripts/sensitivity_features.py, but this
+script does not read them yet.
 
 Usage:
     .venv/Scripts/python scripts/part_c_error_model.py

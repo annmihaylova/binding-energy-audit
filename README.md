@@ -24,7 +24,8 @@ error model together with the measured-entropy check that `DECISION 17` and
 
 Two analyses that the preregistration promises to report "whatever it shows" have **not
 been run**: the ten-feature sensitivity set of `DECISION 7` (its two extra features,
-contact cluster count and contact density, are computed nowhere in this repository) and
+contact cluster count and contact density, are now computed by
+`scripts/sensitivity_features.py`, but the error model has not been run with them) and
 the secondary comparison on the measurement methods the training set excluded
 (`DECISION 1`). Neither has a result, and no recorded decision drops either one;
 `LIMITATIONS.md` says the same.
@@ -900,7 +901,7 @@ python -m venv .venv
 .venv/Scripts/python run_all.py                  # every number and figure, from the raw data up
 ```
 
-`run_all.py` holds the 27 scripts in the only order their inputs allow, runs them one
+`run_all.py` holds the 28 scripts in the only order their inputs allow, runs them one
 after another, times each, and stops at the first failure rather than carrying on with
 stale inputs. It refuses to start if its list and `scripts/` disagree, so a script added
 without a place in the pipeline is caught rather than silently skipped.
@@ -912,7 +913,7 @@ without a place in the pipeline is caught rather than silently skipped.
 .venv/Scripts/python run_all.py --skip part_b_learning_curve
 ```
 
-Twenty-nine steps: two of the 27 scripts run twice, `build_holdout` and `part_a_holdout`,
+Thirty steps: two of the 28 scripts run twice, `build_holdout` and `part_a_holdout`,
 each once on the structures as deposited and once on the renumbered ones (`DECISION 20`).
 
 A full run takes the better part of a day, nearly all of it in three steps: the Part B
@@ -941,7 +942,7 @@ is used anywhere.
 ```
 PREREGISTRATION.md    the analysis, fixed before results existed
 LIMITATIONS.md        what this project cannot conclude, and why
-run_all.py            the 27 scripts in order; regenerates everything
+run_all.py            the 28 scripts in order; regenerates everything
 data/
   kastritis2011_exclusion_set.txt   143 PDB codes excluded from the hold-out
   tcr_chain_mapping.csv             TCR-pMHC chains read from the structures
