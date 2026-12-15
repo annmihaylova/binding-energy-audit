@@ -97,10 +97,19 @@ TYPE_COLUMNS = [f"type_{name}" for name in TYPES]
 NUMERIC = ["mobility", "resolution", "ics_total", "apolar_apolar_fraction",
            "charged_charged_fraction", "nis_apolar", "nis_charged"]
 COLUMNS = TYPE_COLUMNS + NUMERIC
-# Feature name -> its columns in the design matrix. Complex type is one feature
-# of three columns (DECISION 6b, point 1).
-FEATURES = {"complex type": [0, 1, 2],
-            **{name: [len(TYPE_COLUMNS) + i] for i, name in enumerate(NUMERIC)}}
+
+
+def feature_columns(numeric: list[str]) -> dict[str, list[int]]:
+    """Feature name -> its columns in the design matrix.
+
+    Complex type is one feature of three columns (DECISION 6b, point 1). Every
+    numeric feature is one column after those three.
+    """
+    return {"complex type": [0, 1, 2],
+            **{name: [len(TYPE_COLUMNS) + i] for i, name in enumerate(numeric)}}
+
+
+FEATURES = feature_columns(NUMERIC)
 
 # Section 5.7, fixed before any Part C result: the rho the endpoint detects with
 # 80% power (scripts/part_c_power.py).
@@ -190,9 +199,15 @@ def shuffled(x: np.ndarray, types: np.ndarray, columns: list[int],
     return out
 
 
-def run(part: pd.DataFrame, mobility: str) -> dict:
-    """Nested cross-validation with importance and direction in every outer fold."""
-    x = part.assign(mobility=part[mobility])[COLUMNS].to_numpy(dtype=float)
+def run(part: pd.DataFrame, mobility: str, numeric: list[str] = NUMERIC) -> dict:
+    """Nested cross-validation with importance and direction in every outer fold.
+
+    `numeric` lists the numeric features; the default is the eight-feature set.
+    scripts/part_c_ten_features.py passes the ten-feature set of DECISION 7.
+    """
+    features = feature_columns(numeric)
+    x = (part.assign(mobility=part[mobility])[TYPE_COLUMNS + numeric]
+         .to_numpy(dtype=float))
     y = part.error.to_numpy()
     types = part.complex_type.to_numpy()
     clusters = part.cluster.to_numpy()
@@ -200,7 +215,7 @@ def run(part: pd.DataFrame, mobility: str) -> dict:
 
     predicted = np.empty((len(CV_SEEDS), n))
     baseline = np.empty((len(CV_SEEDS), n))
-    rise = np.empty((len(CV_SEEDS), n, len(FEATURES)))
+    rise = np.empty((len(CV_SEEDS), n, len(features)))
     folds = []
 
     for repeat, seed in enumerate(CV_SEEDS):
@@ -217,7 +232,7 @@ def run(part: pd.DataFrame, mobility: str) -> dict:
             base_error = (predicted[repeat, test] - y[test]) ** 2
             record = {"repeat": repeat, "fold": fold, "complexes": len(test),
                       **{f"chosen {k}": v for k, v in search.best_params_.items()}}
-            for f, (name, columns) in enumerate(FEATURES.items()):
+            for f, (name, columns) in enumerate(features.items()):
                 rng = np.random.default_rng([seed, fold, f])
                 total = np.zeros(len(test))
                 for _ in range(SHUFFLES):
@@ -241,7 +256,7 @@ def run(part: pd.DataFrame, mobility: str) -> dict:
 
     return {"part": part, "y": y, "types": types, "clusters": clusters,
             "predicted": predicted, "baseline": baseline, "rise": rise,
-            "folds": pd.DataFrame(folds)}
+            "features": list(features), "folds": pd.DataFrame(folds)}
 
 
 # ---------------------------------------------------------------- bootstrap
@@ -346,7 +361,7 @@ def report(result: dict, run_name: str, mobility: str, rows_out: list[dict]) -> 
           "\n  feature                    mean   5th pct   95% interval        "
           f"spread over the {len(folds)} folds (min / median / max)   direction")
     verdict = "not supported"
-    for f, name in enumerate(FEATURES):
+    for f, name in enumerate(result["features"]):
         values = per_complex[:, f]
         figures = summary(float(values.mean()), [float(values[d].mean()) for d in draws])
         above = figures["p05"] > 0
