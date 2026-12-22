@@ -243,7 +243,7 @@ The two errors push in opposite directions and are not known to cancel.
 
 **measured; recorded, not fixed.** `DECISION 6` fits the error model on all three complex
 types, because the primary group alone has 35 complexes in 30 clusters and cannot detect a
-correlation below rho = 0.42. The pooled subset has 219 complexes in 186 clusters, and 160
+correlation below rho = 0.42. The pooled subset has 221 complexes in 186 clusters, and 162
 of them — 73% — are antibody-antigen. Since `DECISION 6a` the endpoint ranks complexes only
 against others of their own type, so the difference between the groups no longer counts
 in the model's favour; but each group still weighs in by its number of complexes, so a
@@ -272,15 +272,15 @@ near-copies, which would be one more decision made with the hold-out in view.
 The size of the effect is not known. A result that clears zero by a small margin should be
 read with that in mind, and the README says so if it happens. The 3.0 A sensitivity subset
 once did (5th percentile +0.018 before `DECISION 14a`, +0.0007 after it), but not on the
-current scoring: its 5th percentile is −0.100 and the endpoint −0.007, not positive. No
+current scoring: its 5th percentile is −0.086 and the endpoint +0.007, not positive by the rule. No
 run clears zero now, so the caveat is not live today; it applies to any rerun that puts an
 interval just above zero.
 
 ### The error model is no better than its baseline, which makes its importances hard to read
 
 **measured; recorded, not fixed.** On the preregistered 2.5 A subset the forest's R^2
-against a model that predicts each complex type's mean error is −0.090 [−0.195, +0.006],
-and on the 3.0 A subset −0.031 [−0.108, +0.037]. In both it is indistinguishable from that
+against a model that predicts each complex type's mean error is −0.075 [−0.170, +0.013],
+and on the 3.0 A subset −0.030 [−0.110, +0.041]. In both it is indistinguishable from that
 baseline, and on the primary subset it is now slightly worse than it. (Figures rerun under
 `DECISION 20`; they were −0.008 and +0.012 after `DECISION 14a` and −0.024 and +0.013
 before that. Every version has had the same reading.)
@@ -306,12 +306,36 @@ feature can fail to matter to a model that itself does not work, without that sa
 about the hypothesis behind the feature. It is one of the reasons `DECISION 17` added a
 test against a measured quantity.
 
+### Three X-ray structures were left out of Part C's subsets until 2026-12-22
+
+**measured; fixed, with the earlier figures kept here.** The subset of `DECISION 3` keeps
+X-ray structures. The hold-out table has no structure method for three antibody-antigen
+complexes (3L5Y, 3RVV, 3RVW), whose entries the source lacks, and the subset filter in
+`scripts/part_c_error_model.py` and `scripts/part_c_power.py` read a blank as "not X-ray".
+Their headers say X-RAY DIFFRACTION. So the preregistered subset was 219 complexes instead
+of 221 (3L5Y, at 2.8 A, belongs only to the 3.0 A subset, which was 376 instead of 379).
+It was found by an external check of the repository, not by this project.
+
+The fix is in `scripts/build_holdout.py`, which now reads the method from the structure
+file's EXPDTA record when the source leaves it blank; the filters of Part C are unchanged.
+Three cells of `results/holdout.csv` and of `results/holdout_as_deposited.csv` changed, and
+Part C was rerun (`scripts/part_c_error_model.py`, `scripts/part_c_ten_features.py`). The
+cluster counts did not move (186 and 320), because the added complexes fall into clusters
+that were already in the subsets. Endpoint, preregistered subset: −0.086 became −0.066
+(5th percentile −0.196 became −0.176); loop-fraction check: −0.178 became −0.157; 3.0 A
+subset: −0.007 became +0.007 (5th percentile −0.100 became −0.086). Section 6.2 is not
+supported in any of them, as before. The one reading that changed is in the ten-feature
+run, where contact density's importance now clears zero by a hair; the eight-feature
+reading does not depend on it. The preregistration's power figures were computed on the
+219 and quote it (section 5.7); they are left as written, and the detectable effects
+printed by `scripts/part_c_power.py` for 221 are the same to two decimals (0.17, 0.19).
+
 ### The two resolution subsets of Part C no longer disagree, and the disagreement was never robust
 
 **measured.** Both preregistered subsets now give the same reading. The primary subset
-(X-ray, 2.5 A or better, 219 complexes in 186 clusters) gives an endpoint of −0.086 with a
-5th percentile of −0.196. The sensitivity subset of `DECISION 3` (3.0 A, 376 complexes in
-320 clusters) gives −0.007 with a 5th percentile of −0.100. Neither is positive, so there
+(X-ray, 2.5 A or better, 221 complexes in 186 clusters) gives an endpoint of −0.066 with a
+5th percentile of −0.176. The sensitivity subset of `DECISION 3` (3.0 A, 379 complexes in
+320 clusters) gives +0.007 with a 5th percentile of −0.086. Neither is positive, so there
 is nothing left to reconcile, and the question of what to do when they disagree — which
 the preregistration never answered — does not have to be answered.
 
@@ -336,7 +360,7 @@ direction, for a third independent reason.
 Three of the four reasons the old entry gave for discounting the disagreement still stand
 on their own terms, and are the reason this is not a loss. The larger subset has 1.7 times
 the complexes, so sample size was always a candidate explanation. Its R^2 is still about
-zero (−0.031, interval [−0.108, +0.037]), so even where the rank correlation had looked
+zero (−0.030, interval [−0.110, +0.041]), so even where the rank correlation had looked
 positive the model predicted no better than per-type means. And the extra complexes are
 exactly the lower-resolution ones whose B-factors section 5.4 argued carry the least
 information, so the subset where the mobility feature should work worst was the one where
@@ -979,9 +1003,10 @@ shows that the run came last. The definitions, though fixed before any value exi
 chosen by someone who already knew the eight-feature outcome, which cannot be undone; the
 8 A cutoff of the cluster count was not tuned and no other was run.
 
-Result: the endpoint is −0.039 (5th percentile −0.140), not positive, against −0.086
-(−0.196) for the eight features; section 6.2 is not supported; neither extra feature has an
-importance above zero. The null result of Part C does not depend on leaving those two
+Result: the endpoint is −0.034 (5th percentile −0.136), not positive, against −0.066
+(−0.176) for the eight features; section 6.2 is not supported; the cluster count has no
+importance above zero, and contact density has one only by a hair (+0.045, 5th percentile
++0.004, where before the correction of 2026-12-22 it was −0.004). The null result of Part C does not depend on leaving those two
 properties out. Two limits remain. The cluster count is 1 for 255 of the 379 complexes, so
 it can say little whatever the truth is. And the run has the power of the primary one:
 only a rho of about 0.17 to 0.19 would have been found with 80%, and on the 35 primary
@@ -992,9 +1017,9 @@ configuration only, not the loop-fraction check or the 3.0 A subset, which is wh
 ### Part C's error model prints the wrong detectable effect for two of its three runs
 
 **measured; not yet fixed.** `scripts/part_c_error_model.py` holds the power figures in a
-constant, `DETECTABLE`, computed for the preregistered 2.5 A subset: rho 0.17 at 219
+constant, `DETECTABLE`, computed for the preregistered 2.5 A subset: rho 0.17 at 221
 complexes to 0.19 at 186 clusters, and 0.42 to 0.46 for the 35 primary complexes. It prints
-that same constant for all three runs. The 3.0 A sensitivity subset has 376 complexes in
+that same constant for all three runs. The 3.0 A sensitivity subset has 379 complexes in
 320 clusters, where the detectable effect is 0.13 to 0.14, and 48 primary complexes in 42
 clusters, where it is 0.36 to 0.39. Its printed power line is therefore too pessimistic.
 The hard-coded cluster figure was stale for the primary subset as well, since `DECISION 14a`

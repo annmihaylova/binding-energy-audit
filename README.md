@@ -60,7 +60,7 @@ leaves the same picture.
 
 Part C in one line: on the preregistered subset PRODIGY's absolute error is **not** shown
 to be predictable from the eight interface properties fixed in advance. The endpoint is
-−0.09 and does not clear zero, the error model does no better than predicting each complex
+−0.07 and does not clear zero, the error model does no better than predicting each complex
 type's mean error, and the feature that carries by far the most weight is the complex type
 itself, which Part A had already established. The entropy hypothesis behind section 6.2's
 directional prediction comes out unsupported on both structural proxies, and also on a
@@ -640,20 +640,22 @@ it was run on the hold-out. A random forest predicts the absolute error
 cross-validation split by cluster: 5 outer folds, 5 repeats, 5 inner folds for tuning.
 
 The preregistered subset is the X-ray structures of the analysis set at 2.5 A or better,
-219 complexes in 186 clusters, of which 160 are antibody-antigen and 35 primary.
+221 complexes in 186 clusters, of which 162 are antibody-antigen and 35 primary. Until
+2026-12-22 this read 219 complexes, because three X-ray structures were left out of the
+subset by mistake; see the correction below.
 
 | Run | Endpoint, within-type rank correlation | 5th percentile | 95% interval |
 |---|---|---|---|
-| Primary, mobility = B-factor ratio | −0.086 | −0.196 | [−0.217, +0.054] |
-| Robustness check, mobility = loop fraction | −0.178 | −0.278 | [−0.300, −0.046] |
-| 3.0 A sensitivity subset, 376 in 320 | −0.007 | −0.100 | [−0.119, +0.103] |
+| Primary, mobility = B-factor ratio | −0.066 | −0.176 | [−0.197, +0.071] |
+| Robustness check, mobility = loop fraction | −0.157 | −0.266 | [−0.290, −0.016] |
+| 3.0 A sensitivity subset, 379 in 320 | +0.007 | −0.086 | [−0.105, +0.117] |
 
 **Verdict on the preregistered subset: not shown to be predictable.** The endpoint does not
-clear zero, and an effect of rho 0.17 (219 complexes) to 0.19 (186 clusters) would have
+clear zero, and an effect of rho 0.17 (221 complexes) to 0.19 (186 clusters) would have
 been found with 80% power, so this is a null with power behind it rather than an absence of
 data. The secondary R^2 against a model that predicts each complex type's mean error is
-−0.090 [−0.195, +0.006]: the forest is not better than that baseline. On the 35 primary
-complexes alone the Spearman correlation is +0.115 [−0.219, +0.399], where only an effect
+−0.075 [−0.170, +0.013]: the forest is not better than that baseline. On the 35 primary
+complexes alone the Spearman correlation is +0.104 [−0.214, +0.371], where only an effect
 above rho 0.42 would have been visible, so that subset settles nothing either way.
 
 **Only the complex type carries weight.** Permutation importance is the rise in squared
@@ -663,14 +665,14 @@ percentile, averaged over folds.
 
 | Feature | Importance, (kcal/mol)^2 | 5th percentile | Direction |
 |---|---|---|---|
-| Complex type | +0.395 | +0.197 | — |
-| Interface mobility (B-factor ratio) | +0.106 | −0.003 | −0.035 |
-| NIS apolar | +0.044 | −0.011 | +0.035 |
-| NIS charged | +0.021 | −0.023 | +0.094 |
-| Charged-charged fraction | +0.018 | −0.031 | −0.355 |
-| Interface contacts | −0.002 | −0.038 | −0.107 |
-| Resolution | −0.006 | −0.045 | −0.026 |
-| Apolar-apolar fraction | −0.090 | −0.232 | −0.070 |
+| Complex type | +0.413 | +0.199 | — |
+| Interface mobility (B-factor ratio) | +0.091 | −0.002 | −0.032 |
+| NIS apolar | +0.056 | −0.006 | +0.053 |
+| Charged-charged fraction | +0.032 | −0.024 | −0.385 |
+| NIS charged | +0.025 | −0.022 | +0.121 |
+| Interface contacts | +0.005 | −0.030 | −0.095 |
+| Resolution | −0.008 | −0.045 | −0.005 |
+| Apolar-apolar fraction | −0.076 | −0.210 | −0.064 |
 
 Complex type is the one feature with a clear effect, and Part A had already shown what it
 contains: TCR-pMHC complexes carry a far larger error than the other two types. So the
@@ -680,26 +682,26 @@ baseline (`LIMITATIONS.md`).
 
 **Section 6.2's prediction: not supported.** The preregistration predicted that a more
 mobile interface carries a larger error, because the contact model ignores the entropic
-cost of rigidifying it. The B-factor ratio's importance does not clear zero: +0.106 with a
-5th percentile of −0.003, which under `DECISION 6b` fails the first of the two conditions,
+cost of rigidifying it. The B-factor ratio's importance does not clear zero: +0.091 with a
+5th percentile of −0.002, which under `DECISION 6b` fails the first of the two conditions,
 so the direction never comes into it. The robustness check of section 5.3, with loop
-fraction in place of the B-factor ratio, gives mobility an importance of −0.048 that does
+fraction in place of the B-factor ratio, gives mobility an importance of −0.044 that does
 not clear zero either, so the two proxies agree on the verdict. Both directions are
-negative, −0.035 and −0.064, which is the opposite of what was predicted, but on a feature
+negative, −0.032 and −0.078, which is the opposite of what was predicted, but on a feature
 of no established importance that is a description and not a finding.
 
 **The 3.0 A subset no longer disagrees about the endpoint.** The preregistered sensitivity
-subset of `DECISION 3` admits structures down to 3.0 A, which gives 376 complexes in 320
-clusters. There the endpoint is −0.007 with a 5th percentile of −0.100, so it does not
+subset of `DECISION 3` admits structures down to 3.0 A, which gives 379 complexes in 320
+clusters. There the endpoint is +0.007 with a 5th percentile of −0.086, so it does not
 clear zero either and the two subsets now read the same way. Until the hold-out was
 rescored under `DECISION 20` this subset did disagree: it gave +0.100 with a 5th percentile
 of **+0.0007**, positive by the preregistered rule by seven ten-thousandths. That margin
 did not survive the rescoring, and nothing was tuned to make it fall — the only change was
 the fix to the tool's handling of insertion codes, made for unrelated reasons
-(`LIMITATIONS.md`). The R^2 on the larger subset is −0.031 [−0.108, +0.037], so the forest
+(`LIMITATIONS.md`). The R^2 on the larger subset is −0.030 [−0.110, +0.041], so the forest
 predicts no better than each type's mean error there either, as it did not when the ranking
 had looked positive. Section 6.2's verdict does not change on it: mobility's importance is
-+0.018 with a 5th percentile of −0.025.
++0.027 with a 5th percentile of −0.016.
 
 **The ten-feature sensitivity set of `DECISION 7` reads the same way.** `DECISION 7` adds
 two features to the eight, contact cluster count and contact density, and promises to
@@ -715,19 +717,24 @@ columns added and nothing else changed. It writes `results/part_c_ten_features.c
 per-fold figures to `results/part_c_ten_features_folds.csv` and the out-of-fold predictions
 to `results/part_c_ten_features_predictions.csv`.
 
-| Figure, preregistered subset, 219 in 186 | Eight features | Ten features |
+| Figure, preregistered subset, 221 in 186 | Eight features | Ten features |
 |---|---|---|
-| Endpoint, within-type rank correlation | −0.086 [−0.217, +0.054] | −0.039 [−0.159, +0.086] |
-| 5th percentile of the endpoint | −0.196 | −0.140 |
-| R^2 against each type's mean error | −0.090 [−0.195, +0.006] | −0.056 [−0.146, +0.026] |
-| 35 primary complexes, Spearman | +0.115 [−0.219, +0.399] | +0.162 [−0.137, +0.407] |
-| Importance of the B-factor ratio, 5th percentile | +0.106, −0.003 | +0.064, −0.017 |
+| Endpoint, within-type rank correlation | −0.066 [−0.197, +0.071] | −0.034 [−0.155, +0.090] |
+| 5th percentile of the endpoint | −0.176 | −0.136 |
+| R^2 against each type's mean error | −0.075 [−0.170, +0.013] | −0.057 [−0.145, +0.019] |
+| 35 primary complexes, Spearman | +0.104 [−0.214, +0.371] | +0.193 [−0.096, +0.428] |
+| Importance of the B-factor ratio, 5th percentile | +0.091, −0.002 | +0.049, −0.025 |
 
 The endpoint is still not positive (its 5th percentile is below zero), section 6.2 is still
 not supported, and the two sets differ by less than their intervals. Neither new feature
-clears zero: contact density has an importance of +0.037 with a 5th percentile of −0.004,
-and the cluster count −0.006 with a 5th percentile of −0.011, so it slightly hurts the
-forest. Complex type is again the only feature above zero (+0.399, 5th percentile +0.197).
+clears zero: the cluster count has an importance of −0.002 with a 5th percentile of
+−0.006, so it slightly hurts the forest. Contact density, which did not clear zero before
+the correction of 2026-12-22 (+0.037, 5th percentile −0.004), now does by a hair: +0.045
+with a 5th percentile of +0.004 and a positive direction. That is a property of the
+fitted forest in a sensitivity run and not a verdict. Section 6.2 is about mobility, whose
+importance here is +0.049 with a 5th percentile of −0.025, and a 5th percentile this close
+to zero crossed it when two complexes were added. Complex type is also above zero
+(+0.398, 5th percentile +0.189).
 The cluster count has little to work with: it is 1 for 255 of the 379 complexes, and 2 to 4
 for 123 more, and one primary complex has 10. That follows from the definition fixed in
 advance and was not a reason to change it. Nothing was chosen between the two sets, and
@@ -736,10 +743,11 @@ confirms that the null result does not come from having left those two propertie
 
 The honest reading is that no ordering of the errors is detectable, and that the intervals
 leave room only for a very weak one: on the preregistered subset any positive ordering is
-bounded above by about +0.05, and on the 3.0 A subset by about +0.10. Before the
+bounded above by about +0.07, and on the 3.0 A subset by about +0.12. Before the
 `DECISION 20` rescoring both point estimates were positive and this paragraph read that a
-weak ordering may exist; they are now slightly negative, so the data no longer point that
-way at all. Either way the quantity is far too small to be useful.
+weak ordering may exist; the preregistered one is now slightly negative and the 3.0 A one
+is +0.007, indistinguishable from zero, so the data no longer point to an ordering at
+all. Either way the quantity is far too small to be useful.
 
 *Regrouped 2026-12-09.* Unlike Part A, Part C's point estimates move under `DECISION 14a`,
 because the outer and inner folds are split by cluster and there were then 320 clusters
@@ -763,6 +771,20 @@ zero, and neither does now — only complex type still does, with NIS charged on
 subset alone. Those were features of the fitted forest rather than statements about
 PRODIGY's error, for the reason given above, and the same caution applies to their
 disappearance.
+
+*Corrected 2026-12-22.* Three antibody-antigen complexes, 3L5Y, 3RVV and 3RVW, were left
+out of both resolution subsets by mistake. The source table has no structure method for
+them, and the subset filter read a blank as "not X-ray"; their files all state
+X-RAY DIFFRACTION. `scripts/build_holdout.py` now fills a blank from the structure file's
+own header (three cells of `results/holdout.csv`), so the subsets are 221 complexes at 2.5 A
+and 379 at 3.0 A, with the clusters unchanged at 186 and 320. The figures in this section
+were rerun. No verdict changed: the endpoint went from −0.086 to −0.066 (5th percentile
+−0.196 to −0.176), the loop-fraction check from −0.178 to −0.157, and the 3.0 A subset
+from −0.007 to +0.007 (5th percentile −0.100 to −0.086); section 6.2 is not supported on
+both proxies and on the 3.0 A subset, as before. Two details moved: the 3.0 A point
+estimate is now slightly positive, with its 5th percentile still below zero, and in the
+ten-feature run contact density's importance now clears zero (above). Nothing was tuned;
+the subset rule is that of `DECISION 3`, and the old and new figures are both given here.
 
 ### Part C: a measured entropic term instead of a structural proxy (exploratory)
 
