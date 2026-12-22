@@ -6,7 +6,7 @@ judged on complexes it was not trained on. Everything below was fixed in
 PREREGISTRATION.md before this script was written:
 
   - the subset (DECISION 3, 6): X-ray structures at 2.5 A or better from the
-    analysis set, 219 complexes in 186 clusters; the same at 3.0 A is a
+    analysis set, 221 complexes in 186 clusters; the same at 3.0 A is a
     sensitivity check;
   - the eight features (DECISION 7): complex type; the B-factor ratio;
     resolution; the number of interface contacts; the apolar-apolar and the
@@ -113,7 +113,7 @@ FEATURES = feature_columns(NUMERIC)
 
 # Section 5.7, fixed before any Part C result: the rho the endpoint detects with
 # 80% power (scripts/part_c_power.py).
-DETECTABLE = {"pooled": "0.17 (219 complexes) to 0.19 (186 clusters)",
+DETECTABLE = {"pooled": "0.17 (221 complexes) to 0.19 (186 clusters)",
               "primary": "0.42 (35 complexes) to 0.46 (30 clusters)"}
 
 
