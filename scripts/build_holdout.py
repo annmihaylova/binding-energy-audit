@@ -139,6 +139,24 @@ def joined(values) -> str:
     return ";".join(sorted({str(v) for v in values if pd.notna(v)}))
 
 
+def read_experiment_type(path: Path) -> str:
+    """The EXPDTA record of a PDB header, for example "X-RAY DIFFRACTION".
+
+    Part C keeps X-ray structures only (DECISION 3), and it reads that from the
+    Structure Method column. For a few complexes the source leaves the column
+    blank, and a blank must not be taken to mean "not X-ray": the structure file
+    states the method itself, so the blank is filled from it. Stops at the
+    first coordinate line, because EXPDTA sits in the header above it.
+    """
+    with path.open(encoding="utf-8", errors="replace") as handle:
+        for line in handle:
+            if line.startswith(("ATOM", "HETATM")):
+                break
+            if line.startswith("EXPDTA"):
+                return line[6:].strip()
+    return ""
+
+
 def selected_chains(text: str, chains: set[str]) -> str:
     """The coordinate lines of the chosen chains, first model only.
 
@@ -521,6 +539,10 @@ def main() -> int:
         if not path.exists():
             sys.exit(f"{path.relative_to(ROOT)} is missing. Run "
                      f"scripts/renumber_structures.py first (DECISION 20).")
+        if pd.isna(record["structure_method"]) or not str(record["structure_method"]).strip():
+            record["structure_method"] = read_experiment_type(path)
+            print(f"{code}: Structure Method blank in the source, read from the "
+                  f"header: {record['structure_method'] or 'not stated'}")
         try:
             facts = inspect(path, ligand, receptor)
         except Exception as exc:                      # noqa: BLE001
