@@ -239,6 +239,36 @@ A second bias runs the other way. The published model chose its six terms by AIC
 comparators are somewhat too high in R, which makes a fall on the hold-out look larger.
 The two errors push in opposite directions and are not known to cancel.
 
+### The mixed verdict of Part A depends on the random seed of the 4-fold comparator
+
+**measured 2026-12-25; disclosed, not corrected.** `DECISION 15a` gives the verdict
+"degradation" only if the hold-out's R interval lies below the 4-fold comparator as well as
+the leave-one-out one. The 4-fold comparator is R = 0.622, the mean of ten repeated 4-fold
+cross-validations on the 69 training complexes, started from seed 0
+(`scripts/resample_training_fit.py`, copied into `scripts/part_a_holdout.py`). The upper end
+of the primary group's R interval is 0.6276. The verdict is "mixed" because 0.622 is
+0.006 below that bound.
+
+Seed 0 is one draw of the ten shufflings. Run with 200 different seeds, the same procedure
+gives a mean of 0.629 (SD 0.010, range 0.602 to 0.658), and in 54% of the seeds the
+comparator is above 0.6276, which would have read as degradation. So the preregistered
+verdict is mixed because of where one seed happened to fall; a different seed would have
+given the other verdict in about half of the cases. The leave-one-out comparator has no
+seed, and against it the hold-out's R is clearly lower (upper end 0.628 against 0.642).
+
+What does not depend on the seed is the MAE side. The 4-fold MAE comparator is 1.668 at
+seed 0 and 1.651 on average (SD 0.023, range 1.582 to 1.712 over the 200 seeds), and the
+lower end of the primary group's MAE interval is 1.776, above every one of them. The error
+rises under every seed; what moves with the seed is only whether the R interval clears the
+comparator.
+
+The comparator was fixed before the hold-out was scored, and the seed was part of what was
+fixed, so the verdict stands as preregistered and is reported as mixed. Nothing here
+replaces it; the README should be read with the fact that "mixed" and "degradation" are
+separated by less than one standard deviation of the comparator. This was found by an
+external check; the 200 seeds were rerun here with the training code unchanged, and seed 0
+reproduces 0.622 and 1.668.
+
 ### Part C's primary result is mostly about antibody-antigen complexes
 
 **measured; recorded, not fixed.** `DECISION 6` fits the error model on all three complex
@@ -731,7 +761,7 @@ decision.
 
 **measured.** Guest et al. 2021 correlated 20 scoring functions and interface descriptors
 against measured dG on 51 antibody-antigen complexes. The best reached r = 0.46 and
-interface size only 0.18, so the general claim that structure-based predictors rank this
+interface size only 0.17, so the general claim that structure-based predictors rank this
 class poorly was published five years before this project. PRODIGY is named in their
 Methods among the tools run but appears in neither Figure 8, nor Table S8, nor the text, so
 the specific figure for PRODIGY seems not to have been published; the reason for its

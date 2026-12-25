@@ -375,7 +375,7 @@ different failure mode from the one its authors anticipated.
 of interface size against affinity are loose: Chen et al. (2013) report R^2 = 0.25 across
 113 heterodimers, with dissociation constants spanning four orders of magnitude at a given
 buried area; Kastritis et al. (2011) report R = 0.54 and an RMS of 2.4 kcal/mol on rigid
-complexes; Vreven et al. (2015) report r = −0.16. PRODIGY's own RMSE is 1.89 kcal/mol. An
+complexes; Vreven et al. (2015) report r = −0.16 on the complexes they added. PRODIGY's own RMSE is 1.89 kcal/mol. An
 offset of 1 to 2 kcal/mol would sit inside the noise of every one of those. The 4.11
 measured here, with a lower bound of 3.38, is about twice it.
 
@@ -896,7 +896,7 @@ detectable effect.
 
 **Antibody-antigen.** Guest et al. 2021 assembled 67 antibody-antigen complexes, 51 of them
 with a measured dG, and correlated 20 scoring functions and interface descriptors against
-those values. The best was Rosetta REF15 at r = 0.46; interface size reached only r = 0.18,
+those values. The best was Rosetta REF15 at r = 0.46; interface size reached only r = 0.17,
 and 14 of the 23 terms in their Table S8 do not clear p = 0.05 at n = 51. That
 structure-based predictors do poorly on this class is therefore published.
 
@@ -904,8 +904,9 @@ PRODIGY is named in their Methods among the tools run, but it appears in neither
 nor Table S8 nor the text, so no correlation for it on antibody-antigen complexes appears
 to have been published. Why it is absent is not stated, and is not guessed at here. The
 figure above, R = 0.03 [−0.13, +0.19] on 277 complexes in 240 clusters, appears to be the
-first, and it falls below the simplest descriptors in their table — interface size 0.18,
-DCOMPLEX 0.16, VDW 0.12 — which are the nearest things there to a contact count. The two
+first, and it falls below the simplest descriptors in their table — interface size 0.17
+(as printed in their text; DCOMPLEX 0.16 and VDW 0.12 are from their Table S8, not re-read
+when the text was checked on 2026-12-25) — which are the nearest things there to a contact count. The two
 sets are not directly comparable: theirs is 51 complexes with its own spread of dG, and at
 the spread of this project's antibody group a correlation near 0.48 would be expected from
 spread alone. 19 of the 42 complexes with affinities in their published table are in this
@@ -1134,8 +1135,10 @@ anticipated or unverified. Nothing marked unverified appears in this file.
   scoring function shows no correlation on this class.
 - Kastritis PL, Bonvin AMJJ. *Are scoring functions in protein-protein docking ready to
   predict interactomes?* J Proteome Res 2010;9:2216-2225, doi:10.1021/pr9009854. Nine
-  scoring functions on the 81-complex benchmark, five years before PRODIGY was fitted to
-  it; stratified by measurement method and affinity range, not by functional class.
+  scoring functions on that paper's own benchmark of 81 complexes, not the 81 PRODIGY was
+  fitted to, which are a cleaned subset of the 144 of Kastritis et al. 2011; published five
+  years before PRODIGY, and stratified by measurement method and affinity range, not by
+  functional class. A correction to the article appeared in J Proteome Res 2011;10:921.
 - Vreven T, Hwang H, Pierce BG, Weng Z. *Prediction of protein-protein binding free
   energies.* Protein Sci 2012;21:396-404, doi:10.1002/pro.2027. A nine-term linear
   function reaching r = 0.63 on 144 complexes under leave-one-out cross-validation, which
@@ -1144,7 +1147,8 @@ anticipated or unverified. Nothing marked unverified appears in this file.
   Jimenez-Garcia B, Bates PA, Fernandez-Recio J, Bonvin AMJJ, Weng Z. *Updates to the
   integrated protein-protein interaction benchmarks: docking benchmark version 5 and
   affinity benchmark version 2.* J Mol Biol 2015;427(19):3031-41,
-  doi:10.1016/j.jmb.2015.07.016. Of the 179 affinity-benchmark entries, buried surface
+  doi:10.1016/j.jmb.2015.07.016. On the entries added to the affinity benchmark (the text gives no n for this figure, but
+  the section evaluates the new cases; the benchmark as a whole has 179), buried surface
   area "does not correlate well with binding energy (r = -0.16), even for the rigid
   complexes (I-RMSD < 1.0 A, r = -0.28)", and a minimal linear model combining it with
   I-RMSD reaches only r = 0.31. The source of the r = -0.16 quoted in section 3.7.
