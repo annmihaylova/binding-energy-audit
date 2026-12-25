@@ -95,6 +95,31 @@ shared MHC heavy chain, so 23 complexes of 19 different antigens became one grou
 lets chains as short as a peptide take part. The 379 complexes now fall into 320 groups
 rather than 297, no complex having entered or left.
 
+Every filter of the hold-out and what it removed (`results/holdout_filter_log.csv`; the
+counts are complexes, that is PDB codes):
+
+| Step | Complexes removed | Left |
+|---|---|---|
+| Start: codes in PPB-Affinity | — | 3032 |
+| Wild type only | 5 | 3027 |
+| Affinity method recorded | 2223 | 804 |
+| Method on the reliable list (SPR, ITC, SP; `DECISION 1`, `1a`, `1b`) | 186 | 618 |
+| Paper check of the primary complexes (`DECISION 1c`) | 12 | 606 |
+| Not in the Kastritis benchmark | 31 | 575 |
+| Resolution 3.0 A or better (`DECISION 3`) | 99 | 476 |
+| A usable KD (`DECISION 12a`) | 0 | 476 |
+| KD spread under 10x within a code (`DECISION 12a`) | 1 | 475 |
+| Collapsed to one entry per code (`DECISION 12a`) | 0 | 475 |
+| Structural: a side under 30 residues | 41 | 434 |
+| Structural: modified residue at the interface (`DECISION 13`) | 5 | 429 |
+| Near-copy of a benchmark complex by sequence, both sides 90% or more (`DECISION 14`) | 50 | 379 |
+
+Five complexes were dropped because a modified residue sits at the interface
+(`DECISION 13`; six table rows). Biolayer interferometry complexes are not admitted
+(`DECISION 1a`): the training set has none, and admitting them would change how affinity
+was measured; they are not on the reliable list, so they leave at that step. The rows column of the log counts table rows until the collapse step and complexes
+after it, so it does not sum to 379 (it ends at 354); the complexes column above does.
+
 ## The three parts
 
 | Part | Question | State |
@@ -624,10 +649,11 @@ What the figure shows:
 - **R is slightly lower on FS2 than on FS1** for all three classes, most for ridge and at
   small sizes, in line with FS2 not helping inside the training set.
 
-In three of the 427 fits the forest predicts the same value for all 48 complexes, so R is
-undefined: on 20 complexes, cross-validation chose `min_samples_leaf` 10, with which no
-tree can split, and the forest returns about the subset's mean. These fits are left out
-of the R medians and the figure (`LIMITATIONS.md`).
+In four of the 427 fits the forest predicts the same value for all 48 complexes, so R is
+undefined in three of them and about 1e-16 in the fourth: on 20 complexes, cross-validation chose `min_samples_leaf` 10, with which no
+tree can split, and the forest returns about the subset's mean. The three with an
+undefined R are left out of the R medians and the figure, the fourth is kept
+(`LIMITATIONS.md`).
 
 ### Part C: predicting PRODIGY's error from interface properties
 
@@ -948,7 +974,7 @@ beta-2-microglobulin with the transferrin receptor. Neither is a TCR-pMHC comple
 statement above stands. But against the line of section 3.7, 1AKJ sits 5.21 kcal/mol weaker
 than its 73 interface contacts predict — **the most positive residual of all 81**, against a
 spread of 2.24 — while 1DE4, which has no peptide-binding groove in play, is unremarkable
-at +0.24. The TCR-pMHC offset measured on the hold-out is 4.10. One complex is an anecdote
+at +0.24. The TCR-pMHC offset that this line predicts on the hold-out is 4.11; the measured one is 4.60. One complex is an anecdote
 and not evidence, but the pattern section 3.7 reports was already sitting inside PRODIGY's
 own training data as its largest outlier in that direction, and this is recorded rather
 than left for a reader to find.

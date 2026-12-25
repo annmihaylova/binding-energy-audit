@@ -475,7 +475,7 @@ measured on a handful of known complexes can then be de-biased for the rest.
 
 How many is a handful is not established here. Each training fold held between 42 and 48
 of the 54 TCR-pMHC complexes, so the figures speak to estimating a constant from roughly
-that many, not from five or ten. The spread of the fold constants, −5.28 to −4.25, is the
+that many, not from five or ten. The spread of the fold constants, −5.29 to −4.25, is the
 only evidence on stability, and it comes from folds that overlap heavily and so understates
 how much the constant would move between independent samples.
 
@@ -807,8 +807,9 @@ threshold of 3.0 A they are SPR 103, ITC 41, IASP 36, SP 21 and FL 11, still bef
 structural filters, which can only lower them. So fluorescence, the group the comparison
 most wants to reach, is already below the floor on SKEMPI's own code. `DECISION 1b` adds
 one fluorescence complex (3F1S), and 7 complexes whose papers are still unread could add
-more, so whether it reaches 15 is not settled; the floor is not relaxed to let
-it through. At n = 15 the 95% confidence interval on a correlation runs about +/- 0.5
+more, so whether it reaches 15 was not settled when this was measured; the build above settled
+it (8 complexes in 8 clusters, below the floor), and the floor was not relaxed to let it
+through. At n = 15 the 95% confidence interval on a correlation runs about +/- 0.5
 around zero. The comparison can detect a large difference between methods and nothing
 finer.
 
@@ -850,7 +851,7 @@ data rather than evidence that the forest and PRODIGY are equal.
 
 *Measured 2026-12-06, FS2 (exploratory):* the 98.3% intervals came out at +/- 0.16 kcal/mol
 for ridge, 0.54 for the random forest and 0.55 for gradient boosting, about as wide as on
-FS1. The forest's −0.40 and boosting's −0.34 kcal/mol are again below what these widths
+FS1. The forest's −0.40 and boosting's −0.35 kcal/mol are again below what these widths
 could detect, so their "unclear" verdicts say the same thing.
 
 ### Part B rests on simplifications fixed in advance
