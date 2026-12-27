@@ -567,6 +567,47 @@ the training set stops at 136. They are also PRODIGY's two largest errors in thi
 so the order reverses. This was checked after the results were known and is not a reason
 to remove them (`LIMITATIONS.md`).
 
+**So does most of the forest's lead (post hoc, 2026-12-26).** The check of 2026-12-26 asked the
+same question of the models. `scripts/part_b_influence.py` now computes it for all of them
+and writes `results/part_b_influence.csv`, together with the figures of the paragraph
+above, which until then no script regenerated. It refits each model exactly as the
+head-to-head does, checks its MAE against the committed one, and then leaves out each
+cluster in turn, and separately the complexes whose number of contacts lies outside the
+training range. That rule is about the features and not the errors, and it selects the
+same two complexes.
+
+| FS1 | MAE minus PRODIGY's, all 48 | With one cluster left out, lowest to highest | Inside the training range, 46 complexes | Closer than PRODIGY on |
+|---|---|---|---|---|
+| Ridge | +0.004 [−0.096, +0.098] | −0.014 to +0.017 | −0.010 [−0.111, +0.088] | 24 of 48 |
+| Random forest | −0.357 [−0.793, +0.039] | −0.403 to −0.210 | −0.125 [−0.391, +0.174] | 26 of 48 |
+| Gradient boosting | −0.201 [−0.637, +0.168] | −0.247 to −0.044 | +0.031 [−0.198, +0.292] | 23 of 48 |
+| Constant | −0.047 [−0.633, +0.497] | −0.131 to +0.081 | +0.166 [−0.331, +0.652] | 22 of 48 |
+
+The brackets are 95% intervals from the head-to-head's cluster bootstrap, with every
+prediction held fixed; for the 46, the clusters of those 46 are resampled. They are
+narrower than the 98.3% intervals of test 2 above, which remain the preregistered reading.
+Every one of them includes zero.
+
+For the forest, boosting and the constant the highest value is the one without 3VR6. Two
+thirds of the forest's lead, 66%, comes from 3VR6 and 3SF4: on the other 46 complexes it is
+0.125 kcal/mol, half of the 0.25 that `DECISION 5` counts as meaningful, and its interval
+reaches from −0.391 to +0.174. Boosting's lead comes from the two entirely and reverses
+without them. The forest is closer than PRODIGY on 26 of the 48 complexes, a share of 0.54
+[0.39, 0.68], barely more than half. On FS2 the picture is the same: the forest goes from
+−0.398 [−0.860, +0.017] to −0.150 [−0.433, +0.159] and boosting from −0.346
+[−0.831, +0.063] to −0.089 [−0.378, +0.199]. The 66% has no interval of its own: it is a
+ratio whose denominator, the lead on all 48, has an interval that includes zero. So the
+shrinking of the lead is a description of these 48 complexes and is not itself shown
+to be more than chance.
+
+What the forest's lower MAE mostly reflects, then, is that a forest cannot extrapolate. On
+two interfaces far larger than any in the training set it predicts something near the
+training range, while a linear model goes on adding binding energy for every contact. That
+is a real difference between the two kinds of model, and a reason to distrust PRODIGY
+outside the range of interface sizes it was fitted on. It is not evidence that the forest
+predicts ordinary complexes better. Test 2 and its verdicts are unchanged, and neither
+complex is removed from anything.
+
 **The metrics order the models differently**, which `DECISION 4` requires this file to
 say. Best first:
 

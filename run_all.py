@@ -98,6 +98,8 @@ STEPS: tuple[Step, ...] = (
          "tens of minutes", True),
     Step("part_b_head_to_head", "Part B, FS1 and FS2: the nested cross-validation",
          "about 2 hours"),
+    Step("part_b_influence", "Part B, post hoc: what single complexes carry of each "
+         "model's difference from PRODIGY", "about 10 minutes"),
     Step("part_b_learning_curve", "Part B learning curve, exploratory", "about 5 hours"),
     Step("sensitivity_features", "DECISION 7: BSA, contact density and cluster count for the "
          "ten-feature set", "about 5 minutes"),

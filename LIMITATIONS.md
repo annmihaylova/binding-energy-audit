@@ -899,6 +899,40 @@ preregistration fixes the 48, and dropping the two that hurt PRODIGY most would 
 exactly the choice it excludes. It means only that "no worse than the constant" is a
 statement about these 48 and not about PRODIGY in general.
 
+Until 2026-12-26 no script regenerated the figures of this entry; they had been computed by
+hand from the tables. `scripts/part_b_influence.py` now does, and selects the two complexes
+by a rule about features (contact count outside the training range) and not by their error.
+
+### The forest's lead over PRODIGY rests on the same two complexes
+
+**measured; post hoc, 2026-12-26.** The previous entry looked at the constant only. The
+check of 2026-12-26 asked the same of the random forest, and the answer is the same. On FS1 the
+forest's MAE is 0.357 kcal/mol below PRODIGY's on all 48 (difference −0.357, 95% interval
+[−0.793, +0.039]); on the 46 inside the training range of contacts it is 0.125 below
+(−0.125 [−0.391, +0.174]), so 66% of the lead comes from 3VR6 and 3SF4. Gradient
+boosting's difference goes from −0.201 [−0.637, +0.168] to +0.031 [−0.198, +0.292]. On FS2
+the forest goes from −0.398 [−0.860, +0.017] to −0.150 [−0.433, +0.159] and boosting from
+−0.346 [−0.831, +0.063] to −0.089 [−0.378, +0.199]. Leaving out any one cluster, the
+forest's lead on FS1 stays between 0.210 and 0.403. The forest is closer than PRODIGY on 26
+of the 48 complexes, a share of 0.54 [0.39, 0.68].
+
+The intervals are 95%, from the head-to-head's cluster bootstrap with every prediction
+held fixed; on the 46, the clusters of those 46 are resampled. The first version of the
+script, written the same day, gave none. All of them include zero, on the 48 and on the 46
+alike, so neither the lead nor its shrinking is established: both describe these 48
+complexes. The 66% is a ratio whose denominator has an interval that includes zero and so
+has no usable interval of its own. The part of the forest's difference that the two
+complexes contribute, −0.237, has the interval [−0.639, 0.000]; its upper end is exactly
+zero because about one resample in eight contains neither complex.
+
+The README's reading of Part B does not change in its verdict, which was "unclear" and
+stays so. It changes in what the point estimate should be taken to suggest. The forest's
+lower MAE is mostly a statement about two complexes with interfaces larger than any in the
+training set, where a tree predicts a value from inside its training range and a linear
+model extrapolates. On complexes inside the range the difference is half the threshold of
+`DECISION 5`. As with the constant, this is not a reason to remove either complex, and it
+was looked for only after the results were known.
+
 ### Power of the head-to-head
 
 **anticipated.** On the 48 primary complexes `DECISION 1c` leaves, worth 35 to 48
