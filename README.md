@@ -72,14 +72,28 @@ directional prediction comes out unsupported on both structural proxies, and als
 measured entropic term for the 32 complexes whose enthalpy could be read from the paper
 their affinity came from.
 
-`DECISION 18` adds the one check that ends in something usable: the TCR-pMHC error is an
-offset, not scatter. Removing it with a single constant per complex type, estimated out of
-fold, drops the mean absolute error there from 4.65 to 1.73 kcal/mol — below what PRODIGY
-manages on either other group — while leaving the ranking of complexes exactly as poor as
-it was. `DECISION 19` then asks where the offset comes from, using no model output at all,
-and finds it: TCR-pMHC complexes bind about 4.1 kcal/mol more weakly than training-set
-complexes with the same number of interface contacts, which accounts for 89% [75%, 106%]
-of what PRODIGY gets wrong on them.
+`DECISION 18` adds a check of the TCR-pMHC error: it is an offset, not scatter. Removing
+it with a single constant per complex type, estimated out of fold, drops the mean absolute
+error there from 4.65 to 1.73 kcal/mol, while leaving the ranking of complexes exactly as
+poor as it was. A control added post hoc on 2026-12-26 shows what that is worth: predicting
+the mean measured dG of the class from the same training folds, with no structure at all,
+gives 1.25. The correction calibrates PRODIGY; it does not show that the structure adds
+anything once the level of the class is known. `DECISION 19` then asks where the offset
+comes from, using no model output at all: TCR-pMHC complexes bind about 4.1 kcal/mol more
+weakly than training-set complexes with the same number of interface contacts, which is 89%
+[75%, 106%] of PRODIGY's offset on them. Of those 4.1, 2.9 is simply that the class binds
+more weakly on average than the training set, which needs no interface size, and 1.2 is
+added by its interfaces being larger.
+
+**Post hoc checks of 2026-12-26.** A check of the repository at commit `33f0388` turned
+up four missing controls and one defect in the download script. All of it was verified
+against this repository's own tables before anything was changed, and the controls are
+now scripts here:
+`part_a_class_baseline.py`, the last block of `part_a_mechanism.py`, `part_b_influence.py`
+and `part_c_pooling_check.py`. None was preregistered and each result was known from the
+check before the script existed, so they are reported as post hoc, without verdicts, and
+no preregistered figure or verdict was changed by them. What they change is how three
+results may be read; each is described in its section below and in `LIMITATIONS.md`.
 
 What is done: the pipeline reproduces the published model, the analysis is preregistered,
 the hold-out has been assembled and split by complex type, and Part A has been scored.
@@ -1170,7 +1184,7 @@ python -m venv .venv
 .venv/Scripts/python run_all.py                  # every number and figure, from the raw data up
 ```
 
-`run_all.py` holds the 30 scripts in the only order their inputs allow, runs them one
+`run_all.py` holds the 33 scripts in the only order their inputs allow, runs them one
 after another, times each, and stops at the first failure rather than carrying on with
 stale inputs. It refuses to start if its list and `scripts/` disagree, so a script added
 without a place in the pipeline is caught rather than silently skipped.
@@ -1182,7 +1196,7 @@ without a place in the pipeline is caught rather than silently skipped.
 .venv/Scripts/python run_all.py --skip part_b_learning_curve
 ```
 
-Thirty-two steps: two of the 30 scripts run twice, `build_holdout` and `part_a_holdout`,
+Thirty-five steps: two of the 33 scripts run twice, `build_holdout` and `part_a_holdout`,
 each once on the structures as deposited and once on the renumbered ones (`DECISION 20`).
 
 A full run takes the better part of a day, nearly all of it in three steps: the Part B
@@ -1219,7 +1233,7 @@ is used anywhere.
 ```
 PREREGISTRATION.md    the analysis, fixed before results existed
 LIMITATIONS.md        what this project cannot conclude, and why
-run_all.py            the 30 scripts in order; regenerates everything
+run_all.py            the 33 scripts in order; regenerates everything
 data/
   kastritis2011_exclusion_set.txt   143 PDB codes excluded from the hold-out
   tcr_chain_mapping.csv             TCR-pMHC chains read from the structures
