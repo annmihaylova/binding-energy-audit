@@ -308,6 +308,39 @@ complexes of a class, PRODIGY's predictions for that class can be de-biased*, no
 there is a universal correction to apply without data. Section 3.6 of the preregistration
 states it that way, and so does this file.
 
+**The control this section lacked: the class average (post hoc, 2026-12-26).** The
+correction is given measured affinities of the class it corrects. The fair comparison is
+therefore with something given the same measurements and nothing else. The check of
+2026-12-26 computed the simplest such thing: predict, for every complex of a type, the
+mean measured dG of that type in the training folds, or the median. No structure and no
+PRODIGY output is involved. `scripts/part_a_class_baseline.py` recomputes it on the folds,
+seeds and bootstrap of `DECISION 18` and writes `results/part_a_class_baseline.csv`. It was
+not preregistered, its result was known before the script was written, and no verdict is
+attached.
+
+| Group | PRODIGY | PRODIGY corrected | Class mean | Class median | Class mean minus corrected, 95% interval |
+|---|---|---|---|---|---|
+| TCR-pMHC | 4.65 | 1.73 | 1.25 | 1.18 | −0.48 [−0.80, −0.13] |
+| Antibody-antigen | 1.99 | 1.95 | 1.50 | 1.50 | −0.45 [−0.65, −0.23] |
+| Primary | 2.26 | 2.32 | 2.18 | 2.22 | −0.14 [−0.73, +0.44] |
+
+MAE in kcal/mol; a negative difference means the class mean is closer to the measured dG
+than the corrected PRODIGY is. On TCR-pMHC and on antibody-antigen the class mean is closer
+by about half a kcal/mol and the interval excludes zero; on the primary group the two
+cannot be told apart. Leaving one cluster out at a time instead of drawing folds gives the
+same picture: on TCR-pMHC 1.73 for the corrected PRODIGY, 1.23 for the class mean and 1.17
+for the median.
+
+This changes how the result above should be read. The correction does what `DECISION 18`
+asked of it, and the claim it licenses stands. But with the same measured complexes in hand
+one can also predict the class average and ignore the structure, and on the two immune
+classes that is the better predictor. This is what a correlation near zero means in
+kcal/mol: when predictions carry no information about which complex binds more strongly,
+their spread is added error, and a constant has none. It does not show that structure is
+useless for these classes, only that PRODIGY's use of it is not shown to add anything once
+the level of the class is known. The interval holds every prediction fixed, as section
+3.6's does, and the merged TCR-pMHC grouping of `DECISION 14b` was not rerun for it.
+
 ### Where the systematic error comes from (exploratory)
 
 All figures in this section come from `scripts/part_a_mechanism.py`, which writes them to

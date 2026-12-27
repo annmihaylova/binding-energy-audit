@@ -88,6 +88,8 @@ STEPS: tuple[Step, ...] = (
          "part_a_holdout_as_deposited"),
     Step("stratification", "DECISION 9 and 9a: PRODIGY's error by stratum", "about 15 seconds"),
     Step("part_a_offset", "section 3.6, DECISION 18: the per-type offset", "about 10 seconds"),
+    Step("part_a_class_baseline", "post hoc control for section 3.6: the class mean and "
+         "median on the same folds", "about 10 seconds"),
     Step("part_a_mechanism", "section 3.7, DECISION 19: where the offset comes from",
          "about 15 seconds"),
     Step("tcr_cluster_robustness", "DECISION 14b: the TCR figures with peptide "

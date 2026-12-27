@@ -514,6 +514,33 @@ whether it varies within TCR-pMHC — by MHC class, by peptide length, by affini
 and with 38 clusters there is not enough to look without inviting the subgroup fishing the
 preregistration exists to prevent.
 
+### The corrected PRODIGY does not beat the class average
+
+**measured; post hoc, 2026-12-26.** `DECISION 18` compared the corrected PRODIGY with the
+uncorrected one and with nothing else. That left out the comparison that matters. The
+correction is handed measured affinities of the class, and anything handed the same
+affinities can simply predict their average. The check of 2026-12-26 computed that
+control; `scripts/part_a_class_baseline.py` reproduces it on the folds, seeds and
+bootstrap of `DECISION 18`.
+
+On TCR-pMHC the corrected PRODIGY has an MAE of 1.73 kcal/mol, the class mean 1.25 and the
+class median 1.18; the class mean is closer by 0.48 [0.13, 0.80]. On antibody-antigen it is
+1.95 against 1.50, closer by 0.45 [0.23, 0.65]. On the primary group 2.32 against 2.18, and
+the interval includes zero. With one cluster left out at a time the TCR-pMHC figures are
+1.73, 1.23 and 1.17.
+
+So the result of section 3.6 is a calibration result and no more. It does not show that
+PRODIGY's reading of the structure adds anything for these two classes once the level of
+the class is known, and on this evidence it subtracts. This follows from Part A: where the
+correlation is near zero, the spread of the predictions is noise, and a constant has none.
+
+What this control does not show. It was chosen and run after every result was known, with
+the numbers in view, and it is not a preregistered test. Its interval
+holds every prediction fixed. The class average needs measured complexes of the class just
+as the correction does, so it is no more usable on a class with none. And it says nothing
+about structure-based methods in general, only about this one. The merged grouping of
+`DECISION 14b` was not rerun for it by a script in this repository.
+
 ### What the offset check cannot claim about ranking
 
 **measured.** `DECISION 18` recorded in advance that a constant leaves Pearson R and

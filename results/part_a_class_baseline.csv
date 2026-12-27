@@ -1,0 +1,31 @@
+complex_type,n,clusters,quantity,value,note,low,high
+tcr_pmhc,54,38,"MAE, PRODIGY",4.6455,"5-fold by cluster, mean of 5 repeats",,
+tcr_pmhc,54,38,"MAE, PRODIGY corrected",1.7289,"5-fold by cluster, mean of 5 repeats",,
+tcr_pmhc,54,38,"MAE, class mean",1.2538,"5-fold by cluster, mean of 5 repeats",,
+tcr_pmhc,54,38,"MAE, class median",1.1761,"5-fold by cluster, mean of 5 repeats",,
+tcr_pmhc,54,38,"MAE, class mean minus PRODIGY corrected",-0.4751,"95% cluster bootstrap, paired; predictions held fixed",-0.7995,-0.1253
+tcr_pmhc,54,38,"MAE, class median minus PRODIGY corrected",-0.5528,"95% cluster bootstrap, paired; predictions held fixed",-0.8719,-0.2331
+tcr_pmhc,54,38,"MAE, PRODIGY, leave one cluster out",4.6455,inside this type only; no random folds,,
+tcr_pmhc,54,38,"MAE, PRODIGY corrected, leave one cluster out",1.7273,inside this type only; no random folds,,
+tcr_pmhc,54,38,"MAE, class mean, leave one cluster out",1.2342,inside this type only; no random folds,,
+tcr_pmhc,54,38,"MAE, class median, leave one cluster out",1.1679,inside this type only; no random folds,,
+antibody,277,240,"MAE, PRODIGY",1.9928,"5-fold by cluster, mean of 5 repeats",,
+antibody,277,240,"MAE, PRODIGY corrected",1.9504,"5-fold by cluster, mean of 5 repeats",,
+antibody,277,240,"MAE, class mean",1.4979,"5-fold by cluster, mean of 5 repeats",,
+antibody,277,240,"MAE, class median",1.4998,"5-fold by cluster, mean of 5 repeats",,
+antibody,277,240,"MAE, class mean minus PRODIGY corrected",-0.4525,"95% cluster bootstrap, paired; predictions held fixed",-0.6521,-0.2342
+antibody,277,240,"MAE, class median minus PRODIGY corrected",-0.4506,"95% cluster bootstrap, paired; predictions held fixed",-0.6506,-0.2357
+antibody,277,240,"MAE, PRODIGY, leave one cluster out",1.9928,inside this type only; no random folds,,
+antibody,277,240,"MAE, PRODIGY corrected, leave one cluster out",1.9495,inside this type only; no random folds,,
+antibody,277,240,"MAE, class mean, leave one cluster out",1.4957,inside this type only; no random folds,,
+antibody,277,240,"MAE, class median, leave one cluster out",1.4933,inside this type only; no random folds,,
+primary,48,42,"MAE, PRODIGY",2.2599,"5-fold by cluster, mean of 5 repeats",,
+primary,48,42,"MAE, PRODIGY corrected",2.3184,"5-fold by cluster, mean of 5 repeats",,
+primary,48,42,"MAE, class mean",2.1832,"5-fold by cluster, mean of 5 repeats",,
+primary,48,42,"MAE, class median",2.2161,"5-fold by cluster, mean of 5 repeats",,
+primary,48,42,"MAE, class mean minus PRODIGY corrected",-0.1352,"95% cluster bootstrap, paired; predictions held fixed",-0.7292,0.4357
+primary,48,42,"MAE, class median minus PRODIGY corrected",-0.1023,"95% cluster bootstrap, paired; predictions held fixed",-0.7211,0.4948
+primary,48,42,"MAE, PRODIGY, leave one cluster out",2.2599,inside this type only; no random folds,,
+primary,48,42,"MAE, PRODIGY corrected, leave one cluster out",2.3326,inside this type only; no random folds,,
+primary,48,42,"MAE, class mean, leave one cluster out",2.1852,inside this type only; no random folds,,
+primary,48,42,"MAE, class median, leave one cluster out",2.2441,inside this type only; no random folds,,
