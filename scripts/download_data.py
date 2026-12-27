@@ -15,7 +15,9 @@ Usage:
 
 from __future__ import annotations
 
+import gzip
 import hashlib
+import shutil
 import sys
 import urllib.request
 from pathlib import Path
@@ -95,6 +97,25 @@ MANUAL = {
 }
 
 
+def fetch(url: str, target: Path) -> None:
+    """Download url to target, undoing gzip compression applied in transit.
+
+    The PRODIGY site sends PRODIGYdataset.tgz with the header
+    `Content-Encoding: gzip`. A browser undoes that encoding and saves the
+    19.8 MB tar archive, which is the file the checksum above was recorded
+    from. `urllib` does not: it saved the 5.6 MB of compressed bytes as they
+    arrived, so on a fresh machine this step could never pass its own check
+    (found by a check on 2026-12-26). The header is honoured here
+    the way a browser honours it. Files sent without it are written as they
+    arrive.
+    """
+    with urllib.request.urlopen(url) as response:
+        compressed = response.headers.get("Content-Encoding", "").lower() == "gzip"
+        source = gzip.GzipFile(fileobj=response) if compressed else response
+        with target.open("wb") as out:
+            shutil.copyfileobj(source, out)
+
+
 def sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as fh:
@@ -139,7 +160,7 @@ def main() -> int:
         partial = path.with_name(path.name + ".part")
         path.unlink(missing_ok=True)
         try:
-            urllib.request.urlretrieve(url, partial)
+            fetch(url, partial)
         except Exception as exc:                      # noqa: BLE001
             partial.unlink(missing_ok=True)
             print(f"    download failed: {exc}")

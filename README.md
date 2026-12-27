@@ -1041,6 +1041,14 @@ pretending otherwise: the eLife supplement and the Kastritis benchmark table are
 behind publisher protections that refuse scripted requests. Checksums for both are
 recorded.
 
+Until 2026-12-26 a third file could not be fetched by the script either, although it was
+listed as automatic: the PRODIGY structure archive. The server sends it gzip-encoded in
+transit; a browser undoes that and saves the tar file the checksum was recorded from, but
+the script saved the compressed bytes, which can never match. A clean run during the check
+of 2026-12-26 found it. `download_data.py` now undoes the encoding. The fix was tested
+against a local server sending the same file the same way, not by a fresh download, and a
+complete run of `run_all.py` from an empty disk on a second machine has still not been done.
+
 One automatic file cannot be fetched again in the same form: SAbDab2 serves only its
 current summary, which changes weekly, so a later download fails the recorded checksum and
 is set aside rather than used. Reproducing `DECISION 11a` exactly needs the 2026-11-28
