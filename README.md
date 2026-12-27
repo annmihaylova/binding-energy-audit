@@ -772,7 +772,9 @@ subset by mistake; see the correction below.
 **Verdict on the preregistered subset: not shown to be predictable.** The endpoint does not
 clear zero, and an effect of rho 0.17 (221 complexes) to 0.19 (186 clusters) would have
 been found with 80% power, so this is a null with power behind it rather than an absence of
-data. The secondary R^2 against a model that predicts each complex type's mean error is
+data. (That figure assumes an endpoint that sits at zero when there is nothing to find. It
+sits at about −0.06, as the paragraph on pooling below shows, so the detectable effect is
+larger than stated by roughly that much.) The secondary R^2 against a model that predicts each complex type's mean error is
 −0.075 [−0.170, +0.013]: the forest is not better than that baseline. On the 35 primary
 complexes alone the Spearman correlation is +0.104 [−0.214, +0.371], where only an effect
 above rho 0.42 would have been visible, so that subset settles nothing either way.
@@ -860,9 +862,51 @@ advance and was not a reason to change it. Nothing was chosen between the two se
 the primary set remains the one the conclusions rest on; the ten-feature run only
 confirms that the null result does not come from having left those two properties out.
 
+**The endpoint reads low because the folds are pooled (post hoc, 2026-12-26).** The
+endpoint pools the out-of-fold predictions of the five test folds before ranking them. If a
+test fold happens to hold larger errors than average, the training folds hold smaller ones,
+and a model that has learned the level of the error predicts a little lower for exactly
+that fold. That alone produces a negative correlation, with no information about any one
+complex. The check of 2026-12-26 found this. `scripts/part_c_pooling_check.py` measures it
+on the saved predictions, fitting nothing, and writes `results/part_c_pooling_check.csv`.
+The baseline of the secondary R^2, each type's mean error in the training folds, is a
+constant inside every fold and type; its endpoint is −0.215 on the preregistered subset and
+−0.151 on the 3.0 A subset. So zero is not where a model that knows nothing lands on this
+scale.
+
+| Run | Endpoint | The same forest with no information, 5th to 95th percentile | Forest inside type and test fold |
+|---|---|---|---|
+| Primary | −0.066 | −0.061 [−0.105, −0.018] | +0.001 |
+| Loop fraction | −0.157 | −0.062 [−0.107, −0.018] | −0.105 |
+| 3.0 A subset | +0.007 | −0.028 [−0.065, +0.008] | +0.038 |
+| Ten features | −0.034 | −0.059 [−0.104, −0.013] | +0.017 |
+
+The third column shuffles the forest's predictions among the complexes of one type in one
+test fold, 2 000 times. That removes whatever the forest knows about single complexes and
+keeps the level each fold predicts, so it shows where this forest would land with no
+information. The fourth column is a different quantity: the rank correlation computed
+inside each type and test fold and then averaged, which pooling cannot reach. Neither
+replaces the endpoint, and the rule of `DECISION 6a` is unchanged.
+
+Four things follow. On the preregistered run the endpoint, −0.066, is what a forest with no
+information scores, −0.061. The null stands, and its minus sign means nothing. Second, the
+test was stricter than the preregistration intended, by about 0.06 on the preregistered
+subset and 0.03 on the larger one, so the upper ends of the intervals understate the room
+left for a weak ordering by about that much. Third, on the 3.0 A subset the endpoint sits
+at the upper edge of the shuffled range: 5.7% of the shuffles reach it, and 5.0% reach the
+inside-fold figure of +0.038. That is not a positive result. The preregistered rule says
+not positive; the shuffles ignore clusters of near-copies, which makes their range too
+narrow; and this subset has crossed zero and come back before. But it is the one place
+where "no ordering at all" is less secure than this section said before this check. Fourth,
+the loop-fraction run goes the other way: its endpoint is below all 2 000 shuffles, and
+inside folds it is −0.105, so with the loop fraction in the model the forest orders the
+complexes of a fold slightly worse than chance. Its interval lying below zero is therefore
+not only the pooling. No meaning is attached to it.
+
 The honest reading is that no ordering of the errors is detectable, and that the intervals
-leave room only for a very weak one: on the preregistered subset any positive ordering is
-bounded above by about +0.07, and on the 3.0 A subset by about +0.12. Before the
+leave room only for a weak one: on the preregistered subset the interval ends at about
++0.07 and on the 3.0 A subset at about +0.12, and because the endpoint reads low, the room
+actually left is nearer +0.13 and +0.15. Before the
 `DECISION 20` rescoring both point estimates were positive and this paragraph read that a
 weak ordering may exist; the preregistered one is now slightly negative and the 3.0 A one
 is +0.007, indistinguishable from zero, so the data no longer point to an ordering at

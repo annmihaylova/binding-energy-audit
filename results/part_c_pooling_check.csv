@@ -1,0 +1,21 @@
+run,n,clusters,quantity,value,note,p05,p95,share_at_or_above
+primary run,221,186,"endpoint, recomputed from the saved predictions",-0.0664,committed -0.0664,,,
+primary run,221,186,endpoint of the type-mean baseline,-0.2154,constant inside every fold and type; scores only the pooling,,,
+primary run,221,186,"forest, rank correlation inside type and test fold",0.0006,"cells of at least 3, weighted by size; not the endpoint",,,
+primary run,221,186,"endpoint, forest shuffled inside cells",-0.0614,"2000 shuffles, seed 0; clusters ignored",-0.1055,-0.0182,0.579
+primary run,221,186,"inside-cell figure, forest shuffled inside cells",-0.0011,"2000 shuffles, seed 0; clusters ignored",-0.0518,0.0494,0.486
+loop-fraction check (section 5.3),221,186,"endpoint, recomputed from the saved predictions",-0.1566,committed -0.1567,,,
+loop-fraction check (section 5.3),221,186,endpoint of the type-mean baseline,-0.2154,constant inside every fold and type; scores only the pooling,,,
+loop-fraction check (section 5.3),221,186,"forest, rank correlation inside type and test fold",-0.1049,"cells of at least 3, weighted by size; not the endpoint",,,
+loop-fraction check (section 5.3),221,186,"endpoint, forest shuffled inside cells",-0.0617,"2000 shuffles, seed 0; clusters ignored",-0.107,-0.0179,1.0
+loop-fraction check (section 5.3),221,186,"inside-cell figure, forest shuffled inside cells",-0.001,"2000 shuffles, seed 0; clusters ignored",-0.0531,0.051,1.0
+3.0 A sensitivity subset (DECISION 3),379,320,"endpoint, recomputed from the saved predictions",0.0069,committed +0.0069,,,
+3.0 A sensitivity subset (DECISION 3),379,320,endpoint of the type-mean baseline,-0.1507,constant inside every fold and type; scores only the pooling,,,
+3.0 A sensitivity subset (DECISION 3),379,320,"forest, rank correlation inside type and test fold",0.0383,"cells of at least 3, weighted by size; not the endpoint",,,
+3.0 A sensitivity subset (DECISION 3),379,320,"endpoint, forest shuffled inside cells",-0.0284,"2000 shuffles, seed 0; clusters ignored",-0.0655,0.0077,0.057
+3.0 A sensitivity subset (DECISION 3),379,320,"inside-cell figure, forest shuffled inside cells",-0.0007,"2000 shuffles, seed 0; clusters ignored",-0.039,0.0379,0.0495
+ten-feature sensitivity set (DECISION 7),221,186,"endpoint, recomputed from the saved predictions",-0.034,committed -0.0340,,,
+ten-feature sensitivity set (DECISION 7),221,186,endpoint of the type-mean baseline,-0.2154,constant inside every fold and type; scores only the pooling,,,
+ten-feature sensitivity set (DECISION 7),221,186,"forest, rank correlation inside type and test fold",0.0168,"cells of at least 3, weighted by size; not the endpoint",,,
+ten-feature sensitivity set (DECISION 7),221,186,"endpoint, forest shuffled inside cells",-0.059,"2000 shuffles, seed 0; clusters ignored",-0.104,-0.0127,0.1835
+ten-feature sensitivity set (DECISION 7),221,186,"inside-cell figure, forest shuffled inside cells",-0.0008,"2000 shuffles, seed 0; clusters ignored",-0.0532,0.051,0.2875

@@ -106,6 +106,8 @@ STEPS: tuple[Step, ...] = (
     Step("part_c_error_model", "Part C: the error model, three runs", "several hours"),
     Step("part_c_ten_features", "Part C: DECISION 7, the ten-feature sensitivity run",
          "about 20 minutes"),
+    Step("part_c_pooling_check", "Part C, post hoc: what pooling the test folds does to "
+         "the endpoint", "about 5 minutes"),
     Step("part_c_entropy", "Part C: DECISION 17, the measured-entropy check", "about 30 seconds"),
 )
 

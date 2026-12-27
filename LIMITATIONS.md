@@ -336,6 +336,54 @@ feature can fail to matter to a model that itself does not work, without that sa
 about the hypothesis behind the feature. It is one of the reasons `DECISION 17` added a
 test against a measured quantity.
 
+### Part C's endpoint reads low because the test folds are pooled
+
+**measured; post hoc, 2026-12-26; the endpoint is not changed.** `DECISION 6a` computes the
+endpoint on the out-of-fold predictions of all five test folds together. Pooled
+cross-validation has a known side effect that neither `DECISION 6` nor `6a` foresaw: a test
+fold with larger errors than average leaves training folds with smaller ones, so a model
+that has learned the level of the error predicts lower for that fold, and the pooled
+correlation is pushed below zero with no information about single complexes. The check of
+2026-12-26 found it. `scripts/part_c_pooling_check.py` measures it on the saved
+predictions.
+
+The size of it: each type's mean error in the training folds, a predictor that is constant
+inside every fold and type, has an endpoint of −0.215 on the preregistered subset and
+−0.151 on the 3.0 A subset. The forest's own predictions, shuffled inside each type and
+test fold so that they carry no information about single complexes, give −0.061 [5th to
+95th percentile −0.105, −0.018] on the preregistered subset and −0.028 [−0.065, +0.008] on
+the 3.0 A subset. Those, not zero, are where an uninformative forest lands.
+
+What this changes.
+
+- The primary run's endpoint of −0.066 is the uninformative value. The null is, if
+  anything, better supported than before; the minus sign carries no meaning, and earlier
+  remarks in the README on the endpoint having "turned negative" described this side effect.
+- The test of `DECISION 6a` was stricter than intended, by about 0.06 and 0.03. The power
+  figures of section 5.7 assumed a statistic centred on zero under the null, so the
+  detectable effects quoted from them (rho 0.17 to 0.19, and 0.13 to 0.14 on the larger
+  subset) are too small by roughly those amounts. By that rough reckoning "a null with power
+  behind it" is still fair for effects of about rho 0.25 and above, and was too confident
+  for weaker ones. The power was not recomputed for the shifted null.
+- On the 3.0 A subset the endpoint, +0.007, lies at the upper edge of the shuffled range
+  (5.7% of shuffles reach it), and the rank correlation inside type and test fold, +0.038,
+  is reached by 5.0% of them. This is not a positive result under any rule fixed in
+  advance, the shuffles ignore clusters and so are too narrow, and the subset is the
+  sensitivity one. But the statement that the two subsets "read the same way" is weaker
+  than it was: one sits at the centre of its null and the other at its edge.
+- The loop-fraction run is below every shuffle, and −0.105 inside folds, so its negative
+  sign is partly real: that forest orders the complexes of a fold slightly worse than
+  chance. No explanation is offered and none was tested.
+
+What it does not change: the rule, the verdicts under the rule, the secondary R^2 (a
+squared error, which pooling does not bias in this way), or section 6.2's verdict, which
+is read from permutation importance. The same side effect is why section 3.6's
+correlations moved when a constant per fold was subtracted (the entry on ranking above),
+which was noticed there and not connected to Part C. The honest repair would be an endpoint
+computed inside folds and fixed in advance; choosing one now, with both versions in view,
+would be the kind of change the preregistration exists to prevent, so the two are reported
+side by side instead.
+
 ### Three X-ray structures were left out of Part C's subsets until 2026-12-22
 
 **measured; fixed, with the earlier figures kept here.** The subset of `DECISION 3` keeps
