@@ -14,6 +14,15 @@ LIMITATIONS.md that rest on them:
 
 Everything here is computed inside the training set. No hold-out is involved.
 
+Added 2026-12-26: the original paper reports its own cross-validation, in
+Supplementary file 3 (doi 10.7554/eLife.07454.014): fourfold, repeated 10
+times, mean R 0.74 on the training folds and 0.67 on the held-out folds, with a
+standard deviation of 0.02 over the repeats. This project had not cited it. The
+4-fold figure below was always the R of the four test folds' predictions pooled
+into one vector; the supplement's layout suggests the authors averaged the R of
+each fold instead, so that figure is now printed beside it. The splits the
+authors drew are not published, so neither can match theirs exactly.
+
 Usage:
     .venv/Scripts/python scripts/resample_training_fit.py
 """
@@ -32,6 +41,11 @@ SEED = 0
 BOOTSTRAP_REPEATS = 10_000
 CV_REPEATS = 10
 CV_FOLDS = 4
+
+# Vangone and Bonvin 2015, Supplementary file 3, rows "Average" and "Standard
+# deviation", column R prediction. Read from the file itself on 2026-12-26.
+PUBLISHED_CV_R = 0.67
+PUBLISHED_CV_SD = 0.02
 
 # Model 6's six terms, in the order the paper's Equation 2 lists them. "ICS" is a
 # typo in the published column header, kept so the file parses.
@@ -155,22 +169,34 @@ def main() -> int:
 
     rng = random.Random(SEED)
     fold_scores = []
+    within_fold_scores = []
     cv_predictions = []
     for _ in range(CV_REPEATS):
         order = list(range(n))
         rng.shuffle(order)
         out_of_fold = [0.0] * n
+        each_fold = []
         for k in range(CV_FOLDS):
             test = set(order[k::CV_FOLDS])
             train_idx = [j for j in range(n) if j not in test]
             w, b = fit([design[j] for j in train_idx], [measured[j] for j in train_idx])
             for j in test:
                 out_of_fold[j] = apply(w, b, design[j])
+            # The R of this one test fold, on its own 20 or 21 complexes.
+            in_fold = sorted(test)
+            each_fold.append(pearson([out_of_fold[j] for j in in_fold],
+                                     [measured[j] for j in in_fold]))
         fold_scores.append(pearson(out_of_fold, measured))
+        within_fold_scores.append(sum(each_fold) / len(each_fold))
         cv_predictions.append(list(out_of_fold))
     r_cv = sum(fold_scores) / len(fold_scores)
+    r_within = sum(within_fold_scores) / len(within_fold_scores)
     print(f"  {CV_FOLDS}-fold, repeated {CV_REPEATS}x          R = {r_cv:.3f}   "
           f"(repeats span {min(fold_scores):.3f} to {max(fold_scores):.3f})")
+    print(f"  the same folds, R of each fold averaged  R = {r_within:.3f}   "
+          f"(repeats span {min(within_fold_scores):.3f} to {max(within_fold_scores):.3f})")
+    print(f"  published by the authors, Supplementary file 3: R = {PUBLISHED_CV_R:.2f}, "
+          f"SD {PUBLISHED_CV_SD:.2f} over their 10 repeats")
     print(f"\n  optimism, in-sample minus honest: "
           f"{r_published - r_loo:.3f} (LOO) to {r_published - r_cv:.3f} (4-fold)")
     print("  Note the published fit also selected its features on these same 81")

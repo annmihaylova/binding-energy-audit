@@ -4,11 +4,16 @@ PRODIGY predicts the binding affinity of a protein-protein complex from the numb
 contacts across the interface. This repository checks how much of that accuracy survives
 outside the data the model was fitted on.
 
-The published figure is R = 0.73 on 81 complexes. It is an in-sample fit, and the model's
-features were selected on those same 81 complexes by stepwise regression. Resampling the
-same model on the same data gives R = 0.65 by leave-one-out and R = 0.64 by repeated
-4-fold, so 0.08 to 0.10 of the published figure is optimism rather than predictive
-accuracy, before any question of generalization comes up.
+The headline figure of the original paper is R = 0.73 on 81 complexes. It is an in-sample
+fit, and the model's features were selected on those same 81 complexes by stepwise
+regression. The paper's own Supplementary file 3 gives the cross-validated figure, R = 0.67
+by fourfold cross-validation repeated ten times; the main text refers to that file and
+quotes only 0.73. Resampling the same model here gives R = 0.65 by leave-one-out and 0.64
+to 0.65 by repeated 4-fold, depending on how the folds are combined. So 0.07 to 0.10 of the
+headline figure is optimism rather than predictive accuracy, before any question of
+generalization comes up, and the authors had measured as much themselves. *(Corrected
+2026-12-26: until then this paragraph did not cite the supplement and read as if the gap
+were this project's finding.)*
 
 The work has three parts: build a hold-out with no overlap with the training set and
 measure the drop; compare the published model against regularized machine learning
@@ -890,9 +895,18 @@ Checked against the original papers rather than secondary descriptions.
 **PRODIGY outside its own benchmark.** Romero-Molina et al. 2022 report R = 0.74 on the
 79-complex benchmark of the original paper, quoted from it rather than re-measured, and
 R = 0.31 with MAE 2.5 on 90 complexes from PDBbind v2020. A fall out of sample is therefore
-already published. What this project adds is a hold-out with the overlap removed by
-sequence rather than by PDB code, split by complex type, with intervals and a stated
-detectable effect.
+already published, and the original paper's own cross-validation (R = 0.67, Supplementary
+file 3) had shown a first part of it. What this project adds is a hold-out with the overlap
+removed by sequence rather than by PDB code, split by complex type, with intervals and a
+stated detectable effect.
+
+Zhao and Saha 2026 ran PRODIGY v2.4.0 with default settings as the baseline for their own
+graph model, on a 98-complex external test set drawn from PPB-Affinity, and report r = 0.15
+and RMSE 3.68 kcal/mol for it. The sentence that gives the figure is about the test
+complexes most similar to *their* training set, and the main text does not make clear
+whether 0.15 is for that bin or for all 98. The paper does not say whether any of the 98
+overlap PRODIGY's training set, and it does not split by complex type. Read in the PubMed
+Central full text on 2026-12-26; the supporting information was not read.
 
 **Antibody-antigen.** Guest et al. 2021 assembled 67 antibody-antigen complexes, 51 of them
 with a measured dG, and correlated 20 scoring functions and interface descriptors against
@@ -961,6 +975,17 @@ a published 0.737.
 **Optimism in the published figure.** In-sample 0.737, leave-one-out 0.654, repeated
 4-fold 0.636. The published fit also selected its features on these complexes, which the
 refit does not repeat, so this is a lower bound.
+
+The authors measured this themselves, which this file did not say until 2026-12-26.
+Supplementary file 3 of the paper reports fourfold cross-validation of the final model,
+repeated ten times: mean R 0.74 on the training folds and 0.67 on the held-out folds, with
+a standard deviation of 0.02 over the repeats. The main text says the cross-validation was
+done, points to that file, and quotes only −0.73. The 0.636 above is the R of the four test
+folds pooled into one vector. Averaging the R of each fold instead, which the layout of the
+supplement suggests the authors did, gives 0.650 on the same splits, with repeats from 0.604
+to 0.698. Their splits are not published, so the last 0.02 cannot be traced; it is inside
+the spread of the repeats. The supplement's caption in the article promises an RMSE as well,
+but the file holds only R.
 
 **Correlation depends on composition.** Antibody-antigen complexes in the training set
 span a narrower range of measured affinity than the rest: SD 1.07 against 2.87, a ratio of
@@ -1099,7 +1124,9 @@ anticipated or unverified. Nothing marked unverified appears in this file.
 ## Sources
 
 - Vangone A, Bonvin AMJJ. *Contacts-based prediction of binding affinity in
-  protein-protein complexes.* eLife 2015;4:e07454. The model being audited.
+  protein-protein complexes.* eLife 2015;4:e07454. The model being audited. Its
+  Supplementary file 3, doi:10.7554/eLife.07454.014, holds the authors' own fourfold
+  cross-validation, R = 0.67 on the held-out folds.
 - Kastritis PL, Moal IH, Hwang H, Weng Z, Bates PA, Bonvin AMJJ, Janin J. *A
   structure-based benchmark for protein-protein binding affinity.* Protein Science
   2011;20:482-491. The 144-complex benchmark, used here as the exclusion set.
@@ -1122,6 +1149,10 @@ anticipated or unverified. Nothing marked unverified appears in this file.
   Sanchez-Garcia E. *PPI-Affinity: a web tool for the prediction and optimization of
   protein-peptide and protein-protein binding affinity.* J Proteome Res 2022;21:1829-1841,
   doi:10.1021/acs.jproteome.2c00020. Table 1 is the source of the 0.74 against 0.31 figures.
+- Zhao Q, Saha A. *Learning protein-protein binding free energies from interface graphs
+  and physicochemical descriptors.* ACS Phys Chem Au 2026;6(5):1012-1017,
+  doi:10.1021/acsphyschemau.6c00060. PRODIGY v2.4.0 as a baseline on 98 external complexes
+  from PPB-Affinity, r = 0.15.
 - Chodera JD, Mobley DL. *Entropy-enthalpy compensation: role and ramifications in
   biomolecular ligand recognition and design.* Annu Rev Biophys 2013;42:121-142,
   doi:10.1146/annurev-biophys-083012-130318. Recorded in section 5.8 as an objection to

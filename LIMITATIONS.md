@@ -981,6 +981,31 @@ So roughly 0.08 to 0.10 of any drop measured on a hold-out is optimism rather th
 to generalize, and the comparison in the README is made against the resampled figure, not
 against 0.737.
 
+**Corrected 2026-12-26: the authors had reported this themselves, and this project did not
+say so.** Supplementary file 3 of Vangone and Bonvin 2015 (doi 10.7554/eLife.07454.014)
+gives a fourfold cross-validation of the final model, repeated ten times: mean R 0.74 on
+the training folds and 0.67 on the held-out folds, standard deviation 0.02 over the
+repeats. The main text says that the cross-validation was done and points to the file; the
+only figures it quotes for this model are R = −0.73 and RMSE 1.89. The check of 2026-12-26 found
+the omission. The file was then downloaded from the publisher's server and read directly,
+and the sentence in the article was read in the publisher's XML. The README's opening
+paragraph, its section on the training set and its section on the published record now
+cite it.
+
+The published 0.67 and this project's 0.636 are not the same statistic. 0.636 is the R of
+the four test folds' predictions pooled into one vector. The supplement lists one R per
+repeat and says its weights are averaged over the four models of a repeat, which suggests
+the R is the mean of the four folds' own values; computed that way on this project's
+splits it is 0.650 (repeats 0.604 to 0.698). The authors' splits are not published, so
+which reading is right cannot be settled, and the 0.02 left over is inside the spread of
+the repeats either way. The supplement's caption in the article announces an RMSE, and the
+file contains none, so no cross-validated error in kcal/mol was published.
+
+Nothing in Part A depends on this. `DECISION 15` compares the hold-out with this project's
+own resampling on the 69, not with a published figure. What it changes is a claim of
+novelty: that the headline 0.73 overstates out-of-sample accuracy was already on the
+record, in the paper's own supplement, and should not be presented as found here.
+
 Reproduce with `scripts/resample_training_fit.py`, which also prints the spread across
 repeats. Note that the published fit additionally selected its features on these same 81
 complexes, which that script does not redo, so the optimism it reports is a lower bound.
