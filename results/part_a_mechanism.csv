@@ -4,3 +4,6 @@ tcr_pmhc,54,38,offset PRODIGY makes (Part A),4.5981,,,,
 tcr_pmhc,54,38,fraction of the measured offset,0.8946,0.7546,1.0591,0.0,"no threshold, no verdict (DECISION 19)"
 antibody,277,240,offset predicted by interface size,-1.3357,-1.9214,-0.7193,0.0,
 primary,48,42,offset predicted by interface size,0.3896,-0.6419,1.4786,0.0,
+tcr_pmhc,54,38,"difference in mean measured dG, no interface size used",2.8802,2.13,3.6815,0.0,"post hoc 2026-12-26, not in DECISION 19"
+tcr_pmhc,54,38,added by the contact counts (line offset minus that difference),1.2334,0.7059,1.8671,0.0,"post hoc 2026-12-26, not in DECISION 19"
+tcr_pmhc,54,38,difference in mean measured dG as a fraction of the measured offset,0.6264,0.4809,0.7869,0.0,"post hoc 2026-12-26, not in DECISION 19"

@@ -36,6 +36,16 @@ fixed in `DECISION 19` before it ran:
 
 Status: exploratory (`DECISION 10`). Not a primary test.
 
+Added 2026-12-26, post hoc, after a check of the repository: the last block splits the
+offset the line predicts into two parts. The line has an intercept and a slope,
+so "interface size accounts for 89%" credits the size with something that needs
+no size at all: TCR-pMHC complexes simply bind more weakly on average than the
+training complexes. That part is the difference of the two mean measured dG. The
+rest of the line's offset is what the contact counts add, because TCR-pMHC
+interfaces are also larger than the training set's average. This split was not
+in `DECISION 19`, its result was known from the check before it was coded, and
+it changes none of the rows above it in the table.
+
 Usage:
     .venv/Scripts/python scripts/part_a_mechanism.py
 
@@ -169,6 +179,48 @@ def measure(part: pd.DataFrame, training: pd.DataFrame, label: str,
     print()
 
 
+def split_offset(part: pd.DataFrame, training: pd.DataFrame, rows_out: list[dict]) -> None:
+    """Post hoc, 2026-12-26: how much of the line's offset needs no interface size.
+
+    Two parts that add up to the offset the line predicts:
+      - the difference in mean measured dG, hold-out group minus training set.
+        A "line" with no slope, which predicts the training mean for every
+        complex, would already give this;
+      - what the contact counts add: the line's offset minus that difference.
+    Each is also given as a share of the offset PRODIGY actually makes. The
+    resamples are the ones the endpoint uses, so the parts move together.
+    """
+    part = part.reset_index(drop=True)
+
+    def parts(drawn: pd.DataFrame, drawn_training: pd.DataFrame) -> tuple[float, ...]:
+        slope, intercept = fit(drawn_training.contacts.to_numpy(),
+                               drawn_training.dg_exp.to_numpy())
+        by_line = offset(drawn, slope, intercept)
+        by_means = float(drawn.dg_exp.mean() - drawn_training.dg_exp.mean())
+        measured = float(drawn.measured_offset.mean())
+        return by_means, by_line - by_means, by_means / measured
+
+    point = parts(part, training)
+    values = [parts(part.iloc[rows], training.iloc[picked])
+              for rows, picked in paired_draws(part.cluster.to_numpy(), len(training))]
+    n, k = len(part), part.cluster.nunique()
+    labels = ("difference in mean measured dG, no interface size used",
+              "added by the contact counts (line offset minus that difference)",
+              "difference in mean measured dG as a fraction of the measured offset")
+    print(f"=== {ENDPOINT_TYPE}: the line's offset split in two   [POST HOC, 2026-12-26]")
+    print(f"  mean measured dG: {ENDPOINT_TYPE} {part.dg_exp.mean():+.3f},"
+          f" training {training.dg_exp.mean():+.3f};"
+          f" mean contacts {part.contacts.mean():.1f} against {training.contacts.mean():.1f}")
+    for i, label in enumerate(labels):
+        low, high, undefined = interval([v[i] for v in values])
+        print(f"  {label}: {point[i]:+.3f}   95% [{low:+.3f}, {high:+.3f}]")
+        rows_out.append({"group": ENDPOINT_TYPE, "n": n, "clusters": k, "quantity": label,
+                         "value": round(point[i], 4), "low": round(low, 4),
+                         "high": round(high, 4), "undefined": undefined,
+                         "note": "post hoc 2026-12-26, not in DECISION 19"})
+    print()
+
+
 def main() -> int:
     training = load_training()
     table = load_holdout()
@@ -190,6 +242,8 @@ def main() -> int:
         if name == ENDPOINT_TYPE and len(inside) < len(part):
             measure(inside, training, f"{name}, inside the training range",
                     rows, with_fraction=True)
+
+    split_offset(table[table.complex_type == ENDPOINT_TYPE], training, rows)
 
     pd.DataFrame(rows).to_csv(OUT, index=False)
     print("  Status: exploratory (DECISION 10). Not a primary test.")

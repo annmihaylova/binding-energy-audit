@@ -255,7 +255,7 @@ on rho narrowed; no figure changed its reading.
 | Mean signed error | +4.60 [+3.92, +5.28] | [+3.84, +5.30] |
 | MAE reduction by one constant | +2.92 [+2.07, +3.72] | +2.88 [+2.00, +3.65] |
 | Offset predicted by interface size | +4.11 [+3.38, +4.93] | [+3.38, +4.95] |
-| Share of the offset that size accounts for | 0.89 [0.75, 1.06] | [0.75, 1.08] |
+| Share of the offset the line reproduces | 0.89 [0.75, 1.06] | [0.75, 1.08] |
 
 ### Removing the systematic error with one constant per type (exploratory)
 
@@ -367,11 +367,25 @@ would suggest.
 Positive means a group binds *more weakly* than complexes of the same interface size in the
 training set.
 
-**Interface size accounts for 89% of the TCR-pMHC offset, with a 95% interval of [75%,
-106%].** The interval includes everything and sits far from nothing. TCR-pMHC complexes
+**The line reproduces 89% of the TCR-pMHC offset, with a 95% interval of [75%, 106%].**
+The interval includes everything and sits far from nothing. TCR-pMHC complexes
 bind about 4.1 kcal/mol more weakly than training-set complexes with the same number of
 interface contacts; a model that maps interface size to affinity must therefore overpredict
 them, and PRODIGY does, by 4.60.
+
+**Most of that needs no interface size (post hoc, 2026-12-26).** Until this date the
+sentence above began "Interface size accounts for 89%", which credits the size with too
+much. A line has an intercept as well as a slope. The check of 2026-12-26 found that the
+plain difference in mean measured dG between the TCR-pMHC group (−7.22 kcal/mol) and the
+training set (−10.10) is already 2.88 kcal/mol [2.13, 3.68], which is 63% [48%, 79%] of
+PRODIGY's offset and uses no contact count at all. The contact counts add the other 1.23
+[0.71, 1.87], because TCR-pMHC interfaces are also larger than the training set's, 84
+contacts on average against 68. So the statement that stands is the one about complexes
+*of the same interface size*. "Explained by interface size" is true of about a quarter of
+PRODIGY's offset, 1.23 of 4.60; the larger part is that this class binds weakly, for
+whatever reason. The split is the last block of `scripts/part_a_mechanism.py` and the last
+three rows of its table. It was not in `DECISION 19`, and the rows `DECISION 19` produced
+are unchanged.
 
 **The range check passes outright.** A line says nothing reliable outside the range it was
 fitted on. The training complexes span 33 to 136 contacts and the TCR-pMHC complexes 57 to

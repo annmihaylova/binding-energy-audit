@@ -585,6 +585,18 @@ What the 89% adds beyond that measurement is narrower than it looks: that the re
 model, four contact classes by polarity and two NIS fractions, does not rescue it. The README states the result in those terms, and not as a
 decomposition of PRODIGY's equation.
 
+**Added 2026-12-26, post hoc.** A third hazard was missed, and the README's wording fell
+into it: until this date it said that interface size "accounts for 89%" of the offset. The
+line has an intercept. Of the 4.11 kcal/mol it predicts, 2.88 [2.13, 3.68] is the plain
+difference in mean measured dG between the TCR-pMHC group and the training set, which a
+line with no slope at all would give, and which is 63% [48%, 79%] of PRODIGY's offset. Only
+the other 1.23 [0.71, 1.87] comes from the contact counts, through TCR-pMHC interfaces
+being larger than the training set's average (84 contacts against 68). The check of 2026-12-26
+found this; the split is now the last block of `scripts/part_a_mechanism.py`. The
+measurement in bold above is unaffected, because it is about complexes of the same size.
+The phrase "interface size accounts for" has been taken out of the README, and the one
+occurrence in the next entry of this file is corrected.
+
 Three smaller things are not established. That the relationship *causes* the error: a
 matching figure is consistent with the mechanism and does not prove it. That a line is the
 right shape: no curvature was tested, and with contacts spanning 57 to 115 in this group a
@@ -606,8 +618,10 @@ suboptimal surface complementarity and buried water molecules".
 Shape complementarity is a structural property PRODIGY does not use, and neither FS1 nor
 FS2 contains it, so a model built on either cannot tell it apart from the mobility proxies
 section 5.3 does test. Adding an Sc term would be a different project and a fourth feature
-set, which `CLAUDE.md` forbids. What can be said is that interface size accounts for most
-of the offset and that whatever makes these interfaces weak for their size — entropy, poor
+set, which `CLAUDE.md` forbids. What can be said is that these complexes bind about 4.1
+kcal/mol more weakly than training-set complexes of the same interface size (corrected
+2026-12-26; this sentence said that interface size accounts for most of the offset), and
+that whatever makes these interfaces weak for their size — entropy, poor
 packing, buried water, or several at once — is not resolved here.
 
 ### The entropy hypothesis was already contested in the primary literature

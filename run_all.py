@@ -90,8 +90,8 @@ STEPS: tuple[Step, ...] = (
     Step("part_a_offset", "section 3.6, DECISION 18: the per-type offset", "about 10 seconds"),
     Step("part_a_class_baseline", "post hoc control for section 3.6: the class mean and "
          "median on the same folds", "about 10 seconds"),
-    Step("part_a_mechanism", "section 3.7, DECISION 19: where the offset comes from",
-         "about 15 seconds"),
+    Step("part_a_mechanism", "section 3.7, DECISION 19: where the offset comes from, and "
+         "the post hoc split of it", "about 30 seconds"),
     Step("tcr_cluster_robustness", "DECISION 14b: the TCR figures with peptide "
          "variants grouped together", "about 2 minutes"),
     Step("fs2_features", "FS2 features of DECISION 16; fetches the 81 from RCSB",
